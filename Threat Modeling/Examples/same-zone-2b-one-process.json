@@ -1,0 +1,1170 @@
+{
+  "version": "2.4.1",
+  "summary": {
+    "title": "Same zone, Case 2b - modules of one OS process, some threats relevant",
+    "owner": "Course example",
+    "description": "SCENARIO - Case 2b: some threats judged relevant\n\n- A uploads a profile picture.\n- P1 is the UploadController module. It logs the user in, checks the file's size (at most 10 MB) and type, and passes the bytes and the verified userId to P2. It returns P2's error messages to A as they are.\n- P2 is the ThumbnailService module. It:\n\n - decodes the image with a native C library called from inside the same process (through JNI/FFI);\n - stores the original and the thumbnail in D_app and publishes the thumbnail;\n - appends an audit entry to D_audit with an insert-only role.\n\n- DF_12 is a function call that passes the uploaded bytes.\n- The process holds P1's session-signing key and P2's credentials for both stores.\n\nATTACKER MODEL. The attacker is outside the zone. An attacker who already runs code under the zone's identity is out of scope. Each case lists the assumptions for keeping the attacker outside the zone. The end of the document revisits the case where the exclusion fails.\n\nSCOPE. Analysed here: P1, P2 and the flow DF_12 between them - the elements\ninside the trust zone. Marked out of scope on the diagram, because the report\nanalyses them separately: A and DF_A1 and the threats A poses directly to P1\n(the boundary analysis); D_app, D_audit, DF_2A and DF_2U (the data-store\nanalysis); the container, the OS account, images and operator access (host\nand platform security).\n\nCONDITIONS AND DEPENDENCIES\n\nC1. P1 caps uploads at 10 MB and passes the buffer by reference.\n    Relied on by: DF_12 Denial of Service. Also relied on by: the boundary analysis (request size on DF_A1).\n\nC2. P1 passes the verified userId; P2 audits every upload; insert-only role on D_audit.\n    Relied on by: P1 Repudiation, and the limit on P2 Repudiation (entries written before a compromise stay intact). Also relied on by: the data-store analysis of D_audit.\n\nC3. Consequences of code execution in the process are recorded on P2 (and on P1 as consequences), not on DF_12.\n    Relied on by: DF_12 Tampering, DF_12 Information Disclosure. This is a recording convention that avoids counting the same threat twice.\n\nD1. Boundary analysis of DF_A1 → P1: P1 binds the verified identity.\n    Relied on by: P1 Repudiation.\n\nD2. Host and platform security: no debugger can attach to the process; no other code runs as the service's account.\n    Relied on by: DF_12 Tampering, DF_12 Information Disclosure.\n\nMITIGATIONS\n\nTypical mitigation, and what it shows.\n\n- Move the decoder into a separate, sandboxed OS process: its own account, seccomp, no credentials, memory and CPU limits, and only pixels returned.\n- Re-encode images to strip their metadata.\n- Return generic error messages to A.\n\nThe sandbox puts the decoder in a zone of its own. The shared-fate and shared-memory amplification disappear. The design moves towards Case 1, but with a real trust boundary between the decoder and the rest of the service.\n\nCONVENTION. Threat Dragon has no field for a condition, for a dependency on\nanother analysis, or for a link between threats. This analysis therefore\ncarries them as text:\n  - A threat's Description ends with \"Relies on: <ids>\" - the conditions and\n    dependencies that the judgement rests on.\n  - A threat's Mitigation field says whether the judgement is conditional and\n    repeats those ids.\n  - The full text of every condition and dependency is in this description,\n    under CONDITIONS AND DEPENDENCIES, each with the rows that rely on it.\n  - An element's Description lists the ids its own rows rely on.\n  - A condition (C1, C2, ...) is a design property that can be checked by\n    review, test or configuration. A dependency (D1, D2, ...) is a finding\n    owed by another analysis; a failure there reopens the rows listed\n    against it.\n  - A row is named \"<element> <threat>\", for example \"P2 Elevation of\n    Privilege\", since Threat Dragon cannot link one threat to another.",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [],
+    "reviewer": "",
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "Same zone, Case 2b",
+        "diagramType": "STRIDE",
+        "placeholder": "Case 2b: some threats judged relevant",
+        "thumbnail": "./content/images/thumbnail.stride.jpg",
+        "version": "2.4.1",
+        "cells": [
+          {
+            "position": {
+              "x": 300,
+              "y": 60
+            },
+            "size": {
+              "width": 900,
+              "height": 480
+            },
+            "attrs": {
+              "label": {
+                "text": "Trust zone Z"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "e212e249-15e8-40c8-b88f-0d22d4ec8060",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Trust zone Z",
+              "description": "One trust zone. P1 and P2 are modules of one OS process.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 60,
+              "y": 200
+            },
+            "size": {
+              "width": 120,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "A"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "4 2"
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "e857a608-73d5-43c0-950b-fa99d72e07ee"
+                },
+                {
+                  "group": "right",
+                  "id": "104f36b7-568d-49f3-85f4-ec9a2abc439c"
+                },
+                {
+                  "group": "bottom",
+                  "id": "1fa95781-5478-42ee-a611-6b2b72eafd0c"
+                },
+                {
+                  "group": "left",
+                  "id": "a771b36e-9767-4240-9ae8-16dc3082a2eb"
+                }
+              ]
+            },
+            "id": "b6c499e7-8108-440d-8d91-b9a01447aebe",
+            "zIndex": 2,
+            "data": {
+              "name": "A",
+              "description": "A uploads a profile picture.",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": true,
+              "reasonOutOfScope": "Analysed separately by the boundary analysis of DF_A1 to P1; out of scope for this diagram.",
+              "threats": [],
+              "hasOpenThreats": false,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 380,
+              "y": 200
+            },
+            "size": {
+              "width": 120,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "P1"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "323fc726-8158-499e-85e4-75c31dbd5059"
+                },
+                {
+                  "group": "right",
+                  "id": "67741bca-9a9e-4b2d-8fc9-f36649118ca9"
+                },
+                {
+                  "group": "bottom",
+                  "id": "26d81c22-0613-46f7-85e4-1b640b06ba6e"
+                },
+                {
+                  "group": "left",
+                  "id": "4e825da3-bb01-4571-bcc5-4122b73d944f"
+                }
+              ]
+            },
+            "id": "1576f0a5-4b2c-4304-8c4d-be665ffa3749",
+            "zIndex": 3,
+            "data": {
+              "name": "P1",
+              "description": "P1 is the UploadController module. It logs the user in, checks the file's size (at most 10 MB) and type, and passes the bytes and the verified userId to P2. It returns P2's error messages to A as they are.\n\nThe process holds P1's session-signing key and P2's credentials for both stores.\n\nIts rows rely on: C2, D1. The full text of each is in the model description.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "d78473d6-bb69-468f-93e9-d4955cef4545",
+                  "title": "P1 Spoofing - not relevant",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Spoofing",
+                  "description": "Not relevant. A function call isn't a claim of identity. Relies on: nothing beyond the in-process design.",
+                  "mitigation": "The source analysis names no condition for this row beyond the design itself.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 1,
+                  "score": ""
+                },
+                {
+                  "id": "7fd0fee3-318c-4e0d-9704-998d33a1e73e",
+                  "title": "P1 Tampering - relevant",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "Relevant. Memory corruption in P2's native decoder can overwrite P1's state or code, because the two modules share the same memory. For example, an attacker could switch off P1's login checks.",
+                  "mitigation": "See MITIGATIONS in the model description; the source analysis records none specific to this row.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 2,
+                  "score": ""
+                },
+                {
+                  "id": "d171a468-6eac-468d-90af-c759346cd380",
+                  "title": "P1 Repudiation - not relevant",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Repudiation",
+                  "description": "Not relevant. P1 passes the verified userId, and P2 audits every upload with it. (What happens after P2 is compromised is recorded under P2 Repudiation.) Relies on: C2, D1.",
+                  "mitigation": "Judgement conditional on: C2, D1. Revisit this row if any of them changes; their full text is in the model description.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 3,
+                  "score": ""
+                },
+                {
+                  "id": "87615017-627f-4b8a-a964-8b6a3a9e7b14",
+                  "title": "P1 Information Disclosure - relevant",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "Relevant. P1 returns the decoder's error messages to A, revealing internal paths and the library's version. Once P2 is compromised, the session-signing key in the shared memory is exposed too.",
+                  "mitigation": "See MITIGATIONS in the model description; the source analysis records none specific to this row.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 4,
+                  "score": ""
+                },
+                {
+                  "id": "7d917009-9986-4d2e-bf3c-97e518e91648",
+                  "title": "P1 Denial of Service - relevant",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Denial of service",
+                  "description": "Relevant. A decompression bomb handled by P2 exhausts the process's memory, so the process is killed and P1 goes down with it (shared fate).",
+                  "mitigation": "See MITIGATIONS in the model description; the source analysis records none specific to this row.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": ""
+                },
+                {
+                  "id": "d6c3f1d5-6dde-4398-9293-d19145695223",
+                  "title": "P1 Elevation of Privilege - relevant",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Elevation of privilege",
+                  "description": "Relevant. Code execution gained through P2 Elevation of Privilege gives A everything P1 holds. With the session-signing key, A can forge a session for any user, including administrators.",
+                  "mitigation": "See MITIGATIONS in the model description; the source analysis records none specific to this row.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 6,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 700,
+              "y": 200
+            },
+            "size": {
+              "width": 120,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "P2"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "1f7b7452-396c-4a44-832a-0f23c476c37a"
+                },
+                {
+                  "group": "right",
+                  "id": "817a8c0a-4a6e-46a1-ae35-d95d37da5c38"
+                },
+                {
+                  "group": "bottom",
+                  "id": "9409caa3-6f07-4c05-a347-d16549177096"
+                },
+                {
+                  "group": "left",
+                  "id": "4a560184-11a8-4205-aca5-7d0600a7f367"
+                }
+              ]
+            },
+            "id": "02aa0d49-43b4-4f7f-9e2d-77c77eb4d286",
+            "zIndex": 4,
+            "data": {
+              "name": "P2",
+              "description": "P2 is the ThumbnailService module. It:\n\n - decodes the image with a native C library called from inside the same process (through JNI/FFI);\n - stores the original and the thumbnail in D_app and publishes the thumbnail;\n - appends an audit entry to D_audit with an insert-only role.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "6a5f77b4-138e-4681-a0fe-ba26f2f9c78a",
+                  "title": "P2 Spoofing - not relevant",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Spoofing",
+                  "description": "Not relevant. A function call isn't a claim of identity. Relies on: nothing beyond the in-process design.",
+                  "mitigation": "The source analysis names no condition for this row beyond the design itself.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 7,
+                  "score": ""
+                },
+                {
+                  "id": "932cfc37-f969-4bbf-a3f5-7123f6f48e97",
+                  "title": "P2 Tampering - relevant",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "Relevant. A crafted image corrupts P2's memory and changes what P2 writes to D_app, for example overwriting other users' images or thumbnails.",
+                  "mitigation": "See MITIGATIONS in the model description; the source analysis records none specific to this row.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": ""
+                },
+                {
+                  "id": "e5906123-c2ff-4d99-a0b6-eff0642b03ee",
+                  "title": "P2 Repudiation - relevant (consequence)",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Repudiation",
+                  "description": "Relevant, as a consequence of P2 Elevation of Privilege. Running code in P2, the attacker can write false audit entries and skip writing real ones. The insert-only role still protects entries written before the compromise.",
+                  "mitigation": "See MITIGATIONS in the model description; the source analysis records none specific to this row.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 9,
+                  "score": ""
+                },
+                {
+                  "id": "117299bb-9c0e-49b9-a7da-04930913f330",
+                  "title": "P2 Information Disclosure - relevant",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "Relevant. The thumbnail keeps the photo's embedded metadata (EXIF), including GPS location, and it's shown publicly. After a compromise, P2's credentials expose everything in D_app and D_audit.",
+                  "mitigation": "See MITIGATIONS in the model description; the source analysis records none specific to this row.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 10,
+                  "score": ""
+                },
+                {
+                  "id": "d54161cd-849a-4cc3-9cb2-b113ab357fa2",
+                  "title": "P2 Denial of Service - relevant",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Denial of service",
+                  "description": "Relevant. A decompression bomb (a small file that claims to be 50,000 × 50,000 pixels) makes the decoder allocate gigabytes of memory.",
+                  "mitigation": "See MITIGATIONS in the model description; the source analysis records none specific to this row.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 11,
+                  "score": ""
+                },
+                {
+                  "id": "135698e7-3238-4216-8787-8b5382ef6d41",
+                  "title": "P2 Elevation of Privilege - relevant",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Elevation of privilege",
+                  "description": "Relevant. A crafted image triggers a memory-corruption bug in the native decoder, and A gets code execution in the process. The host language's memory safety doesn't cover native code. A gains P2's store credentials and, through the shared memory, everything else in the process. This breaks the attacker-model exclusion from inside the zone.",
+                  "mitigation": "See MITIGATIONS in the model description; the source analysis records none specific to this row.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 12,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 1020,
+              "y": 200
+            },
+            "size": {
+              "width": 140,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "D_app"
+              },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "4 2"
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "4 2"
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "4a6e59b7-524c-4cb2-8248-d9fbf70f8307"
+                },
+                {
+                  "group": "right",
+                  "id": "2823a4a7-c718-4d8b-9bdc-30fcc60dcabb"
+                },
+                {
+                  "group": "bottom",
+                  "id": "59ea8354-0408-4318-9b48-49e263f769b1"
+                },
+                {
+                  "group": "left",
+                  "id": "55709714-7660-484b-93e5-730d33f4aaa6"
+                }
+              ]
+            },
+            "id": "223647fb-f936-4326-b9f6-4d450e2a2b75",
+            "zIndex": 5,
+            "data": {
+              "name": "D_app",
+              "description": "Holds the application data.",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": true,
+              "reasonOutOfScope": "Analysed separately by the data-store analysis of D_app and D_audit; out of scope for this diagram.",
+              "threats": [],
+              "hasOpenThreats": false,
+              "isALog": false,
+              "storesCredentials": false,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "position": {
+              "x": 700,
+              "y": 440
+            },
+            "size": {
+              "width": 140,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "D_audit"
+              },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "4 2"
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "4 2"
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "c011b739-8f04-459d-828e-2ac8d69c6fe0"
+                },
+                {
+                  "group": "right",
+                  "id": "e3cc3cdb-ec42-4ea1-af8e-4318f21cb884"
+                },
+                {
+                  "group": "bottom",
+                  "id": "aa4354e8-62b0-418c-ac19-bde3c2c8295a"
+                },
+                {
+                  "group": "left",
+                  "id": "181edd46-949d-47d3-9936-4bbf9928179c"
+                }
+              ]
+            },
+            "id": "e96a61fe-a0c5-4cda-bf3b-0a58e6be1ca3",
+            "zIndex": 6,
+            "data": {
+              "name": "D_audit",
+              "description": "Holds the audit records.",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": true,
+              "reasonOutOfScope": "Analysed separately by the data-store analysis of D_app and D_audit; out of scope for this diagram.",
+              "threats": [],
+              "hasOpenThreats": false,
+              "isALog": true,
+              "storesCredentials": false,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "4 2"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "DF_A1",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "DF_A1",
+              "description": "The actor's requests. Analysed separately by the boundary analysis of DF_A1 to P1; out of scope for this diagram.",
+              "outOfScope": true,
+              "reasonOutOfScope": "Analysed separately by the boundary analysis of DF_A1 to P1; out of scope for this diagram.",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "id": "c23bfaf0-8fbf-4bd3-af76-c5a40c360326",
+            "source": {
+              "cell": "b6c499e7-8108-440d-8d91-b9a01447aebe",
+              "port": "104f36b7-568d-49f3-85f4-ec9a2abc439c"
+            },
+            "target": {
+              "cell": "1576f0a5-4b2c-4304-8c4d-be665ffa3749",
+              "port": "4e825da3-bb01-4571-bcc5-4122b73d944f"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "none"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "DF_12",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "DF_12",
+              "description": "DF_12 is a function call that passes the uploaded bytes.\n\nIts rows rely on: C1, C3, D2. The full text of each is in the model description.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "08d9c550-4670-48ea-8618-33faae922559",
+                  "title": "DF_12 Tampering - not relevant",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "Not relevant. The data stays in the process's memory. Changing it would require code running in the process, which is what P2 Elevation of Privilege leads to and is recorded there. Relies on: C3, D2.",
+                  "mitigation": "Judgement conditional on: C3, D2. Revisit this row if any of them changes; their full text is in the model description.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 13,
+                  "score": ""
+                },
+                {
+                  "id": "215f16c4-1655-4548-b3ec-ef4b8c860e61",
+                  "title": "DF_12 Information Disclosure - not relevant",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "Not relevant. Same reasoning as DF_12 Tampering. Relies on: C3, D2.",
+                  "mitigation": "Judgement conditional on: C3, D2. Revisit this row if any of them changes; their full text is in the model description.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 14,
+                  "score": ""
+                },
+                {
+                  "id": "68e32384-4fd3-41ff-9b4c-85f040d25371",
+                  "title": "DF_12 Denial of Service - not relevant",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Denial of service",
+                  "description": "Not relevant. The call passes a reference to a buffer of at most 10 MB. The cost is in P2's decoding, recorded under P2 Denial of Service. Relies on: C1.",
+                  "mitigation": "Judgement conditional on: C1. Revisit this row if any of them changes; their full text is in the model description.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 15,
+                  "score": ""
+                }
+              ]
+            },
+            "id": "e1d3191b-d08d-444f-b16a-5f587048b5d1",
+            "source": {
+              "cell": "1576f0a5-4b2c-4304-8c4d-be665ffa3749",
+              "port": "67741bca-9a9e-4b2d-8fc9-f36649118ca9"
+            },
+            "target": {
+              "cell": "02aa0d49-43b4-4f7f-9e2d-77c77eb4d286",
+              "port": "4a560184-11a8-4205-aca5-7d0600a7f367"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": "4 2"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "DF_2A",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "DF_2A",
+              "description": "P2's access to the application store. Analysed separately by the data-store analysis of D_app and D_audit; out of scope for this diagram.",
+              "outOfScope": true,
+              "reasonOutOfScope": "Analysed separately by the data-store analysis of D_app and D_audit; out of scope for this diagram.",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "id": "0819a154-5265-4a9f-a62b-68910b2ed032",
+            "source": {
+              "cell": "02aa0d49-43b4-4f7f-9e2d-77c77eb4d286",
+              "port": "817a8c0a-4a6e-46a1-ae35-d95d37da5c38"
+            },
+            "target": {
+              "cell": "223647fb-f936-4326-b9f6-4d450e2a2b75",
+              "port": "55709714-7660-484b-93e5-730d33f4aaa6"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "4 2"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "DF_2U",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "DF_2U",
+              "description": "P2's audit writes. Analysed separately by the data-store analysis of D_app and D_audit; out of scope for this diagram.",
+              "outOfScope": true,
+              "reasonOutOfScope": "Analysed separately by the data-store analysis of D_app and D_audit; out of scope for this diagram.",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "id": "0935df3b-6a20-4740-8067-d8cd72258ae2",
+            "source": {
+              "cell": "02aa0d49-43b4-4f7f-9e2d-77c77eb4d286",
+              "port": "9409caa3-6f07-4c05-a347-d16549177096"
+            },
+            "target": {
+              "cell": "e96a61fe-a0c5-4cda-bf3b-0a58e6be1ca3",
+              "port": "c011b739-8f04-459d-828e-2ac8d69c6fe0"
+            },
+            "vertices": []
+          }
+        ]
+      }
+    ],
+    "diagramTop": 1,
+    "threatTop": 15
+  }
+}

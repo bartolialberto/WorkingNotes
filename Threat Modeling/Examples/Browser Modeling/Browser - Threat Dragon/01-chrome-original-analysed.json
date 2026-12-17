@@ -1,0 +1,2146 @@
+{
+  "version": "2.4.1",
+  "summary": {
+    "title": "Chrome with cookie values in the clear - STRIDE-per-element analysis",
+    "owner": "Course example",
+    "description": "STRIDE-per-element analysis of stage 1, generated from analysis_case1.py.\nThe original model (01-chrome-original.json) is not modified.\n\nEvery applicable threat of every element in scope has a threat here, including\nthe ones that are not relevant: those carry the status Not applicable and\nrecord what the judgement relies on. The companion report\nthreat-analysis-1.md holds the same rows with their conditions and links.\n\nInfostealer malware is not an element here. The attacker is a program the user\nwas tricked into running, executing under the user's own account; 'Other local\nprocess' is in scope because the operating system genuinely runs other\nprograms under this account.",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [],
+    "reviewer": "",
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "Chrome with cookie values in the clear - STRIDE-per-element analysis",
+        "diagramType": "STRIDE",
+        "placeholder": "Cookies written to disk in the clear; passwords already DPAPI-protected",
+        "thumbnail": "./content/images/thumbnail.stride.jpg",
+        "version": "2.4.1",
+        "cells": [
+          {
+            "position": {
+              "x": 30,
+              "y": 25
+            },
+            "size": {
+              "width": 620,
+              "height": 95
+            },
+            "attrs": {
+              "text": {
+                "text": "CHROME ON WINDOWS, ROUGHLY PRE-2013.\nSaved passwords were already protected with DPAPI. Cookie values were\nnot: they sat in the SQLite 'value' column in the clear. One browser,\ntwo assets, two very different levels of protection."
+              }
+            },
+            "visible": true,
+            "shape": "td-text-block",
+            "id": "6a43e292-0099-46c5-bea0-f60eb72245ac",
+            "zIndex": 2,
+            "data": {
+              "type": "tm.Text",
+              "name": "CHROME ON WINDOWS, ROUGHLY PRE-2013.\nSaved passwords were already protected with DPAPI. Cookie values were\nnot: they sat in the SQLite 'value' column in the clear. One browser,\ntwo assets, two very different levels of protection.",
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 30,
+              "y": 150
+            },
+            "size": {
+              "width": 1190,
+              "height": 700
+            },
+            "attrs": {
+              "label": {
+                "text": "User's Windows session - one OS account, no separation between its processes"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "19da51ec-1b30-4794-a40b-b5fae76b00fb",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "User's Windows session - one OS account, no separation between its processes",
+              "description": "A single OS account. Every process the user starts has the same access to this user's files. Nothing here distinguishes one program from another.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 60,
+              "y": 200
+            },
+            "size": {
+              "width": 180,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "User"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "9f594dc9-98a1-4fcd-a018-6032f446c932"
+                },
+                {
+                  "group": "right",
+                  "id": "3ccbb5d1-3f0b-4639-b3cd-09ffff48ba8b"
+                },
+                {
+                  "group": "bottom",
+                  "id": "39a2a3bb-1126-4b64-912a-a565c80ea6b2"
+                },
+                {
+                  "group": "left",
+                  "id": "4ff62ce9-82e1-4987-8f53-ec8c37e93046"
+                }
+              ]
+            },
+            "id": "35f3634d-0f16-40bc-9417-02e3878d3cf3",
+            "zIndex": 2,
+            "data": {
+              "name": "User",
+              "description": "The human using the machine; owns the Windows account.",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "e639a3b8-fadb-53ba-b8cf-f20122dc319a",
+                  "title": "A program acts as the user at the browser",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "Relevant. Nothing authenticates the person at the keyboard to the browser; Chrome treats whatever reaches its window as the user. A program in the zone can send synthetic input or drive the browser's user interface, and the browser cannot tell those keystrokes from the user's own. The attacker then acts inside sessions that are already authenticated, without touching a credential or a cookie file at all.",
+                  "mitigation": "Not mitigated in this design. A separate account, or a browser that required re-authentication for sensitive actions, would raise the cost.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 1,
+                  "score": ""
+                },
+                {
+                  "id": "9ff8b347-c65e-55ae-975a-a61cb04de8e2",
+                  "title": "The user's actions cannot be attributed",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Repudiation",
+                  "description": "Relevant. The design keeps no record of which process did what (C9), and the files in which the browser keeps history and preferences are writable by every process in the zone. Whoever took an action can therefore remove the trace of it. The user can deny an action, and an investigator cannot separate the user's own actions from a hostile program's.",
+                  "mitigation": "Not mitigated. Accountability inside a single OS account would need a log the account cannot edit, which this design does not have.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 2,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": false,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 190
+            },
+            "size": {
+              "width": 200,
+              "height": 110
+            },
+            "attrs": {
+              "text": {
+                "text": "Chrome"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "00a0b6c9-8542-44a8-a429-bd563f40e466"
+                },
+                {
+                  "group": "right",
+                  "id": "25e645f0-93ae-41da-8976-5e03be23fd6c"
+                },
+                {
+                  "group": "bottom",
+                  "id": "5300e7a7-647a-4021-abc4-3a704252bcf3"
+                },
+                {
+                  "group": "left",
+                  "id": "2f6fc51f-4cf0-4ba8-b245-bf0c7b7561d3"
+                }
+              ]
+            },
+            "id": "ab3998c7-d485-4ef4-88f7-a308d0b1bdf5",
+            "zIndex": 3,
+            "data": {
+              "name": "Chrome",
+              "description": "chrome.exe. Writes cookie values straight to disk, but calls DPAPI before writing saved passwords.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "90c00bc2-96d0-5996-b7d6-8ffdb75a3f50",
+                  "title": "The browser itself is replaced or impersonated",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "Relevant. Where the browser's own binary can be replaced depends on how it was installed (C6), and the two cases differ: on the machine used for this analysis Chrome sat in Program Files, where this account cannot write, while a per-user installation under %LOCALAPPDATA% would be writable by the attacker. Registering as the default browser needs no write access to the browser at all and is open either way. The user then types into the attacker's program believing it is the browser, and credentials are taken at the point of entry, before any storage protection applies.",
+                  "mitigation": "Not mitigated. Installing the browser where the account cannot write, and checking its signature at launch, are both outside this design.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 3,
+                  "score": ""
+                },
+                {
+                  "id": "2d72acbd-80a2-57cc-ba2b-66a8cb5c8b2a",
+                  "title": "Code injected into the running browser",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Tampering",
+                  "description": "Relevant. Processes of one account may open one another with full rights (C1), so a program in the zone can load a library into the running browser or patch its code in memory. The attacker is then executing inside the browser, where the cookie values and the saved passwords are already decrypted, and every protection that depends on the browser behaving as written stops holding. This row is the root of several others below.",
+                  "mitigation": "Not mitigated, and not closable by any change to how the data is stored: the attacker is already inside the account the browser trusts.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 4,
+                  "score": ""
+                },
+                {
+                  "id": "962391fb-4a81-5fd9-bd38-f6ea98ae49bf",
+                  "title": "The browser keeps no record of what it was asked to do",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Repudiation",
+                  "description": "Relevant. Chrome writes no tamper-evident record of which process asked it to act, and the files holding its history and preferences are writable throughout the zone (C9). An action taken through an injected or automated browser cannot afterwards be told apart from one the user took. For the effect on the user's own accountability see User, Repudiation.",
+                  "mitigation": "Not mitigated.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": ""
+                },
+                {
+                  "id": "4bedf4c2-afef-5644-9f5e-71a536f56a72",
+                  "title": "Cookies and passwords read from browser memory",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Information disclosure",
+                  "description": "Relevant. While the browser runs, cookie values and saved passwords are in its memory in the clear, and a program in the zone may read the memory of another process under the same account (C1). The asset is taken without going near a file, and no storage design can close it.",
+                  "mitigation": "Not mitigated, and not addressable by changing how the data is stored.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 6,
+                  "score": ""
+                },
+                {
+                  "id": "b38bd5c3-e611-521a-bd6e-de5da307edb3",
+                  "title": "The browser is stopped or its profile corrupted",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Relevant. Any process in the zone can terminate the browser or damage the profile directory it reads at startup (C1). The user loses the browser and possibly the profile. The asset this design protects is confidentiality, so this is a nuisance rather than the attacker's goal.",
+                  "mitigation": "Not mitigated; low value to an attacker after the cookies.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 7,
+                  "score": ""
+                },
+                {
+                  "id": "aed45711-0182-580e-a059-b77acc1efe73",
+                  "title": "Compromising the browser grants no extra privilege",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Elevation of privilege",
+                  "description": "Not relevant. Taking over the browser yields nothing the attacker lacks. Both run under the same account at the same integrity level (C1), and in this design the browser holds no credential the attacker cannot obtain for itself: the cookie file is plaintext (C2) and the call that unprotects the saved passwords succeeds for any caller in the zone (C4). That covers OS privileges and application credentials alike. The row would change only if the browser came to hold a capability the attacker could not reproduce; here it holds none.",
+                  "mitigation": "Relies on: C1, C2, C4, D1a.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 1320,
+              "y": 200
+            },
+            "size": {
+              "width": 180,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Web site"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "74a1604f-3269-4418-8a72-3a8d4d533568"
+                },
+                {
+                  "group": "right",
+                  "id": "29375f6f-789b-4e6f-80c0-f11c03c4dd54"
+                },
+                {
+                  "group": "bottom",
+                  "id": "722304ec-8f2b-4af7-ba32-80592a286448"
+                },
+                {
+                  "group": "left",
+                  "id": "dc60a9f7-2aa4-4077-a09e-89298682a31d"
+                }
+              ]
+            },
+            "id": "47f5609d-dbce-48cb-9ed3-b17b75e77f6b",
+            "zIndex": 4,
+            "data": {
+              "name": "Web site",
+              "description": "A remote site; receives the session cookie.",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "aa5af768-2030-53f7-a085-8de459d04db7",
+                  "title": "The site is impersonated to the browser",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "Relevant. From inside the zone the attacker need not break TLS on the wire. It can add a certificate to the current user's root store and send the browser through a proxy it controls, after which the browser trusts a certificate the attacker holds. That the store can be written without elevation was confirmed on the analysis machine (C7): the account owns the key and holds Full Control of it, so the row stands on its own rather than falling back to the network analysis (D2a). The attacker then reads and alters traffic to any site, including the session cookie in use.",
+                  "mitigation": "Partly outside this design: certificate pinning and enterprise policy on the root store both help, and neither is part of the storage design under analysis.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 9,
+                  "score": ""
+                },
+                {
+                  "id": "caa5a233-ae27-5be4-987d-04a8de74fdcb",
+                  "title": "The site attributes the attacker's actions to the user",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Repudiation",
+                  "description": "Relevant, as a consequence of Cookies DB (plaintext) Information Disclosure. Once the session cookie has been copied, requests the attacker makes from another machine carry the user's identity, and the site records them as the user's own (D2b). The site's records no longer show who acted, so the user can plausibly deny what is attributed to them and the site has nothing with which to contradict it. Whether the site can detect the replay at all is D3.",
+                  "mitigation": "Addressed at the site, not here: binding the session to the device, and detecting a session that appears from a new location.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 10,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": false,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 470
+            },
+            "size": {
+              "width": 200,
+              "height": 110
+            },
+            "attrs": {
+              "text": {
+                "text": "DPAPI (user scope)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "76f57dde-a3d0-4e6c-aca6-06ce9b270c3a"
+                },
+                {
+                  "group": "right",
+                  "id": "29ca52a8-1ac9-41d4-9d44-56c5190ae32e"
+                },
+                {
+                  "group": "bottom",
+                  "id": "22e2343a-b81d-43c7-9e79-7c3cfe541d07"
+                },
+                {
+                  "group": "left",
+                  "id": "c1fe3800-69b9-4af0-9ab6-59abb0bffa9d"
+                }
+              ]
+            },
+            "id": "c5201ace-6439-4393-9dc9-b351b0935204",
+            "zIndex": 5,
+            "data": {
+              "name": "DPAPI (user scope)",
+              "description": "The Windows key-protection service, called in USER scope via CryptProtectData / CryptUnprotectData.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "eaf370a5-fdb3-54bf-be68-11b5e30f15fe",
+                  "title": "The service answers any caller in the account",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Spoofing",
+                  "description": "Relevant. CryptUnprotectData in user scope decrypts for any process running as the user. Nothing in the call conveys which executable is asking, and the browser passes no additional entropy that would tie a blob to itself (C4). The attacker does not have to impersonate the browser, because the service never asks who is calling. Every DPAPI blob in the profile, the saved passwords included, can be decrypted on request.",
+                  "mitigation": "Not mitigated, and not mitigable at this layer: it is the defining property of user-scope DPAPI. Only a service that checked which executable was calling would change it.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 11,
+                  "score": ""
+                },
+                {
+                  "id": "2299560b-59d3-5099-8348-6a9ae2ba4744",
+                  "title": "The DPAPI call is hooked inside the caller",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Relevant, as a consequence of Chrome Tampering. Part of the call runs inside the calling process, so an attacker with code in the browser can hook it and return a value of its own choosing instead of the one the service produced. The browser can then be made to accept an attacker-chosen password, or to write a blob the attacker can read.",
+                  "mitigation": "Not mitigated; it follows from code execution in the browser, which this design does not prevent.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 12,
+                  "score": ""
+                },
+                {
+                  "id": "8ca0d846-5ac6-503a-9933-3624ab611ce4",
+                  "title": "Nothing records who asked for a blob to be unprotected",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Repudiation",
+                  "description": "Relevant. The design keeps no record of which process asked for a blob to be unprotected (C9), so decrypting the saved passwords leaves no trace the user can inspect. Nor does the platform: a protect/unprotect round trip on the analysis machine produced no event anywhere the user can read (C8). The theft is invisible afterwards, which is what makes this design fail quietly rather than loudly.",
+                  "mitigation": "Not mitigated. A service privileged enough to refuse a caller would also be in a position to record that it did; nothing here is.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 13,
+                  "score": ""
+                },
+                {
+                  "id": "be0c5365-a11c-5511-939d-63a2b577f964",
+                  "title": "Key material and plaintext reachable in the zone",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "Relevant, as a consequence of DPAPI (user scope) Spoofing. The attacker obtains the protected plaintext by asking for it rather than by attacking the key. The account's master key material also sits in the user's own profile, readable throughout the zone, which is a second route to the same place. The effect on the stored passwords is recorded at Login Data (DPAPI), Information Disclosure.",
+                  "mitigation": "Not mitigated.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 14,
+                  "score": ""
+                },
+                {
+                  "id": "1aa954ec-3fec-5e8f-98b9-7e4daa707a11",
+                  "title": "Destroying the master keys destroys every blob",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "Relevant. The account's DPAPI master key files are in the user's own profile and are writable in the zone (C1). Deleting or corrupting them makes every blob the account owns undecryptable, so the saved passwords are lost for good. This is destruction or leverage for ransom, not a route to the asset.",
+                  "mitigation": "Not mitigated. Recovery depends on the user's own backups.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 15,
+                  "score": ""
+                },
+                {
+                  "id": "21b70fdc-5597-59bd-9b26-44a009ed6a84",
+                  "title": "Calling DPAPI grants no extra privilege",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Elevation of privilege",
+                  "description": "Not relevant. The service decrypts only what this account's key protects, and the attacker already holds the account (C1, C4). Calling it confers nothing the caller did not have. The row would read differently only if the service ran at a privilege this account does not have and held a key the caller could not obtain; it does neither.",
+                  "mitigation": "Relies on: C1, C4, D1a.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 16,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 820,
+              "y": 330
+            },
+            "size": {
+              "width": 220,
+              "height": 90
+            },
+            "attrs": {
+              "text": {
+                "text": "Cookies DB (plaintext)"
+              },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "f9127256-d8a6-45aa-9e5d-2e14e14cbe41"
+                },
+                {
+                  "group": "right",
+                  "id": "f55563cc-901c-46ee-b93d-0840b081a733"
+                },
+                {
+                  "group": "bottom",
+                  "id": "5dd5aed6-6259-4d68-a087-841c32ca2818"
+                },
+                {
+                  "group": "left",
+                  "id": "b897e006-b615-470d-8c65-4b6049b4541a"
+                }
+              ]
+            },
+            "id": "2ae926d9-c778-4889-920c-ddd380d90ad8",
+            "zIndex": 6,
+            "data": {
+              "name": "Cookies DB (plaintext)",
+              "description": "The Cookies SQLite file. Values sit in the 'value' TEXT column in the clear.",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "4ceb02c2-ef78-579d-8189-712eb331c396",
+                  "title": "Cookies can be planted or replaced in the file",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Relevant. The file is an ordinary SQLite database in the user's profile, writable by every process in the zone (C1), and nothing checks its integrity when the browser reads it. An attacker can insert a cookie for a site it controls or replace the user's session with one it holds. The user's browser then operates under an attacker-chosen identity without any visible change.",
+                  "mitigation": "Not mitigated. Encrypting the stored values would address confidentiality rather than this.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 17,
+                  "score": ""
+                },
+                {
+                  "id": "1f376cfa-0629-58ab-b606-9c52cd2c1277",
+                  "title": "Session cookies read straight out of the file",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Information disclosure",
+                  "description": "Relevant. Values are stored in the value column in the clear (C2), so copying the file and reading one column yields live session cookies. Those are bearer tokens: presenting one is enough, because authentication has already happened, so the password and any second factor are bypassed rather than attacked. The result is account takeover at every site the user is signed in to, driven from the attacker's own machine. The file permissions that do hold keep other Windows accounts out (D1b) and no one else. This is the threat the stage exists to show.",
+                  "mitigation": "Not mitigated. Encrypting the stored values is the obvious answer, and is recorded in the mitigations.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 18,
+                  "score": ""
+                },
+                {
+                  "id": "83801fc7-a24e-5893-b7cc-ef37131937fd",
+                  "title": "The cookie file is deleted or corrupted",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Relevant. Deleting or corrupting the file is as easy as reading it (C1). The user is signed out everywhere - visible, recoverable by signing in again, and of little use to an attacker who wants the cookies rather than the user's inconvenience.",
+                  "mitigation": "Not mitigated; impact is low.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 19,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": false,
+              "isALog": false,
+              "storesCredentials": false,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "position": {
+              "x": 820,
+              "y": 560
+            },
+            "size": {
+              "width": 220,
+              "height": 90
+            },
+            "attrs": {
+              "text": {
+                "text": "Login Data (DPAPI)"
+              },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "4e9840d4-3a95-43bc-8ebe-9f51bd828d91"
+                },
+                {
+                  "group": "right",
+                  "id": "57acf2a5-87ae-4eb0-81d4-d2ec8a288e4a"
+                },
+                {
+                  "group": "bottom",
+                  "id": "d4d7ffa5-b69e-4c40-aab5-ad7b7d39ecf6"
+                },
+                {
+                  "group": "left",
+                  "id": "6977ea11-7a37-4128-8cc4-46f4152a0c15"
+                }
+              ]
+            },
+            "id": "9cfd4e48-a17d-48c3-a18a-27a5ad3ecac7",
+            "zIndex": 7,
+            "data": {
+              "name": "Login Data (DPAPI)",
+              "description": "The Login Data SQLite file. Saved passwords are stored as DPAPI blobs in password_value, historically tagged with a 'DPAPI' prefix.",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "c60fa5c6-046f-5e64-a4fe-64285fce7c06",
+                  "title": "Working credentials can be planted in the store",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Relevant. The file is writable in the zone (C1), and the attacker can produce valid DPAPI blobs itself, because the protect call is open to it on the same terms as the unprotect call (C4). It can therefore plant working credentials rather than merely corrupt existing ones: the browser later offers an attacker-chosen password for a site, and the blob gives no reason to doubt it. Encryption at rest buys confidentiality from outside the account, not integrity from inside it.",
+                  "mitigation": "Not mitigated. Binding the blob to the browser with additional entropy would raise the cost; see C4.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 20,
+                  "score": ""
+                },
+                {
+                  "id": "ef0bcbd9-913c-5078-bdc3-99b80876166a",
+                  "title": "Saved passwords recovered through the unprotect call",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Information disclosure",
+                  "description": "Relevant, as a consequence of DPAPI (user scope) Spoofing. The stored passwords are genuinely encrypted (C3), so reading the file is not enough: the attacker must ask DPAPI to unprotect each blob, and that call succeeds. The passwords come back in the clear - one step more than the cookies required (C2), and the asymmetry this model exists to show. Note which asset was the better protected, and which one the attacker would rather have.",
+                  "mitigation": "Not mitigated. The extra step is real but small: it is one API call that the platform grants to any caller.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 21,
+                  "score": ""
+                },
+                {
+                  "id": "00b1501c-c9af-56f5-bbe8-23bc08a8e37f",
+                  "title": "The password store is deleted or corrupted",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Relevant. Deleting the file, or the master keys it depends on (DPAPI (user scope), Denial of Service), destroys the saved passwords (C1). The user loses stored credentials and must reset or retype them.",
+                  "mitigation": "Not mitigated; recovery depends on the user's own backups.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 22,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": false,
+              "isALog": false,
+              "storesCredentials": false,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "position": {
+              "x": 60,
+              "y": 470
+            },
+            "size": {
+              "width": 200,
+              "height": 90
+            },
+            "attrs": {
+              "text": {
+                "text": "Other local process"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "7692ae1c-f130-49a4-8978-6d71afd95cdb"
+                },
+                {
+                  "group": "right",
+                  "id": "c029148e-cf7a-4a96-ab63-5d216cc4d42a"
+                },
+                {
+                  "group": "bottom",
+                  "id": "418cf4ba-4de1-4ace-b6a2-1e8f82ee1061"
+                },
+                {
+                  "group": "left",
+                  "id": "b2ce703d-51db-44dc-977d-6650ab7cb3df"
+                }
+              ]
+            },
+            "id": "4d65606a-d640-4701-862a-03324311195e",
+            "zIndex": 8,
+            "data": {
+              "name": "Other local process",
+              "description": "Any other program running under this user account - an installer, a utility, a game, a document the user opened. The OS runs many of these and gives them all the same access to the user's files. Modelled because it exists, not because it is hostile; whether it IS hostile is a threat, below.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "af608c9b-1e2b-52d9-8777-ebc84dbad58e",
+                  "title": "Programs in the zone cannot identify one another",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Spoofing",
+                  "description": "Relevant. Nothing identifies one program in the zone to another: a process can claim to be any other when it calls an interface, opens a named pipe or writes a file (C1). A program that expects to be talking to a particular partner has nothing with which to verify it. This is the same absence of caller identity that the DPAPI row turns into the central weakness of the design.",
+                  "mitigation": "Not mitigated at this layer.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 23,
+                  "score": ""
+                },
+                {
+                  "id": "bde00aea-6f7a-5e5d-bd95-7a41618237d4",
+                  "title": "Any program in the zone can be modified by any other",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Relevant. Programs under this account can write to one another's files and inject into one another's processes (C1). The attacker's reach is therefore not limited to the browser: it can modify any program the user runs, which is how a hostile program persists across restarts and spreads inside the account.",
+                  "mitigation": "Not mitigated.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 24,
+                  "score": ""
+                },
+                {
+                  "id": "2140b21a-70ad-5101-9e22-12aca8d4c7b3",
+                  "title": "What a program did cannot be established afterwards",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Repudiation",
+                  "description": "Relevant. Actions taken by a program in the zone cannot be attributed to it afterwards, for the reason given at User, Repudiation: there is no record the account cannot edit (C9). An investigator cannot say which of the user's programs opened the cookie file.",
+                  "mitigation": "Not mitigated.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 25,
+                  "score": ""
+                },
+                {
+                  "id": "9e9da1ad-f14c-55f1-af40-43363908e11d",
+                  "title": "One program's secrets are readable by the next",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "Relevant. The memory and the files of any program in the zone are readable by any other (C1). A program that handles secrets of its own - a password manager, a mail client, a VPN client - exposes them to the same attacker. The loss is not confined to the browser, which is worth saying explicitly: this design's weakness is a property of the account, not of Chrome.",
+                  "mitigation": "Not mitigated.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 26,
+                  "score": ""
+                },
+                {
+                  "id": "8784d3f2-d5dc-5444-8d1f-1ac5bf4763d6",
+                  "title": "Any program in the zone can stop any other",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "Relevant. Any process in the zone can terminate any other (C1). Security software running as the user can therefore be stopped by the malware it is meant to catch, which is why endpoint agents run as a service at a higher privilege level instead.",
+                  "mitigation": "Not mitigated inside the zone; the usual answer is to run the protective component outside it.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 27,
+                  "score": ""
+                },
+                {
+                  "id": "26fa413f-3fdd-5015-b375-30bef306baba",
+                  "title": "Compromising another program grants no extra privilege",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Elevation of privilege",
+                  "description": "Not relevant. Compromising one program in the zone yields no more privilege than the zone already carries: one account, one integrity level (C1). Nothing here is a route upward; escalation to administrator or SYSTEM is D1a.",
+                  "mitigation": "Relies on: C1, D1a.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 28,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "none"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "logs in",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "logs in",
+              "description": "The user signs in to sites; the browser offers to remember the credentials and keeps the resulting session cookie.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "41ec601d-8268-574a-9e2e-38fdc46df072",
+                  "title": "Input to the browser is altered in transit",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Relevant. Input reaching the browser is neither authenticated nor integrity-protected: a program in the zone can install a keyboard hook, or send synthetic input, and alter or add to what the browser receives (C1). What is submitted then differs from what the user intended - a different recipient, a different amount - while the screen shows what they expect.",
+                  "mitigation": "Not mitigated.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 29,
+                  "score": ""
+                },
+                {
+                  "id": "2ba5ccde-71f3-5a14-b1ef-357586e82be5",
+                  "title": "Keystrokes captured as the user types",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Information disclosure",
+                  "description": "Relevant. The same hook reads what the user types (C1). Passwords are captured as they are entered, before any storage protection is involved, so no storage design bears on it at all. It is also the row that bears on the attacker model's exclusions: it would capture an administrator password typed into an ordinary window, though not one typed into a Windows elevation prompt (D1a).",
+                  "mitigation": "Not mitigated by any of the three storage designs.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 30,
+                  "score": ""
+                },
+                {
+                  "id": "a33881bc-fee6-5a0b-b7f1-ae18dead6072",
+                  "title": "Input to the browser is blocked",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Relevant. A program in the zone can block or consume the user's input (C1). The user cannot sign in. The failure is obvious, and of no value to an attacker who is after the stored asset.",
+                  "mitigation": "Not mitigated; impact is low.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 31,
+                  "score": ""
+                }
+              ]
+            },
+            "id": "8d625cab-a823-4cfc-81ba-fc0df9bf0362",
+            "source": {
+              "cell": "35f3634d-0f16-40bc-9417-02e3878d3cf3",
+              "port": "3ccbb5d1-3f0b-4639-b3cd-09ffff48ba8b"
+            },
+            "target": {
+              "cell": "ab3998c7-d485-4ef4-88f7-a308d0b1bdf5",
+              "port": "2f6fc51f-4cf0-4ba8-b245-bf0c7b7561d3"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "none"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "HTTPS + cookie",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "HTTPS + cookie",
+              "description": "The session cookie in normal use.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "4b1297dc-73e1-5758-837b-3924ceb3aaa5",
+                  "title": "Traffic altered once the browser trusts the attacker",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Relevant, as a consequence of Web site Spoofing. On the network path itself TLS protects this flow (C5, D2a). The way to change it from inside the zone is to make the browser trust a certificate the attacker holds, which is the root row. Requests and responses can then be altered inside a session the user believes is protected.",
+                  "mitigation": "Outside this design: certificate pinning, and control over the root store.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 32,
+                  "score": ""
+                },
+                {
+                  "id": "af4d9959-d136-5e73-9e72-a50b1bb3cdf4",
+                  "title": "The cookie is read in transit",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "Relevant, as a consequence of Web site Spoofing. The cookie travels inside TLS, so reading it needs the same step as altering it: the browser must trust the attacker's certificate (C5, D2a). The session cookie is then taken in transit, without touching the file this stage's main finding concerns - a second route to the same asset.",
+                  "mitigation": "Outside this design, as above.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 33,
+                  "score": ""
+                },
+                {
+                  "id": "0ed102cf-7cab-5fe5-b356-21491e3ce11f",
+                  "title": "The browser's network access is blocked",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Relevant. A program in the zone can block the browser's network access or change its proxy settings (C1). The user cannot browse. It does not reach the asset, and it is immediately visible.",
+                  "mitigation": "Not mitigated; impact is low.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 34,
+                  "score": ""
+                }
+              ]
+            },
+            "id": "1b014914-1aa2-4843-a5a1-8702df2b72ed",
+            "source": {
+              "cell": "ab3998c7-d485-4ef4-88f7-a308d0b1bdf5",
+              "port": "00a0b6c9-8542-44a8-a429-bd563f40e466"
+            },
+            "target": {
+              "cell": "47f5609d-dbce-48cb-9ed3-b17b75e77f6b",
+              "port": "74a1604f-3269-4418-8a72-3a8d4d533568"
+            },
+            "vertices": [
+              {
+                "x": 500,
+                "y": 177
+              },
+              {
+                "x": 1410,
+                "y": 177
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "none"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "writes plaintext",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "writes plaintext",
+              "description": "Cookie values go to disk exactly as received.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "b844dbe0-5981-5e6c-8c56-e33d4c355ef4",
+                  "title": "What is written can be overwritten",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Relevant, as a consequence of Cookies DB (plaintext) Tampering. Nothing protects the path between the browser's write and the file: a process in the zone can write the same file between the browser's own writes. The browser persists, and later reads back, cookies the attacker chose.",
+                  "mitigation": "Not mitigated.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 35,
+                  "score": ""
+                },
+                {
+                  "id": "22ea42fd-511d-5fc5-94d1-92f8b37210d6",
+                  "title": "The value is observed as it is written",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "Relevant, as a consequence of Chrome Tampering. What crosses this flow is the cookie value in the clear (C2). Observing it at the moment of writing requires code inside the browser, since the write is a local call; the simpler route to the same data is to read the file afterwards, recorded at Cookies DB (plaintext), Information Disclosure.",
+                  "mitigation": "Not mitigated.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 36,
+                  "score": ""
+                },
+                {
+                  "id": "37c8f892-db42-5929-a752-b80120153c47",
+                  "title": "The write is prevented",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Relevant. A process in the zone can lock the file or fill the volume so the write fails (C1). Cookies are not persisted and the user is signed out at the next restart.",
+                  "mitigation": "Not mitigated; impact is low.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 37,
+                  "score": ""
+                }
+              ]
+            },
+            "id": "60a7bed0-2a19-449d-b6bc-55557dc2149b",
+            "source": {
+              "cell": "ab3998c7-d485-4ef4-88f7-a308d0b1bdf5",
+              "port": "25e645f0-93ae-41da-8976-5e03be23fd6c"
+            },
+            "target": {
+              "cell": "2ae926d9-c778-4889-920c-ddd380d90ad8",
+              "port": "b897e006-b615-470d-8c65-4b6049b4541a"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "none"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "writes DPAPI blob",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "writes DPAPI blob",
+              "description": "Saved passwords are passed through CryptProtectData before being written.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "8fd66554-895d-5191-8941-bbdbf34883ac",
+                  "title": "What is written is chosen by code in the browser",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Relevant, as a consequence of Chrome Tampering. Altering what is written on this path requires code in the browser. What the attacker can do without that is write the file directly, recorded at Login Data (DPAPI), Tampering. Either way a password the user never typed is stored as though it had been.",
+                  "mitigation": "Not mitigated.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 38,
+                  "score": ""
+                },
+                {
+                  "id": "92279199-2d73-5bcc-8a99-352d90f31202",
+                  "title": "Only ciphertext crosses this flow",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "Not relevant. What crosses this flow is already a DPAPI blob (C3), so reading it in transit yields nothing that reading the file would not. The step that turns the blob into a password is the unprotect call, recorded at DPAPI (user scope), Spoofing. Compare the same row on writes plaintext, where the value crosses in the clear: this is the asymmetry of the design in a single pair of rows.",
+                  "mitigation": "Relies on: C3.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 39,
+                  "score": ""
+                },
+                {
+                  "id": "222ac400-fba5-5176-902f-db0c3de81f1f",
+                  "title": "The write is prevented",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Relevant. As for the cookie write: a process in the zone can lock the file or fill the volume (C1), and the password is not saved.",
+                  "mitigation": "Not mitigated; impact is low.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 40,
+                  "score": ""
+                }
+              ]
+            },
+            "id": "21c0b111-7426-4c36-8d1c-dd26a2dc0eb6",
+            "source": {
+              "cell": "ab3998c7-d485-4ef4-88f7-a308d0b1bdf5",
+              "port": "25e645f0-93ae-41da-8976-5e03be23fd6c"
+            },
+            "target": {
+              "cell": "9cfd4e48-a17d-48c3-a18a-27a5ad3ecac7",
+              "port": "6977ea11-7a37-4128-8cc4-46f4152a0c15"
+            },
+            "vertices": [
+              {
+                "x": 720,
+                "y": 605
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "none"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "protect / unprotect",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "protect / unprotect",
+              "description": "The browser calls DPAPI for passwords only. Cookies never take this path - the asymmetry this diagram exists to show.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "Win32 API",
+              "threats": [
+                {
+                  "id": "245501fd-da3b-529f-b72c-40feb0b99f0b",
+                  "title": "The call is altered inside the browser",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Relevant, as a consequence of Chrome Tampering. The call is made inside the browser's own process, so altering it requires code there. What hooking it achieves is recorded at DPAPI (user scope), Tampering.",
+                  "mitigation": "Not mitigated.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 41,
+                  "score": ""
+                },
+                {
+                  "id": "77008d98-8c00-5db0-86ae-0d660c70d0bf",
+                  "title": "The plaintext passes through this call",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "Relevant, as a consequence of Chrome Tampering. The password in the clear crosses this call in both directions. Reading it requires code in the process; from outside, the attacker's simpler route is to make the call itself, recorded at DPAPI (user scope), Spoofing.",
+                  "mitigation": "Not mitigated.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 42,
+                  "score": ""
+                },
+                {
+                  "id": "c54b27a9-dca7-5148-844b-7e4bbbc28726",
+                  "title": "The call fails once the keys are gone",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Relevant, as a consequence of DPAPI (user scope) Denial of Service. If the account's master keys have been destroyed, this call fails and the browser cannot recover the saved passwords.",
+                  "mitigation": "Not mitigated.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 43,
+                  "score": ""
+                }
+              ]
+            },
+            "id": "92f7a53f-8af0-4528-b975-27489b89461c",
+            "source": {
+              "cell": "ab3998c7-d485-4ef4-88f7-a308d0b1bdf5",
+              "port": "5300e7a7-647a-4021-abc4-3a704252bcf3"
+            },
+            "target": {
+              "cell": "c5201ace-6439-4393-9dc9-b351b0935204",
+              "port": "76f57dde-a3d0-4e6c-aca6-06ce9b270c3a"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "none"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "unprotect as user",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "unprotect as user",
+              "description": "The same API call, from a different program, with the same result. It also reads Login Data first; that read is not drawn, to keep the diagram legible.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "Win32 API",
+              "threats": [
+                {
+                  "id": "2fcc7cc4-9be8-599b-ac3f-e93f81177921",
+                  "title": "Nothing in transit here belongs to anyone else",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "Not relevant. Both ends of this flow belong to the attacker's side of the picture: its own process, and the service it is calling. There is no party whose data could be altered in transit to their disadvantage. What matters about this flow is not that it can be tampered with but that it succeeds at all, recorded at DPAPI (user scope), Spoofing.",
+                  "mitigation": "Relies on: C10.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 44,
+                  "score": ""
+                },
+                {
+                  "id": "e61e09a4-9729-51f1-a28a-d2ddf6b88b24",
+                  "title": "The plaintext is returned to the party that asked",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "Not relevant. The plaintext returned here goes to the process that asked for it, which is the attacker; there is no third party to disclose it to. The loss of the saved passwords is recorded at Login Data (DPAPI), Information Disclosure and its cause at DPAPI (user scope), Spoofing.",
+                  "mitigation": "Relies on: C10.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 45,
+                  "score": ""
+                },
+                {
+                  "id": "52777526-a602-5c09-9064-ce9228a76420",
+                  "title": "Denying this call denies only the attacker",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Denial of service",
+                  "description": "Not relevant. Preventing this particular call would deny the attacker its own request, which is not a threat to the system. Availability of the service to legitimate callers is recorded at DPAPI (user scope), Denial of Service.",
+                  "mitigation": "Relies on: C10.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 46,
+                  "score": ""
+                }
+              ]
+            },
+            "id": "237b852c-d23c-4dbe-8f89-33d2f701d46d",
+            "source": {
+              "cell": "4d65606a-d640-4701-862a-03324311195e",
+              "port": "c029148e-cf7a-4a96-ab63-5d216cc4d42a"
+            },
+            "target": {
+              "cell": "c5201ace-6439-4393-9dc9-b351b0935204",
+              "port": "c1fe3800-69b9-4af0-9ab6-59abb0bffa9d"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "none"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "copies plaintext",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "copies plaintext",
+              "description": "The whole attack, in one step: open the file, read the column.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "7192239a-3c48-5ad0-ad0e-4236fa19660d",
+                  "title": "The same access writes as well as reads",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Relevant, as a consequence of Cookies DB (plaintext) Tampering. The flow is drawn in one direction, but file access in the zone is not one-way: the same open that reads the file can write it.",
+                  "mitigation": "Not mitigated.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 47,
+                  "score": ""
+                },
+                {
+                  "id": "472b6661-21ab-58ba-80a3-2c2532cf63bb",
+                  "title": "The whole attack, in one step",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Information disclosure",
+                  "description": "Relevant, as a consequence of Cookies DB (plaintext) Information Disclosure. This flow is the attack in a single step: open the file, read the column, send the result. It is drawn because it needs no technique more advanced than reading a file the account owns - no exploit, no privilege, nothing the operating system would consider unusual.",
+                  "mitigation": "Not mitigated at this stage.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 48,
+                  "score": ""
+                },
+                {
+                  "id": "41860b75-407d-58f4-84d8-bc94abe6ffec",
+                  "title": "The same access deletes the file",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Relevant, as a consequence of Cookies DB (plaintext) Denial of Service. The access that permits the copy equally permits deletion: nothing about opening the file distinguishes reading it from removing it. An attacker who wanted to cover its tracks, or simply to disrupt, deletes the file after copying it, and the user is signed out everywhere.",
+                  "mitigation": "Not mitigated; impact is low.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 49,
+                  "score": ""
+                }
+              ]
+            },
+            "id": "3bb61afa-af38-45d0-b41c-ef791f7d877c",
+            "source": {
+              "cell": "4d65606a-d640-4701-862a-03324311195e",
+              "port": "418cf4ba-4de1-4ace-b6a2-1e8f82ee1061"
+            },
+            "target": {
+              "cell": "2ae926d9-c778-4889-920c-ddd380d90ad8",
+              "port": "f55563cc-901c-46ee-b93d-0840b081a733"
+            },
+            "vertices": [
+              {
+                "x": 160,
+                "y": 770
+              },
+              {
+                "x": 1120,
+                "y": 770
+              },
+              {
+                "x": 1120,
+                "y": 375
+              }
+            ]
+          }
+        ],
+        "description": "STRIDE-per-element analysis of stage 1, generated from analysis_case1.py.\nThe original model (01-chrome-original.json) is not modified.\n\nEvery applicable threat of every element in scope has a threat here, including\nthe ones that are not relevant: those carry the status Not applicable and\nrecord what the judgement relies on. The companion report\nthreat-analysis-1.md holds the same rows with their conditions and links.\n\nInfostealer malware is not an element here. The attacker is a program the user\nwas tricked into running, executing under the user's own account; 'Other local\nprocess' is in scope because the operating system genuinely runs other\nprograms under this account."
+      }
+    ],
+    "diagramTop": 1,
+    "threatTop": 49
+  }
+}

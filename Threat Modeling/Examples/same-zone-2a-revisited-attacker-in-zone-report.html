@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Same zone, Case 2a revisited - attacker runs code in the zone</title>
+<style>
+:root {
+  --ink: #1b1f23; --muted: #5b6671; --rule: #d8dee4; --bg: #ffffff;
+  --panel: #f6f8fa; --accent: #0b5fa5; --target: #fff6d6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.wrap { max-width: 1100px; margin: 0 auto; padding: 32px 24px 96px; }
+h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 4px; }
+p { margin: 0 0 10px; }
+a { color: var(--accent); }
+.block {
+  font-size: 1.3rem; margin: 48px 0 12px; padding-bottom: 6px;
+  border-bottom: 2px solid var(--rule);
+}
+.model-title {
+  font-size: 1.55rem; margin: 72px 0 4px; padding-top: 24px;
+  border-top: 4px solid var(--ink); scroll-margin-top: 16px;
+}
+.element-name { font-size: 1.08rem; margin: 32px 0 6px; }
+.meta { color: var(--muted); font-size: .9rem; margin: 0 0 28px; }
+.meta span { margin-right: 18px; white-space: nowrap; }
+.toc { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 12px 18px; margin: 0 0 28px; }
+.toc ol { margin: 6px 0 0; padding-left: 20px; }
+.toc li { margin: 2px 0; }
+.toc .k { font-size: .76rem; color: var(--muted); text-transform: uppercase;
+  letter-spacing: .04em; }
+.summary { white-space: pre-wrap; background: var(--panel);
+  border-left: 3px solid var(--rule); padding: 14px 16px; border-radius: 0 4px 4px 0; }
+.summary-wrap { margin: 0 0 8px; }
+.summary-wrap > summary { cursor: pointer; display: flex; align-items: center;
+  gap: 8px; padding: 8px 14px; border: 1px solid var(--rule); border-radius: 4px;
+  background: var(--panel); font-weight: 600; list-style: none;
+  -webkit-user-select: none; user-select: none; }
+.summary-wrap > summary::-webkit-details-marker { display: none; }
+.summary-wrap > summary::before { content: ""; flex: none; width: 0; height: 0;
+  border-left: 6px solid var(--muted); border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent; transition: transform .12s ease; }
+.summary-wrap[open] > summary::before { transform: rotate(90deg); }
+.summary-wrap > summary:hover { border-color: var(--muted); }
+.summary-wrap > .summary { margin-top: 8px; }
+.totals { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+.totals li {
+  border: 1px solid var(--rule); border-radius: 6px; padding: 8px 14px;
+  min-width: 120px; background: var(--panel);
+}
+.totals .n { display: block; font-size: 1.5rem; font-weight: 600; line-height: 1.1; }
+.totals .k { display: block; font-size: .76rem; color: var(--muted); text-transform: uppercase;
+  letter-spacing: .04em; }
+.counts-h { font-size: .74rem; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .07em; margin: 18px 0 0; }
+.counts .totals { margin-top: 6px; }
+.toggles { float: right; display: inline-flex; gap: 8px; }
+.toggle {
+  font: inherit; font-size: .8rem; font-weight: 500;
+  padding: 4px 12px; border: 1px solid var(--rule); border-radius: 5px;
+  background: var(--panel); color: var(--ink); cursor: pointer;
+}
+.toggle:hover:not([disabled]) { border-color: var(--accent); color: var(--accent); }
+.toggle[disabled] {
+  opacity: .4; cursor: not-allowed; background: var(--panel);
+  color: var(--muted); border-color: var(--rule);
+}
+/* the next step is always the filled button */
+body[data-stage="0"] #threat-toggle, body[data-stage="1"] #status-toggle {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+}
+body[data-stage="0"] #threat-toggle:hover,
+body[data-stage="1"] #status-toggle:hover { background: #0a4e88; color: #fff; }
+.st {
+  display: inline-block; min-width: 1.9em; padding: 1px 4px; margin-right: 2px;
+  border: 1px solid transparent; border-radius: 4px; text-align: center;
+  font: 700 .78rem/1.5 ui-monospace, Consolas, "Courier New", monospace;
+}
+/* considered: solid block. The eye should find these without reading. */
+.st-covered { background: #1b1f23; color: #fff; border-color: #1b1f23; }
+/* usually considered here, but nothing recorded: an empty, dashed slot */
+.st-applies { background: #fff; color: #aeb7c0; border: 1px dashed #b7c0c8; }
+.st-extra   { background: #f6c453; color: #4a3000; border-color: #b8860b; }
+/* not usually considered here: barely there */
+.st-none    { background: transparent; color: #e3e8ec; }
+.bang { font-style: normal; }
+body[data-stage="0"] .bang { display: none; }
+body[data-stage="0"] .st-covered {
+  background: #fff; color: #aeb7c0; border: 1px dashed #b7c0c8;
+}
+body[data-stage="0"] .st-extra {
+  background: transparent; color: #e3e8ec; border-color: transparent;
+}
+.notice {
+  background: #fff8d6; border: 1px solid #e6cf7a; border-radius: 6px;
+  padding: 10px 14px; margin: 0 0 24px; font-size: .9rem; color: #6b5300;
+}
+body.hide-threats .toggle {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+}
+body.hide-threats .toggle:hover { background: #0a4e88; color: #fff; }
+td.stcell, th.stcell { text-align: center; padding-left: 3px; padding-right: 3px; }
+.stride-row { margin: 0 0 8px; }
+.legend { color: var(--muted); font-size: .8rem; margin: 8px 0 0; }
+body[data-stage="0"] .threats-only { display: none !important; }
+body[data-stage="0"] .threat, body[data-stage="0"] .empty { display: none; }
+body[data-stage="0"] .status-only,
+body[data-stage="1"] .status-only { display: none !important; }
+body:not([data-stage="0"]) .hidden-only { display: none !important; }
+body:not([data-stage="1"]) .stage1-only { display: none !important; }
+table.compare tr.group th {
+  background: #eceff2; text-align: left; font-size: .74rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .07em; color: var(--muted);
+}
+table.compare { border-collapse: collapse; margin: 8px 0 4px; font-size: .95rem; }
+table.compare th, table.compare td {
+  border: 1px solid var(--rule); padding: 7px 14px; text-align: right;
+}
+table.compare thead th { background: var(--panel); text-align: center; }
+table.compare tbody th { text-align: left; font-weight: 500; }
+table.compare td { font-variant-numeric: tabular-nums; }
+.diagram { margin: 16px 0; border: 1px solid var(--rule); border-radius: 6px;
+  overflow: auto; background: #fff; padding: 8px; }
+.diagram svg { max-width: 100%; height: auto; display: block; }
+.tools { display: flex; align-items: baseline; gap: 12px; margin: 14px 0 8px; flex-wrap: wrap; }
+.tools input {
+  flex: 1 1 260px; max-width: 420px; padding: 7px 10px; font: inherit;
+  border: 1px solid var(--rule); border-radius: 5px;
+}
+.tools .count { color: var(--muted); font-size: .85rem; }
+table.threats { width: 100%; border-collapse: collapse; font-size: .92rem; }
+table.threats th, table.threats td {
+  text-align: left; vertical-align: top; padding: 7px 10px;
+  border-bottom: 1px solid var(--rule);
+}
+table.threats thead th {
+  position: sticky; top: 0; background: var(--panel); cursor: pointer;
+  user-select: none; white-space: nowrap; border-bottom: 2px solid var(--rule);
+}
+table.threats thead th:hover { color: var(--accent); }
+table.threats thead th::after { content: " \2195"; opacity: .25; font-size: .85em; }
+table.threats thead th[data-dir="asc"]::after { content: " \2191"; opacity: 1; }
+table.threats thead th[data-dir="desc"]::after { content: " \2193"; opacity: 1; }
+table.threats tbody tr { cursor: pointer; }
+table.threats tbody tr:hover { background: #eef4fb; }
+table.threats td.num { text-align: right; width: 3.2em; color: var(--muted); }
+table.threats td.model { color: var(--muted); white-space: nowrap; }
+.chip {
+  display: inline-block; padding: 1px 8px; border-radius: 999px;
+  font-size: .78rem; font-weight: 600; white-space: nowrap;
+  border: 1px solid rgba(0,0,0,.12);
+}
+.sev-critical { background: #fde2e1; color: #86181d; }
+.sev-high     { background: #ffeedd; color: #8a4b08; }
+.sev-medium   { background: #fff8d6; color: #7a5c00; }
+.sev-low      { background: #eef1f4; color: #44505c; }
+.sev-tbd      { background: #f4f6f8; color: #8b949e; font-weight: 500; }
+.st-open      { background: #fde2e1; color: #86181d; }
+.st-mitigated { background: #ddf4e4; color: #14532d; }
+/* a threat that was considered and found not to apply: present, not alarming */
+.st-notapplicable { background: #f4f6f8; color: #8b949e; font-weight: 500; }
+.element { margin-top: 36px; scroll-margin-top: 16px; }
+.element:target > .element-name { background: var(--target); }
+.element > .desc { color: var(--muted); margin: 0 0 8px; }
+.threat {
+  border: 1px solid var(--rule); border-left: 4px solid var(--rule);
+  border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 12px 0;
+  scroll-margin-top: 56px;
+}
+.threat.crit { border-left-color: #d1242f; }
+.threat.high { border-left-color: #d97706; }
+.threat.med  { border-left-color: #d4a600; }
+.threat.low  { border-left-color: #9aa5b1; }
+/* the card's edge is colour-coded by severity, so it has to wait too */
+body[data-stage="1"] .threat.crit, body[data-stage="1"] .threat.high,
+body[data-stage="1"] .threat.med, body[data-stage="1"] .threat.low {
+  border-left-color: var(--rule);
+}
+.threat:target { background: var(--target); }
+.threat-title { margin: 0 0 6px; font-size: 1rem; }
+.threat .facts { margin: 0 0 8px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.threat .facts .type { color: var(--muted); font-size: .85rem; }
+.threat .mitigation { background: var(--panel); padding: 8px 12px; border-radius: 4px; margin: 8px 0 0; }
+.threat .mitigation strong { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em;
+  color: var(--muted); display: block; }
+.back { font-size: .8rem; color: var(--muted); text-decoration: none; float: right; }
+.back:hover { color: var(--accent); }
+.empty { color: var(--muted); font-style: italic; }
+footer { margin-top: 64px; padding-top: 12px; border-top: 1px solid var(--rule);
+  color: var(--muted); font-size: .82rem; }
+@media print {
+  .tools, .back, .toggle { display: none; }
+  .summary-wrap > summary { border: 0; padding: 0; background: none; }
+  .summary-wrap > summary::before { display: none; }
+  body { font-size: 11pt; }
+  .wrap { max-width: none; padding: 0; }
+  table.threats thead th { position: static; }
+  .threat, .element { break-inside: avoid; }
+  .block, .model-title { break-after: avoid; }
+  .model-title { break-before: page; }
+}
+</style>
+</head>
+<body data-stage="0">
+<div class="wrap">
+<h1>Same zone, Case 2a revisited - attacker runs code in the zone</h1>
+<p class="notice hidden-only"><strong>Step 1 of 3 &mdash; the diagram.</strong> No threats are shown. The STRIDE marks below say only which types <em>usually apply</em> to each kind of element, not which were considered here. <strong>Show threats</strong> moves on.</p>
+<p class="notice stage1-only"><strong>Step 2 of 3 &mdash; what was found.</strong> Threats are listed, but not what was made of them: severity, status and mitigations are still hidden. <strong>Show threat status</strong> moves on.</p>
+<p class="meta"><span><strong>Owner:</strong> Course example</span><span><strong>Reviewer:</strong> &mdash;</span><span><strong>Contributors:</strong> &mdash;</span><span><strong>Date generated:</strong> Thu Dec 17 2026</span></p>
+<h2 class="block">Executive summary <span class="toggles"><button type="button" class="toggle" id="threat-toggle" aria-pressed="false">Show threats</button><button type="button" class="toggle" id="status-toggle" aria-pressed="false" disabled title="Show the threats first">Show threat status</button></span></h2>
+<details class="summary-wrap"><summary>Model description</summary><div class="summary">SCENARIO - In-process scenario (Case 2a)
+
+DESIGN - as in Case 2a:
+
+- One service, written in a memory-safe language (Java, Go or safe Rust), with no native code loaded (no JNI, FFI or native libraries, confirmed by a dependency scan).
+- P1 is the RequestHandler module. It:
+
+ - logs the user in;
+ - validates the request;
+ - builds an immutable, typed value object: PlaceOrder(userId, items: list of at most 50 (sku from a fixed list, qty 1–99)), where userId comes from the verified session.
+
+- PlaceOrder belongs to P2&#x27;s interface. Its constructor enforces every invariant (types, at most 50 items, allowed SKUs, quantity range), so no invalid instance can exist, whatever P1&#x27;s code does.
+- P2 is the OrderService module. It:
+
+ - works out the result with constant work per item;
+ - stores the order in D_app through parameterised repository calls;
+ - appends an audit entry to D_audit with an insert-only role;
+ - turns every database error into a typed error code;
+ - returns only OrderResult(status, orderId).
+
+- D_app / D_audit: only P2&#x27;s data-access code holds the connection pools. Inside a single process this is a code-structure rule, not a security boundary: the credentials are in memory that the whole process shares. No judgement below relies on it.
+- DF_12 is an ordinary function call.
+
+WHAT CHANGED
+
+If P1 and P2 are modules of one OS process (Case 2a), a same-account attacker simply controls the whole process, including the store credentials in its memory. No threat between the modules remains to analyse, and no mitigation inside the process can separate them.
+
+Only the host-level controls (debugger access, non-dumpable, read-only filesystem) and the store-side controls (least-privilege roles, audit P2 can&#x27;t skip, external append-only copy) apply, and they protect the process as a whole. Thus, if we assume that the attacker is within the trust zone, then these controls are irrelevant.
+
+---
+
+ATTACKER MODEL. The attacker can run code as the zone&#x27;s own account. The exclusion the other cases rely on has failed.
+
+SCOPE. Analysed here: P1, P2 and the flow DF_12 between them - the elements
+inside the trust zone. Marked out of scope on the diagram, because the report
+analyses them separately: A and DF_A1 and the threats A poses directly to P1
+(the boundary analysis); D_app, D_audit, DF_2A and DF_2U (the data-store
+analysis); the container, the OS account, images and operator access (host
+and platform security).
+
+NOTE ON THESE ROWS. The report analyses this case in prose, not as a table: it finds that the attacker controls the whole process and that no threat between the modules remains to analyse. Every row below therefore carries that one finding; none of them is a separate judgement.
+
+CONDITIONS AND DEPENDENCIES
+
+The report records no conditions for this case. The attacker-model exclusion has failed, and nothing inside one process remains to condition a judgement on.
+
+CONVENTION. Threat Dragon has no field for a condition, for a dependency on
+another analysis, or for a link between threats. This analysis therefore
+carries them as text:
+ - A threat&#x27;s Description ends with &quot;Relies on: &lt;ids&gt;&quot; - the conditions and
+ dependencies that the judgement rests on.
+ - A threat&#x27;s Mitigation field says whether the judgement is conditional and
+ repeats those ids.
+ - The full text of every condition and dependency is in this description,
+ under CONDITIONS AND DEPENDENCIES, each with the rows that rely on it.
+ - An element&#x27;s Description lists the ids its own rows rely on.
+ - A condition (C1, C2, ...) is a design property that can be checked by
+ review, test or configuration. A dependency (D1, D2, ...) is a finding
+ owed by another analysis; a failure there reopens the rows listed
+ against it.
+ - A row is named &quot;&lt;element&gt; &lt;threat&gt;&quot;, for example &quot;P2 Elevation of
+ Privilege&quot;, since Threat Dragon cannot link one threat to another.</div></details>
+<div class="counts"><p class="counts-h">Diagram</p><ul class="totals"><li class=""><span class="n">9</span><span class="k">Elements</span></li><li class=""><span class="n">1</span><span class="k">External actors</span></li><li class=""><span class="n">2</span><span class="k">Processes</span></li><li class=""><span class="n">2</span><span class="k">Data stores</span></li><li class=""><span class="n">4</span><span class="k">Data flows</span></li><li class=""><span class="n">1</span><span class="k">Trust boundaries</span></li></ul></div>
+<div class="counts threats-only"><p class="counts-h">Threats</p><ul class="totals"><li class=""><span class="n">15</span><span class="k">Total Threats</span></li><li class="status-only"><span class="n">0</span><span class="k">Total Mitigated</span></li><li class="status-only"><span class="n">15</span><span class="k">Total Open</span></li><li class="status-only"><span class="n">0</span><span class="k">Open / Critical Severity</span></li><li class="status-only"><span class="n">0</span><span class="k">Open / High Severity</span></li><li class="status-only"><span class="n">0</span><span class="k">Open / Medium Severity</span></li><li class="status-only"><span class="n">0</span><span class="k">Open / Low Severity</span></li></ul></div>
+<h2 class="block">Diagram: Same zone, Case 2a revisited</h2>
+<div class="diagram"><svg xmlns="http://www.w3.org/2000/svg" width="1280" height="620" viewBox="0 0 1280 620" style="background:#fff;font-family:Arial,sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<rect x="300" y="60" width="900" height="480" fill="none" stroke="#333" stroke-width="2" stroke-dasharray="8 6" rx="6"/>
+<text x="310" y="78" font-size="12" fill="#666">Trust zone Z</text>
+<path d="M 180,235.0 L 380,235.0" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="257.0" y="223.5" width="46.0" height="23" fill="#fff" stroke="#bbb" rx="9" opacity="0.95"/>
+<text x="280.0" y="236.5" font-size="11" text-anchor="middle" fill="#222">DF_A1</text>
+<path d="M 500,235.0 L 700,235.0" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="577.0" y="223.5" width="46.0" height="23" fill="#fff" stroke="#bbb" rx="9" opacity="0.95"/>
+<text x="600.0" y="236.5" font-size="11" text-anchor="middle" fill="#222">DF_12</text>
+<path d="M 820,235.0 L 1020,230.0" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="897.0" y="221.0" width="46.0" height="23" fill="#fff" stroke="#bbb" rx="9" opacity="0.95"/>
+<text x="920.0" y="234.0" font-size="11" text-anchor="middle" fill="#222">DF_2A</text>
+<path d="M 760.0,270 L 770.0,440" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="742.0" y="343.5" width="46.0" height="23" fill="#fff" stroke="#bbb" rx="9" opacity="0.95"/>
+<text x="765.0" y="356.5" font-size="11" text-anchor="middle" fill="#222">DF_2U</text>
+<rect x="60" y="200" width="120" height="70" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="120.0" y="239.0" font-size="12" text-anchor="middle" fill="#111">A</text>
+<ellipse cx="440.0" cy="235.0" rx="60.0" ry="35.0" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="440.0" y="239.0" font-size="12" text-anchor="middle" fill="#111">P1</text>
+<ellipse cx="760.0" cy="235.0" rx="60.0" ry="35.0" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="760.0" y="239.0" font-size="12" text-anchor="middle" fill="#111">P2</text>
+<line x1="1020" y1="200" x2="1160" y2="200" stroke="#333" stroke-width="3"/>
+<line x1="1020" y1="260" x2="1160" y2="260" stroke="#333" stroke-width="3"/>
+<text x="1090.0" y="234.0" font-size="12" text-anchor="middle" fill="#111">D_app</text>
+<line x1="700" y1="440" x2="840" y2="440" stroke="#333" stroke-width="3"/>
+<line x1="700" y1="500" x2="840" y2="500" stroke="#333" stroke-width="3"/>
+<text x="770.0" y="474.0" font-size="12" text-anchor="middle" fill="#111">D_audit</text>
+</svg></div>
+<h2 class="block">Elements: Same zone, Case 2a revisited</h2>
+<div class="tools"><input type="search" placeholder="Filter elements…" data-filters="etable-0-0" data-count="count-etable-0-0" data-noun="elements" aria-label="Filter elements"><span class="count" id="count-etable-0-0">9 elements</span><span class="count">Click a column header to sort, a row to jump.</span></div><table class="threats elements" id="etable-0-0"><thead><tr><th>#</th><th>Element</th><th>Type</th><th class="stcell" title="Spoofing">S</th><th class="stcell" title="Tampering">T</th><th class="stcell" title="Repudiation">R</th><th class="stcell" title="Information disclosure">I</th><th class="stcell" title="Denial of service">D</th><th class="stcell" title="Elevation of privilege">E</th><th class="threats-only" title="STRIDE types considered, out of those usually considered for this kind of element">Covered</th><th class="threats-only">Threats</th></tr></thead><tbody><tr data-target="m0-elem-1"><td class="num" data-sort="1">1</td><td><a href="#m0-elem-1">A (Actor) — out of scope</a></td><td>Actor</td><td class="stcell" data-sort="2"><span class="st st-applies" title="Spoofing" data-name="Spoofing" data-state="usually considered for this kind of element, but no threat is recorded">S</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Tampering" data-name="Tampering" data-state="not usually considered for this kind of element">T</span></td><td class="stcell" data-sort="2"><span class="st st-applies" title="Repudiation" data-name="Repudiation" data-state="usually considered for this kind of element, but no threat is recorded">R</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Information disclosure" data-name="Information disclosure" data-state="not usually considered for this kind of element">I</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Denial of service" data-name="Denial of service" data-state="not usually considered for this kind of element">D</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></td><td class="threats-only" data-sort="0.000">0/2</td><td class="num threats-only" data-sort="0">0</td></tr>
+<tr data-target="m0-elem-2"><td class="num" data-sort="2">2</td><td><a href="#m0-elem-2">P1 (Process)</a></td><td>Process</td><td class="stcell" data-sort="0"><span class="st st-covered" title="Spoofing" data-name="Spoofing" data-state="considered: a threat of this type is recorded">S</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Tampering" data-name="Tampering" data-state="considered: a threat of this type is recorded">T</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Repudiation" data-name="Repudiation" data-state="considered: a threat of this type is recorded">R</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Information disclosure" data-name="Information disclosure" data-state="considered: a threat of this type is recorded">I</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Denial of service" data-name="Denial of service" data-state="considered: a threat of this type is recorded">D</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Elevation of privilege" data-name="Elevation of privilege" data-state="considered: a threat of this type is recorded">E</span></td><td class="threats-only" data-sort="1.000">6/6</td><td class="num threats-only" data-sort="6">6</td></tr>
+<tr data-target="m0-elem-3"><td class="num" data-sort="3">3</td><td><a href="#m0-elem-3">P2 (Process)</a></td><td>Process</td><td class="stcell" data-sort="0"><span class="st st-covered" title="Spoofing" data-name="Spoofing" data-state="considered: a threat of this type is recorded">S</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Tampering" data-name="Tampering" data-state="considered: a threat of this type is recorded">T</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Repudiation" data-name="Repudiation" data-state="considered: a threat of this type is recorded">R</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Information disclosure" data-name="Information disclosure" data-state="considered: a threat of this type is recorded">I</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Denial of service" data-name="Denial of service" data-state="considered: a threat of this type is recorded">D</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Elevation of privilege" data-name="Elevation of privilege" data-state="considered: a threat of this type is recorded">E</span></td><td class="threats-only" data-sort="1.000">6/6</td><td class="num threats-only" data-sort="6">6</td></tr>
+<tr data-target="m0-elem-4"><td class="num" data-sort="4">4</td><td><a href="#m0-elem-4">D_app (Store) — out of scope</a></td><td>Store</td><td class="stcell" data-sort="3"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span></td><td class="stcell" data-sort="2"><span class="st st-applies" title="Tampering" data-name="Tampering" data-state="usually considered for this kind of element, but no threat is recorded">T</span></td><td class="stcell" data-sort="2"><span class="st st-applies" title="Repudiation" data-name="Repudiation" data-state="usually considered for this kind of element, but no threat is recorded">R</span></td><td class="stcell" data-sort="2"><span class="st st-applies" title="Information disclosure" data-name="Information disclosure" data-state="usually considered for this kind of element, but no threat is recorded">I</span></td><td class="stcell" data-sort="2"><span class="st st-applies" title="Denial of service" data-name="Denial of service" data-state="usually considered for this kind of element, but no threat is recorded">D</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></td><td class="threats-only" data-sort="0.000">0/4</td><td class="num threats-only" data-sort="0">0</td></tr>
+<tr data-target="m0-elem-5"><td class="num" data-sort="5">5</td><td><a href="#m0-elem-5">D_audit (Store) — out of scope</a></td><td>Store</td><td class="stcell" data-sort="3"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span></td><td class="stcell" data-sort="2"><span class="st st-applies" title="Tampering" data-name="Tampering" data-state="usually considered for this kind of element, but no threat is recorded">T</span></td><td class="stcell" data-sort="2"><span class="st st-applies" title="Repudiation" data-name="Repudiation" data-state="usually considered for this kind of element, but no threat is recorded">R</span></td><td class="stcell" data-sort="2"><span class="st st-applies" title="Information disclosure" data-name="Information disclosure" data-state="usually considered for this kind of element, but no threat is recorded">I</span></td><td class="stcell" data-sort="2"><span class="st st-applies" title="Denial of service" data-name="Denial of service" data-state="usually considered for this kind of element, but no threat is recorded">D</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></td><td class="threats-only" data-sort="0.000">0/4</td><td class="num threats-only" data-sort="0">0</td></tr>
+<tr data-target="m0-elem-6"><td class="num" data-sort="6">6</td><td><a href="#m0-elem-6">DF_A1 (Data Flow) — out of scope</a></td><td>Data Flow</td><td class="stcell" data-sort="3"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span></td><td class="stcell" data-sort="2"><span class="st st-applies" title="Tampering" data-name="Tampering" data-state="usually considered for this kind of element, but no threat is recorded">T</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Repudiation" data-name="Repudiation" data-state="not usually considered for this kind of element">R</span></td><td class="stcell" data-sort="2"><span class="st st-applies" title="Information disclosure" data-name="Information disclosure" data-state="usually considered for this kind of element, but no threat is recorded">I</span></td><td class="stcell" data-sort="2"><span class="st st-applies" title="Denial of service" data-name="Denial of service" data-state="usually considered for this kind of element, but no threat is recorded">D</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></td><td class="threats-only" data-sort="0.000">0/3</td><td class="num threats-only" data-sort="0">0</td></tr>
+<tr data-target="m0-elem-7"><td class="num" data-sort="7">7</td><td><a href="#m0-elem-7">DF_12 (Data Flow)</a></td><td>Data Flow</td><td class="stcell" data-sort="3"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Tampering" data-name="Tampering" data-state="considered: a threat of this type is recorded">T</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Repudiation" data-name="Repudiation" data-state="not usually considered for this kind of element">R</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Information disclosure" data-name="Information disclosure" data-state="considered: a threat of this type is recorded">I</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Denial of service" data-name="Denial of service" data-state="considered: a threat of this type is recorded">D</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></td><td class="threats-only" data-sort="1.000">3/3</td><td class="num threats-only" data-sort="3">3</td></tr>
+<tr data-target="m0-elem-8"><td class="num" data-sort="8">8</td><td><a href="#m0-elem-8">DF_2A (Data Flow) — out of scope</a></td><td>Data Flow</td><td class="stcell" data-sort="3"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span></td><td class="stcell" data-sort="2"><span class="st st-applies" title="Tampering" data-name="Tampering" data-state="usually considered for this kind of element, but no threat is recorded">T</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Repudiation" data-name="Repudiation" data-state="not usually considered for this kind of element">R</span></td><td class="stcell" data-sort="2"><span class="st st-applies" title="Information disclosure" data-name="Information disclosure" data-state="usually considered for this kind of element, but no threat is recorded">I</span></td><td class="stcell" data-sort="2"><span class="st st-applies" title="Denial of service" data-name="Denial of service" data-state="usually considered for this kind of element, but no threat is recorded">D</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></td><td class="threats-only" data-sort="0.000">0/3</td><td class="num threats-only" data-sort="0">0</td></tr>
+<tr data-target="m0-elem-9"><td class="num" data-sort="9">9</td><td><a href="#m0-elem-9">DF_2U (Data Flow) — out of scope</a></td><td>Data Flow</td><td class="stcell" data-sort="3"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span></td><td class="stcell" data-sort="2"><span class="st st-applies" title="Tampering" data-name="Tampering" data-state="usually considered for this kind of element, but no threat is recorded">T</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Repudiation" data-name="Repudiation" data-state="not usually considered for this kind of element">R</span></td><td class="stcell" data-sort="2"><span class="st st-applies" title="Information disclosure" data-name="Information disclosure" data-state="usually considered for this kind of element, but no threat is recorded">I</span></td><td class="stcell" data-sort="2"><span class="st st-applies" title="Denial of service" data-name="Denial of service" data-state="usually considered for this kind of element, but no threat is recorded">D</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></td><td class="threats-only" data-sort="0.000">0/3</td><td class="num threats-only" data-sort="0">0</td></tr></tbody></table><p class="legend threats-only">STRIDE per element: <span class="st st-covered" title="Spoofing" data-name="Spoofing" data-state="considered: a threat of this type is recorded">S</span> considered &middot; <span class="st st-applies" title="Tampering" data-name="Tampering" data-state="usually considered for this kind of element, but no threat is recorded">T</span> usually considered here, but not recorded &middot; <span class="st st-extra" title="Repudiation" data-name="Repudiation" data-state="recorded, though not usually considered for this kind of element">R<i class="bang">!</i></span> recorded although unusual for this kind of element &middot; <span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span> not usually considered here</p><p class="legend hidden-only">STRIDE per element: <span class="st st-applies" title="Tampering" data-name="Tampering" data-state="usually considered for this kind of element, but no threat is recorded">T</span> usually considered for this kind of element &middot; <span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span> not usually considered here</p>
+<h2 class="block threats-only">Threats: Same zone, Case 2a revisited</h2>
+<div class="threats-only"><div class="tools"><input type="search" placeholder="Filter threats…" data-filters="table-0-0" data-count="count-table-0-0" data-noun="threats" aria-label="Filter threats"><span class="count" id="count-table-0-0">15 threats</span><span class="count">Click a column header to sort, a row to jump.</span></div><table class="threats" id="table-0-0"><thead><tr><th>#</th><th>Element</th><th>Threat</th><th>Type</th><th class="status-only">Severity</th><th class="status-only">Status</th></tr></thead><tbody><tr data-target="m0-threat-1"><td class="num" data-sort="1">1</td><td>P1 (Process)</td><td><a href="#m0-threat-1">P1 Spoofing - relevant</a></td><td>Spoofing</td><td class="status-only" data-sort="8"><span class="chip sev-tbd">TBD</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-2"><td class="num" data-sort="2">2</td><td>P1 (Process)</td><td><a href="#m0-threat-2">P1 Tampering - relevant</a></td><td>Tampering</td><td class="status-only" data-sort="8"><span class="chip sev-tbd">TBD</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-3"><td class="num" data-sort="3">3</td><td>P1 (Process)</td><td><a href="#m0-threat-3">P1 Repudiation - relevant</a></td><td>Repudiation</td><td class="status-only" data-sort="8"><span class="chip sev-tbd">TBD</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-4"><td class="num" data-sort="4">4</td><td>P1 (Process)</td><td><a href="#m0-threat-4">P1 Information Disclosure - relevant</a></td><td>Information disclosure</td><td class="status-only" data-sort="8"><span class="chip sev-tbd">TBD</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-5"><td class="num" data-sort="5">5</td><td>P1 (Process)</td><td><a href="#m0-threat-5">P1 Denial of Service - relevant</a></td><td>Denial of service</td><td class="status-only" data-sort="8"><span class="chip sev-tbd">TBD</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-6"><td class="num" data-sort="6">6</td><td>P1 (Process)</td><td><a href="#m0-threat-6">P1 Elevation of Privilege - relevant</a></td><td>Elevation of privilege</td><td class="status-only" data-sort="8"><span class="chip sev-tbd">TBD</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-7"><td class="num" data-sort="7">7</td><td>P2 (Process)</td><td><a href="#m0-threat-7">P2 Spoofing - relevant</a></td><td>Spoofing</td><td class="status-only" data-sort="8"><span class="chip sev-tbd">TBD</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-8"><td class="num" data-sort="8">8</td><td>P2 (Process)</td><td><a href="#m0-threat-8">P2 Tampering - relevant</a></td><td>Tampering</td><td class="status-only" data-sort="8"><span class="chip sev-tbd">TBD</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-9"><td class="num" data-sort="9">9</td><td>P2 (Process)</td><td><a href="#m0-threat-9">P2 Repudiation - relevant</a></td><td>Repudiation</td><td class="status-only" data-sort="8"><span class="chip sev-tbd">TBD</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-10"><td class="num" data-sort="10">10</td><td>P2 (Process)</td><td><a href="#m0-threat-10">P2 Information Disclosure - relevant</a></td><td>Information disclosure</td><td class="status-only" data-sort="8"><span class="chip sev-tbd">TBD</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-11"><td class="num" data-sort="11">11</td><td>P2 (Process)</td><td><a href="#m0-threat-11">P2 Denial of Service - relevant</a></td><td>Denial of service</td><td class="status-only" data-sort="8"><span class="chip sev-tbd">TBD</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-12"><td class="num" data-sort="12">12</td><td>P2 (Process)</td><td><a href="#m0-threat-12">P2 Elevation of Privilege - relevant</a></td><td>Elevation of privilege</td><td class="status-only" data-sort="8"><span class="chip sev-tbd">TBD</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-13"><td class="num" data-sort="13">13</td><td>DF_12 (Data Flow)</td><td><a href="#m0-threat-13">DF_12 Tampering - relevant</a></td><td>Tampering</td><td class="status-only" data-sort="8"><span class="chip sev-tbd">TBD</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-14"><td class="num" data-sort="14">14</td><td>DF_12 (Data Flow)</td><td><a href="#m0-threat-14">DF_12 Information Disclosure - relevant</a></td><td>Information disclosure</td><td class="status-only" data-sort="8"><span class="chip sev-tbd">TBD</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-15"><td class="num" data-sort="15">15</td><td>DF_12 (Data Flow)</td><td><a href="#m0-threat-15">DF_12 Denial of Service - relevant</a></td><td>Denial of service</td><td class="status-only" data-sort="8"><span class="chip sev-tbd">TBD</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr></tbody></table></div>
+<section class="element" id="m0-elem-1">
+<a class="back" href="#etable-0-0">&uarr; elements</a>
+<h3 class="element-name">A (Actor) — out of scope</h3>
+<div class="stride-row"><span class="st st-applies" title="Spoofing" data-name="Spoofing" data-state="usually considered for this kind of element, but no threat is recorded">S</span><span class="st st-none" title="Tampering" data-name="Tampering" data-state="not usually considered for this kind of element">T</span><span class="st st-applies" title="Repudiation" data-name="Repudiation" data-state="usually considered for this kind of element, but no threat is recorded">R</span><span class="st st-none" title="Information disclosure" data-name="Information disclosure" data-state="not usually considered for this kind of element">I</span><span class="st st-none" title="Denial of service" data-name="Denial of service" data-state="not usually considered for this kind of element">D</span><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></div>
+<p class="desc">The external actor, outside the zone.</p>
+<p class="desc">Reason it is out of scope: Analysed separately by the boundary analysis of DF_A1 to P1; out of scope for this diagram.</p>
+<p class="empty">No threats recorded.</p>
+</section>
+<section class="element" id="m0-elem-2">
+<a class="back" href="#etable-0-0">&uarr; elements</a>
+<h3 class="element-name">P1 (Process)</h3>
+<div class="stride-row"><span class="st st-covered" title="Spoofing" data-name="Spoofing" data-state="considered: a threat of this type is recorded">S</span><span class="st st-covered" title="Tampering" data-name="Tampering" data-state="considered: a threat of this type is recorded">T</span><span class="st st-covered" title="Repudiation" data-name="Repudiation" data-state="considered: a threat of this type is recorded">R</span><span class="st st-covered" title="Information disclosure" data-name="Information disclosure" data-state="considered: a threat of this type is recorded">I</span><span class="st st-covered" title="Denial of service" data-name="Denial of service" data-state="considered: a threat of this type is recorded">D</span><span class="st st-covered" title="Elevation of privilege" data-name="Elevation of privilege" data-state="considered: a threat of this type is recorded">E</span></div>
+<p class="desc">P1 is the RequestHandler module. It:
+
+ - logs the user in;
+ - validates the request;
+ - builds an immutable, typed value object: PlaceOrder(userId, items: list of at most 50 (sku from a fixed list, qty 1–99)), where userId comes from the verified session.</p>
+<div class="threat " id="m0-threat-1">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#1 &mdash; P1 Spoofing - relevant</h4>
+<div class="facts"><span class="type">Spoofing</span><span class="status-only"><span class="chip sev-tbd">TBD</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. A same-account attacker simply controls the whole process, including the store credentials in its memory. No threat between the modules remains to analyse, and no mitigation inside the process can separate them. Relies on: the attacker-model exclusion, which no longer holds.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Only the host-level controls (debugger access, non-dumpable, read-only filesystem) and the store-side controls (least-privilege roles, audit P2 cannot skip, an external append-only copy) apply, and they protect the process as a whole, not one module from another.</p></div>
+</div>
+<div class="threat " id="m0-threat-2">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#2 &mdash; P1 Tampering - relevant</h4>
+<div class="facts"><span class="type">Tampering</span><span class="status-only"><span class="chip sev-tbd">TBD</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. A same-account attacker simply controls the whole process, including the store credentials in its memory. No threat between the modules remains to analyse, and no mitigation inside the process can separate them. Relies on: the attacker-model exclusion, which no longer holds.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Only the host-level controls (debugger access, non-dumpable, read-only filesystem) and the store-side controls (least-privilege roles, audit P2 cannot skip, an external append-only copy) apply, and they protect the process as a whole, not one module from another.</p></div>
+</div>
+<div class="threat " id="m0-threat-3">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#3 &mdash; P1 Repudiation - relevant</h4>
+<div class="facts"><span class="type">Repudiation</span><span class="status-only"><span class="chip sev-tbd">TBD</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. A same-account attacker simply controls the whole process, including the store credentials in its memory. No threat between the modules remains to analyse, and no mitigation inside the process can separate them. Relies on: the attacker-model exclusion, which no longer holds.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Only the host-level controls (debugger access, non-dumpable, read-only filesystem) and the store-side controls (least-privilege roles, audit P2 cannot skip, an external append-only copy) apply, and they protect the process as a whole, not one module from another.</p></div>
+</div>
+<div class="threat " id="m0-threat-4">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#4 &mdash; P1 Information Disclosure - relevant</h4>
+<div class="facts"><span class="type">Information disclosure</span><span class="status-only"><span class="chip sev-tbd">TBD</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. A same-account attacker simply controls the whole process, including the store credentials in its memory. No threat between the modules remains to analyse, and no mitigation inside the process can separate them. Relies on: the attacker-model exclusion, which no longer holds.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Only the host-level controls (debugger access, non-dumpable, read-only filesystem) and the store-side controls (least-privilege roles, audit P2 cannot skip, an external append-only copy) apply, and they protect the process as a whole, not one module from another.</p></div>
+</div>
+<div class="threat " id="m0-threat-5">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#5 &mdash; P1 Denial of Service - relevant</h4>
+<div class="facts"><span class="type">Denial of service</span><span class="status-only"><span class="chip sev-tbd">TBD</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. A same-account attacker simply controls the whole process, including the store credentials in its memory. No threat between the modules remains to analyse, and no mitigation inside the process can separate them. Relies on: the attacker-model exclusion, which no longer holds.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Only the host-level controls (debugger access, non-dumpable, read-only filesystem) and the store-side controls (least-privilege roles, audit P2 cannot skip, an external append-only copy) apply, and they protect the process as a whole, not one module from another.</p></div>
+</div>
+<div class="threat " id="m0-threat-6">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#6 &mdash; P1 Elevation of Privilege - relevant</h4>
+<div class="facts"><span class="type">Elevation of privilege</span><span class="status-only"><span class="chip sev-tbd">TBD</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. A same-account attacker simply controls the whole process, including the store credentials in its memory. No threat between the modules remains to analyse, and no mitigation inside the process can separate them. Relies on: the attacker-model exclusion, which no longer holds.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Only the host-level controls (debugger access, non-dumpable, read-only filesystem) and the store-side controls (least-privilege roles, audit P2 cannot skip, an external append-only copy) apply, and they protect the process as a whole, not one module from another.</p></div>
+</div>
+</section>
+<section class="element" id="m0-elem-3">
+<a class="back" href="#etable-0-0">&uarr; elements</a>
+<h3 class="element-name">P2 (Process)</h3>
+<div class="stride-row"><span class="st st-covered" title="Spoofing" data-name="Spoofing" data-state="considered: a threat of this type is recorded">S</span><span class="st st-covered" title="Tampering" data-name="Tampering" data-state="considered: a threat of this type is recorded">T</span><span class="st st-covered" title="Repudiation" data-name="Repudiation" data-state="considered: a threat of this type is recorded">R</span><span class="st st-covered" title="Information disclosure" data-name="Information disclosure" data-state="considered: a threat of this type is recorded">I</span><span class="st st-covered" title="Denial of service" data-name="Denial of service" data-state="considered: a threat of this type is recorded">D</span><span class="st st-covered" title="Elevation of privilege" data-name="Elevation of privilege" data-state="considered: a threat of this type is recorded">E</span></div>
+<p class="desc">PlaceOrder belongs to P2&#x27;s interface. Its constructor enforces every invariant (types, at most 50 items, allowed SKUs, quantity range), so no invalid instance can exist, whatever P1&#x27;s code does.
+
+P2 is the OrderService module. It:
+
+ - works out the result with constant work per item;
+ - stores the order in D_app through parameterised repository calls;
+ - appends an audit entry to D_audit with an insert-only role;
+ - turns every database error into a typed error code;
+ - returns only OrderResult(status, orderId).</p>
+<div class="threat " id="m0-threat-7">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#7 &mdash; P2 Spoofing - relevant</h4>
+<div class="facts"><span class="type">Spoofing</span><span class="status-only"><span class="chip sev-tbd">TBD</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. A same-account attacker simply controls the whole process, including the store credentials in its memory. No threat between the modules remains to analyse, and no mitigation inside the process can separate them. Relies on: the attacker-model exclusion, which no longer holds.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Only the host-level controls (debugger access, non-dumpable, read-only filesystem) and the store-side controls (least-privilege roles, audit P2 cannot skip, an external append-only copy) apply, and they protect the process as a whole, not one module from another.</p></div>
+</div>
+<div class="threat " id="m0-threat-8">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#8 &mdash; P2 Tampering - relevant</h4>
+<div class="facts"><span class="type">Tampering</span><span class="status-only"><span class="chip sev-tbd">TBD</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. A same-account attacker simply controls the whole process, including the store credentials in its memory. No threat between the modules remains to analyse, and no mitigation inside the process can separate them. Relies on: the attacker-model exclusion, which no longer holds.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Only the host-level controls (debugger access, non-dumpable, read-only filesystem) and the store-side controls (least-privilege roles, audit P2 cannot skip, an external append-only copy) apply, and they protect the process as a whole, not one module from another.</p></div>
+</div>
+<div class="threat " id="m0-threat-9">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#9 &mdash; P2 Repudiation - relevant</h4>
+<div class="facts"><span class="type">Repudiation</span><span class="status-only"><span class="chip sev-tbd">TBD</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. A same-account attacker simply controls the whole process, including the store credentials in its memory. No threat between the modules remains to analyse, and no mitigation inside the process can separate them. Relies on: the attacker-model exclusion, which no longer holds.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Only the host-level controls (debugger access, non-dumpable, read-only filesystem) and the store-side controls (least-privilege roles, audit P2 cannot skip, an external append-only copy) apply, and they protect the process as a whole, not one module from another.</p></div>
+</div>
+<div class="threat " id="m0-threat-10">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#10 &mdash; P2 Information Disclosure - relevant</h4>
+<div class="facts"><span class="type">Information disclosure</span><span class="status-only"><span class="chip sev-tbd">TBD</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. A same-account attacker simply controls the whole process, including the store credentials in its memory. No threat between the modules remains to analyse, and no mitigation inside the process can separate them. Relies on: the attacker-model exclusion, which no longer holds.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Only the host-level controls (debugger access, non-dumpable, read-only filesystem) and the store-side controls (least-privilege roles, audit P2 cannot skip, an external append-only copy) apply, and they protect the process as a whole, not one module from another.</p></div>
+</div>
+<div class="threat " id="m0-threat-11">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#11 &mdash; P2 Denial of Service - relevant</h4>
+<div class="facts"><span class="type">Denial of service</span><span class="status-only"><span class="chip sev-tbd">TBD</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. A same-account attacker simply controls the whole process, including the store credentials in its memory. No threat between the modules remains to analyse, and no mitigation inside the process can separate them. Relies on: the attacker-model exclusion, which no longer holds.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Only the host-level controls (debugger access, non-dumpable, read-only filesystem) and the store-side controls (least-privilege roles, audit P2 cannot skip, an external append-only copy) apply, and they protect the process as a whole, not one module from another.</p></div>
+</div>
+<div class="threat " id="m0-threat-12">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#12 &mdash; P2 Elevation of Privilege - relevant</h4>
+<div class="facts"><span class="type">Elevation of privilege</span><span class="status-only"><span class="chip sev-tbd">TBD</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. A same-account attacker simply controls the whole process, including the store credentials in its memory. No threat between the modules remains to analyse, and no mitigation inside the process can separate them. Relies on: the attacker-model exclusion, which no longer holds.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Only the host-level controls (debugger access, non-dumpable, read-only filesystem) and the store-side controls (least-privilege roles, audit P2 cannot skip, an external append-only copy) apply, and they protect the process as a whole, not one module from another.</p></div>
+</div>
+</section>
+<section class="element" id="m0-elem-4">
+<a class="back" href="#etable-0-0">&uarr; elements</a>
+<h3 class="element-name">D_app (Store) — out of scope</h3>
+<div class="stride-row"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span><span class="st st-applies" title="Tampering" data-name="Tampering" data-state="usually considered for this kind of element, but no threat is recorded">T</span><span class="st st-applies" title="Repudiation" data-name="Repudiation" data-state="usually considered for this kind of element, but no threat is recorded">R</span><span class="st st-applies" title="Information disclosure" data-name="Information disclosure" data-state="usually considered for this kind of element, but no threat is recorded">I</span><span class="st st-applies" title="Denial of service" data-name="Denial of service" data-state="usually considered for this kind of element, but no threat is recorded">D</span><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></div>
+<p class="desc">D_app / D_audit: only P2&#x27;s data-access code holds the connection pools. Inside a single process this is a code-structure rule, not a security boundary: the credentials are in memory that the whole process shares. No judgement below relies on it.</p>
+<p class="desc">Reason it is out of scope: Analysed separately by the data-store analysis of D_app and D_audit; out of scope for this diagram.</p>
+<p class="empty">No threats recorded.</p>
+</section>
+<section class="element" id="m0-elem-5">
+<a class="back" href="#etable-0-0">&uarr; elements</a>
+<h3 class="element-name">D_audit (Store) — out of scope</h3>
+<div class="stride-row"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span><span class="st st-applies" title="Tampering" data-name="Tampering" data-state="usually considered for this kind of element, but no threat is recorded">T</span><span class="st st-applies" title="Repudiation" data-name="Repudiation" data-state="usually considered for this kind of element, but no threat is recorded">R</span><span class="st st-applies" title="Information disclosure" data-name="Information disclosure" data-state="usually considered for this kind of element, but no threat is recorded">I</span><span class="st st-applies" title="Denial of service" data-name="Denial of service" data-state="usually considered for this kind of element, but no threat is recorded">D</span><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></div>
+<p class="desc">D_app / D_audit: only P2&#x27;s data-access code holds the connection pools. Inside a single process this is a code-structure rule, not a security boundary: the credentials are in memory that the whole process shares. No judgement below relies on it.</p>
+<p class="desc">Reason it is out of scope: Analysed separately by the data-store analysis of D_app and D_audit; out of scope for this diagram.</p>
+<p class="empty">No threats recorded.</p>
+</section>
+<section class="element" id="m0-elem-6">
+<a class="back" href="#etable-0-0">&uarr; elements</a>
+<h3 class="element-name">DF_A1 (Data Flow) — out of scope</h3>
+<div class="stride-row"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span><span class="st st-applies" title="Tampering" data-name="Tampering" data-state="usually considered for this kind of element, but no threat is recorded">T</span><span class="st st-none" title="Repudiation" data-name="Repudiation" data-state="not usually considered for this kind of element">R</span><span class="st st-applies" title="Information disclosure" data-name="Information disclosure" data-state="usually considered for this kind of element, but no threat is recorded">I</span><span class="st st-applies" title="Denial of service" data-name="Denial of service" data-state="usually considered for this kind of element, but no threat is recorded">D</span><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></div>
+<p class="desc">The actor&#x27;s requests. Analysed separately by the boundary analysis of DF_A1 to P1; out of scope for this diagram.</p>
+<p class="desc">Reason it is out of scope: Analysed separately by the boundary analysis of DF_A1 to P1; out of scope for this diagram.</p>
+<p class="empty">No threats recorded.</p>
+</section>
+<section class="element" id="m0-elem-7">
+<a class="back" href="#etable-0-0">&uarr; elements</a>
+<h3 class="element-name">DF_12 (Data Flow)</h3>
+<div class="stride-row"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span><span class="st st-covered" title="Tampering" data-name="Tampering" data-state="considered: a threat of this type is recorded">T</span><span class="st st-none" title="Repudiation" data-name="Repudiation" data-state="not usually considered for this kind of element">R</span><span class="st st-covered" title="Information disclosure" data-name="Information disclosure" data-state="considered: a threat of this type is recorded">I</span><span class="st st-covered" title="Denial of service" data-name="Denial of service" data-state="considered: a threat of this type is recorded">D</span><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></div>
+<p class="desc">DF_12 is an ordinary function call.</p>
+<div class="threat " id="m0-threat-13">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#13 &mdash; DF_12 Tampering - relevant</h4>
+<div class="facts"><span class="type">Tampering</span><span class="status-only"><span class="chip sev-tbd">TBD</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. A same-account attacker simply controls the whole process, including the store credentials in its memory. No threat between the modules remains to analyse, and no mitigation inside the process can separate them. Relies on: the attacker-model exclusion, which no longer holds.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Only the host-level controls (debugger access, non-dumpable, read-only filesystem) and the store-side controls (least-privilege roles, audit P2 cannot skip, an external append-only copy) apply, and they protect the process as a whole, not one module from another.</p></div>
+</div>
+<div class="threat " id="m0-threat-14">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#14 &mdash; DF_12 Information Disclosure - relevant</h4>
+<div class="facts"><span class="type">Information disclosure</span><span class="status-only"><span class="chip sev-tbd">TBD</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. A same-account attacker simply controls the whole process, including the store credentials in its memory. No threat between the modules remains to analyse, and no mitigation inside the process can separate them. Relies on: the attacker-model exclusion, which no longer holds.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Only the host-level controls (debugger access, non-dumpable, read-only filesystem) and the store-side controls (least-privilege roles, audit P2 cannot skip, an external append-only copy) apply, and they protect the process as a whole, not one module from another.</p></div>
+</div>
+<div class="threat " id="m0-threat-15">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#15 &mdash; DF_12 Denial of Service - relevant</h4>
+<div class="facts"><span class="type">Denial of service</span><span class="status-only"><span class="chip sev-tbd">TBD</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. A same-account attacker simply controls the whole process, including the store credentials in its memory. No threat between the modules remains to analyse, and no mitigation inside the process can separate them. Relies on: the attacker-model exclusion, which no longer holds.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Only the host-level controls (debugger access, non-dumpable, read-only filesystem) and the store-side controls (least-privilege roles, audit P2 cannot skip, an external append-only copy) apply, and they protect the process as a whole, not one module from another.</p></div>
+</div>
+</section>
+<section class="element" id="m0-elem-8">
+<a class="back" href="#etable-0-0">&uarr; elements</a>
+<h3 class="element-name">DF_2A (Data Flow) — out of scope</h3>
+<div class="stride-row"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span><span class="st st-applies" title="Tampering" data-name="Tampering" data-state="usually considered for this kind of element, but no threat is recorded">T</span><span class="st st-none" title="Repudiation" data-name="Repudiation" data-state="not usually considered for this kind of element">R</span><span class="st st-applies" title="Information disclosure" data-name="Information disclosure" data-state="usually considered for this kind of element, but no threat is recorded">I</span><span class="st st-applies" title="Denial of service" data-name="Denial of service" data-state="usually considered for this kind of element, but no threat is recorded">D</span><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></div>
+<p class="desc">P2&#x27;s access to the application store. Analysed separately by the data-store analysis of D_app and D_audit; out of scope for this diagram.</p>
+<p class="desc">Reason it is out of scope: Analysed separately by the data-store analysis of D_app and D_audit; out of scope for this diagram.</p>
+<p class="empty">No threats recorded.</p>
+</section>
+<section class="element" id="m0-elem-9">
+<a class="back" href="#etable-0-0">&uarr; elements</a>
+<h3 class="element-name">DF_2U (Data Flow) — out of scope</h3>
+<div class="stride-row"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span><span class="st st-applies" title="Tampering" data-name="Tampering" data-state="usually considered for this kind of element, but no threat is recorded">T</span><span class="st st-none" title="Repudiation" data-name="Repudiation" data-state="not usually considered for this kind of element">R</span><span class="st st-applies" title="Information disclosure" data-name="Information disclosure" data-state="usually considered for this kind of element, but no threat is recorded">I</span><span class="st st-applies" title="Denial of service" data-name="Denial of service" data-state="usually considered for this kind of element, but no threat is recorded">D</span><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></div>
+<p class="desc">P2&#x27;s audit writes. Analysed separately by the data-store analysis of D_app and D_audit; out of scope for this diagram.</p>
+<p class="desc">Reason it is out of scope: Analysed separately by the data-store analysis of D_app and D_audit; out of scope for this diagram.</p>
+<p class="empty">No threats recorded.</p>
+</section>
+<footer>Generated by td_report_to_html.py from same-zone-2a-revisited-attacker-in-zone.json.</footer>
+</div>
+<script>
+(function () {
+  function cellKey(row, i) {
+    var c = row.cells[i], k = c.getAttribute('data-sort');
+    return k === null ? c.textContent.trim() : k;
+  }
+  function sort(table, i, th) {
+    var dir = th.getAttribute('data-dir') === 'asc' ? 'desc' : 'asc';
+    Array.prototype.forEach.call(table.tHead.rows[0].cells, function (h) {
+      h.removeAttribute('data-dir');
+    });
+    th.setAttribute('data-dir', dir);
+    var body = table.tBodies[0];
+    var rows = Array.prototype.slice.call(body.rows);
+    rows.sort(function (a, b) {
+      var x = cellKey(a, i), y = cellKey(b, i), r;
+      var nx = parseFloat(x), ny = parseFloat(y);
+      if (!isNaN(nx) && !isNaN(ny) && /^-?[0-9.]+$/.test(x) && /^-?[0-9.]+$/.test(y)) {
+        r = nx - ny;
+      } else {
+        r = x.localeCompare(y, undefined, { numeric: true, sensitivity: 'base' });
+      }
+      if (r === 0) {
+        r = (+a.getAttribute('data-ord')) - (+b.getAttribute('data-ord'));
+      }
+      return dir === 'asc' ? r : -r;
+    });
+    rows.forEach(function (r) { body.appendChild(r); });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('table.threats'), function (table) {
+    Array.prototype.forEach.call(table.tHead.rows[0].cells, function (th, i) {
+      th.tabIndex = 0;
+      th.setAttribute('role', 'button');
+      th.addEventListener('click', function () { sort(table, i, th); });
+      th.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sort(table, i, th); }
+      });
+    });
+    Array.prototype.forEach.call(table.tBodies[0].rows, function (row, i) {
+      row.setAttribute('data-ord', i);
+      row.addEventListener('click', function (e) {
+        if (e.target.closest('a')) { return; }
+        if (window.getSelection && String(window.getSelection())) { return; }
+        var id = row.getAttribute('data-target');
+        if (id) { window.location.hash = id; }
+      });
+    });
+  });
+
+  // filtering reads only what is on screen, so typing "mitigated" while
+  // status is hidden cannot pick rows out by what it is hiding
+  var visibleText = function (row) {
+    var stage = +(document.body.getAttribute('data-stage') || 0);
+    var text = '', i, c;
+    for (i = 0; i < row.cells.length; i++) {
+      c = row.cells[i];
+      if (stage < 2 && c.className.indexOf('status-only') !== -1) { continue; }
+      text += c.textContent + ' ';
+    }
+    return text.toLowerCase();
+  };
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-filters]'), function (box) {
+    var table = document.getElementById(box.getAttribute('data-filters'));
+    var count = document.getElementById(box.getAttribute('data-count'));
+    var noun = box.getAttribute('data-noun') || 'rows';
+    var rows = Array.prototype.slice.call(table.tBodies[0].rows);
+    box.addEventListener('input', function () {
+      var q = box.value.toLowerCase().trim(), shown = 0;
+      rows.forEach(function (r) {
+        var hit = !q || visibleText(r).indexOf(q) !== -1;
+        r.style.display = hit ? '' : 'none';
+        if (hit) { shown++; }
+      });
+      count.textContent = shown === rows.length
+        ? rows.length + ' ' + noun
+        : shown + ' of ' + rows.length + ' ' + noun;
+    });
+  });
+
+  // Hide everything to do with threats. Not a security feature: the text is
+  // all still in the page. It is so the diagram can be shown to a class
+  // before its threats are.
+    // Three stages: 0 the diagram alone, 1 + the threats found,
+  // 2 + what was decided about them. Not a security feature: everything
+  // is in the page from the start.
+  var threatBtn = document.getElementById('threat-toggle');
+  var statusBtn = document.getElementById('status-toggle');
+  if (threatBtn && statusBtn) {
+    var badges = document.querySelectorAll('.st');
+    var setStage = function (stage) {
+      document.body.setAttribute('data-stage', String(stage));
+      threatBtn.textContent = stage === 0 ? 'Show threats' : 'Hide threats';
+      threatBtn.setAttribute('aria-pressed', stage === 0 ? 'false' : 'true');
+      statusBtn.textContent = stage === 2
+        ? 'Hide threat status' : 'Show threat status';
+      statusBtn.setAttribute('aria-pressed', stage === 2 ? 'true' : 'false');
+      statusBtn.disabled = (stage === 0);
+      statusBtn.title = stage === 0 ? 'Show the threats first' : '';
+      // while threats are hidden the tooltip says only the STRIDE type:
+      // it must not give away what the marks deliberately withhold
+      Array.prototype.forEach.call(badges, function (el) {
+        var name = el.getAttribute('data-name');
+        el.title = stage === 0 ? name
+          : name + ' — ' + el.getAttribute('data-state');
+      });
+    };
+    var stageNow = function () {
+      return +(document.body.getAttribute('data-stage') || 0);
+    };
+    threatBtn.addEventListener('click', function () {
+      setStage(stageNow() === 0 ? 1 : 0);
+    });
+    statusBtn.addEventListener('click', function () {
+      if (stageNow() === 0) { return; }
+      setStage(stageNow() === 2 ? 1 : 2);
+    });
+    setStage(0);
+  }
+})();
+
+(function () {
+  // A closed <details> does not print, and the description is worth printing.
+  var opened = [];
+  window.addEventListener('beforeprint', function () {
+    opened = [];
+    Array.prototype.forEach.call(
+      document.querySelectorAll('details.summary-wrap'), function (d) {
+        if (!d.open) { opened.push(d); d.open = true; }
+      });
+  });
+  window.addEventListener('afterprint', function () {
+    opened.forEach(function (d) { d.open = false; });
+    opened = [];
+  });
+})();
+</script>
+</body></html>

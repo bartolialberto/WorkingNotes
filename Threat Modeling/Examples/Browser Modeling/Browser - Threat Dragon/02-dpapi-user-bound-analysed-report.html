@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>User-scoped DPAPI - STRIDE-per-element analysis</title>
+<style>
+:root {
+  --ink: #1b1f23; --muted: #5b6671; --rule: #d8dee4; --bg: #ffffff;
+  --panel: #f6f8fa; --accent: #0b5fa5; --target: #fff6d6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.wrap { max-width: 1100px; margin: 0 auto; padding: 32px 24px 96px; }
+h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 4px; }
+p { margin: 0 0 10px; }
+a { color: var(--accent); }
+.block {
+  font-size: 1.3rem; margin: 48px 0 12px; padding-bottom: 6px;
+  border-bottom: 2px solid var(--rule);
+}
+.model-title {
+  font-size: 1.55rem; margin: 72px 0 4px; padding-top: 24px;
+  border-top: 4px solid var(--ink); scroll-margin-top: 16px;
+}
+.element-name { font-size: 1.08rem; margin: 32px 0 6px; }
+.meta { color: var(--muted); font-size: .9rem; margin: 0 0 28px; }
+.meta span { margin-right: 18px; white-space: nowrap; }
+.toc { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 12px 18px; margin: 0 0 28px; }
+.toc ol { margin: 6px 0 0; padding-left: 20px; }
+.toc li { margin: 2px 0; }
+.toc .k { font-size: .76rem; color: var(--muted); text-transform: uppercase;
+  letter-spacing: .04em; }
+.summary { white-space: pre-wrap; background: var(--panel);
+  border-left: 3px solid var(--rule); padding: 14px 16px; border-radius: 0 4px 4px 0; }
+.summary-wrap { margin: 0 0 8px; }
+.summary-wrap > summary { cursor: pointer; display: flex; align-items: center;
+  gap: 8px; padding: 8px 14px; border: 1px solid var(--rule); border-radius: 4px;
+  background: var(--panel); font-weight: 600; list-style: none;
+  -webkit-user-select: none; user-select: none; }
+.summary-wrap > summary::-webkit-details-marker { display: none; }
+.summary-wrap > summary::before { content: ""; flex: none; width: 0; height: 0;
+  border-left: 6px solid var(--muted); border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent; transition: transform .12s ease; }
+.summary-wrap[open] > summary::before { transform: rotate(90deg); }
+.summary-wrap > summary:hover { border-color: var(--muted); }
+.summary-wrap > .summary { margin-top: 8px; }
+.totals { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+.totals li {
+  border: 1px solid var(--rule); border-radius: 6px; padding: 8px 14px;
+  min-width: 120px; background: var(--panel);
+}
+.totals .n { display: block; font-size: 1.5rem; font-weight: 600; line-height: 1.1; }
+.totals .k { display: block; font-size: .76rem; color: var(--muted); text-transform: uppercase;
+  letter-spacing: .04em; }
+.counts-h { font-size: .74rem; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .07em; margin: 18px 0 0; }
+.counts .totals { margin-top: 6px; }
+.toggles { float: right; display: inline-flex; gap: 8px; }
+.toggle {
+  font: inherit; font-size: .8rem; font-weight: 500;
+  padding: 4px 12px; border: 1px solid var(--rule); border-radius: 5px;
+  background: var(--panel); color: var(--ink); cursor: pointer;
+}
+.toggle:hover:not([disabled]) { border-color: var(--accent); color: var(--accent); }
+.toggle[disabled] {
+  opacity: .4; cursor: not-allowed; background: var(--panel);
+  color: var(--muted); border-color: var(--rule);
+}
+/* the next step is always the filled button */
+body[data-stage="0"] #threat-toggle, body[data-stage="1"] #status-toggle {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+}
+body[data-stage="0"] #threat-toggle:hover,
+body[data-stage="1"] #status-toggle:hover { background: #0a4e88; color: #fff; }
+.st {
+  display: inline-block; min-width: 1.9em; padding: 1px 4px; margin-right: 2px;
+  border: 1px solid transparent; border-radius: 4px; text-align: center;
+  font: 700 .78rem/1.5 ui-monospace, Consolas, "Courier New", monospace;
+}
+/* considered: solid block. The eye should find these without reading. */
+.st-covered { background: #1b1f23; color: #fff; border-color: #1b1f23; }
+/* usually considered here, but nothing recorded: an empty, dashed slot */
+.st-applies { background: #fff; color: #aeb7c0; border: 1px dashed #b7c0c8; }
+.st-extra   { background: #f6c453; color: #4a3000; border-color: #b8860b; }
+/* not usually considered here: barely there */
+.st-none    { background: transparent; color: #e3e8ec; }
+.bang { font-style: normal; }
+body[data-stage="0"] .bang { display: none; }
+body[data-stage="0"] .st-covered {
+  background: #fff; color: #aeb7c0; border: 1px dashed #b7c0c8;
+}
+body[data-stage="0"] .st-extra {
+  background: transparent; color: #e3e8ec; border-color: transparent;
+}
+.notice {
+  background: #fff8d6; border: 1px solid #e6cf7a; border-radius: 6px;
+  padding: 10px 14px; margin: 0 0 24px; font-size: .9rem; color: #6b5300;
+}
+body.hide-threats .toggle {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+}
+body.hide-threats .toggle:hover { background: #0a4e88; color: #fff; }
+td.stcell, th.stcell { text-align: center; padding-left: 3px; padding-right: 3px; }
+.stride-row { margin: 0 0 8px; }
+.legend { color: var(--muted); font-size: .8rem; margin: 8px 0 0; }
+body[data-stage="0"] .threats-only { display: none !important; }
+body[data-stage="0"] .threat, body[data-stage="0"] .empty { display: none; }
+body[data-stage="0"] .status-only,
+body[data-stage="1"] .status-only { display: none !important; }
+body:not([data-stage="0"]) .hidden-only { display: none !important; }
+body:not([data-stage="1"]) .stage1-only { display: none !important; }
+table.compare tr.group th {
+  background: #eceff2; text-align: left; font-size: .74rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .07em; color: var(--muted);
+}
+table.compare { border-collapse: collapse; margin: 8px 0 4px; font-size: .95rem; }
+table.compare th, table.compare td {
+  border: 1px solid var(--rule); padding: 7px 14px; text-align: right;
+}
+table.compare thead th { background: var(--panel); text-align: center; }
+table.compare tbody th { text-align: left; font-weight: 500; }
+table.compare td { font-variant-numeric: tabular-nums; }
+.diagram { margin: 16px 0; border: 1px solid var(--rule); border-radius: 6px;
+  overflow: auto; background: #fff; padding: 8px; }
+.diagram svg { max-width: 100%; height: auto; display: block; }
+.tools { display: flex; align-items: baseline; gap: 12px; margin: 14px 0 8px; flex-wrap: wrap; }
+.tools input {
+  flex: 1 1 260px; max-width: 420px; padding: 7px 10px; font: inherit;
+  border: 1px solid var(--rule); border-radius: 5px;
+}
+.tools .count { color: var(--muted); font-size: .85rem; }
+table.threats { width: 100%; border-collapse: collapse; font-size: .92rem; }
+table.threats th, table.threats td {
+  text-align: left; vertical-align: top; padding: 7px 10px;
+  border-bottom: 1px solid var(--rule);
+}
+table.threats thead th {
+  position: sticky; top: 0; background: var(--panel); cursor: pointer;
+  user-select: none; white-space: nowrap; border-bottom: 2px solid var(--rule);
+}
+table.threats thead th:hover { color: var(--accent); }
+table.threats thead th::after { content: " \2195"; opacity: .25; font-size: .85em; }
+table.threats thead th[data-dir="asc"]::after { content: " \2191"; opacity: 1; }
+table.threats thead th[data-dir="desc"]::after { content: " \2193"; opacity: 1; }
+table.threats tbody tr { cursor: pointer; }
+table.threats tbody tr:hover { background: #eef4fb; }
+table.threats td.num { text-align: right; width: 3.2em; color: var(--muted); }
+table.threats td.model { color: var(--muted); white-space: nowrap; }
+.chip {
+  display: inline-block; padding: 1px 8px; border-radius: 999px;
+  font-size: .78rem; font-weight: 600; white-space: nowrap;
+  border: 1px solid rgba(0,0,0,.12);
+}
+.sev-critical { background: #fde2e1; color: #86181d; }
+.sev-high     { background: #ffeedd; color: #8a4b08; }
+.sev-medium   { background: #fff8d6; color: #7a5c00; }
+.sev-low      { background: #eef1f4; color: #44505c; }
+.sev-tbd      { background: #f4f6f8; color: #8b949e; font-weight: 500; }
+.st-open      { background: #fde2e1; color: #86181d; }
+.st-mitigated { background: #ddf4e4; color: #14532d; }
+/* a threat that was considered and found not to apply: present, not alarming */
+.st-notapplicable { background: #f4f6f8; color: #8b949e; font-weight: 500; }
+.element { margin-top: 36px; scroll-margin-top: 16px; }
+.element:target > .element-name { background: var(--target); }
+.element > .desc { color: var(--muted); margin: 0 0 8px; }
+.threat {
+  border: 1px solid var(--rule); border-left: 4px solid var(--rule);
+  border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 12px 0;
+  scroll-margin-top: 56px;
+}
+.threat.crit { border-left-color: #d1242f; }
+.threat.high { border-left-color: #d97706; }
+.threat.med  { border-left-color: #d4a600; }
+.threat.low  { border-left-color: #9aa5b1; }
+/* the card's edge is colour-coded by severity, so it has to wait too */
+body[data-stage="1"] .threat.crit, body[data-stage="1"] .threat.high,
+body[data-stage="1"] .threat.med, body[data-stage="1"] .threat.low {
+  border-left-color: var(--rule);
+}
+.threat:target { background: var(--target); }
+.threat-title { margin: 0 0 6px; font-size: 1rem; }
+.threat .facts { margin: 0 0 8px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.threat .facts .type { color: var(--muted); font-size: .85rem; }
+.threat .mitigation { background: var(--panel); padding: 8px 12px; border-radius: 4px; margin: 8px 0 0; }
+.threat .mitigation strong { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em;
+  color: var(--muted); display: block; }
+.back { font-size: .8rem; color: var(--muted); text-decoration: none; float: right; }
+.back:hover { color: var(--accent); }
+.empty { color: var(--muted); font-style: italic; }
+footer { margin-top: 64px; padding-top: 12px; border-top: 1px solid var(--rule);
+  color: var(--muted); font-size: .82rem; }
+@media print {
+  .tools, .back, .toggle { display: none; }
+  .summary-wrap > summary { border: 0; padding: 0; background: none; }
+  .summary-wrap > summary::before { display: none; }
+  body { font-size: 11pt; }
+  .wrap { max-width: none; padding: 0; }
+  table.threats thead th { position: static; }
+  .threat, .element { break-inside: avoid; }
+  .block, .model-title { break-after: avoid; }
+  .model-title { break-before: page; }
+}
+</style>
+</head>
+<body data-stage="0">
+<div class="wrap">
+<h1>User-scoped DPAPI - STRIDE-per-element analysis</h1>
+<p class="notice hidden-only"><strong>Step 1 of 3 &mdash; the diagram.</strong> No threats are shown. The STRIDE marks below say only which types <em>usually apply</em> to each kind of element, not which were considered here. <strong>Show threats</strong> moves on.</p>
+<p class="notice stage1-only"><strong>Step 2 of 3 &mdash; what was found.</strong> Threats are listed, but not what was made of them: severity, status and mitigations are still hidden. <strong>Show threat status</strong> moves on.</p>
+<p class="meta"><span><strong>Owner:</strong> Course example</span><span><strong>Reviewer:</strong> &mdash;</span><span><strong>Contributors:</strong> &mdash;</span><span><strong>Date generated:</strong> Thu Dec 17 2026</span></p>
+<h2 class="block">Executive summary <span class="toggles"><button type="button" class="toggle" id="threat-toggle" aria-pressed="false">Show threats</button><button type="button" class="toggle" id="status-toggle" aria-pressed="false" disabled title="Show the threats first">Show threat status</button></span></h2>
+<details class="summary-wrap"><summary>Model description</summary><div class="summary">STRIDE-per-element analysis of stage 2, generated from analysis_case2.py.
+The original model (02-dpapi-user-bound.json) is not modified.
+
+Every applicable threat of every element in scope has a threat here,
+including the ones that are not relevant: those carry the status Not
+applicable and record what the judgement relies on. The companion report
+threat-analysis-2.md holds the same rows with their conditions and links.
+
+Infostealer malware is the attacker model, not an element in scope, so it has
+no rows of its own and neither do the three flows drawn from it. What those
+flows achieve is recorded on the elements whose weakness lets them succeed:
+above all on DPAPI, which answers any caller running as the user.
+
+WHAT CHANGED SINCE STAGE 1
+At the modelling level, three things changed and one did not.
+
+- The cookie store no longer holds plaintext. `Cookies DB` holds the values as
+ authenticated ciphertext, so reading the file is no longer reading the data.
+- A new element, `Local State`, appears: it holds the key that protects those
+ values, wrapped by DPAPI. The key is now a modelled asset of its own, with a
+ new flow `reads wrapped key` carrying it to the browser.
+- The flow between the browser and the store, `read / write values`, now
+ carries ciphertext rather than plaintext.
+- What did not change: there is still one trust zone. Every element still runs
+ under the same account, and the unwrap is still asked of a service that
+ serves that account rather than a particular program.</div></details>
+<div class="counts"><p class="counts-h">Diagram</p><ul class="totals"><li class=""><span class="n">15</span><span class="k">Elements</span></li><li class=""><span class="n">3</span><span class="k">External actors</span></li><li class=""><span class="n">2</span><span class="k">Processes</span></li><li class=""><span class="n">2</span><span class="k">Data stores</span></li><li class=""><span class="n">8</span><span class="k">Data flows</span></li><li class=""><span class="n">1</span><span class="k">Trust boundaries</span></li></ul></div>
+<div class="counts threats-only"><p class="counts-h">Threats</p><ul class="totals"><li class=""><span class="n">37</span><span class="k">Total Threats</span></li><li class="status-only"><span class="n">0</span><span class="k">Total Mitigated</span></li><li class="status-only"><span class="n">33</span><span class="k">Total Open</span></li><li class="status-only"><span class="n">4</span><span class="k">Total Not Applicable</span></li><li class="status-only"><span class="n">7</span><span class="k">Open / Critical Severity</span></li><li class="status-only"><span class="n">14</span><span class="k">Open / High Severity</span></li><li class="status-only"><span class="n">7</span><span class="k">Open / Medium Severity</span></li><li class="status-only"><span class="n">5</span><span class="k">Open / Low Severity</span></li></ul></div>
+<h2 class="block">Diagram: User-scoped DPAPI - STRIDE-per-element analysis</h2>
+<div class="diagram"><svg xmlns="http://www.w3.org/2000/svg" width="1660" height="990" viewBox="0 0 1660 990" style="background:#fff;font-family:Arial,sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<rect x="30" y="150" width="1270" height="760" fill="none" stroke="#333" stroke-width="2" stroke-dasharray="8 6" rx="6"/>
+<text x="40" y="168" font-size="12" fill="#666">User&#x27;s Windows session - note that DPAPI sits INSIDE it</text>
+<path d="M 240,240.0 L 400,245.0" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="290.6" y="231.0" width="58.800000000000004" height="23" fill="#fff" stroke="#bbb" rx="9" opacity="0.95"/>
+<text x="320.0" y="244.0" font-size="11" text-anchor="middle" fill="#222">browses</text>
+<path d="M 600,245.0 L 820,245.0" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="648.6" y="233.5" width="122.80000000000001" height="23" fill="#fff" stroke="#bbb" rx="9" opacity="0.95"/>
+<text x="710.0" y="246.5" font-size="11" text-anchor="middle" fill="#222">unprotect as user</text>
+<path d="M 500.0,300 L 510.0,480" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="443.6" y="378.5" width="122.80000000000001" height="23" fill="#fff" stroke="#bbb" rx="9" opacity="0.95"/>
+<text x="505.0" y="391.5" font-size="11" text-anchor="middle" fill="#222">reads wrapped key</text>
+<path d="M 600,245.0 L 700,400 L 930.0,480" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="660.089689731104" y="398.20076164560135" width="135.60000000000002" height="23" fill="#fff" stroke="#bbb" rx="9" opacity="0.95"/>
+<text x="727.889689731104" y="411.20076164560135" font-size="11" text-anchor="middle" fill="#222">read / write values</text>
+<path d="M 500.0,190 L 500,177 L 1490,177 L 1490.0,200" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="948.2" y="165.5" width="103.60000000000001" height="23" fill="#fff" stroke="#bbb" rx="9" opacity="0.95"/>
+<text x="1000.0" y="178.5" font-size="11" text-anchor="middle" fill="#222">HTTPS + cookie</text>
+<path d="M 520.0,760 L 930,700 L 930.0,570" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="734.3149691687167" y="709.0880532923829" width="110.0" height="23" fill="#fff" stroke="#bbb" rx="9" opacity="0.95"/>
+<text x="789.3149691687167" y="722.0880532923829" font-size="11" text-anchor="middle" fill="#222">decrypts values</text>
+<path d="M 400,805.0 L 330,700 L 510.0,570" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="307.44845329588634" y="660.4427837307487" width="122.80000000000001" height="23" fill="#fff" stroke="#bbb" rx="9" opacity="0.95"/>
+<text x="368.8484532958863" y="673.4427837307487" font-size="11" text-anchor="middle" fill="#222">reads wrapped key</text>
+<path d="M 640,805.0 L 1180,805 L 1180,245 L 1040,245.0" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="1112.2" y="713.5" width="135.60000000000002" height="23" fill="#fff" stroke="#bbb" rx="9" opacity="0.95"/>
+<text x="1180.0" y="726.5" font-size="11" text-anchor="middle" fill="#222">same call, succeeds</text>
+<rect x="30" y="25" width="620" height="95" fill="#fcfcfc" stroke="#ddd" stroke-dasharray="3 3"/>
+<text x="36" y="41" font-size="12" text-anchor="start" fill="#111">USER-SCOPED DPAPI - how Chrome protected cookies.</text>
+<text x="36" y="56" font-size="12" text-anchor="start" fill="#111">The cookie values really are encrypted and the key really is protected by</text>
+<text x="36" y="71" font-size="12" text-anchor="start" fill="#111">the OS. Look carefully at WHERE the key-protection service sits, and ask</text>
+<text x="36" y="86" font-size="12" text-anchor="start" fill="#111">what it actually checks.</text>
+<rect x="60" y="200" width="180" height="80" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="150.0" y="244.0" font-size="12" text-anchor="middle" fill="#111">User</text>
+<ellipse cx="500.0" cy="245.0" rx="100.0" ry="55.0" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="500.0" y="249.0" font-size="12" text-anchor="middle" fill="#111">Chrome</text>
+<ellipse cx="930.0" cy="245.0" rx="110.0" ry="55.0" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="930.0" y="249.0" font-size="12" text-anchor="middle" fill="#111">DPAPI (user scope)</text>
+<rect x="1400" y="200" width="180" height="80" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="1490.0" y="244.0" font-size="12" text-anchor="middle" fill="#111">Web site</text>
+<line x1="400" y1="480" x2="620" y2="480" stroke="#333" stroke-width="3"/>
+<line x1="400" y1="570" x2="620" y2="570" stroke="#333" stroke-width="3"/>
+<text x="510.0" y="529.0" font-size="12" text-anchor="middle" fill="#111">Local State</text>
+<line x1="820" y1="480" x2="1040" y2="480" stroke="#333" stroke-width="3"/>
+<line x1="820" y1="570" x2="1040" y2="570" stroke="#333" stroke-width="3"/>
+<text x="930.0" y="529.0" font-size="12" text-anchor="middle" fill="#111">Cookies DB</text>
+<rect x="400" y="760" width="240" height="90" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="520.0" y="809.0" font-size="12" text-anchor="middle" fill="#111">Infostealer malware</text>
+</svg></div>
+<h2 class="block">Elements: User-scoped DPAPI - STRIDE-per-element analysis</h2>
+<div class="tools"><input type="search" placeholder="Filter elements…" data-filters="etable-0-0" data-count="count-etable-0-0" data-noun="elements" aria-label="Filter elements"><span class="count" id="count-etable-0-0">15 elements</span><span class="count">Click a column header to sort, a row to jump.</span></div><table class="threats elements" id="etable-0-0"><thead><tr><th>#</th><th>Element</th><th>Type</th><th class="stcell" title="Spoofing">S</th><th class="stcell" title="Tampering">T</th><th class="stcell" title="Repudiation">R</th><th class="stcell" title="Information disclosure">I</th><th class="stcell" title="Denial of service">D</th><th class="stcell" title="Elevation of privilege">E</th><th class="threats-only" title="STRIDE types considered, out of those usually considered for this kind of element">Covered</th><th class="threats-only">Threats</th></tr></thead><tbody><tr data-target="m0-elem-1"><td class="num" data-sort="1">1</td><td><a href="#m0-elem-1">User (Actor)</a></td><td>Actor</td><td class="stcell" data-sort="0"><span class="st st-covered" title="Spoofing" data-name="Spoofing" data-state="considered: a threat of this type is recorded">S</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Tampering" data-name="Tampering" data-state="not usually considered for this kind of element">T</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Repudiation" data-name="Repudiation" data-state="considered: a threat of this type is recorded">R</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Information disclosure" data-name="Information disclosure" data-state="not usually considered for this kind of element">I</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Denial of service" data-name="Denial of service" data-state="not usually considered for this kind of element">D</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></td><td class="threats-only" data-sort="1.000">2/2</td><td class="num threats-only" data-sort="2">2</td></tr>
+<tr data-target="m0-elem-2"><td class="num" data-sort="2">2</td><td><a href="#m0-elem-2">Chrome (Process)</a></td><td>Process</td><td class="stcell" data-sort="0"><span class="st st-covered" title="Spoofing" data-name="Spoofing" data-state="considered: a threat of this type is recorded">S</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Tampering" data-name="Tampering" data-state="considered: a threat of this type is recorded">T</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Repudiation" data-name="Repudiation" data-state="considered: a threat of this type is recorded">R</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Information disclosure" data-name="Information disclosure" data-state="considered: a threat of this type is recorded">I</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Denial of service" data-name="Denial of service" data-state="considered: a threat of this type is recorded">D</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Elevation of privilege" data-name="Elevation of privilege" data-state="considered: a threat of this type is recorded">E</span></td><td class="threats-only" data-sort="1.000">6/6</td><td class="num threats-only" data-sort="6">6</td></tr>
+<tr data-target="m0-elem-3"><td class="num" data-sort="3">3</td><td><a href="#m0-elem-3">DPAPI (user scope) (Process)</a></td><td>Process</td><td class="stcell" data-sort="0"><span class="st st-covered" title="Spoofing" data-name="Spoofing" data-state="considered: a threat of this type is recorded">S</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Tampering" data-name="Tampering" data-state="considered: a threat of this type is recorded">T</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Repudiation" data-name="Repudiation" data-state="considered: a threat of this type is recorded">R</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Information disclosure" data-name="Information disclosure" data-state="considered: a threat of this type is recorded">I</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Denial of service" data-name="Denial of service" data-state="considered: a threat of this type is recorded">D</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Elevation of privilege" data-name="Elevation of privilege" data-state="considered: a threat of this type is recorded">E</span></td><td class="threats-only" data-sort="1.000">6/6</td><td class="num threats-only" data-sort="6">6</td></tr>
+<tr data-target="m0-elem-4"><td class="num" data-sort="4">4</td><td><a href="#m0-elem-4">Web site (Actor)</a></td><td>Actor</td><td class="stcell" data-sort="0"><span class="st st-covered" title="Spoofing" data-name="Spoofing" data-state="considered: a threat of this type is recorded">S</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Tampering" data-name="Tampering" data-state="not usually considered for this kind of element">T</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Repudiation" data-name="Repudiation" data-state="considered: a threat of this type is recorded">R</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Information disclosure" data-name="Information disclosure" data-state="not usually considered for this kind of element">I</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Denial of service" data-name="Denial of service" data-state="not usually considered for this kind of element">D</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></td><td class="threats-only" data-sort="1.000">2/2</td><td class="num threats-only" data-sort="2">2</td></tr>
+<tr data-target="m0-elem-5"><td class="num" data-sort="5">5</td><td><a href="#m0-elem-5">Local State (Store)</a></td><td>Store</td><td class="stcell" data-sort="3"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Tampering" data-name="Tampering" data-state="considered: a threat of this type is recorded">T</span></td><td class="stcell" data-sort="2"><span class="st st-applies" title="Repudiation" data-name="Repudiation" data-state="usually considered for this kind of element, but no threat is recorded">R</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Information disclosure" data-name="Information disclosure" data-state="considered: a threat of this type is recorded">I</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Denial of service" data-name="Denial of service" data-state="considered: a threat of this type is recorded">D</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></td><td class="threats-only" data-sort="0.750">3/4</td><td class="num threats-only" data-sort="3">3</td></tr>
+<tr data-target="m0-elem-6"><td class="num" data-sort="6">6</td><td><a href="#m0-elem-6">Cookies DB (Store)</a></td><td>Store</td><td class="stcell" data-sort="3"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Tampering" data-name="Tampering" data-state="considered: a threat of this type is recorded">T</span></td><td class="stcell" data-sort="2"><span class="st st-applies" title="Repudiation" data-name="Repudiation" data-state="usually considered for this kind of element, but no threat is recorded">R</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Information disclosure" data-name="Information disclosure" data-state="considered: a threat of this type is recorded">I</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Denial of service" data-name="Denial of service" data-state="considered: a threat of this type is recorded">D</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></td><td class="threats-only" data-sort="0.750">3/4</td><td class="num threats-only" data-sort="3">3</td></tr>
+<tr data-target="m0-elem-7"><td class="num" data-sort="7">7</td><td><a href="#m0-elem-7">Infostealer malware (Actor)</a></td><td>Actor</td><td class="stcell" data-sort="2"><span class="st st-applies" title="Spoofing" data-name="Spoofing" data-state="usually considered for this kind of element, but no threat is recorded">S</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Tampering" data-name="Tampering" data-state="not usually considered for this kind of element">T</span></td><td class="stcell" data-sort="2"><span class="st st-applies" title="Repudiation" data-name="Repudiation" data-state="usually considered for this kind of element, but no threat is recorded">R</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Information disclosure" data-name="Information disclosure" data-state="not usually considered for this kind of element">I</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Denial of service" data-name="Denial of service" data-state="not usually considered for this kind of element">D</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></td><td class="threats-only" data-sort="0.000">0/2</td><td class="num threats-only" data-sort="0">0</td></tr>
+<tr data-target="m0-elem-8"><td class="num" data-sort="8">8</td><td><a href="#m0-elem-8">browses (Data Flow)</a></td><td>Data Flow</td><td class="stcell" data-sort="3"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Tampering" data-name="Tampering" data-state="considered: a threat of this type is recorded">T</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Repudiation" data-name="Repudiation" data-state="not usually considered for this kind of element">R</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Information disclosure" data-name="Information disclosure" data-state="considered: a threat of this type is recorded">I</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Denial of service" data-name="Denial of service" data-state="considered: a threat of this type is recorded">D</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></td><td class="threats-only" data-sort="1.000">3/3</td><td class="num threats-only" data-sort="3">3</td></tr>
+<tr data-target="m0-elem-9"><td class="num" data-sort="9">9</td><td><a href="#m0-elem-9">unprotect as user (Data Flow)</a></td><td>Data Flow</td><td class="stcell" data-sort="3"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Tampering" data-name="Tampering" data-state="considered: a threat of this type is recorded">T</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Repudiation" data-name="Repudiation" data-state="not usually considered for this kind of element">R</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Information disclosure" data-name="Information disclosure" data-state="considered: a threat of this type is recorded">I</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Denial of service" data-name="Denial of service" data-state="considered: a threat of this type is recorded">D</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></td><td class="threats-only" data-sort="1.000">3/3</td><td class="num threats-only" data-sort="3">3</td></tr>
+<tr data-target="m0-elem-10"><td class="num" data-sort="10">10</td><td><a href="#m0-elem-10">reads wrapped key (Data Flow)</a></td><td>Data Flow</td><td class="stcell" data-sort="3"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Tampering" data-name="Tampering" data-state="considered: a threat of this type is recorded">T</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Repudiation" data-name="Repudiation" data-state="not usually considered for this kind of element">R</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Information disclosure" data-name="Information disclosure" data-state="considered: a threat of this type is recorded">I</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Denial of service" data-name="Denial of service" data-state="considered: a threat of this type is recorded">D</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></td><td class="threats-only" data-sort="1.000">3/3</td><td class="num threats-only" data-sort="3">3</td></tr>
+<tr data-target="m0-elem-11"><td class="num" data-sort="11">11</td><td><a href="#m0-elem-11">read / write values (Data Flow)</a></td><td>Data Flow</td><td class="stcell" data-sort="3"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Tampering" data-name="Tampering" data-state="considered: a threat of this type is recorded">T</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Repudiation" data-name="Repudiation" data-state="not usually considered for this kind of element">R</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Information disclosure" data-name="Information disclosure" data-state="considered: a threat of this type is recorded">I</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Denial of service" data-name="Denial of service" data-state="considered: a threat of this type is recorded">D</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></td><td class="threats-only" data-sort="1.000">3/3</td><td class="num threats-only" data-sort="3">3</td></tr>
+<tr data-target="m0-elem-12"><td class="num" data-sort="12">12</td><td><a href="#m0-elem-12">HTTPS + cookie (Data Flow)</a></td><td>Data Flow</td><td class="stcell" data-sort="3"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Tampering" data-name="Tampering" data-state="considered: a threat of this type is recorded">T</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Repudiation" data-name="Repudiation" data-state="not usually considered for this kind of element">R</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Information disclosure" data-name="Information disclosure" data-state="considered: a threat of this type is recorded">I</span></td><td class="stcell" data-sort="0"><span class="st st-covered" title="Denial of service" data-name="Denial of service" data-state="considered: a threat of this type is recorded">D</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></td><td class="threats-only" data-sort="1.000">3/3</td><td class="num threats-only" data-sort="3">3</td></tr>
+<tr data-target="m0-elem-13"><td class="num" data-sort="13">13</td><td><a href="#m0-elem-13">decrypts values (Data Flow)</a></td><td>Data Flow</td><td class="stcell" data-sort="3"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span></td><td class="stcell" data-sort="2"><span class="st st-applies" title="Tampering" data-name="Tampering" data-state="usually considered for this kind of element, but no threat is recorded">T</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Repudiation" data-name="Repudiation" data-state="not usually considered for this kind of element">R</span></td><td class="stcell" data-sort="2"><span class="st st-applies" title="Information disclosure" data-name="Information disclosure" data-state="usually considered for this kind of element, but no threat is recorded">I</span></td><td class="stcell" data-sort="2"><span class="st st-applies" title="Denial of service" data-name="Denial of service" data-state="usually considered for this kind of element, but no threat is recorded">D</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></td><td class="threats-only" data-sort="0.000">0/3</td><td class="num threats-only" data-sort="0">0</td></tr>
+<tr data-target="m0-elem-14"><td class="num" data-sort="14">14</td><td><a href="#m0-elem-14">reads wrapped key (Data Flow)</a></td><td>Data Flow</td><td class="stcell" data-sort="3"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span></td><td class="stcell" data-sort="2"><span class="st st-applies" title="Tampering" data-name="Tampering" data-state="usually considered for this kind of element, but no threat is recorded">T</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Repudiation" data-name="Repudiation" data-state="not usually considered for this kind of element">R</span></td><td class="stcell" data-sort="2"><span class="st st-applies" title="Information disclosure" data-name="Information disclosure" data-state="usually considered for this kind of element, but no threat is recorded">I</span></td><td class="stcell" data-sort="2"><span class="st st-applies" title="Denial of service" data-name="Denial of service" data-state="usually considered for this kind of element, but no threat is recorded">D</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></td><td class="threats-only" data-sort="0.000">0/3</td><td class="num threats-only" data-sort="0">0</td></tr>
+<tr data-target="m0-elem-15"><td class="num" data-sort="15">15</td><td><a href="#m0-elem-15">same call, succeeds (Data Flow)</a></td><td>Data Flow</td><td class="stcell" data-sort="3"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span></td><td class="stcell" data-sort="2"><span class="st st-applies" title="Tampering" data-name="Tampering" data-state="usually considered for this kind of element, but no threat is recorded">T</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Repudiation" data-name="Repudiation" data-state="not usually considered for this kind of element">R</span></td><td class="stcell" data-sort="2"><span class="st st-applies" title="Information disclosure" data-name="Information disclosure" data-state="usually considered for this kind of element, but no threat is recorded">I</span></td><td class="stcell" data-sort="2"><span class="st st-applies" title="Denial of service" data-name="Denial of service" data-state="usually considered for this kind of element, but no threat is recorded">D</span></td><td class="stcell" data-sort="3"><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></td><td class="threats-only" data-sort="0.000">0/3</td><td class="num threats-only" data-sort="0">0</td></tr></tbody></table><p class="legend threats-only">STRIDE per element: <span class="st st-covered" title="Spoofing" data-name="Spoofing" data-state="considered: a threat of this type is recorded">S</span> considered &middot; <span class="st st-applies" title="Tampering" data-name="Tampering" data-state="usually considered for this kind of element, but no threat is recorded">T</span> usually considered here, but not recorded &middot; <span class="st st-extra" title="Repudiation" data-name="Repudiation" data-state="recorded, though not usually considered for this kind of element">R<i class="bang">!</i></span> recorded although unusual for this kind of element &middot; <span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span> not usually considered here</p><p class="legend hidden-only">STRIDE per element: <span class="st st-applies" title="Tampering" data-name="Tampering" data-state="usually considered for this kind of element, but no threat is recorded">T</span> usually considered for this kind of element &middot; <span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span> not usually considered here</p>
+<h2 class="block threats-only">Threats: User-scoped DPAPI - STRIDE-per-element analysis</h2>
+<div class="threats-only"><div class="tools"><input type="search" placeholder="Filter threats…" data-filters="table-0-0" data-count="count-table-0-0" data-noun="threats" aria-label="Filter threats"><span class="count" id="count-table-0-0">37 threats</span><span class="count">Click a column header to sort, a row to jump.</span></div><table class="threats" id="table-0-0"><thead><tr><th>#</th><th>Element</th><th>Threat</th><th>Type</th><th class="status-only">Severity</th><th class="status-only">Status</th></tr></thead><tbody><tr data-target="m0-threat-1"><td class="num" data-sort="1">1</td><td>User (Actor)</td><td><a href="#m0-threat-1">A program acts as the user at the browser</a></td><td>Spoofing</td><td class="status-only" data-sort="1"><span class="chip sev-high">High</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-2"><td class="num" data-sort="2">2</td><td>User (Actor)</td><td><a href="#m0-threat-2">The user&#x27;s actions cannot be attributed</a></td><td>Repudiation</td><td class="status-only" data-sort="2"><span class="chip sev-medium">Medium</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-3"><td class="num" data-sort="3">3</td><td>Chrome (Process)</td><td><a href="#m0-threat-3">The browser itself is replaced or impersonated</a></td><td>Spoofing</td><td class="status-only" data-sort="1"><span class="chip sev-high">High</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-4"><td class="num" data-sort="4">4</td><td>Chrome (Process)</td><td><a href="#m0-threat-4">Code injected into the running browser</a></td><td>Tampering</td><td class="status-only" data-sort="0"><span class="chip sev-critical">Critical</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-5"><td class="num" data-sort="5">5</td><td>Chrome (Process)</td><td><a href="#m0-threat-5">The browser keeps no record of what it was asked to do</a></td><td>Repudiation</td><td class="status-only" data-sort="2"><span class="chip sev-medium">Medium</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-6"><td class="num" data-sort="6">6</td><td>Chrome (Process)</td><td><a href="#m0-threat-6">Key and plaintext read from browser memory</a></td><td>Information disclosure</td><td class="status-only" data-sort="0"><span class="chip sev-critical">Critical</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-7"><td class="num" data-sort="7">7</td><td>Chrome (Process)</td><td><a href="#m0-threat-7">The browser is stopped or its profile corrupted</a></td><td>Denial of service</td><td class="status-only" data-sort="3"><span class="chip sev-low">Low</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-8"><td class="num" data-sort="8">8</td><td>Chrome (Process)</td><td><a href="#m0-threat-8">Compromising the browser grants no extra privilege</a></td><td>Elevation of privilege</td><td class="status-only" data-sort="8"><span class="chip sev-tbd">TBD</span></td><td class="status-only" data-sort="1"><span class="chip st-notapplicable">Not applicable</span></td></tr>
+<tr data-target="m0-threat-9"><td class="num" data-sort="9">9</td><td>DPAPI (user scope) (Process)</td><td><a href="#m0-threat-9">The service answers any caller in the account</a></td><td>Spoofing</td><td class="status-only" data-sort="0"><span class="chip sev-critical">Critical</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-10"><td class="num" data-sort="10">10</td><td>DPAPI (user scope) (Process)</td><td><a href="#m0-threat-10">The unwrap call is hooked inside the caller</a></td><td>Tampering</td><td class="status-only" data-sort="1"><span class="chip sev-high">High</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-11"><td class="num" data-sort="11">11</td><td>DPAPI (user scope) (Process)</td><td><a href="#m0-threat-11">Nothing records who asked for the key to be unwrapped</a></td><td>Repudiation</td><td class="status-only" data-sort="2"><span class="chip sev-medium">Medium</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-12"><td class="num" data-sort="12">12</td><td>DPAPI (user scope) (Process)</td><td><a href="#m0-threat-12">The master key is handed to whoever asks</a></td><td>Information disclosure</td><td class="status-only" data-sort="0"><span class="chip sev-critical">Critical</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-13"><td class="num" data-sort="13">13</td><td>DPAPI (user scope) (Process)</td><td><a href="#m0-threat-13">Destroying the master keys destroys the cookie store</a></td><td>Denial of service</td><td class="status-only" data-sort="2"><span class="chip sev-medium">Medium</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-14"><td class="num" data-sort="14">14</td><td>DPAPI (user scope) (Process)</td><td><a href="#m0-threat-14">Calling DPAPI grants no extra privilege</a></td><td>Elevation of privilege</td><td class="status-only" data-sort="8"><span class="chip sev-tbd">TBD</span></td><td class="status-only" data-sort="1"><span class="chip st-notapplicable">Not applicable</span></td></tr>
+<tr data-target="m0-threat-15"><td class="num" data-sort="15">15</td><td>Web site (Actor)</td><td><a href="#m0-threat-15">The site is impersonated to the browser</a></td><td>Spoofing</td><td class="status-only" data-sort="1"><span class="chip sev-high">High</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-16"><td class="num" data-sort="16">16</td><td>Web site (Actor)</td><td><a href="#m0-threat-16">The site attributes the attacker&#x27;s actions to the user</a></td><td>Repudiation</td><td class="status-only" data-sort="1"><span class="chip sev-high">High</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-17"><td class="num" data-sort="17">17</td><td>Local State (Store)</td><td><a href="#m0-threat-17">The wrapped key can be replaced</a></td><td>Tampering</td><td class="status-only" data-sort="1"><span class="chip sev-high">High</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-18"><td class="num" data-sort="18">18</td><td>Local State (Store)</td><td><a href="#m0-threat-18">Reading the file yields a key that can be unwrapped</a></td><td>Information disclosure</td><td class="status-only" data-sort="0"><span class="chip sev-critical">Critical</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-19"><td class="num" data-sort="19">19</td><td>Local State (Store)</td><td><a href="#m0-threat-19">Deleting the wrapped key destroys the cookie store</a></td><td>Denial of service</td><td class="status-only" data-sort="2"><span class="chip sev-medium">Medium</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-20"><td class="num" data-sort="20">20</td><td>Cookies DB (Store)</td><td><a href="#m0-threat-20">Values can be forged once the key is obtained</a></td><td>Tampering</td><td class="status-only" data-sort="1"><span class="chip sev-high">High</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-21"><td class="num" data-sort="21">21</td><td>Cookies DB (Store)</td><td><a href="#m0-threat-21">The file is readable once the key is obtained</a></td><td>Information disclosure</td><td class="status-only" data-sort="0"><span class="chip sev-critical">Critical</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-22"><td class="num" data-sort="22">22</td><td>Cookies DB (Store)</td><td><a href="#m0-threat-22">The cookie file is deleted or corrupted</a></td><td>Denial of service</td><td class="status-only" data-sort="3"><span class="chip sev-low">Low</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-23"><td class="num" data-sort="23">23</td><td>browses (Data Flow)</td><td><a href="#m0-threat-23">Input to the browser is altered in transit</a></td><td>Tampering</td><td class="status-only" data-sort="1"><span class="chip sev-high">High</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-24"><td class="num" data-sort="24">24</td><td>browses (Data Flow)</td><td><a href="#m0-threat-24">Keystrokes captured as the user types</a></td><td>Information disclosure</td><td class="status-only" data-sort="0"><span class="chip sev-critical">Critical</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-25"><td class="num" data-sort="25">25</td><td>browses (Data Flow)</td><td><a href="#m0-threat-25">Input to the browser is blocked</a></td><td>Denial of service</td><td class="status-only" data-sort="3"><span class="chip sev-low">Low</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-26"><td class="num" data-sort="26">26</td><td>unprotect as user (Data Flow)</td><td><a href="#m0-threat-26">The call is altered inside the browser</a></td><td>Tampering</td><td class="status-only" data-sort="1"><span class="chip sev-high">High</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-27"><td class="num" data-sort="27">27</td><td>unprotect as user (Data Flow)</td><td><a href="#m0-threat-27">The unwrapped key crosses this call</a></td><td>Information disclosure</td><td class="status-only" data-sort="1"><span class="chip sev-high">High</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-28"><td class="num" data-sort="28">28</td><td>unprotect as user (Data Flow)</td><td><a href="#m0-threat-28">The call fails once the master keys are gone</a></td><td>Denial of service</td><td class="status-only" data-sort="2"><span class="chip sev-medium">Medium</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-29"><td class="num" data-sort="29">29</td><td>reads wrapped key (Data Flow)</td><td><a href="#m0-threat-29">What is read is whatever the file holds</a></td><td>Tampering</td><td class="status-only" data-sort="1"><span class="chip sev-high">High</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-30"><td class="num" data-sort="30">30</td><td>reads wrapped key (Data Flow)</td><td><a href="#m0-threat-30">Only the wrapped key crosses this flow</a></td><td>Information disclosure</td><td class="status-only" data-sort="8"><span class="chip sev-tbd">TBD</span></td><td class="status-only" data-sort="1"><span class="chip st-notapplicable">Not applicable</span></td></tr>
+<tr data-target="m0-threat-31"><td class="num" data-sort="31">31</td><td>reads wrapped key (Data Flow)</td><td><a href="#m0-threat-31">The read fails if the file is gone</a></td><td>Denial of service</td><td class="status-only" data-sort="2"><span class="chip sev-medium">Medium</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-32"><td class="num" data-sort="32">32</td><td>read / write values (Data Flow)</td><td><a href="#m0-threat-32">What is read is whatever the file holds</a></td><td>Tampering</td><td class="status-only" data-sort="1"><span class="chip sev-high">High</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-33"><td class="num" data-sort="33">33</td><td>read / write values (Data Flow)</td><td><a href="#m0-threat-33">Only ciphertext crosses this flow</a></td><td>Information disclosure</td><td class="status-only" data-sort="8"><span class="chip sev-tbd">TBD</span></td><td class="status-only" data-sort="1"><span class="chip st-notapplicable">Not applicable</span></td></tr>
+<tr data-target="m0-threat-34"><td class="num" data-sort="34">34</td><td>read / write values (Data Flow)</td><td><a href="#m0-threat-34">The read or write is prevented</a></td><td>Denial of service</td><td class="status-only" data-sort="3"><span class="chip sev-low">Low</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-35"><td class="num" data-sort="35">35</td><td>HTTPS + cookie (Data Flow)</td><td><a href="#m0-threat-35">Traffic altered once the browser trusts the attacker</a></td><td>Tampering</td><td class="status-only" data-sort="1"><span class="chip sev-high">High</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-36"><td class="num" data-sort="36">36</td><td>HTTPS + cookie (Data Flow)</td><td><a href="#m0-threat-36">The cookie is read in transit</a></td><td>Information disclosure</td><td class="status-only" data-sort="1"><span class="chip sev-high">High</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr>
+<tr data-target="m0-threat-37"><td class="num" data-sort="37">37</td><td>HTTPS + cookie (Data Flow)</td><td><a href="#m0-threat-37">The browser&#x27;s network access is blocked</a></td><td>Denial of service</td><td class="status-only" data-sort="3"><span class="chip sev-low">Low</span></td><td class="status-only" data-sort="0"><span class="chip st-open">Open</span></td></tr></tbody></table></div>
+<section class="element" id="m0-elem-1">
+<a class="back" href="#etable-0-0">&uarr; elements</a>
+<h3 class="element-name">User (Actor)</h3>
+<div class="stride-row"><span class="st st-covered" title="Spoofing" data-name="Spoofing" data-state="considered: a threat of this type is recorded">S</span><span class="st st-none" title="Tampering" data-name="Tampering" data-state="not usually considered for this kind of element">T</span><span class="st st-covered" title="Repudiation" data-name="Repudiation" data-state="considered: a threat of this type is recorded">R</span><span class="st st-none" title="Information disclosure" data-name="Information disclosure" data-state="not usually considered for this kind of element">I</span><span class="st st-none" title="Denial of service" data-name="Denial of service" data-state="not usually considered for this kind of element">D</span><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></div>
+<p class="desc">The human using the machine; owns the Windows account.</p>
+<div class="threat high" id="m0-threat-1">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#1 &mdash; A program acts as the user at the browser</h4>
+<div class="facts"><span class="type">Spoofing</span><span class="status-only"><span class="chip sev-high">High</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. Nothing authenticates the person at the keyboard to the browser. A program in the zone can send synthetic input or drive the browser&#x27;s interface, and the browser cannot distinguish it from the user (C1). The attacker acts inside sessions that are already authenticated, which needs neither the key nor the file. Changing how the cookies are stored does not touch this row at all.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Not mitigated, and outside what a storage design can address.</p></div>
+</div>
+<div class="threat med" id="m0-threat-2">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#2 &mdash; The user&#x27;s actions cannot be attributed</h4>
+<div class="facts"><span class="type">Repudiation</span><span class="status-only"><span class="chip sev-medium">Medium</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. No element records which process performed an action in a way the account cannot edit (C9), so an action taken by the attacker cannot afterwards be told from one the user took. The user can deny it, and nothing in the design contradicts them.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Not mitigated.</p></div>
+</div>
+</section>
+<section class="element" id="m0-elem-2">
+<a class="back" href="#etable-0-0">&uarr; elements</a>
+<h3 class="element-name">Chrome (Process)</h3>
+<div class="stride-row"><span class="st st-covered" title="Spoofing" data-name="Spoofing" data-state="considered: a threat of this type is recorded">S</span><span class="st st-covered" title="Tampering" data-name="Tampering" data-state="considered: a threat of this type is recorded">T</span><span class="st st-covered" title="Repudiation" data-name="Repudiation" data-state="considered: a threat of this type is recorded">R</span><span class="st st-covered" title="Information disclosure" data-name="Information disclosure" data-state="considered: a threat of this type is recorded">I</span><span class="st st-covered" title="Denial of service" data-name="Denial of service" data-state="considered: a threat of this type is recorded">D</span><span class="st st-covered" title="Elevation of privilege" data-name="Elevation of privilege" data-state="considered: a threat of this type is recorded">E</span></div>
+<p class="desc">chrome.exe - the browser. Asks DPAPI to unwrap the master key that decrypts the stored cookie values.</p>
+<div class="threat high" id="m0-threat-3">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#3 &mdash; The browser itself is replaced or impersonated</h4>
+<div class="facts"><span class="type">Spoofing</span><span class="status-only"><span class="chip sev-high">High</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. Whether the browser&#x27;s binary can be replaced depends on how it was installed (C6): on the analysis machine Chrome sat in Program Files, out of this account&#x27;s reach, while a per-user installation would be writable. Registering as the default browser is open either way. Note what this does **not** require: the attacker that replaces or impersonates the browser never needs to defeat the encryption, because the user hands it the plaintext.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Not mitigated by the storage design.</p></div>
+</div>
+<div class="threat crit" id="m0-threat-4">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#4 &mdash; Code injected into the running browser</h4>
+<div class="facts"><span class="type">Tampering</span><span class="status-only"><span class="chip sev-critical">Critical</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. Processes of one account may open one another with full rights (C1), so a program in the zone can load a library into the running browser or patch its code. The browser is the one process that holds the unwrapped master key in memory, so code inside it obtains both the key and the decrypted values, and every protection in this design stops holding at once.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Not mitigated, and not mitigable by any change to how the data is stored.</p></div>
+</div>
+<div class="threat med" id="m0-threat-5">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#5 &mdash; The browser keeps no record of what it was asked to do</h4>
+<div class="facts"><span class="type">Repudiation</span><span class="status-only"><span class="chip sev-medium">Medium</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. The browser writes no tamper-evident record of which process asked it to act, and its history and preference files are writable throughout the zone (C9). For the effect on the user&#x27;s own accountability see User, Repudiation.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Not mitigated.</p></div>
+</div>
+<div class="threat crit" id="m0-threat-6">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#6 &mdash; Key and plaintext read from browser memory</h4>
+<div class="facts"><span class="type">Information disclosure</span><span class="status-only"><span class="chip sev-critical">Critical</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. While the browser runs, the unwrapped master key and the decrypted cookie values are in its memory, and a program in the zone may read the memory of another process under the same account (C1). This is the shortest route to the asset that does not involve DPAPI at all, and no storage design closes it.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Not mitigated, and not addressable by a storage design.</p></div>
+</div>
+<div class="threat low" id="m0-threat-7">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#7 &mdash; The browser is stopped or its profile corrupted</h4>
+<div class="facts"><span class="type">Denial of service</span><span class="status-only"><span class="chip sev-low">Low</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. Any process in the zone can terminate the browser or damage its profile (C1). The user loses the browser; the asset&#x27;s confidentiality is untouched. Of little interest to this attacker.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Not mitigated; impact is low.</p></div>
+</div>
+<div class="threat " id="m0-threat-8">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#8 &mdash; Compromising the browser grants no extra privilege</h4>
+<div class="facts"><span class="type">Elevation of privilege</span><span class="status-only"><span class="chip sev-tbd">TBD</span></span><span class="status-only"><span class="chip st-notapplicable">Not applicable</span></span></div>
+<p>Not relevant. Taking over the browser still yields nothing the attacker lacks. Both run under the same account at the same integrity level (C1), and - this is the row this design failed to change - the browser holds no key the attacker cannot obtain for itself, because the unwrap call succeeds for any caller in the zone (C4). Section 3.9 is satisfied in both senses: OS privileges and application credentials alike.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Relies on: C1, C4, D1a.</p></div>
+</div>
+</section>
+<section class="element" id="m0-elem-3">
+<a class="back" href="#etable-0-0">&uarr; elements</a>
+<h3 class="element-name">DPAPI (user scope) (Process)</h3>
+<div class="stride-row"><span class="st st-covered" title="Spoofing" data-name="Spoofing" data-state="considered: a threat of this type is recorded">S</span><span class="st st-covered" title="Tampering" data-name="Tampering" data-state="considered: a threat of this type is recorded">T</span><span class="st st-covered" title="Repudiation" data-name="Repudiation" data-state="considered: a threat of this type is recorded">R</span><span class="st st-covered" title="Information disclosure" data-name="Information disclosure" data-state="considered: a threat of this type is recorded">I</span><span class="st st-covered" title="Denial of service" data-name="Denial of service" data-state="considered: a threat of this type is recorded">D</span><span class="st st-covered" title="Elevation of privilege" data-name="Elevation of privilege" data-state="considered: a threat of this type is recorded">E</span></div>
+<p class="desc">The Windows key-protection service, called in USER scope. It decrypts for any process running as this user.</p>
+<div class="threat crit" id="m0-threat-9">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#9 &mdash; The service answers any caller in the account</h4>
+<div class="facts"><span class="type">Spoofing</span><span class="status-only"><span class="chip sev-critical">Critical</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. CryptUnprotectData in user scope decrypts for any process running as the user; nothing in the call conveys which executable is asking, and the browser passes no entropy that would tie the wrapped key to itself (C4). The attacker reads the wrapped key from Local State, makes the identical call the browser makes, receives the master key, and decrypts the cookie file offline. It never has to impersonate anything, because the service never asks who is calling. This is the one weakness that makes the rest of the design ineffective against this attacker.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Not mitigated at this stage. Entropy known only to the browser would raise the cost (C4); a service that verified which executable was calling would be the real answer.</p></div>
+</div>
+<div class="threat high" id="m0-threat-10">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#10 &mdash; The unwrap call is hooked inside the caller</h4>
+<div class="facts"><span class="type">Tampering</span><span class="status-only"><span class="chip sev-high">High</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant, as a consequence of Chrome Tampering. Part of the call runs inside the calling process, so an attacker with code in the browser can hook it and return a key of its own choosing. The browser would then encrypt new cookie values under a key the attacker holds.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Not mitigated; it follows from code execution in the browser.</p></div>
+</div>
+<div class="threat med" id="m0-threat-11">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#11 &mdash; Nothing records who asked for the key to be unwrapped</h4>
+<div class="facts"><span class="type">Repudiation</span><span class="status-only"><span class="chip sev-medium">Medium</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. No part of this design records which process asked for the key (C9), so the moment the attacker obtains it passes without a trace the user could inspect. Neither does the platform: an explicit unprotect call on the analysis machine was logged nowhere the user can read (C8). The design therefore fails silently: the user&#x27;s first evidence is activity at the remote site.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Not mitigated. A service that could refuse a caller could also record the attempt; this design has no such service.</p></div>
+</div>
+<div class="threat crit" id="m0-threat-12">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#12 &mdash; The master key is handed to whoever asks</h4>
+<div class="facts"><span class="type">Information disclosure</span><span class="status-only"><span class="chip sev-critical">Critical</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant, as a consequence of DPAPI (user scope) Spoofing. The service returns the unwrapped master key to the caller. Since the caller need not be the browser, the key reaches the attacker by the ordinary, documented route rather than by any attack on the cryptography. What the key then opens is recorded at Cookies DB, Information Disclosure.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Not mitigated.</p></div>
+</div>
+<div class="threat med" id="m0-threat-13">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#13 &mdash; Destroying the master keys destroys the cookie store</h4>
+<div class="facts"><span class="type">Denial of service</span><span class="status-only"><span class="chip sev-medium">Medium</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. The account&#x27;s DPAPI master key files live in the user&#x27;s own profile and are writable in the zone (C1). Destroying them makes the wrapped key in Local State permanently unwrappable, and with it every stored cookie value. The impact is worse than in stage 1: there, destroying the keys cost the saved passwords; here it costs the cookie store too, because the store now depends on the key.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Not mitigated. Encryption adds a dependency, and the dependency is itself an availability risk.</p></div>
+</div>
+<div class="threat " id="m0-threat-14">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#14 &mdash; Calling DPAPI grants no extra privilege</h4>
+<div class="facts"><span class="type">Elevation of privilege</span><span class="status-only"><span class="chip sev-tbd">TBD</span></span><span class="status-only"><span class="chip st-notapplicable">Not applicable</span></span></div>
+<p>Not relevant. The service decrypts only what this account&#x27;s key protects, and the attacker already holds the account (C1, C4). Calling it confers no privilege the caller lacked. The row would read differently only if the service ran at a privilege this account does not have and held a key the caller could not otherwise obtain.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Relies on: C1, C4, D1a.</p></div>
+</div>
+</section>
+<section class="element" id="m0-elem-4">
+<a class="back" href="#etable-0-0">&uarr; elements</a>
+<h3 class="element-name">Web site (Actor)</h3>
+<div class="stride-row"><span class="st st-covered" title="Spoofing" data-name="Spoofing" data-state="considered: a threat of this type is recorded">S</span><span class="st st-none" title="Tampering" data-name="Tampering" data-state="not usually considered for this kind of element">T</span><span class="st st-covered" title="Repudiation" data-name="Repudiation" data-state="considered: a threat of this type is recorded">R</span><span class="st st-none" title="Information disclosure" data-name="Information disclosure" data-state="not usually considered for this kind of element">I</span><span class="st st-none" title="Denial of service" data-name="Denial of service" data-state="not usually considered for this kind of element">D</span><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></div>
+<p class="desc">A remote site; receives the session cookie.</p>
+<div class="threat high" id="m0-threat-15">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#15 &mdash; The site is impersonated to the browser</h4>
+<div class="facts"><span class="type">Spoofing</span><span class="status-only"><span class="chip sev-high">High</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. A program in the zone can add a certificate to the current user&#x27;s root store and route the browser through a proxy it controls, after which the browser trusts a certificate the attacker holds; that the store is writable without elevation was confirmed on the analysis machine (C7). It then reads and alters traffic to any site, taking live session cookies without touching the stored ones, so the row stands on its own rather than falling back to the network analysis (D2a).</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Outside this design: certificate pinning, and policy over the root store.</p></div>
+</div>
+<div class="threat high" id="m0-threat-16">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#16 &mdash; The site attributes the attacker&#x27;s actions to the user</h4>
+<div class="facts"><span class="type">Repudiation</span><span class="status-only"><span class="chip sev-high">High</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant, as a consequence of Cookies DB Information Disclosure. Once the attacker holds decrypted cookies, requests it makes from another machine carry the user&#x27;s identity and the site records them as the user&#x27;s own (D2b). The site cannot distinguish them, so the user can deny what is attributed to them. Whether the site can detect the replay at all is D3.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Addressed at the site: binding the session to the device, and noticing a session that appears from a new location.</p></div>
+</div>
+</section>
+<section class="element" id="m0-elem-5">
+<a class="back" href="#etable-0-0">&uarr; elements</a>
+<h3 class="element-name">Local State (Store)</h3>
+<div class="stride-row"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span><span class="st st-covered" title="Tampering" data-name="Tampering" data-state="considered: a threat of this type is recorded">T</span><span class="st st-applies" title="Repudiation" data-name="Repudiation" data-state="usually considered for this kind of element, but no threat is recorded">R</span><span class="st st-covered" title="Information disclosure" data-name="Information disclosure" data-state="considered: a threat of this type is recorded">I</span><span class="st st-covered" title="Denial of service" data-name="Denial of service" data-state="considered: a threat of this type is recorded">D</span><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></div>
+<p class="desc">Holds the master key, encrypted by DPAPI (the &#x27;wrapped&#x27; key).</p>
+<div class="threat high" id="m0-threat-17">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#17 &mdash; The wrapped key can be replaced</h4>
+<div class="facts"><span class="type">Tampering</span><span class="status-only"><span class="chip sev-high">High</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. The file is writable by every process in the zone (C1) and nothing checks its integrity when the browser reads it. An attacker can replace the wrapped key with one it holds. The browser then encrypts new values under the attacker&#x27;s key, which it can read at leisure, and existing values stop decrypting - a loud failure, but the new ones are silently exposed.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Not mitigated. Nothing authenticates this file to the browser.</p></div>
+</div>
+<div class="threat crit" id="m0-threat-18">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#18 &mdash; Reading the file yields a key that can be unwrapped</h4>
+<div class="facts"><span class="type">Information disclosure</span><span class="status-only"><span class="chip sev-critical">Critical</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant, as a consequence of DPAPI (user scope) Spoofing. Reading the file yields the master key in wrapped form, which on its own is useless - the encryption here is sound. It becomes the master key by one documented call that the platform grants to any caller in the account. The file&#x27;s protection is therefore exactly as strong as the account boundary, and the attacker is inside it.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Not mitigated: the file&#x27;s protection is only as strong as the account boundary.</p></div>
+</div>
+<div class="threat med" id="m0-threat-19">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#19 &mdash; Deleting the wrapped key destroys the cookie store</h4>
+<div class="facts"><span class="type">Denial of service</span><span class="status-only"><span class="chip sev-medium">Medium</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. Any process in the zone can delete or corrupt the file (C1). Without the wrapped key no stored cookie value can be decrypted, so the user is signed out everywhere and the stored values are unrecoverable.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Not mitigated; the browser re-keys and the old values are lost.</p></div>
+</div>
+</section>
+<section class="element" id="m0-elem-6">
+<a class="back" href="#etable-0-0">&uarr; elements</a>
+<h3 class="element-name">Cookies DB (Store)</h3>
+<div class="stride-row"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span><span class="st st-covered" title="Tampering" data-name="Tampering" data-state="considered: a threat of this type is recorded">T</span><span class="st st-applies" title="Repudiation" data-name="Repudiation" data-state="usually considered for this kind of element, but no threat is recorded">R</span><span class="st st-covered" title="Information disclosure" data-name="Information disclosure" data-state="considered: a threat of this type is recorded">I</span><span class="st st-covered" title="Denial of service" data-name="Denial of service" data-state="considered: a threat of this type is recorded">D</span><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></div>
+<p class="desc">Cookie values encrypted with AES-GCM under the master key. Real encryption, correctly applied.</p>
+<div class="threat high" id="m0-threat-20">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#20 &mdash; Values can be forged once the key is obtained</h4>
+<div class="facts"><span class="type">Tampering</span><span class="status-only"><span class="chip sev-high">High</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant, as a consequence of DPAPI (user scope) Spoofing. This is where the design does something real. The values are protected with authenticated encryption (C10), so an attacker without the key cannot alter one undetectably: a modified ciphertext fails to decrypt. Against this attacker the protection does not hold, because the key is obtainable - but it is a genuine improvement on stage 1, where any process could write a cookie into the file directly.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Partly mitigated, and the part that holds is the cryptography rather than the key management.</p></div>
+</div>
+<div class="threat crit" id="m0-threat-21">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#21 &mdash; The file is readable once the key is obtained</h4>
+<div class="facts"><span class="type">Information disclosure</span><span class="status-only"><span class="chip sev-critical">Critical</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant, as a consequence of DPAPI (user scope) Spoofing. Copying the file now yields ciphertext, so the one-step theft of stage 1 fails. The attack that replaces it is three steps and no harder: read Local State, call DPAPI to unwrap the key, decrypt the file - optionally all of it offline, on the attacker&#x27;s own machine. The outcome is identical to stage 1: live session cookies that bypass the password and the second factor. Measure the improvement honestly: it is two extra steps, not a new barrier.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Not mitigated against this attacker. Against an attacker with the file but not the account - a stolen backup, a disk pulled from the machine - it is fully effective (D1b), and that is not nothing.</p></div>
+</div>
+<div class="threat low" id="m0-threat-22">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#22 &mdash; The cookie file is deleted or corrupted</h4>
+<div class="facts"><span class="type">Denial of service</span><span class="status-only"><span class="chip sev-low">Low</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. Any process in the zone can delete or corrupt the file (C1). The user is signed out everywhere: visible, recoverable, and of little use to this attacker.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Not mitigated; impact is low.</p></div>
+</div>
+</section>
+<section class="element" id="m0-elem-7">
+<a class="back" href="#etable-0-0">&uarr; elements</a>
+<h3 class="element-name">Infostealer malware (Actor)</h3>
+<div class="stride-row"><span class="st st-applies" title="Spoofing" data-name="Spoofing" data-state="usually considered for this kind of element, but no threat is recorded">S</span><span class="st st-none" title="Tampering" data-name="Tampering" data-state="not usually considered for this kind of element">T</span><span class="st st-applies" title="Repudiation" data-name="Repudiation" data-state="usually considered for this kind of element, but no threat is recorded">R</span><span class="st st-none" title="Information disclosure" data-name="Information disclosure" data-state="not usually considered for this kind of element">I</span><span class="st st-none" title="Denial of service" data-name="Denial of service" data-state="not usually considered for this kind of element">D</span><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></div>
+<p class="desc">The same adversary as in stage 1: an ordinary program the user was tricked into running. No special privileges.</p>
+<p class="empty">No threats recorded.</p>
+</section>
+<section class="element" id="m0-elem-8">
+<a class="back" href="#etable-0-0">&uarr; elements</a>
+<h3 class="element-name">browses (Data Flow)</h3>
+<div class="stride-row"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span><span class="st st-covered" title="Tampering" data-name="Tampering" data-state="considered: a threat of this type is recorded">T</span><span class="st st-none" title="Repudiation" data-name="Repudiation" data-state="not usually considered for this kind of element">R</span><span class="st st-covered" title="Information disclosure" data-name="Information disclosure" data-state="considered: a threat of this type is recorded">I</span><span class="st st-covered" title="Denial of service" data-name="Denial of service" data-state="considered: a threat of this type is recorded">D</span><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></div>
+<div class="threat high" id="m0-threat-23">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#23 &mdash; Input to the browser is altered in transit</h4>
+<div class="facts"><span class="type">Tampering</span><span class="status-only"><span class="chip sev-high">High</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. Input reaching the browser is neither authenticated nor integrity-protected: a program in the zone can hook the keyboard or send synthetic input (C1). What is submitted then differs from what the user intended while the screen shows what they expect.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Not mitigated.</p></div>
+</div>
+<div class="threat crit" id="m0-threat-24">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#24 &mdash; Keystrokes captured as the user types</h4>
+<div class="facts"><span class="type">Information disclosure</span><span class="status-only"><span class="chip sev-critical">Critical</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. The same hook reads what the user types (C1), capturing passwords as they are entered - before encryption, before storage, before any part of this design applies. It is also the row that bears on the attacker model&#x27;s exclusions: it would capture an administrator password typed into an ordinary window, though not one typed into a Windows elevation prompt (D1a).</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Not mitigated by any storage design.</p></div>
+</div>
+<div class="threat low" id="m0-threat-25">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#25 &mdash; Input to the browser is blocked</h4>
+<div class="facts"><span class="type">Denial of service</span><span class="status-only"><span class="chip sev-low">Low</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. A program in the zone can block or consume the user&#x27;s input (C1). The user cannot browse; the failure is obvious and of no value to this attacker.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Not mitigated; impact is low.</p></div>
+</div>
+</section>
+<section class="element" id="m0-elem-9">
+<a class="back" href="#etable-0-0">&uarr; elements</a>
+<h3 class="element-name">unprotect as user (Data Flow)</h3>
+<div class="stride-row"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span><span class="st st-covered" title="Tampering" data-name="Tampering" data-state="considered: a threat of this type is recorded">T</span><span class="st st-none" title="Repudiation" data-name="Repudiation" data-state="not usually considered for this kind of element">R</span><span class="st st-covered" title="Information disclosure" data-name="Information disclosure" data-state="considered: a threat of this type is recorded">I</span><span class="st st-covered" title="Denial of service" data-name="Denial of service" data-state="considered: a threat of this type is recorded">D</span><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></div>
+<p class="desc">CryptUnprotectData. The call at the centre of the lesson: nothing in it conveys which application is asking.</p>
+<div class="threat high" id="m0-threat-26">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#26 &mdash; The call is altered inside the browser</h4>
+<div class="facts"><span class="type">Tampering</span><span class="status-only"><span class="chip sev-high">High</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant, as a consequence of Chrome Tampering. The call is made inside the browser&#x27;s own process, so altering it requires code there. What hooking it achieves is recorded at DPAPI (user scope), Tampering.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Not mitigated.</p></div>
+</div>
+<div class="threat high" id="m0-threat-27">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#27 &mdash; The unwrapped key crosses this call</h4>
+<div class="facts"><span class="type">Information disclosure</span><span class="status-only"><span class="chip sev-high">High</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant, as a consequence of Chrome Tampering. The master key comes back through this call in the clear, so reading it here requires code in the process. The attacker outside the process does not need to: it makes the same call itself, recorded at DPAPI (user scope), Spoofing. The flow is drawn precisely so that it can be compared with the attacker&#x27;s identical one.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Not mitigated.</p></div>
+</div>
+<div class="threat med" id="m0-threat-28">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#28 &mdash; The call fails once the master keys are gone</h4>
+<div class="facts"><span class="type">Denial of service</span><span class="status-only"><span class="chip sev-medium">Medium</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant, as a consequence of DPAPI (user scope) Denial of Service. If the account&#x27;s DPAPI master keys have been destroyed this call fails, and the browser cannot recover any stored cookie value.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Not mitigated.</p></div>
+</div>
+</section>
+<section class="element" id="m0-elem-10">
+<a class="back" href="#etable-0-0">&uarr; elements</a>
+<h3 class="element-name">reads wrapped key (Data Flow)</h3>
+<div class="stride-row"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span><span class="st st-covered" title="Tampering" data-name="Tampering" data-state="considered: a threat of this type is recorded">T</span><span class="st st-none" title="Repudiation" data-name="Repudiation" data-state="not usually considered for this kind of element">R</span><span class="st st-covered" title="Information disclosure" data-name="Information disclosure" data-state="considered: a threat of this type is recorded">I</span><span class="st st-covered" title="Denial of service" data-name="Denial of service" data-state="considered: a threat of this type is recorded">D</span><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></div>
+<p class="desc">The browser reads the DPAPI-protected master key from disk.</p>
+<div class="threat high" id="m0-threat-29">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#29 &mdash; What is read is whatever the file holds</h4>
+<div class="facts"><span class="type">Tampering</span><span class="status-only"><span class="chip sev-high">High</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant, as a consequence of Local State Tampering. Nothing authenticates the file to the browser, so what crosses this flow is whatever the attacker last wrote there.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Not mitigated.</p></div>
+</div>
+<div class="threat " id="m0-threat-30">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#30 &mdash; Only the wrapped key crosses this flow</h4>
+<div class="facts"><span class="type">Information disclosure</span><span class="status-only"><span class="chip sev-tbd">TBD</span></span><span class="status-only"><span class="chip st-notapplicable">Not applicable</span></span></div>
+<p>Not relevant. What crosses this flow is the master key in wrapped form (C3), so observing it in transit yields nothing that reading the file would not, and reading the file is recorded at Local State, Information Disclosure. The step that turns the wrapped key into the master key is the unwrap call, recorded at DPAPI (user scope), Spoofing. The ciphertext here is sound; the weakness is entirely in who may ask for it to be undone.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Relies on: C3.</p></div>
+</div>
+<div class="threat med" id="m0-threat-31">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#31 &mdash; The read fails if the file is gone</h4>
+<div class="facts"><span class="type">Denial of service</span><span class="status-only"><span class="chip sev-medium">Medium</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant, as a consequence of Local State Denial of Service. If the file has been deleted or locked the browser cannot obtain the key, and no stored value decrypts.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Not mitigated.</p></div>
+</div>
+</section>
+<section class="element" id="m0-elem-11">
+<a class="back" href="#etable-0-0">&uarr; elements</a>
+<h3 class="element-name">read / write values (Data Flow)</h3>
+<div class="stride-row"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span><span class="st st-covered" title="Tampering" data-name="Tampering" data-state="considered: a threat of this type is recorded">T</span><span class="st st-none" title="Repudiation" data-name="Repudiation" data-state="not usually considered for this kind of element">R</span><span class="st st-covered" title="Information disclosure" data-name="Information disclosure" data-state="considered: a threat of this type is recorded">I</span><span class="st st-covered" title="Denial of service" data-name="Denial of service" data-state="considered: a threat of this type is recorded">D</span><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></div>
+<p class="desc">Cookie values are decrypted after reading and encrypted before writing.</p>
+<div class="threat high" id="m0-threat-32">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#32 &mdash; What is read is whatever the file holds</h4>
+<div class="facts"><span class="type">Tampering</span><span class="status-only"><span class="chip sev-high">High</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant, as a consequence of Cookies DB Tampering. Nothing authenticates the file to the browser beyond the authenticated encryption of each value (C10), so an attacker holding the key can place values here that the browser will accept.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Partly mitigated by the authenticated encryption, for an attacker who does not hold the key.</p></div>
+</div>
+<div class="threat " id="m0-threat-33">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#33 &mdash; Only ciphertext crosses this flow</h4>
+<div class="facts"><span class="type">Information disclosure</span><span class="status-only"><span class="chip sev-tbd">TBD</span></span><span class="status-only"><span class="chip st-notapplicable">Not applicable</span></span></div>
+<p>Not relevant. Values are encrypted before they are written and decrypted after they are read (C2), so what crosses this flow is ciphertext. The plaintext exists only inside the browser, where it is recorded at Chrome, Information Disclosure, and the key only after the unwrap, recorded at DPAPI (user scope), Spoofing. Compare the same row in stage 1, where the value crossed the equivalent flow in the clear: this pair of rows is the improvement stage 2 actually made.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Relies on: C2.</p></div>
+</div>
+<div class="threat low" id="m0-threat-34">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#34 &mdash; The read or write is prevented</h4>
+<div class="facts"><span class="type">Denial of service</span><span class="status-only"><span class="chip sev-low">Low</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant, as a consequence of Cookies DB Denial of Service. A process in the zone can lock the file or fill the volume, and the browser cannot read or persist cookies.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Not mitigated; impact is low.</p></div>
+</div>
+</section>
+<section class="element" id="m0-elem-12">
+<a class="back" href="#etable-0-0">&uarr; elements</a>
+<h3 class="element-name">HTTPS + cookie (Data Flow)</h3>
+<div class="stride-row"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span><span class="st st-covered" title="Tampering" data-name="Tampering" data-state="considered: a threat of this type is recorded">T</span><span class="st st-none" title="Repudiation" data-name="Repudiation" data-state="not usually considered for this kind of element">R</span><span class="st st-covered" title="Information disclosure" data-name="Information disclosure" data-state="considered: a threat of this type is recorded">I</span><span class="st st-covered" title="Denial of service" data-name="Denial of service" data-state="considered: a threat of this type is recorded">D</span><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></div>
+<p class="desc">Normal use of the asset the attacker is after.</p>
+<div class="threat high" id="m0-threat-35">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#35 &mdash; Traffic altered once the browser trusts the attacker</h4>
+<div class="facts"><span class="type">Tampering</span><span class="status-only"><span class="chip sev-high">High</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant, as a consequence of Web site Spoofing. On the network path TLS protects this flow (C5, D2a). The way to change it from inside the zone is to make the browser trust a certificate the attacker holds, which is the root row.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Outside this design.</p></div>
+</div>
+<div class="threat high" id="m0-threat-36">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#36 &mdash; The cookie is read in transit</h4>
+<div class="facts"><span class="type">Information disclosure</span><span class="status-only"><span class="chip sev-high">High</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant, as a consequence of Web site Spoofing. The cookie travels inside TLS, so reading it needs the same step as altering it. Worth noting against this stage&#x27;s main finding: this route reaches the live cookie without the stored file, the key or DPAPI being involved at all.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Outside this design.</p></div>
+</div>
+<div class="threat low" id="m0-threat-37">
+<a class="back" href="#table-0-0">&uarr; table</a>
+<h4 class="threat-title">#37 &mdash; The browser&#x27;s network access is blocked</h4>
+<div class="facts"><span class="type">Denial of service</span><span class="status-only"><span class="chip sev-low">Low</span></span><span class="status-only"><span class="chip st-open">Open</span></span></div>
+<p>Relevant. A program in the zone can block network access or change the proxy settings (C1). The user cannot browse; the asset is untouched.</p>
+<div class="mitigation status-only"><strong>Mitigation</strong><p>Not mitigated; impact is low.</p></div>
+</div>
+</section>
+<section class="element" id="m0-elem-13">
+<a class="back" href="#etable-0-0">&uarr; elements</a>
+<h3 class="element-name">decrypts values (Data Flow)</h3>
+<div class="stride-row"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span><span class="st st-applies" title="Tampering" data-name="Tampering" data-state="usually considered for this kind of element, but no threat is recorded">T</span><span class="st st-none" title="Repudiation" data-name="Repudiation" data-state="not usually considered for this kind of element">R</span><span class="st st-applies" title="Information disclosure" data-name="Information disclosure" data-state="usually considered for this kind of element, but no threat is recorded">I</span><span class="st st-applies" title="Denial of service" data-name="Denial of service" data-state="usually considered for this kind of element, but no threat is recorded">D</span><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></div>
+<p class="desc">With the master key in hand, the encrypted store is simply readable.</p>
+<p class="empty">No threats recorded.</p>
+</section>
+<section class="element" id="m0-elem-14">
+<a class="back" href="#etable-0-0">&uarr; elements</a>
+<h3 class="element-name">reads wrapped key (Data Flow)</h3>
+<div class="stride-row"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span><span class="st st-applies" title="Tampering" data-name="Tampering" data-state="usually considered for this kind of element, but no threat is recorded">T</span><span class="st st-none" title="Repudiation" data-name="Repudiation" data-state="not usually considered for this kind of element">R</span><span class="st st-applies" title="Information disclosure" data-name="Information disclosure" data-state="usually considered for this kind of element, but no threat is recorded">I</span><span class="st st-applies" title="Denial of service" data-name="Denial of service" data-state="usually considered for this kind of element, but no threat is recorded">D</span><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></div>
+<p class="desc">The malware has exactly the file permissions the browser has.</p>
+<p class="empty">No threats recorded.</p>
+</section>
+<section class="element" id="m0-elem-15">
+<a class="back" href="#etable-0-0">&uarr; elements</a>
+<h3 class="element-name">same call, succeeds (Data Flow)</h3>
+<div class="stride-row"><span class="st st-none" title="Spoofing" data-name="Spoofing" data-state="not usually considered for this kind of element">S</span><span class="st st-applies" title="Tampering" data-name="Tampering" data-state="usually considered for this kind of element, but no threat is recorded">T</span><span class="st st-none" title="Repudiation" data-name="Repudiation" data-state="not usually considered for this kind of element">R</span><span class="st st-applies" title="Information disclosure" data-name="Information disclosure" data-state="usually considered for this kind of element, but no threat is recorded">I</span><span class="st st-applies" title="Denial of service" data-name="Denial of service" data-state="usually considered for this kind of element, but no threat is recorded">D</span><span class="st st-none" title="Elevation of privilege" data-name="Elevation of privilege" data-state="not usually considered for this kind of element">E</span></div>
+<p class="desc">The same call as the browser&#x27;s, from a different program, with the same result.</p>
+<p class="empty">No threats recorded.</p>
+</section>
+<footer>Generated by td_report_to_html.py from 02-dpapi-user-bound-analysed.json.</footer>
+</div>
+<script>
+(function () {
+  function cellKey(row, i) {
+    var c = row.cells[i], k = c.getAttribute('data-sort');
+    return k === null ? c.textContent.trim() : k;
+  }
+  function sort(table, i, th) {
+    var dir = th.getAttribute('data-dir') === 'asc' ? 'desc' : 'asc';
+    Array.prototype.forEach.call(table.tHead.rows[0].cells, function (h) {
+      h.removeAttribute('data-dir');
+    });
+    th.setAttribute('data-dir', dir);
+    var body = table.tBodies[0];
+    var rows = Array.prototype.slice.call(body.rows);
+    rows.sort(function (a, b) {
+      var x = cellKey(a, i), y = cellKey(b, i), r;
+      var nx = parseFloat(x), ny = parseFloat(y);
+      if (!isNaN(nx) && !isNaN(ny) && /^-?[0-9.]+$/.test(x) && /^-?[0-9.]+$/.test(y)) {
+        r = nx - ny;
+      } else {
+        r = x.localeCompare(y, undefined, { numeric: true, sensitivity: 'base' });
+      }
+      if (r === 0) {
+        r = (+a.getAttribute('data-ord')) - (+b.getAttribute('data-ord'));
+      }
+      return dir === 'asc' ? r : -r;
+    });
+    rows.forEach(function (r) { body.appendChild(r); });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('table.threats'), function (table) {
+    Array.prototype.forEach.call(table.tHead.rows[0].cells, function (th, i) {
+      th.tabIndex = 0;
+      th.setAttribute('role', 'button');
+      th.addEventListener('click', function () { sort(table, i, th); });
+      th.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sort(table, i, th); }
+      });
+    });
+    Array.prototype.forEach.call(table.tBodies[0].rows, function (row, i) {
+      row.setAttribute('data-ord', i);
+      row.addEventListener('click', function (e) {
+        if (e.target.closest('a')) { return; }
+        if (window.getSelection && String(window.getSelection())) { return; }
+        var id = row.getAttribute('data-target');
+        if (id) { window.location.hash = id; }
+      });
+    });
+  });
+
+  // filtering reads only what is on screen, so typing "mitigated" while
+  // status is hidden cannot pick rows out by what it is hiding
+  var visibleText = function (row) {
+    var stage = +(document.body.getAttribute('data-stage') || 0);
+    var text = '', i, c;
+    for (i = 0; i < row.cells.length; i++) {
+      c = row.cells[i];
+      if (stage < 2 && c.className.indexOf('status-only') !== -1) { continue; }
+      text += c.textContent + ' ';
+    }
+    return text.toLowerCase();
+  };
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-filters]'), function (box) {
+    var table = document.getElementById(box.getAttribute('data-filters'));
+    var count = document.getElementById(box.getAttribute('data-count'));
+    var noun = box.getAttribute('data-noun') || 'rows';
+    var rows = Array.prototype.slice.call(table.tBodies[0].rows);
+    box.addEventListener('input', function () {
+      var q = box.value.toLowerCase().trim(), shown = 0;
+      rows.forEach(function (r) {
+        var hit = !q || visibleText(r).indexOf(q) !== -1;
+        r.style.display = hit ? '' : 'none';
+        if (hit) { shown++; }
+      });
+      count.textContent = shown === rows.length
+        ? rows.length + ' ' + noun
+        : shown + ' of ' + rows.length + ' ' + noun;
+    });
+  });
+
+  // Hide everything to do with threats. Not a security feature: the text is
+  // all still in the page. It is so the diagram can be shown to a class
+  // before its threats are.
+    // Three stages: 0 the diagram alone, 1 + the threats found,
+  // 2 + what was decided about them. Not a security feature: everything
+  // is in the page from the start.
+  var threatBtn = document.getElementById('threat-toggle');
+  var statusBtn = document.getElementById('status-toggle');
+  if (threatBtn && statusBtn) {
+    var badges = document.querySelectorAll('.st');
+    var setStage = function (stage) {
+      document.body.setAttribute('data-stage', String(stage));
+      threatBtn.textContent = stage === 0 ? 'Show threats' : 'Hide threats';
+      threatBtn.setAttribute('aria-pressed', stage === 0 ? 'false' : 'true');
+      statusBtn.textContent = stage === 2
+        ? 'Hide threat status' : 'Show threat status';
+      statusBtn.setAttribute('aria-pressed', stage === 2 ? 'true' : 'false');
+      statusBtn.disabled = (stage === 0);
+      statusBtn.title = stage === 0 ? 'Show the threats first' : '';
+      // while threats are hidden the tooltip says only the STRIDE type:
+      // it must not give away what the marks deliberately withhold
+      Array.prototype.forEach.call(badges, function (el) {
+        var name = el.getAttribute('data-name');
+        el.title = stage === 0 ? name
+          : name + ' — ' + el.getAttribute('data-state');
+      });
+    };
+    var stageNow = function () {
+      return +(document.body.getAttribute('data-stage') || 0);
+    };
+    threatBtn.addEventListener('click', function () {
+      setStage(stageNow() === 0 ? 1 : 0);
+    });
+    statusBtn.addEventListener('click', function () {
+      if (stageNow() === 0) { return; }
+      setStage(stageNow() === 2 ? 1 : 2);
+    });
+    setStage(0);
+  }
+})();
+
+(function () {
+  // A closed <details> does not print, and the description is worth printing.
+  var opened = [];
+  window.addEventListener('beforeprint', function () {
+    opened = [];
+    Array.prototype.forEach.call(
+      document.querySelectorAll('details.summary-wrap'), function (d) {
+        if (!d.open) { opened.push(d); d.open = true; }
+      });
+  });
+  window.addEventListener('afterprint', function () {
+    opened.forEach(function (d) { d.open = false; });
+    opened = [];
+  });
+})();
+</script>
+</body></html>

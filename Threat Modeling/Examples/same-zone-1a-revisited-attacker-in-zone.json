@@ -1,0 +1,1170 @@
+{
+  "version": "2.4.1",
+  "summary": {
+    "title": "Same zone, Case 1a revisited - attacker runs code in the zone",
+    "owner": "Course example",
+    "description": "SCENARIO - Attacker runs code within the trust zone\n\nDESIGN - as in Case 1a:\n\n- Both processes run in a dedicated container under one service account, svc-orders, maintained by one team.\n- A is a customer's browser.\n- P1 is checkout-api. It:\n\n - logs the user in (so it holds the session-signing key);\n - validates the order;\n - computes the total itself;\n - turns each order into a fixed internal record: order_id (a UUID that P1 generates), user_id (from the verified session), action (one value from a fixed list), amount_cents (a bounded integer) and currency (one value from a fixed list). No free text from A goes any further;\n - waits for P2's acknowledgement with a timeout, using a bounded queue, and fails the request cleanly if P2 doesn't answer.\n\n- P2 is ledger-writer. For each record it:\n\n - checks the record against the fixed schema (types, ranges, allowed values) and rejects anything outside it;\n - writes the ledger entry to D_app with parameterised queries;\n - appends an audit entry to D_audit (verified user_id, order_id, action, amount, P2's own timestamp, outcome);\n - acknowledges the record to P1 with a status code only.\n\n The work per record is constant. If the audit write fails, the ledger write is rolled back and P2 returns an error.\n\n- D_app / D_audit: only P2 holds their credentials, and P1 has none. P2's database role can only insert into D_audit (no update, no delete).\n- DF_12 is a socketpair() created by a supervisor process. Only these two processes can use it.\n\nWHAT CHANGED\n\nIf the attacker can run code as the zone's account then the analysis of threats is deeply different. We focus on only one case for brevity.\n\nAs in Case 1a (separate OS processes within the same container).\n\nHow the attacker gets there.\n\n * The most realistic route is a failure of D1a \"no route for A to code execution in P1\": a bug in P1's request handling, a vulnerable dependency, a poisoned package in the build.\n * Other routes break D2 \"no other code runs as svc-orders\": a stolen deployment credential that allows exec into the container, or a debugging shell left behind.\n\nATTACKER MODEL. The attacker can run code as the zone's own account. The exclusion the other cases rely on has failed. Routes in: a failure of D1a (no route for A to code execution in P1), or of D2 (no other code runs as svc-orders).\n\nSCOPE. Analysed here: P1, P2 and the flow DF_12 between them - the elements\ninside the trust zone. Marked out of scope on the diagram, because the report\nanalyses them separately: A and DF_A1 and the threats A poses directly to P1\n(the boundary analysis); D_app, D_audit, DF_2A and DF_2U (the data-store\nanalysis); the container, the OS account, images and operator access (host\nand platform security).\n\nKEY INSIGHT. With this attacker model, the OS account is the real security boundary: everything that shares it can be reached once the attacker is in. Separating P1 and P2 into different processes adds reliability, but no isolation between them.\n\nThe STRIDE question becomes \"how far can damage spread once the most exposed process is compromised, and do we accept that?\"\n\nCONDITIONS AND DEPENDENCIES\n\nAttacker-model exclusion (D1a, D2): no longer holds.\n    Relied on by: Every row above. This is the dependency whose failure produced this analysis.\n\nC4, closed channel: holds against outside processes, not against code running as svc-orders.\n    Relied on by: P1 Spoofing, P2 Spoofing, DF_12 Tampering, DF_12 Information Disclosure (now relevant).\n\nC5, only P2 holds the store credentials: no longer enforced, because the OS doesn't separate P1 from P2.\n    Relied on by: P2 Information Disclosure, P2 Elevation of Privilege (now relevant). Also affects: the data-store analysis of D_app / D_audit, which must now treat the whole svc-orders account as a possible writer.\n\nC6, insert-only role on D_audit: still holds.\n    Relied on by: Limits P2 Repudiation to actions after the compromise; past entries stay intact. Also relied on by: the data-store analysis of D_audit.\n\nC2 and C3, schema check and parameterised queries: still hold for P2's code, but no longer protect anything once P1 is compromised (it sends valid but false records, C1 no longer valid) or P2 is (it skips them).\n    Relied on by: P2 Tampering, DF_12 Tampering (now relevant).\n\nMITIGATIONS\n\nRun P1 and P2 under different accounts (svc-checkout, svc-ledger)\n    Effect: Separates signals, /proc access, debugger access and file ownership. DF_12 becomes a real trust boundary, and P2 must treat P1 as untrusted. The store credentials are no longer reachable from P1.\n\nP2 checks who is calling with SO_PEERCRED\n    Effect: Blocks Spoofing of P1 by any other process, once the accounts differ.\n\nP2 validates and cross-checks records against something P1 can't forge, for example the payment provider's confirmation, or a per-user limit\n    Effect: Reduces forged ledger entries even if P1 is compromised. A signature from P1 alone doesn't help, because the signing key would sit in the compromised P1.\n\nLeast-privilege database roles: P2 can only insert into the ledger, and only insert into D_audit\n    Effect: Limits what stolen P2 credentials can do. Past entries can't be rewritten.\n\nAudit generated in a way P2 can't skip: database-side triggers, change-data capture into D_audit, and a copy shipped to an external append-only store\n    Effect: Restores the evidence needed against Repudiation, even when P2 or P1 is compromised.\n\nCredentials kept out of environment variables, one secret per process, both processes marked non-dumpable (prctl(PR_SET_DUMPABLE, 0))\n    Effect: Their /proc files then belong to root, which closes the environ and memory leaks to the same user.\n\nDebugger access turned off (Yama ptrace_scope 2 or 3, no CAP_SYS_PTRACE, seccomp)\n    Effect: Closes memory reading and changing, and socket stealing.\n\nRead-only filesystem, signed images\n    Effect: Blocks binaries being replaced and changes that survive restarts.\n\nSupervisor and resource limits outside the account (systemd or Kubernetes, cgroups)\n    Effect: Contains the kill/restart loop and the flooding, although a compromised P1 can still slow its own service.\n\nCONVENTION. Threat Dragon has no field for a condition, for a dependency on\nanother analysis, or for a link between threats. This analysis therefore\ncarries them as text:\n  - A threat's Description ends with \"Relies on: <ids>\" - the conditions and\n    dependencies that the judgement rests on.\n  - A threat's Mitigation field says whether the judgement is conditional and\n    repeats those ids.\n  - The full text of every condition and dependency is in this description,\n    under CONDITIONS AND DEPENDENCIES, each with the rows that rely on it.\n  - An element's Description lists the ids its own rows rely on.\n  - A condition (C1, C2, ...) is a design property that can be checked by\n    review, test or configuration. A dependency (D1, D2, ...) is a finding\n    owed by another analysis; a failure there reopens the rows listed\n    against it.\n  - A row is named \"<element> <threat>\", for example \"P2 Elevation of\n    Privilege\", since Threat Dragon cannot link one threat to another.",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [],
+    "reviewer": "",
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "Same zone, Case 1a revisited",
+        "diagramType": "STRIDE",
+        "placeholder": "Attacker runs code within the trust zone",
+        "thumbnail": "./content/images/thumbnail.stride.jpg",
+        "version": "2.4.1",
+        "cells": [
+          {
+            "position": {
+              "x": 300,
+              "y": 60
+            },
+            "size": {
+              "width": 900,
+              "height": 480
+            },
+            "attrs": {
+              "label": {
+                "text": "Trust zone Z"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "63bf94f1-b695-453a-a633-2a6eda3f0d1b",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Trust zone Z",
+              "description": "One trust zone. P1 and P2 are separate OS processes under one service account.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 60,
+              "y": 200
+            },
+            "size": {
+              "width": 120,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "A"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "4 2"
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "c24a03b2-7fd6-4c8e-921f-45c0e39f01ab"
+                },
+                {
+                  "group": "right",
+                  "id": "ed4a4829-be97-40b9-9142-57185c7148e3"
+                },
+                {
+                  "group": "bottom",
+                  "id": "b9e6cb5c-5706-423c-9e1a-59cdfc968205"
+                },
+                {
+                  "group": "left",
+                  "id": "1a8af754-e5c7-44b4-b108-9badf47c5b84"
+                }
+              ]
+            },
+            "id": "e18a36fb-613e-4b3a-8ad9-f38684380573",
+            "zIndex": 2,
+            "data": {
+              "name": "A",
+              "description": "A is a customer's browser.",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": true,
+              "reasonOutOfScope": "Analysed separately by the boundary analysis of DF_A1 to P1; out of scope for this diagram.",
+              "threats": [],
+              "hasOpenThreats": false,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 380,
+              "y": 200
+            },
+            "size": {
+              "width": 120,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "P1"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "dcf2b2a9-bac0-47a7-aaf0-c5c860b35fb8"
+                },
+                {
+                  "group": "right",
+                  "id": "cb6562b0-7d26-4a78-b996-f94ec467f381"
+                },
+                {
+                  "group": "bottom",
+                  "id": "44dc602c-0211-400f-83ec-2f43ed05ef88"
+                },
+                {
+                  "group": "left",
+                  "id": "2ecb6904-7cf5-4cf4-9dab-03f2f1a803fc"
+                }
+              ]
+            },
+            "id": "3bd867b9-b5b0-4647-b558-244ce2167010",
+            "zIndex": 3,
+            "data": {
+              "name": "P1",
+              "description": "P1 is checkout-api. It:\n\n - logs the user in (so it holds the session-signing key);\n - validates the order;\n - computes the total itself;\n - turns each order into a fixed internal record: order_id (a UUID that P1 generates), user_id (from the verified session), action (one value from a fixed list), amount_cents (a bounded integer) and currency (one value from a fixed list). No free text from A goes any further;\n - waits for P2's acknowledgement with a timeout, using a bounded queue, and fails the request cleanly if P2 doesn't answer.\n\nIts rows rely on: C1, C4, C5, C6, C7, C8, D1a, D1b, D1c, D2. The full text of each is in the model description.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "8a490ffd-0dda-4a72-877f-4c626ea6d6af",
+                  "title": "P1 Spoofing - relevant",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Spoofing",
+                  "description": "Relevant. A third process running as svc-orders can take over P1's end of the socket with pidfd_getfd() or ptrace, where debugger access is allowed, and send records as P1. If P1 itself is the foothold, no impersonation is needed (see DF_12 Tampering). Case 1a relied on: C4, D1a, D2.",
+                  "mitigation": "See MITIGATIONS in the model description; the source analysis records none specific to this row.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 1,
+                  "score": ""
+                },
+                {
+                  "id": "8f7a6392-a735-4d6e-9d55-b3197fd41909",
+                  "title": "P1 Tampering - relevant",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "Relevant. If the filesystem is writable by svc-orders, the attacker can replace P1's binary or configuration. With debugger access they can change P1's memory, for example to remove validation or alter the totals it computes. Case 1a relied on: C7, D2.",
+                  "mitigation": "See MITIGATIONS in the model description; the source analysis records none specific to this row.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 2,
+                  "score": ""
+                },
+                {
+                  "id": "87c90839-8c3c-4fd8-934d-4b16e1282a3a",
+                  "title": "P1 Repudiation - relevant",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Repudiation",
+                  "description": "Relevant. P1 is where identity is bound to each action. A compromised P1 sends records carrying real customers' user_ids, and P2 faithfully audits them as those customers' actions. The customers can deny them and the attacker can't be traced. Case 1a relied on: C1, C5, C6, D1b.",
+                  "mitigation": "See MITIGATIONS in the model description; the source analysis records none specific to this row.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 3,
+                  "score": ""
+                },
+                {
+                  "id": "0894254e-a9c5-4ac5-8d7f-1649328b94ed",
+                  "title": "P1 Information Disclosure - relevant",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "Relevant. Any process of the same user can read /proc/<P1>/environ, even with Yama set to 1, because Yama only restricts attaching a debugger. That exposes the session-signing key and any client secrets kept in environment variables. With debugger access, all customer traffic in P1's memory is exposed too. Case 1a relied on: C5, C7.",
+                  "mitigation": "See MITIGATIONS in the model description; the source analysis records none specific to this row.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 4,
+                  "score": ""
+                },
+                {
+                  "id": "6e4b4264-fee4-4fcd-bb45-0fafe3f3740c",
+                  "title": "P1 Denial of Service - relevant",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Denial of service",
+                  "description": "Relevant. A process can always send signals to processes of the same user, so a repeated kill -9 takes P1 down faster than it can be restarted. Case 1a relied on: C8, D1c.",
+                  "mitigation": "See MITIGATIONS in the model description; the source analysis records none specific to this row.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": ""
+                },
+                {
+                  "id": "e937ccc0-6d63-467a-8cc0-49fd68fde238",
+                  "title": "P1 Elevation of Privilege - relevant",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Elevation of privilege",
+                  "description": "Relevant. The attacker gains everything P1 holds. With the session-signing key, they can forge a session for any user. Case 1a relied on: C7, D1a.",
+                  "mitigation": "See MITIGATIONS in the model description; the source analysis records none specific to this row.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 6,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 700,
+              "y": 200
+            },
+            "size": {
+              "width": 120,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "P2"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "fbb81acf-54a0-41d4-a52a-106aa5b125ae"
+                },
+                {
+                  "group": "right",
+                  "id": "18b8a2bf-c967-4945-8d7f-034449184f64"
+                },
+                {
+                  "group": "bottom",
+                  "id": "674f6d58-c5ff-4ad3-b2b2-5d7382463b12"
+                },
+                {
+                  "group": "left",
+                  "id": "6068953c-1d7d-47f9-87cb-86395e98cb98"
+                }
+              ]
+            },
+            "id": "18a766bf-29ee-4951-bde6-8b26608379e4",
+            "zIndex": 4,
+            "data": {
+              "name": "P2",
+              "description": "P2 is ledger-writer. For each record it:\n\n - checks the record against the fixed schema (types, ranges, allowed values) and rejects anything outside it;\n - writes the ledger entry to D_app with parameterised queries;\n - appends an audit entry to D_audit (verified user_id, order_id, action, amount, P2's own timestamp, outcome);\n - acknowledges the record to P1 with a status code only.\n\n The work per record is constant. If the audit write fails, the ledger write is rolled back and P2 returns an error.\n\nIts rows rely on: C1, C2, C3, C4, C5, C6, C7, C8, D1a, D1b, D1c, D2, D3. The full text of each is in the model description.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "f1abfd41-2345-4448-942e-088d93189832",
+                  "title": "P2 Spoofing - relevant",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Spoofing",
+                  "description": "Relevant. A third process can take over P2's end of the socket and accept P1's records, acknowledging them without writing anything. Orders then appear recorded when they aren't. Case 1a relied on: C4, D1a, D2.",
+                  "mitigation": "See MITIGATIONS in the model description; the source analysis records none specific to this row.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 7,
+                  "score": ""
+                },
+                {
+                  "id": "a68e5945-834d-4af5-a988-f022c6d414ac",
+                  "title": "P2 Tampering - relevant",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "Relevant. The attacker can replace P2's binary or configuration on a writable filesystem, or change its memory with a debugger, and so change what P2 writes to D_app. P2's schema check doesn't help: a compromised P1 sends records that are valid but false, and a compromised P2 skips the check. Case 1a relied on: C2, C3, D1b.",
+                  "mitigation": "See MITIGATIONS in the model description; the source analysis records none specific to this row.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": ""
+                },
+                {
+                  "id": "c21daf1f-ffa8-471f-a5c0-918da8108b06",
+                  "title": "P2 Repudiation - relevant",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Repudiation",
+                  "description": "Relevant. P2 is the only audit writer. Controlling P2, the attacker can write to the ledger without writing audit entries, or add false ones. The insert-only role still protects entries written before the compromise. Case 1a relied on: C6, D1b, D3.",
+                  "mitigation": "See MITIGATIONS in the model description; the source analysis records none specific to this row.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 9,
+                  "score": ""
+                },
+                {
+                  "id": "5a58c90b-0aee-49bd-8abf-528f3c1a5d7e",
+                  "title": "P2 Information Disclosure - relevant",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "Relevant. /proc/<P2>/environ and credential files owned by svc-orders expose the store credentials. The attacker can then read D_app and D_audit directly, bypassing P2's logic. \"Only P2 can reach the stores\" stops holding, because the OS can't tell P1 and P2 apart. Case 1a relied on: C1, C7, D1a, D2.",
+                  "mitigation": "See MITIGATIONS in the model description; the source analysis records none specific to this row.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 10,
+                  "score": ""
+                },
+                {
+                  "id": "5048d6c7-82dd-497b-b1c0-7c23e6c45ca4",
+                  "title": "P2 Denial of Service - relevant",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Denial of service",
+                  "description": "Relevant. A repeated kill -9 on P2 defeats the supervisor. Case 1a relied on: C2, C8, D1c, D3.",
+                  "mitigation": "See MITIGATIONS in the model description; the source analysis records none specific to this row.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 11,
+                  "score": ""
+                },
+                {
+                  "id": "70b9ab06-75b5-43f3-a4f0-b9bde166361b",
+                  "title": "P2 Elevation of Privilege - relevant",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Elevation of privilege",
+                  "description": "Relevant. This is the point Case 1a's analysis depended on: one OS account, but different credentials. Compromising P1 hands over P2's rights to both stores. The \"no privilege difference\" claim was true for OS privileges, but not for the application credentials each process holds. Case 1a relied on: C2, C3, C5, D1a, D2.",
+                  "mitigation": "See MITIGATIONS in the model description; the source analysis records none specific to this row.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 12,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 1020,
+              "y": 200
+            },
+            "size": {
+              "width": 140,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "D_app"
+              },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "4 2"
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "4 2"
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "e05c0477-7545-4abd-b0cb-52a0ff145b1b"
+                },
+                {
+                  "group": "right",
+                  "id": "ba139bed-2ee1-4240-9dbf-495f38097e06"
+                },
+                {
+                  "group": "bottom",
+                  "id": "ae9f6d6e-6da3-47d8-be40-9dd03285bed6"
+                },
+                {
+                  "group": "left",
+                  "id": "b1725244-e5af-418e-85ed-2833502183e3"
+                }
+              ]
+            },
+            "id": "5cf8e766-9cea-44d1-a5ed-584160732633",
+            "zIndex": 5,
+            "data": {
+              "name": "D_app",
+              "description": "D_app / D_audit: only P2 holds their credentials, and P1 has none. P2's database role can only insert into D_audit (no update, no delete).",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": true,
+              "reasonOutOfScope": "Analysed separately by the data-store analysis of D_app and D_audit; out of scope for this diagram.",
+              "threats": [],
+              "hasOpenThreats": false,
+              "isALog": false,
+              "storesCredentials": false,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "position": {
+              "x": 700,
+              "y": 440
+            },
+            "size": {
+              "width": 140,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "D_audit"
+              },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "4 2"
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "4 2"
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "882aca45-72a6-4581-9f34-cf7fc3b2c3b4"
+                },
+                {
+                  "group": "right",
+                  "id": "e56ff9fa-72f5-49fb-9564-1999a809f212"
+                },
+                {
+                  "group": "bottom",
+                  "id": "e4133652-f4df-4631-ab0b-dd1bcdc6f07b"
+                },
+                {
+                  "group": "left",
+                  "id": "fb1aee60-453e-4551-9798-30146d0e09fc"
+                }
+              ]
+            },
+            "id": "e2f2e4e8-d31d-4d4d-9e73-aa6ed133e53b",
+            "zIndex": 6,
+            "data": {
+              "name": "D_audit",
+              "description": "D_app / D_audit: only P2 holds their credentials, and P1 has none. P2's database role can only insert into D_audit (no update, no delete).",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": true,
+              "reasonOutOfScope": "Analysed separately by the data-store analysis of D_app and D_audit; out of scope for this diagram.",
+              "threats": [],
+              "hasOpenThreats": false,
+              "isALog": true,
+              "storesCredentials": false,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "4 2"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "DF_A1",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "DF_A1",
+              "description": "The actor's requests. Analysed separately by the boundary analysis of DF_A1 to P1; out of scope for this diagram.",
+              "outOfScope": true,
+              "reasonOutOfScope": "Analysed separately by the boundary analysis of DF_A1 to P1; out of scope for this diagram.",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "id": "058adc5e-fccf-4b97-91e7-32c54bfeb6cd",
+            "source": {
+              "cell": "e18a36fb-613e-4b3a-8ad9-f38684380573",
+              "port": "ed4a4829-be97-40b9-9142-57185c7148e3"
+            },
+            "target": {
+              "cell": "3bd867b9-b5b0-4647-b558-244ce2167010",
+              "port": "2ecb6904-7cf5-4cf4-9dab-03f2f1a803fc"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "none"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "DF_12",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "DF_12",
+              "description": "DF_12 is a socketpair() created by a supervisor process. Only these two processes can use it.\n\nIts rows rely on: C1, C4, C8, D1a, D1c, D2. The full text of each is in the model description.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "e2970831-4c6c-4935-868b-7f72e7901a05",
+                  "title": "DF_12 Tampering - relevant",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "Relevant. A compromised P1 sends forged records directly. Alternatively, a debugger attached to either endpoint changes the data before it's sent or after it's received. Case 1a relied on: C4, D1a, D2.",
+                  "mitigation": "See MITIGATIONS in the model description; the source analysis records none specific to this row.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 13,
+                  "score": ""
+                },
+                {
+                  "id": "89c93aaf-b31c-4759-b1d4-13fcf38ee63d",
+                  "title": "DF_12 Information Disclosure - relevant",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "Relevant. The data can be read through either endpoint's memory, or by stealing a socket end. Case 1a relied on: C1, C4, D1a, D2.",
+                  "mitigation": "See MITIGATIONS in the model description; the source analysis records none specific to this row.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 14,
+                  "score": ""
+                },
+                {
+                  "id": "df5ac9d8-e105-4077-b7d2-b62bda777e86",
+                  "title": "DF_12 Denial of Service - relevant",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Denial of service",
+                  "description": "Relevant. The attacker can flood the flow from P1, or hold a stolen socket end and stop the flow. Case 1a relied on: C4, C8, D1c.",
+                  "mitigation": "See MITIGATIONS in the model description; the source analysis records none specific to this row.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 15,
+                  "score": ""
+                }
+              ]
+            },
+            "id": "b4383d2d-de0f-47d2-a99f-31c263bb9244",
+            "source": {
+              "cell": "3bd867b9-b5b0-4647-b558-244ce2167010",
+              "port": "cb6562b0-7d26-4a78-b996-f94ec467f381"
+            },
+            "target": {
+              "cell": "18a766bf-29ee-4951-bde6-8b26608379e4",
+              "port": "6068953c-1d7d-47f9-87cb-86395e98cb98"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": "4 2"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "DF_2A",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "DF_2A",
+              "description": "P2's access to the application store. Analysed separately by the data-store analysis of D_app and D_audit; out of scope for this diagram.",
+              "outOfScope": true,
+              "reasonOutOfScope": "Analysed separately by the data-store analysis of D_app and D_audit; out of scope for this diagram.",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "id": "d0584cc4-df43-4cb6-b1f1-0be3ec08e2cc",
+            "source": {
+              "cell": "18a766bf-29ee-4951-bde6-8b26608379e4",
+              "port": "18b8a2bf-c967-4945-8d7f-034449184f64"
+            },
+            "target": {
+              "cell": "5cf8e766-9cea-44d1-a5ed-584160732633",
+              "port": "b1725244-e5af-418e-85ed-2833502183e3"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "4 2"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "DF_2U",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "DF_2U",
+              "description": "P2's audit writes. Analysed separately by the data-store analysis of D_app and D_audit; out of scope for this diagram.",
+              "outOfScope": true,
+              "reasonOutOfScope": "Analysed separately by the data-store analysis of D_app and D_audit; out of scope for this diagram.",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "id": "56640cc4-25b4-4b20-8a26-cb4a47a44f7a",
+            "source": {
+              "cell": "18a766bf-29ee-4951-bde6-8b26608379e4",
+              "port": "674f6d58-c5ff-4ad3-b2b2-5d7382463b12"
+            },
+            "target": {
+              "cell": "e2f2e4e8-d31d-4d4d-9e73-aa6ed133e53b",
+              "port": "882aca45-72a6-4581-9f34-cf7fc3b2c3b4"
+            },
+            "vertices": []
+          }
+        ]
+      }
+    ],
+    "diagramTop": 1,
+    "threatTop": 15
+  }
+}

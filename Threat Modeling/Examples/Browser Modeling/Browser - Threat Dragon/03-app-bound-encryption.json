@@ -1,0 +1,2008 @@
+{
+  "version": "2.4.1",
+  "summary": {
+    "title": "Browser app-bound encryption (Chrome on Windows)",
+    "owner": "Course example",
+    "description": "The realistic design, for comparison with stages 1 and 2.\n\nThe asset is identical - the user's cookies and saved passwords on a Windows machine - and so is the adversary: commodity malware running as the logged-in user, with no special privileges.\n\nWhat changed is where the boundaries are. Stage 1 relied on the user account being a boundary; the attacker was inside it, so nothing held. Stage 2 encrypted correctly but bound the key to that same account. This design assumes the account boundary is already lost and introduces one the OS genuinely enforces: a SYSTEM service that checks WHICH EXECUTABLE is asking before releasing the key.\n\nNote the threats that remain Open: memory access, code injection, and administrator-level malware. The designers say so themselves - the aim is to raise the cost and the visibility of the attack, not to claim it is impossible.\n\nBackground: https://security.googleblog.com/2024/07/improving-security-of-chrome-cookies-on.html",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [],
+    "reviewer": "",
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "Chrome app-bound encryption",
+        "diagramType": "STRIDE",
+        "placeholder": "Secrets bound to the application, not just to the user account",
+        "thumbnail": "./content/images/thumbnail.stride.jpg",
+        "version": "2.4.1",
+        "cells": [
+          {
+            "position": {
+              "x": 30,
+              "y": 20
+            },
+            "size": {
+              "width": 620,
+              "height": 75
+            },
+            "attrs": {
+              "text": {
+                "text": "APP-BOUND ENCRYPTION (Chrome on Windows). The key that decrypts the\nuser's cookies is held behind a privileged service that checks WHICH\nEXECUTABLE is asking before it hands the key back."
+              }
+            },
+            "visible": true,
+            "shape": "td-text-block",
+            "id": "28f4ed93-c1dc-496b-b6b8-c72fb8152afe",
+            "zIndex": 2,
+            "data": {
+              "type": "tm.Text",
+              "name": "APP-BOUND ENCRYPTION (Chrome on Windows). The key that decrypts the\nuser's cookies is held behind a privileged service that checks WHICH\nEXECUTABLE is asking before it hands the key back.",
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 30,
+              "y": 150
+            },
+            "size": {
+              "width": 800,
+              "height": 790
+            },
+            "attrs": {
+              "label": {
+                "text": "User's session - medium integrity, runs as the logged-in user"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "97555837-0e23-418d-bd90-962852798c8e",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "User's session - medium integrity, runs as the logged-in user",
+              "description": "Same boundary as the earlier stages, and just as porous: malware started by the user lives here too. This design no longer depends on this boundary holding.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 880,
+              "y": 150
+            },
+            "size": {
+              "width": 380,
+              "height": 410
+            },
+            "attrs": {
+              "label": {
+                "text": "SYSTEM - high integrity, separate privilege level"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "23e0526c-8372-4e73-9f14-495c1ebf3a27",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "SYSTEM - high integrity, separate privilege level",
+              "description": "A genuinely different privilege level. Crossing into here requires administrator rights, which is the point: it is a boundary the OS actually enforces.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 60,
+              "y": 200
+            },
+            "size": {
+              "width": 180,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "User"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "25a95695-b3f3-4761-9980-a10a2d766e28"
+                },
+                {
+                  "group": "right",
+                  "id": "684eda8a-c131-478b-9783-b964b5d96ec2"
+                },
+                {
+                  "group": "bottom",
+                  "id": "14ebcf38-8f14-43c8-aad2-85821b7e31d0"
+                },
+                {
+                  "group": "left",
+                  "id": "98c2af38-f0a0-4a93-b44c-f858be313770"
+                }
+              ]
+            },
+            "id": "a38f526f-dc36-4286-80bd-c6df3ef6a5d1",
+            "zIndex": 2,
+            "data": {
+              "name": "User",
+              "description": "The human using the machine.",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "15a2b637-c022-49b0-9c5f-41fdc256ae9c",
+                  "title": "Attacker obtains the Windows account",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "An attacker who can log in as the user, or who already holds administrator rights, can run code at any integrity level and defeat this design.",
+                  "mitigation": "Accepted as out of scope. App-bound encryption defends against malware running at the user's level, not against an attacker who is already administrator.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 1,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 190
+            },
+            "size": {
+              "width": 220,
+              "height": 110
+            },
+            "attrs": {
+              "text": {
+                "text": "Chrome"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "ce4c9a24-286b-406f-ba43-3415edcfefa5"
+                },
+                {
+                  "group": "right",
+                  "id": "3e997b47-d1ca-40e2-ae38-31b71ae4a8bf"
+                },
+                {
+                  "group": "bottom",
+                  "id": "54bc09a2-fbc7-4293-8d0e-85fa40ba919a"
+                },
+                {
+                  "group": "left",
+                  "id": "07797985-faba-4c86-9a88-b19da37355c5"
+                }
+              ]
+            },
+            "id": "d5dcdfd3-7aea-4e6c-ad5c-23b64a91eea6",
+            "zIndex": 3,
+            "data": {
+              "name": "Chrome",
+              "description": "chrome.exe - the only executable the elevation service will release the app-bound key to.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "a82a446d-af11-46b0-9ea7-a1b885142dde",
+                  "title": "Malware claims to be Chrome",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "Another program asks the elevation service to decrypt the key, presenting itself as the browser.",
+                  "mitigation": "MITIGATED: the service validates the identity of the calling executable before releasing the key. This is precisely what the DPAPI could not do in stages 1 and 2.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 2,
+                  "score": ""
+                },
+                {
+                  "id": "baf38b43-4937-47f8-8539-614068c89053",
+                  "title": "Secrets in memory after decryption",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "Once Chrome decrypts a cookie it exists in plaintext in Chrome's address space. Malware that can read that memory gets the secret.",
+                  "mitigation": "NOT MITIGATED at this layer, and openly acknowledged as such. Encryption at rest cannot protect data in use.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 3,
+                  "score": ""
+                },
+                {
+                  "id": "a4b9a6e6-6f52-4fdc-8136-83f4fd55fa7a",
+                  "title": "Code injection into chrome.exe",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Elevation of privilege",
+                  "description": "If malware injects into the browser process, it is the browser as far as the service's check is concerned, and the key is handed over.",
+                  "mitigation": "PARTIALLY ADDRESSED. The value is not that injection is impossible but that it is noisier, more fragile and more detectable than reading a file. The goal is to raise cost, not to reach impossibility.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 4,
+                  "score": ""
+                },
+                {
+                  "id": "dcafd3e4-7bdb-4251-b661-a9c280becfa3",
+                  "title": "Key unwrap fails / browser unavailable",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "If the service or the key is damaged, saved logins are lost.",
+                  "mitigation": "Accepted; the user re-authenticates.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 1350,
+              "y": 220
+            },
+            "size": {
+              "width": 180,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Web site"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "6761b42b-de6a-4df5-b5f3-f94bba62fe3f"
+                },
+                {
+                  "group": "right",
+                  "id": "030c6d0e-a05a-47ff-acfc-fe6ace1cc479"
+                },
+                {
+                  "group": "bottom",
+                  "id": "957eb03e-5ce0-4fad-9d98-357712816ae1"
+                },
+                {
+                  "group": "left",
+                  "id": "a0019ca3-8f75-43ab-bb36-1cb513a4a99d"
+                }
+              ]
+            },
+            "id": "0fd9b5b1-e721-4707-a633-f506403af86e",
+            "zIndex": 4,
+            "data": {
+              "name": "Web site",
+              "description": "A remote site; receives the session cookie.",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "2f23f91d-7e92-40de-95db-04666d844a71",
+                  "title": "Stolen cookie replayed against the site",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "Nothing in app-bound encryption stops a cookie, once stolen by any means, from being replayed from the attacker's machine.",
+                  "mitigation": "Addressed elsewhere: device-bound session credentials and server-side anomaly detection. Storage hardening alone cannot solve this.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 6,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 60,
+              "y": 480
+            },
+            "size": {
+              "width": 220,
+              "height": 90
+            },
+            "attrs": {
+              "text": {
+                "text": "Local State"
+              },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "d47b9a8d-a46d-4d52-b5ef-a9cbe7bbedff"
+                },
+                {
+                  "group": "right",
+                  "id": "74a2a6b6-514e-4e6d-be2c-d903a7fabfcd"
+                },
+                {
+                  "group": "bottom",
+                  "id": "b6911e74-736c-4a27-842f-e2f338298355"
+                },
+                {
+                  "group": "left",
+                  "id": "84a7c3e9-c89c-440d-8364-045f42aeeae8"
+                }
+              ]
+            },
+            "id": "0517e22f-98c9-43f3-b468-475c8bd1b0ba",
+            "zIndex": 5,
+            "data": {
+              "name": "Local State",
+              "description": "Holds the app-bound key in encrypted ('wrapped') form.",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "aae88cb2-1fd8-42a6-9089-60fc747a4a80",
+                  "title": "Reading the wrapped app-bound key",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Malware reads this file hoping to extract the key.",
+                  "mitigation": "MITIGATED: what is stored is the key in encrypted form. Unwrapping it requires the SYSTEM service, which checks the caller. Contrast the plaintext cookie file in stage 1, where reading the file was the whole attack.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 7,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": false,
+              "isALog": false,
+              "storesCredentials": false,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 480
+            },
+            "size": {
+              "width": 220,
+              "height": 90
+            },
+            "attrs": {
+              "text": {
+                "text": "Cookies DB"
+              },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "36178c94-63ea-4e66-9e6e-f5e6f67ea93e"
+                },
+                {
+                  "group": "right",
+                  "id": "bde1d3a9-ce31-4b66-afb4-27cf78f271eb"
+                },
+                {
+                  "group": "bottom",
+                  "id": "624749dd-a271-497e-b7dd-66f837a6c535"
+                },
+                {
+                  "group": "left",
+                  "id": "cfd83117-fc7f-4687-b5f3-e8bfeebce159"
+                }
+              ]
+            },
+            "id": "a6abafd3-d3d6-4ab0-91af-59c23ba194fa",
+            "zIndex": 6,
+            "data": {
+              "name": "Cookies DB",
+              "description": "The same kind of local file as in stages 1 and 2 - but the values inside it are ciphertext.",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "ce4d2d5a-a9fe-47da-9c64-aec9608f59a1",
+                  "title": "Offline theft of the cookie file",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "Malware copies the file off the machine, exactly as in stages 1 and 2.",
+                  "mitigation": "MITIGATED: the values are encrypted with a key the attacker cannot obtain by reading files. The copy is useless on its own. The single biggest difference between the models.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": ""
+                },
+                {
+                  "id": "eb1e3cc8-fdaa-4548-8598-f398f79565dc",
+                  "title": "Records deleted or replaced wholesale",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "The file is still writable by the user, so an attacker can destroy or replace records even without being able to read them.",
+                  "mitigation": "PARTIALLY MITIGATED: authenticated encryption detects modification of an individual value, but nothing prevents deletion.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 9,
+                  "score": ""
+                },
+                {
+                  "id": "2e8b7876-ea7a-413e-95ee-08c57b1ddbcc",
+                  "title": "Deleting the file logs the user out",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Availability only.",
+                  "mitigation": "Accepted.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 10,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true,
+              "isALog": false,
+              "storesCredentials": false,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "position": {
+              "x": 920,
+              "y": 190
+            },
+            "size": {
+              "width": 300,
+              "height": 110
+            },
+            "attrs": {
+              "text": {
+                "text": "Elevation service"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "a480f694-3dc2-485d-b423-56d37e602837"
+                },
+                {
+                  "group": "right",
+                  "id": "2df51251-66a7-4c57-ab2d-a8b661fe809d"
+                },
+                {
+                  "group": "bottom",
+                  "id": "2f5aee51-75fe-4012-91fc-af69a6f0cc3b"
+                },
+                {
+                  "group": "left",
+                  "id": "a12f7622-f466-4fd3-9cd0-74990c3584ae"
+                }
+              ]
+            },
+            "id": "a0b43236-cde2-4c68-b568-fe8b8f243890",
+            "zIndex": 7,
+            "data": {
+              "name": "Elevation service",
+              "description": "A privileged Windows service running as SYSTEM. It unwraps the app-bound key, but only for a caller whose executable identity it has verified.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "bd58b8a1-459f-4382-b289-944c63089b09",
+                  "title": "A non-Chrome caller requests decryption",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "Infostealer malware calls the service directly and asks for the key.",
+                  "mitigation": "MITIGATED: the service verifies the identity of the calling executable and refuses. This check is the entire mechanism - it is what turns 'anything the user runs' into 'this one program'.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 11,
+                  "score": ""
+                },
+                {
+                  "id": "8cf8c077-e30c-4339-89cd-f8d7f6f52f08",
+                  "title": "Malware with administrator rights",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Elevation of privilege",
+                  "description": "An attacker who already holds administrator or SYSTEM rights can impersonate the browser convincingly, patch the service, or extract the key.",
+                  "mitigation": "NOT MITIGATED, by design and by admission. The protection is a privilege boundary: it holds against user-level malware and fails against administrator-level malware. The gain is that the attacker must now escalate privilege, a far higher bar and far more visible.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 12,
+                  "score": ""
+                },
+                {
+                  "id": "3f05db59-1d7e-48ec-b451-148b8492da8e",
+                  "title": "No record of which process asked",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Repudiation",
+                  "description": "Without logging, a successful bypass leaves little trace.",
+                  "mitigation": "PARTIALLY ADDRESSED: because requests now pass through one privileged chokepoint, they CAN be logged and alerted on. The earlier stages had no such chokepoint. An underrated benefit.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 13,
+                  "score": ""
+                },
+                {
+                  "id": "cf68461e-f884-45ed-b393-0b74f170fe86",
+                  "title": "Service stopped or unavailable",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Stopping the service prevents decryption.",
+                  "mitigation": "Requires administrator rights; availability impact only.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 14,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 920,
+              "y": 400
+            },
+            "size": {
+              "width": 300,
+              "height": 100
+            },
+            "attrs": {
+              "text": {
+                "text": "DPAPI (SYSTEM scope)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "3d13b0ef-d045-4a88-a8d3-43ff22487b68"
+                },
+                {
+                  "group": "right",
+                  "id": "22094862-d3ee-4106-af48-eaa24d0c03e3"
+                },
+                {
+                  "group": "bottom",
+                  "id": "748f0216-5c2f-4af4-9129-996f5d274cf0"
+                },
+                {
+                  "group": "left",
+                  "id": "7bae203d-573d-4ddb-8c29-22540990c3f8"
+                }
+              ]
+            },
+            "id": "afd56c4e-ede1-4c8c-84a3-6b632489730f",
+            "zIndex": 8,
+            "data": {
+              "name": "DPAPI (SYSTEM scope)",
+              "description": "The OS key-protection service. In stage 2 Chrome called this AS THE USER, which is exactly why malware could too.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "8664acfd-408a-418c-9ecc-b36de40bcae5",
+                  "title": "Extracting SYSTEM DPAPI key material",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "An attacker at SYSTEM can reach the underlying key material.",
+                  "mitigation": "Out of scope for the same reason as threat 12: it presupposes the privilege boundary has already fallen.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 15,
+                  "score": ""
+                },
+                {
+                  "id": "daaf175d-d6c5-449f-8c63-b0ea308c519c",
+                  "title": "The user-scoped DPAPI design this replaced",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Elevation of privilege",
+                  "description": "In the previous design (stage 2) Chrome called DPAPI AS THE USER. Any program running as that user could simply ask DPAPI to decrypt the key. The protection looked strong but bound the secret to the ACCOUNT rather than to the APPLICATION.",
+                  "mitigation": "MITIGATED here: the unwrap happens at SYSTEM, behind a check on which executable is calling. Compare this element with 'DPAPI (user scope)' in stage 2 - the same technology, moved across a privilege boundary, and that move is the entire fix.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 16,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 760
+            },
+            "size": {
+              "width": 240,
+              "height": 90
+            },
+            "attrs": {
+              "text": {
+                "text": "Infostealer malware"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "623f6acf-6c60-4632-aa59-73ead70f86bb"
+                },
+                {
+                  "group": "right",
+                  "id": "2d24fc1b-a8dd-4018-9575-fc4035ca1b6c"
+                },
+                {
+                  "group": "bottom",
+                  "id": "6ecd0146-8f14-49eb-9492-19b173e6c638"
+                },
+                {
+                  "group": "left",
+                  "id": "c1af19db-ac7d-4544-bcbf-aa41667b3f8d"
+                }
+              ]
+            },
+            "id": "b5e68e98-d236-4709-aced-c9de1cfec8ce",
+            "zIndex": 9,
+            "data": {
+              "name": "Infostealer malware",
+              "description": "The same adversary as in the earlier stages, with the same privileges. Only the design has changed.",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "d9ac1449-0aae-4bbf-b881-072af5fa2cf2",
+                  "title": "Runs with the user's full rights",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "The user-session boundary is no more effective here than in the earlier stages: the malware is inside it.",
+                  "mitigation": "ACCEPTED, and this is the insight. The design does not try to make this boundary work. It introduces a second boundary - privilege level plus caller identity - that the attacker is NOT inside.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 17,
+                  "score": ""
+                },
+                {
+                  "id": "9667e33b-959c-4a21-99d2-5999acc171fa",
+                  "title": "Escalates to administrator",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Elevation of privilege",
+                  "description": "The natural next move once file theft stops working.",
+                  "mitigation": "Residual by design. The attacker now needs a privilege escalation, which is detectable and often triggers a UAC prompt.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 18,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "none"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "browses",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "browses",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "id": "62538f7b-3329-4b4f-aee3-9f3bc6b1b19c",
+            "source": {
+              "cell": "a38f526f-dc36-4286-80bd-c6df3ef6a5d1",
+              "port": "684eda8a-c131-478b-9783-b964b5d96ec2"
+            },
+            "target": {
+              "cell": "d5dcdfd3-7aea-4e6c-ad5c-23b64a91eea6",
+              "port": "07797985-faba-4c86-9a88-b19da37355c5"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": "none"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "unwrap key (verified)",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "unwrap key (verified)",
+              "description": "The heart of the design. Chrome asks the privileged service to unwrap the app-bound key; the service checks which executable is calling before answering.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "COM",
+              "threats": [
+                {
+                  "id": "837d2e3b-cb18-4229-b7df-6e7769286c0e",
+                  "title": "Tampering with the request or the key",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "An attacker tries to intercept or alter the inter-process call.",
+                  "mitigation": "MITIGATED by OS IPC security: interfering would itself require the privilege level the design is protecting.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 19,
+                  "score": ""
+                },
+                {
+                  "id": "12163ef2-b0fe-4fab-ac19-27301b0a9868",
+                  "title": "Observing the plaintext key as it returns",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "The unwrapped key does cross back into the user-level process, so it is momentarily reachable by anything that can read that process.",
+                  "mitigation": "Residual, same root cause as threat 3: the key must eventually be usable by code running as the user.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 20,
+                  "score": ""
+                }
+              ]
+            },
+            "id": "7447e4fa-a1f8-4e4e-bc7d-7effaef0a4ba",
+            "source": {
+              "cell": "d5dcdfd3-7aea-4e6c-ad5c-23b64a91eea6",
+              "port": "3e997b47-d1ca-40e2-ae38-31b71ae4a8bf"
+            },
+            "target": {
+              "cell": "a0b43236-cde2-4c68-b568-fe8b8f243890",
+              "port": "a12f7622-f466-4fd3-9cd0-74990c3584ae"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "none"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "SYSTEM DPAPI",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "SYSTEM DPAPI",
+              "description": "The unwrap happens at SYSTEM rather than as the user - the change that makes the whole scheme work.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "id": "4220ea43-3bfe-4193-bd3e-092be4f19b22",
+            "source": {
+              "cell": "a0b43236-cde2-4c68-b568-fe8b8f243890",
+              "port": "2f5aee51-75fe-4012-91fc-af69a6f0cc3b"
+            },
+            "target": {
+              "cell": "afd56c4e-ede1-4c8c-84a3-6b632489730f",
+              "port": "3d13b0ef-d045-4a88-a8d3-43ff22487b68"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "none"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "read / write (enc.)",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "read / write (enc.)",
+              "description": "Cookie values are encrypted before they are written and decrypted after they are read.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "id": "38e368af-89ac-427f-942c-cfcee3b50854",
+            "source": {
+              "cell": "d5dcdfd3-7aea-4e6c-ad5c-23b64a91eea6",
+              "port": "54bc09a2-fbc7-4293-8d0e-85fa40ba919a"
+            },
+            "target": {
+              "cell": "a6abafd3-d3d6-4ab0-91af-59c23ba194fa",
+              "port": "36178c94-63ea-4e66-9e6e-f5e6f67ea93e"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "none"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "reads wrapped key",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "reads wrapped key",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "id": "a367257d-3922-4f6e-bff1-68497105e78f",
+            "source": {
+              "cell": "d5dcdfd3-7aea-4e6c-ad5c-23b64a91eea6",
+              "port": "07797985-faba-4c86-9a88-b19da37355c5"
+            },
+            "target": {
+              "cell": "0517e22f-98c9-43f3-b468-475c8bd1b0ba",
+              "port": "74a2a6b6-514e-4e6d-be2c-d903a7fabfcd"
+            },
+            "vertices": [
+              {
+                "x": 330,
+                "y": 350
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "none"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "HTTPS + cookie",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "HTTPS + cookie",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": []
+            },
+            "id": "98b708d7-e1e2-40b1-ae30-e81e4596aeaa",
+            "source": {
+              "cell": "d5dcdfd3-7aea-4e6c-ad5c-23b64a91eea6",
+              "port": "ce4c9a24-286b-406f-ba43-3415edcfefa5"
+            },
+            "target": {
+              "cell": "0fd9b5b1-e721-4707-a633-f506403af86e",
+              "port": "6761b42b-de6a-4df5-b5f3-f94bba62fe3f"
+            },
+            "vertices": [
+              {
+                "x": 510,
+                "y": 115
+              },
+              {
+                "x": 1440,
+                "y": 115
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "none"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "copies file (ciphertext)",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "copies file (ciphertext)",
+              "description": "The attack that succeeded completely in stages 1 and 2. Here it returns data the attacker cannot read.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "66ea194d-d419-4f10-bcfb-0885311a506d",
+                  "title": "File theft now yields nothing usable",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "The identical attack from stages 1 and 2, run against this design.",
+                  "mitigation": "MITIGATED. Put the two diagrams side by side on this one flow: same attacker, same action, different outcome.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 21,
+                  "score": ""
+                }
+              ]
+            },
+            "id": "c502dd6f-52cb-4c8e-b03a-9ebcefefc635",
+            "source": {
+              "cell": "b5e68e98-d236-4709-aced-c9de1cfec8ce",
+              "port": "623f6acf-6c60-4632-aa59-73ead70f86bb"
+            },
+            "target": {
+              "cell": "a6abafd3-d3d6-4ab0-91af-59c23ba194fa",
+              "port": "624749dd-a271-497e-b7dd-66f837a6c535"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "none"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "refused - not Chrome",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "refused - not Chrome",
+              "description": "The attacker's obvious next move, and where the design earns its keep.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "06d44aeb-4c39-42cc-bf3f-9ff0e8656c21",
+                  "title": "Direct request for the key",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "The malware calls the same interface the browser calls.",
+                  "mitigation": "MITIGATED by the caller identity check. To get further the attacker must either inject into the browser (threat 4) or escalate privilege (threat 12) - both noisier and more detectable than copying a file.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 22,
+                  "score": ""
+                }
+              ]
+            },
+            "id": "55656535-5877-471a-a971-0cb92b0fe466",
+            "source": {
+              "cell": "b5e68e98-d236-4709-aced-c9de1cfec8ce",
+              "port": "2d24fc1b-a8dd-4018-9575-fc4035ca1b6c"
+            },
+            "target": {
+              "cell": "a0b43236-cde2-4c68-b568-fe8b8f243890",
+              "port": "2df51251-66a7-4c57-ab2d-a8b661fe809d"
+            },
+            "vertices": [
+              {
+                "x": 1300,
+                "y": 805
+              },
+              {
+                "x": 1300,
+                "y": 245
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "diagramTop": 1,
+    "threatTop": 22
+  }
+}
