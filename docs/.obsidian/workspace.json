@@ -1,0 +1,229 @@
+{
+  "main": {
+    "id": "efe9d80b9d1c48a9",
+    "type": "split",
+    "children": [
+      {
+        "id": "c780fdbaaa9d7fad",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "9e334afaa15cbe16",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Threat Modeling/Examples/Examples - Same Zone.md",
+                "mode": "source",
+                "source": true
+              },
+              "icon": "lucide-file",
+              "title": "Examples - Same Zone"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "379154365fbc8411",
+    "type": "split",
+    "children": [
+      {
+        "id": "7e64131fc9f5bdb5",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "e1b524703343c80b",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "93630f43f6cf8ba6",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "62775a0640d7fb25",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 464.6578674316406
+  },
+  "right": {
+    "id": "4185cadd37edd1b9",
+    "type": "split",
+    "children": [
+      {
+        "id": "be48f5463981a923",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "1f14608e043bb98f",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Threat Modeling/Examples - Same Zone.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "47ed1ae8328d56b4",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Threat Modeling/Examples - Same Zone.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "fbd278bbb6914b2e",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "2db399dd85532b65",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "fc0aadfb46be5479",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Threat Modeling/Examples/Examples - Same Zone.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ],
+        "currentTab": 4
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "9e334afaa15cbe16",
+  "lastOpenFiles": [
+    "Corso Principi IA per Ingegneria/AI Intro - Parte 1.md",
+    "Threat Modeling/Examples/Examples - Same Zone.md",
+    "Threat Modeling/Examples/Browser Modeling/analysis 3 - app-bound encrypt.md",
+    "Threat Modeling/Examples/Browser Modeling/analysis 2 - user DPAPI.md",
+    "Threat Modeling/Examples/Browser Modeling/analysis 1 - cookies clear.md",
+    ".idea/inspectionProfiles/profiles_settings.xml",
+    ".idea/inspectionProfiles/Project_Default.xml",
+    ".idea/docs.iml",
+    ".idea/modules.xml",
+    ".idea/vcs.xml",
+    ".idea/workspace.xml",
+    ".idea/misc.xml",
+    ".idea/.name",
+    ".idea/inspectionProfiles",
+    ".idea/.gitignore",
+    "Threat Modeling/Examples/Same Zone Threat Dragon.png",
+    "Threat Modeling/Examples/Processes Same Zone/Examples - Same Zone.md",
+    "Threat Modeling/Examples/Same Zone/Examples - Same Zone.md",
+    "Threat Dragon.md",
+    "index.md",
+    "Threat Modeling/Examples/Processes Same Zone/Same Zone Threat Dragon.png",
+    "Threat Modeling/Browser Modeling/analysis 1 - cookies clear.md",
+    "Threat Modeling/Browser Modeling/analysis 3 - app-bound encrypt.md",
+    "Threat Modeling/Browser Modeling/analysis 2 - user DPAPI.md",
+    "Pasted image 20261216101256.png",
+    "Threat Modeling/Examples - Same Zone.md",
+    "Threat Modeling/threat-analysis-requirement.md",
+    "Threat Modeling/STRIDE_Same_zone_examples_with_data_stores-intro.md",
+    "Threat Modeling/Methodological Points.md",
+    "Threat Modeling/STRIDE - Definitions.md",
+    "Threat Modeling/STRIDE_Same_zone_examples_with_data_stores.md",
+    "LLM/LLM Performance.md",
+    "Threat Modeling/STRIDE_Same_zone_examples_with_data_stores (1).md",
+    "Threat Modeling/STRIDE - Same zone examples OLD.md",
+    "Threat Modeling/STRIDE - Same zone examples.md"
+  ]
+}

@@ -1,8 +1,47 @@
 site_name: Working Notes
-site_url: https://bartolialberto.github.io/working-notes/
+site_url: https://bartolialberto.github.io/WorkingNotes/
+
+extra:
+  analytics:
+    provider: google
+    property: G-EJTSMX9L1M
+  homepage: https://bartoli.inginf.units.it
+  consent:
+    title: Cookie consent
+    description: >-
+      Utilizziamo i cookie per misurare l'efficacia della documentazione.
+    cookies:
+      analytics:
+        name: Google Analytics
+        checked: false  # Di default disattivato finché l'utente non accetta
 
 theme:
   name: material
+  palette:
+    primary: teal
+  logo:
+    bernabeusmall.png
 
-nav:
-  - Home: index.md
+plugins:
+  - search
+  - autolinks
+  - awesome-pages
+  - exclude:
+      glob:
+        - "*.gform"
+        - "*.gsheet"
+        - "*.pdf"
+        - "*.ipynb"
+        - "Threat Modeling/Browser Modeling/*"
+
+markdown_extensions:
+  - toc:
+      toc_depth: 2-3
+
+extra_javascript:
+  - https://unpkg.com/katex@0/dist/katex.min.js
+  - https://unpkg.com/katex@0/dist/contrib/auto-render.min.js
+  - javascripts/katex.js
+
+extra_css:
+  - https://unpkg.com/katex@0/dist/katex.min.css
