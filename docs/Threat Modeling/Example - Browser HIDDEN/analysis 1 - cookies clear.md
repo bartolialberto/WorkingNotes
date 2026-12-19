@@ -1,66 +1,12 @@
 # Chrome on Windows - Cookies in the clear
 
+Passwords are stored encrypted, cookie values are stored in the clear. Encryption keys are maintained by the DPAPI service: they are stored in secondary storage accessible only to SYSTEM; DPAPI runs as SYSTEM and manage access control based on the requesting account. Thus, any process under the same user account can access the keys.
 
-- [Threat Dragon model](Browser%20-%20Threat%20Dragon/01-chrome-original.json)
-- [Threat Dragon model with threats](Browser%20-%20Threat%20Dragon/01-chrome-original-analysed.json)
-- [Threat Dragon with threats (HTML Report)](Browser%20-%20Threat%20Dragon/01-chrome-original-analysed-report.html)
-
-## Summary
-
-Of the 49 applicable threats, 42 are relevant and 7 are not. The finding that defines this stage is that cookie values are stored in the clear, so copying one file and reading one column yields live session cookies that bypass authentication entirely, second factor included. The saved passwords are genuinely encrypted, but the service that decrypts them answers any process running as the user, so they cost the attacker one extra step rather than a different kind of attack. Three further threats are independent of storage altogether: reading the browser's memory, injecting code into the browser, and logging the user's keystrokes. No change to how the data is stored would touch them. The judgements rest mainly on two dependencies - host and platform security (D1), and the network and remote-site analyses (D2, D3) - and on there being one OS account with no separation between its processes (C1).
-
-Four conditions that earlier editions of this report left open were checked on 2026-12-16 and are now settled. C4 holds: Chromium passes no entropy tied to the browser, and says so, because there would be nowhere safe to keep it. C7 holds: the account owns its root certificate store outright. C8 holds in the direction that hurts - a protect/unprotect round trip is recorded nowhere the user can read. C6 turned out to depend on the installation: on the machine checked, Chrome sat in `Program Files`, out of the account's reach, so the browser's own binary could not be replaced there, though a per-user installation would be open to it. Only that last one varies by machine; the rows below say so where it matters. The residual risk is recorded at the end: nothing in this design limits what a program running as the user may do, so every judgement of "not relevant" here is about privilege, never about containment.
-
-## Scope and attacker model
-
-The diagram, with the one trust boundary drawn:
-
-```text
-TRUST ZONE - the user's Windows session
-  one OS account, one integrity level, no separation between its processes
-  holds:  (User)  [Chrome]  [DPAPI (user scope)]  [Other local process]
-          ==Cookies DB (plaintext)==   ==Login Data (DPAPI)==
-
-OUTSIDE THE ZONE
-  (Web site)
-
-FLOWS                                                        crosses the
-                                                             boundary?
-  (User)                 --logs in-------------> [Chrome]        no
-  [Chrome]               --HTTPS + cookie------> (Web site)      YES
-  [Chrome]               --writes plaintext----> ==Cookies DB==  no
-  [Chrome]               --writes DPAPI blob---> ==Login Data==  no
-  [Chrome]               --protect / unprotect-> [DPAPI]         no
-  [Other local process]  --unprotect as user---> [DPAPI]         no
-  [Other local process]  --copies plaintext----> ==Cookies DB==  no
-
-Key:  (external entity)   [process]   ==data store==
-
-The one boundary this design has is crossed by one flow, and that flow is
-the only one that is encrypted. Everything the attacker wants is on the
-inside.
-```
-
-STRIDE-per-element mapping applied to the elements in scope:
-
-| Element type | Elements in scope | Threats |
-|---|---|---|
-| External entity | User, Web site | S, R |
-| Process | Chrome, DPAPI (user scope), Other local process | S, T, R, I, D, E |
-| Data store | Cookies DB (plaintext), Login Data (DPAPI) | T, I, D |
-| Data flow | logs in, HTTPS + cookie, writes plaintext, writes DPAPI blob, protect / unprotect, unprotect as user, copies plaintext | T, I, D |
-
-No store in this design holds audit or log records, so no store takes an R row.
-
-**Analysed elsewhere.** The network path between the browser and the remote site is the subject of the boundary analysis D2; this report uses its result and does not repeat it. The remote site's own accountability - its logs, and whether it can detect a session cookie replayed from another machine - is D3. Local privilege escalation, the enforcement of file permissions against other Windows accounts, and the integrity of the operating system itself are the host and platform analysis D1.
+![](docs/Threat%20Modeling/Example%20-%20Browser/cookie%20image.png)
 
 **Attacker model.** The attacker is a program the user was tricked into running: an installer, a utility, a document that opened something. It executes under the logged-in user's own Windows account, at the same integrity level as the browser, with no administrator rights. It starts with the user's file permissions, the ability to call Win32 APIs as the user, and the ability to send data off the machine. Its goal is the user's cookies and saved passwords.
 
 Explicitly out of scope: an attacker who is already administrator or SYSTEM; an attacker with physical access or with the disk offline; and attacks on the remote site's own servers.
-
-**Owner of that exclusion (4.5).** Keeping the administrator and SYSTEM attacker out of scope depends on D1a - that the account cannot escalate to administrator or SYSTEM - and on the host and platform analysis more generally. One relevant row in the table bears on it from inside: keystroke capture on the `logs in` flow would take an administrator password if the user typed one into an ordinary application window. It does not reach a Windows elevation prompt, which is shown on a separate desktop that a process at this integrity level cannot read - a platform detail recorded as part of D1a rather than asserted here. No other relevant row in this table produces administrator or SYSTEM rights.
-
-**A note on how the attacker is drawn.** There is no malware element in this diagram. `Other local process` is in scope because the operating system genuinely runs other programs under this account; the possibility that one of them is hostile is the attacker model, not an element. Stages 2 and 3 draw the adversary instead, and those reports say what that changes.
 
 ## Case 1: Cookie values in the clear
 

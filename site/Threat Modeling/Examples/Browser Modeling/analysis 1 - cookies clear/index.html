@@ -1,0 +1,2704 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://bartolialberto.github.io/WorkingNotes/Threat%20Modeling/Examples/Browser%20Modeling/analysis%201%20-%20cookies%20clear/">
+      
+      
+        <link rel="prev" href="../../Examples%20-%20Same%20Zone/">
+      
+      
+        <link rel="next" href="../analysis%202%20-%20user%20DPAPI/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Chrome on Windows - Cookies in the clear - Working Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-EJTSMX9L1M"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-EJTSMX9L1M",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-EJTSMX9L1M",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>if("undefined"!=typeof __md_analytics){var consent=__md_get("__consent");consent&&consent.analytics&&__md_analytics()}</script>
+  
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#summary" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://bartoli.inginf.units.it" title="Working Notes" class="md-header__button md-logo" aria-label="Working Notes" data-md-component="logo">
+      
+  <img src="../../../../bernabeusmall.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Working Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Chrome on Windows - Cookies in the clear
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://bartoli.inginf.units.it" title="Working Notes" class="md-nav__button md-logo" aria-label="Working Notes" data-md-component="logo">
+      
+  <img src="../../../../bernabeusmall.png" alt="logo">
+
+    </a>
+    Working Notes
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Working Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corso Principi IA per Ingegneria
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Corso Principi IA per Ingegneria
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Corso%20Principi%20IA%20per%20Ingegneria/AI%20Intro%20-%20Parte%201/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parte 1 - Machine Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Corso%20Principi%20IA%20per%20Ingegneria/AI%20Intro%20-%20Parte%202/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parte 2 - LLM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Corso%20Principi%20IA%20per%20Ingegneria/Array%20e%20Matrici/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Array (Vettori) e Matrici
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cybersecurity
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cybersecurity
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Cybersecurity/AI%20in%20cybersec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI in Cybersec
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Cybersecurity/Crime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Cybersecurity/Driver%20abuse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Driver abuse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Cybersecurity/Economics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attack Economics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Cybersecurity/IoC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IoC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Cybersecurity/Persistence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Persistence in Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Cybersecurity/Phishing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phishing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Cybersecurity/Secure%20Development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Secure Software Development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Cybersecurity/Secure%20email/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Secure Email
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Cybersecurity/Technical%20Quirks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical quirks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LLM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../LLM/Coding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM and Coding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../LLM/LLM%20Internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../LLM/LLM%20Performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../LLM/LLM%20and%20Cybersecurity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM and Cybersecurity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../LLM/LLM%20vs%20AI%20Agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM vs AI Agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../LLM/Training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Training an LLM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../LLM/Vulnerability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vulnerability search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TLS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    TLS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../TLS/AitM%20-%20HTTPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TLS and HTTPS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../TLS/QUIC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    QUIC and HTTP/3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../TLS/Understanding_MITM_proxies_with_HTTPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Understanding MITM proxies with HTTPS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat Modeling
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Threat Modeling
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Methodological%20Points/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methodological Points
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../STRIDE%20-%20Definitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    STRIDE definitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Examples%20-%20Same%20Zone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples   Same Zone
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6_3_2" id="__nav_6_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser Modeling
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_3_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Browser Modeling
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chrome on Windows - Cookies in the clear
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chrome on Windows - Cookies in the clear
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scope-and-attacker-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope and attacker model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#case-1-cookie-values-in-the-clear" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 1: Cookie values in the clear
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Case 1: Cookie values in the clear">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scenario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conditions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assume-breach-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assume-breach review
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Assume-breach review">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-this-review-has-to-do-here" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What this review has to do here
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-assume-breach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario (assume-breach)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analysis-assume-breach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analysis (assume-breach)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conditions-assume-breach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conditions (assume-breach)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#residual-risks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Residual risks
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis%202%20-%20user%20DPAPI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chrome on Windows - User-scoped DPAPI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis%203%20-%20app-bound%20encrypt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chrome on Windows - app-bound encryption
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Windows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Windows/Application%20Control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application and Behavior Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Windows/Credential%20Storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Credential Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Windows/Integrity%201/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows Integrity Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Windows/WinRM%20and%20PsExec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WinRM and PsExec
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scope-and-attacker-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope and attacker model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#case-1-cookie-values-in-the-clear" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 1: Cookie values in the clear
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Case 1: Cookie values in the clear">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scenario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conditions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assume-breach-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assume-breach review
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Assume-breach review">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-this-review-has-to-do-here" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What this review has to do here
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-assume-breach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario (assume-breach)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analysis-assume-breach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analysis (assume-breach)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conditions-assume-breach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conditions (assume-breach)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#residual-risks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Residual risks
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="chrome-on-windows-cookies-in-the-clear">Chrome on Windows - Cookies in the clear</h1>
+<ul>
+<li><a href="../Browser%20-%20Threat%20Dragon/01-chrome-original.json">Threat Dragon model</a></li>
+<li><a href="../Browser%20-%20Threat%20Dragon/01-chrome-original-analysed.json">Threat Dragon model with threats</a></li>
+<li><a href="../Browser%20-%20Threat%20Dragon/01-chrome-original-analysed-report.html">Threat Dragon with threats (HTML Report)</a></li>
+</ul>
+<h2 id="summary">Summary</h2>
+<p>Of the 49 applicable threats, 42 are relevant and 7 are not. The finding that defines this stage is that cookie values are stored in the clear, so copying one file and reading one column yields live session cookies that bypass authentication entirely, second factor included. The saved passwords are genuinely encrypted, but the service that decrypts them answers any process running as the user, so they cost the attacker one extra step rather than a different kind of attack. Three further threats are independent of storage altogether: reading the browser's memory, injecting code into the browser, and logging the user's keystrokes. No change to how the data is stored would touch them. The judgements rest mainly on two dependencies - host and platform security (D1), and the network and remote-site analyses (D2, D3) - and on there being one OS account with no separation between its processes (C1).</p>
+<p>Four conditions that earlier editions of this report left open were checked on 2026-12-16 and are now settled. C4 holds: Chromium passes no entropy tied to the browser, and says so, because there would be nowhere safe to keep it. C7 holds: the account owns its root certificate store outright. C8 holds in the direction that hurts - a protect/unprotect round trip is recorded nowhere the user can read. C6 turned out to depend on the installation: on the machine checked, Chrome sat in <code>Program Files</code>, out of the account's reach, so the browser's own binary could not be replaced there, though a per-user installation would be open to it. Only that last one varies by machine; the rows below say so where it matters. The residual risk is recorded at the end: nothing in this design limits what a program running as the user may do, so every judgement of "not relevant" here is about privilege, never about containment.</p>
+<h2 id="scope-and-attacker-model">Scope and attacker model</h2>
+<p>The diagram, with the one trust boundary drawn:</p>
+<pre><code class="language-text">TRUST ZONE - the user's Windows session
+  one OS account, one integrity level, no separation between its processes
+  holds:  (User)  [Chrome]  [DPAPI (user scope)]  [Other local process]
+          ==Cookies DB (plaintext)==   ==Login Data (DPAPI)==
+
+OUTSIDE THE ZONE
+  (Web site)
+
+FLOWS                                                        crosses the
+                                                             boundary?
+  (User)                 --logs in-------------&gt; [Chrome]        no
+  [Chrome]               --HTTPS + cookie------&gt; (Web site)      YES
+  [Chrome]               --writes plaintext----&gt; ==Cookies DB==  no
+  [Chrome]               --writes DPAPI blob---&gt; ==Login Data==  no
+  [Chrome]               --protect / unprotect-&gt; [DPAPI]         no
+  [Other local process]  --unprotect as user---&gt; [DPAPI]         no
+  [Other local process]  --copies plaintext----&gt; ==Cookies DB==  no
+
+Key:  (external entity)   [process]   ==data store==
+
+The one boundary this design has is crossed by one flow, and that flow is
+the only one that is encrypted. Everything the attacker wants is on the
+inside.
+</code></pre>
+<p>STRIDE-per-element mapping applied to the elements in scope:</p>
+<table>
+<thead>
+<tr>
+<th>Element type</th>
+<th>Elements in scope</th>
+<th>Threats</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>External entity</td>
+<td>User, Web site</td>
+<td>S, R</td>
+</tr>
+<tr>
+<td>Process</td>
+<td>Chrome, DPAPI (user scope), Other local process</td>
+<td>S, T, R, I, D, E</td>
+</tr>
+<tr>
+<td>Data store</td>
+<td>Cookies DB (plaintext), Login Data (DPAPI)</td>
+<td>T, I, D</td>
+</tr>
+<tr>
+<td>Data flow</td>
+<td>logs in, HTTPS + cookie, writes plaintext, writes DPAPI blob, protect / unprotect, unprotect as user, copies plaintext</td>
+<td>T, I, D</td>
+</tr>
+</tbody>
+</table>
+<p>No store in this design holds audit or log records, so no store takes an R row.</p>
+<p><strong>Analysed elsewhere.</strong> The network path between the browser and the remote site is the subject of the boundary analysis D2; this report uses its result and does not repeat it. The remote site's own accountability - its logs, and whether it can detect a session cookie replayed from another machine - is D3. Local privilege escalation, the enforcement of file permissions against other Windows accounts, and the integrity of the operating system itself are the host and platform analysis D1.</p>
+<p><strong>Attacker model.</strong> The attacker is a program the user was tricked into running: an installer, a utility, a document that opened something. It executes under the logged-in user's own Windows account, at the same integrity level as the browser, with no administrator rights. It starts with the user's file permissions, the ability to call Win32 APIs as the user, and the ability to send data off the machine. Its goal is the user's cookies and saved passwords.</p>
+<p>Explicitly out of scope: an attacker who is already administrator or SYSTEM; an attacker with physical access or with the disk offline; and attacks on the remote site's own servers.</p>
+<p><strong>Owner of that exclusion (4.5).</strong> Keeping the administrator and SYSTEM attacker out of scope depends on D1a - that the account cannot escalate to administrator or SYSTEM - and on the host and platform analysis more generally. One relevant row in the table bears on it from inside: keystroke capture on the <code>logs in</code> flow would take an administrator password if the user typed one into an ordinary application window. It does not reach a Windows elevation prompt, which is shown on a separate desktop that a process at this integrity level cannot read - a platform detail recorded as part of D1a rather than asserted here. No other relevant row in this table produces administrator or SYSTEM rights.</p>
+<p><strong>A note on how the attacker is drawn.</strong> There is no malware element in this diagram. <code>Other local process</code> is in scope because the operating system genuinely runs other programs under this account; the possibility that one of them is hostile is the attacker model, not an element. Stages 2 and 3 draw the adversary instead, and those reports say what that changes.</p>
+<h2 id="case-1-cookie-values-in-the-clear">Case 1: Cookie values in the clear</h2>
+<h3 id="scenario">Scenario</h3>
+<ul>
+<li><strong>Zone.</strong> One Windows session, one OS account. Every process in the diagram except the remote site runs as that account, at the same integrity level, with the same file permissions (C1). The user is inside the zone: the human at the keyboard and the programs acting for them are not distinguished by anything in this design.</li>
+<li><strong>Chrome.</strong> <code>chrome.exe</code>, running as the user. It keeps the session cookies and the saved passwords, and it is the only program here that is supposed to read them.</li>
+<li><strong>Cookies DB.</strong> The <code>Cookies</code> SQLite file in the user's profile. Cookie values are written to the <code>value</code> column exactly as received, with no encryption (C2). The <code>encrypted_value</code> column arrived later, by migration.</li>
+<li><strong>Login Data.</strong> The <code>Login Data</code> SQLite file. Saved passwords are stored as DPAPI blobs in <code>password_value</code> (C3).</li>
+<li><strong>DPAPI (user scope).</strong> The Windows key-protection service, called through <code>CryptProtectData</code> and <code>CryptUnprotectData</code> in user scope. It protects and unprotects for the account, not for a program: nothing in the call conveys which executable is asking, and the browser passes no additional entropy that would tie a blob to itself (C4).</li>
+<li><strong>Other local process.</strong> Any other program the user runs. It has the same file permissions as the browser and may open the browser's process.</li>
+<li><strong>Channels.</strong> <code>logs in</code> is the user typing at the keyboard. <code>HTTPS + cookie</code> is a TLS connection to the remote site, with certificate validation (C5). The three flows between the browser and the local files and services are ordinary file access and in-process Win32 calls.</li>
+<li><strong>Credentials and keys.</strong> The cookies are bearer tokens: presenting one is sufficient, because authentication has already happened. The DPAPI master key that protects the saved passwords belongs to the account and lives in the user's own profile.</li>
+<li><strong>Audit.</strong> There is none. No element in this design keeps a tamper-evident record of which process did what (C9), and the browser's own history and preference files are writable by every process in the zone.</li>
+<li><strong>Limits and supervision.</strong> None relevant: no rate limit, no supervision, nothing that notices a file being copied.</li>
+</ul>
+<h3 id="analysis">Analysis</h3>
+<p>One heading per element, so that every link in this report lands on the element whose row it names.</p>
+<h4 id="user">User</h4>
+<table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spoofing</td>
+<td><strong>Relevant.</strong> Nothing authenticates the person at the keyboard to the browser; Chrome treats whatever reaches its window as the user. A program in the zone can send synthetic input or drive the browser's user interface, and the browser cannot tell those keystrokes from the user's own. The attacker then acts inside sessions that are already authenticated, without touching a credential or a cookie file at all. <em>Relies on:</em> <a href="#Conditions">C1</a>.</td>
+</tr>
+<tr>
+<td>Repudiation</td>
+<td><strong>Relevant.</strong> The design keeps no record of which process did what (C9), and the files in which the browser keeps history and preferences are writable by every process in the zone. Whoever took an action can therefore remove the trace of it. The user can deny an action, and an investigator cannot separate the user's own actions from a hostile program's. <em>Relies on:</em> <a href="#Conditions">C1</a>, <a href="#Conditions">C9</a>.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="web-site">Web site</h4>
+<table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spoofing</td>
+<td><strong>Relevant.</strong> From inside the zone the attacker need not break TLS on the wire. It can add a certificate to the current user's root store and send the browser through a proxy it controls, after which the browser trusts a certificate the attacker holds. That the store can be written without elevation was confirmed on the analysis machine (C7): the account owns the key and holds Full Control of it, so the row stands on its own rather than falling back to the network analysis (D2a). The attacker then reads and alters traffic to any site, including the session cookie in use. <em>Relies on:</em> <a href="#Conditions">C5</a>, <a href="#Conditions">C7</a>, <a href="#Conditions">D2a</a>.</td>
+</tr>
+<tr>
+<td>Repudiation</td>
+<td><strong>Relevant, as a consequence of <a href="#Cookies%20DB%20%28plaintext%29">Cookies DB (plaintext) Information Disclosure</a>.</strong> Once the session cookie has been copied, requests the attacker makes from another machine carry the user's identity, and the site records them as the user's own (D2b). The site's records no longer show who acted, so the user can plausibly deny what is attributed to them and the site has nothing with which to contradict it. Whether the site can detect the replay at all is D3. <em>Relies on:</em> <a href="#Conditions">D2b</a>, <a href="#Conditions">D3</a>.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="chrome">Chrome</h4>
+<table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spoofing</td>
+<td><strong>Relevant.</strong> Where the browser's own binary can be replaced depends on how it was installed (C6), and the two cases differ: on the machine used for this analysis Chrome sat in <code>Program Files</code>, where this account cannot write, while a per-user installation under <code>%LOCALAPPDATA%</code> would be writable by the attacker. Registering as the default browser needs no write access to the browser at all and is open either way. The user then types into the attacker's program believing it is the browser, and credentials are taken at the point of entry, before any storage protection applies. <em>Relies on:</em> <a href="#Conditions">C1</a>, <a href="#Conditions">C6</a>.</td>
+</tr>
+<tr>
+<td>Tampering</td>
+<td><strong>Relevant.</strong> Processes of one account may open one another with full rights (C1), so a program in the zone can load a library into the running browser or patch its code in memory. The attacker is then executing inside the browser, where the cookie values and the saved passwords are already decrypted, and every protection that depends on the browser behaving as written stops holding. This row is the root of several others below. <em>Relies on:</em> <a href="#Conditions">C1</a>.</td>
+</tr>
+<tr>
+<td>Repudiation</td>
+<td><strong>Relevant.</strong> Chrome writes no tamper-evident record of which process asked it to act, and the files holding its history and preferences are writable throughout the zone (C9). An action taken through an injected or automated browser cannot afterwards be told apart from one the user took. For the effect on the user's own accountability see <a href="#User">User Repudiation</a>. <em>Relies on:</em> <a href="#Conditions">C1</a>, <a href="#Conditions">C9</a>.</td>
+</tr>
+<tr>
+<td>Information Disclosure</td>
+<td><strong>Relevant.</strong> While the browser runs, cookie values and saved passwords are in its memory in the clear, and a program in the zone may read the memory of another process under the same account (C1). The asset is taken without going near a file, and no storage design can close it. <em>Relies on:</em> <a href="#Conditions">C1</a>.</td>
+</tr>
+<tr>
+<td>Denial of Service</td>
+<td><strong>Relevant.</strong> Any process in the zone can terminate the browser or damage the profile directory it reads at startup (C1). The user loses the browser and possibly the profile. The asset this design protects is confidentiality, so this is a nuisance rather than the attacker's goal. <em>Relies on:</em> <a href="#Conditions">C1</a>.</td>
+</tr>
+<tr>
+<td>Elevation of Privilege</td>
+<td><strong>Not relevant.</strong> Taking over the browser yields nothing the attacker lacks. Both run under the same account at the same integrity level (C1), and in this design the browser holds no credential the attacker cannot obtain for itself: the cookie file is plaintext (C2) and the call that unprotects the saved passwords succeeds for any caller in the zone (C4). That covers OS privileges and application credentials alike. The row would change only if the browser came to hold a capability the attacker could not reproduce; here it holds none. <em>Relies on:</em> <a href="#Conditions">C1</a>, <a href="#Conditions">C2</a>, <a href="#Conditions">C4</a>, <a href="#Conditions">D1a</a>.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="dpapi-user-scope">DPAPI (user scope)</h4>
+<table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spoofing</td>
+<td><strong>Relevant.</strong> <code>CryptUnprotectData</code> in user scope decrypts for any process running as the user. Nothing in the call conveys which executable is asking, and the browser passes no additional entropy that would tie a blob to itself (C4). The attacker does not have to impersonate the browser, because the service never asks who is calling. Every DPAPI blob in the profile, the saved passwords included, can be decrypted on request. <em>Relies on:</em> <a href="#Conditions">C1</a>, <a href="#Conditions">C4</a>.</td>
+</tr>
+<tr>
+<td>Tampering</td>
+<td><strong>Relevant, as a consequence of <a href="#Chrome">Chrome Tampering</a>.</strong> Part of the call runs inside the calling process, so an attacker with code in the browser can hook it and return a value of its own choosing instead of the one the service produced. The browser can then be made to accept an attacker-chosen password, or to write a blob the attacker can read.</td>
+</tr>
+<tr>
+<td>Repudiation</td>
+<td><strong>Relevant.</strong> The design keeps no record of which process asked for a blob to be unprotected (C9), so decrypting the saved passwords leaves no trace the user can inspect. Nor does the platform: a protect/unprotect round trip on the analysis machine produced no event anywhere the user can read (C8). The theft is invisible afterwards, which is what makes this design fail quietly rather than loudly. <em>Relies on:</em> <a href="#Conditions">C8</a>, <a href="#Conditions">C9</a>.</td>
+</tr>
+<tr>
+<td>Information Disclosure</td>
+<td><strong>Relevant, as a consequence of <a href="#DPAPI%20%28user%20scope%29">DPAPI (user scope) Spoofing</a>.</strong> The attacker obtains the protected plaintext by asking for it rather than by attacking the key. The account's master key material also sits in the user's own profile, readable throughout the zone, which is a second route to the same place. The effect on the stored passwords is recorded at <a href="#Login%20Data%20%28DPAPI%29">Login Data (DPAPI) Information Disclosure</a>.</td>
+</tr>
+<tr>
+<td>Denial of Service</td>
+<td><strong>Relevant.</strong> The account's DPAPI master key files are in the user's own profile and are writable in the zone (C1). Deleting or corrupting them makes every blob the account owns undecryptable, so the saved passwords are lost for good. This is destruction or leverage for ransom, not a route to the asset. <em>Relies on:</em> <a href="#Conditions">C1</a>.</td>
+</tr>
+<tr>
+<td>Elevation of Privilege</td>
+<td><strong>Not relevant.</strong> The service decrypts only what this account's key protects, and the attacker already holds the account (C1, C4). Calling it confers nothing the caller did not have. The row would read differently only if the service ran at a privilege this account does not have and held a key the caller could not obtain; it does neither. <em>Relies on:</em> <a href="#Conditions">C1</a>, <a href="#Conditions">C4</a>, <a href="#Conditions">D1a</a>.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="other-local-process">Other local process</h4>
+<table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spoofing</td>
+<td><strong>Relevant.</strong> Nothing identifies one program in the zone to another: a process can claim to be any other when it calls an interface, opens a named pipe or writes a file (C1). A program that expects to be talking to a particular partner has nothing with which to verify it. This is the same absence of caller identity that the DPAPI row turns into the central weakness of the design. <em>Relies on:</em> <a href="#Conditions">C1</a>.</td>
+</tr>
+<tr>
+<td>Tampering</td>
+<td><strong>Relevant.</strong> Programs under this account can write to one another's files and inject into one another's processes (C1). The attacker's reach is therefore not limited to the browser: it can modify any program the user runs, which is how a hostile program persists across restarts and spreads inside the account. <em>Relies on:</em> <a href="#Conditions">C1</a>.</td>
+</tr>
+<tr>
+<td>Repudiation</td>
+<td><strong>Relevant.</strong> Actions taken by a program in the zone cannot be attributed to it afterwards, for the reason given at <a href="#User">User Repudiation</a>: there is no record the account cannot edit (C9). An investigator cannot say which of the user's programs opened the cookie file. <em>Relies on:</em> <a href="#Conditions">C1</a>, <a href="#Conditions">C9</a>.</td>
+</tr>
+<tr>
+<td>Information Disclosure</td>
+<td><strong>Relevant.</strong> The memory and the files of any program in the zone are readable by any other (C1). A program that handles secrets of its own - a password manager, a mail client, a VPN client - exposes them to the same attacker. The loss is not confined to the browser, which is worth saying explicitly: this design's weakness is a property of the account, not of Chrome. <em>Relies on:</em> <a href="#Conditions">C1</a>.</td>
+</tr>
+<tr>
+<td>Denial of Service</td>
+<td><strong>Relevant.</strong> Any process in the zone can terminate any other (C1). Security software running as the user can therefore be stopped by the malware it is meant to catch, which is why endpoint agents run as a service at a higher privilege level instead. <em>Relies on:</em> <a href="#Conditions">C1</a>.</td>
+</tr>
+<tr>
+<td>Elevation of Privilege</td>
+<td><strong>Not relevant.</strong> Compromising one program in the zone yields no more privilege than the zone already carries: one account, one integrity level (C1). Nothing here is a route upward; escalation to administrator or SYSTEM is D1a. <em>Relies on:</em> <a href="#Conditions">C1</a>, <a href="#Conditions">D1a</a>.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="cookies-db-plaintext">Cookies DB (plaintext)</h4>
+<table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tampering</td>
+<td><strong>Relevant.</strong> The file is an ordinary SQLite database in the user's profile, writable by every process in the zone (C1), and nothing checks its integrity when the browser reads it. An attacker can insert a cookie for a site it controls or replace the user's session with one it holds. The user's browser then operates under an attacker-chosen identity without any visible change. <em>Relies on:</em> <a href="#Conditions">C1</a>.</td>
+</tr>
+<tr>
+<td>Information Disclosure</td>
+<td><strong>Relevant.</strong> Values are stored in the <code>value</code> column in the clear (C2), so copying the file and reading one column yields live session cookies. Those are bearer tokens: presenting one is enough, because authentication has already happened, so the password and any second factor are bypassed rather than attacked. The result is account takeover at every site the user is signed in to, driven from the attacker's own machine. The file permissions that do hold keep other Windows accounts out (D1b) and no one else. This is the threat the stage exists to show. <em>Relies on:</em> <a href="#Conditions">C1</a>, <a href="#Conditions">C2</a>, <a href="#Conditions">D1b</a>.</td>
+</tr>
+<tr>
+<td>Denial of Service</td>
+<td><strong>Relevant.</strong> Deleting or corrupting the file is as easy as reading it (C1). The user is signed out everywhere - visible, recoverable by signing in again, and of little use to an attacker who wants the cookies rather than the user's inconvenience. <em>Relies on:</em> <a href="#Conditions">C1</a>.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="login-data-dpapi">Login Data (DPAPI)</h4>
+<table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tampering</td>
+<td><strong>Relevant.</strong> The file is writable in the zone (C1), and the attacker can produce valid DPAPI blobs itself, because the protect call is open to it on the same terms as the unprotect call (C4). It can therefore plant working credentials rather than merely corrupt existing ones: the browser later offers an attacker-chosen password for a site, and the blob gives no reason to doubt it. Encryption at rest buys confidentiality from outside the account, not integrity from inside it. <em>Relies on:</em> <a href="#Conditions">C1</a>, <a href="#Conditions">C4</a>.</td>
+</tr>
+<tr>
+<td>Information Disclosure</td>
+<td><strong>Relevant, as a consequence of <a href="#DPAPI%20%28user%20scope%29">DPAPI (user scope) Spoofing</a>.</strong> The stored passwords are genuinely encrypted (C3), so reading the file is not enough: the attacker must ask DPAPI to unprotect each blob, and that call succeeds. The passwords come back in the clear - one step more than the cookies required (C2), and the asymmetry this model exists to show. Note which asset was the better protected, and which one the attacker would rather have. <em>Relies on:</em> <a href="#Conditions">C2</a>, <a href="#Conditions">C3</a>.</td>
+</tr>
+<tr>
+<td>Denial of Service</td>
+<td><strong>Relevant.</strong> Deleting the file, or the master keys it depends on (<a href="#DPAPI%20%28user%20scope%29">DPAPI (user scope) Denial of Service</a>), destroys the saved passwords (C1). The user loses stored credentials and must reset or retype them. <em>Relies on:</em> <a href="#Conditions">C1</a>.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="logs-in">logs in</h4>
+<table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tampering</td>
+<td><strong>Relevant.</strong> Input reaching the browser is neither authenticated nor integrity-protected: a program in the zone can install a keyboard hook, or send synthetic input, and alter or add to what the browser receives (C1). What is submitted then differs from what the user intended - a different recipient, a different amount - while the screen shows what they expect. <em>Relies on:</em> <a href="#Conditions">C1</a>.</td>
+</tr>
+<tr>
+<td>Information Disclosure</td>
+<td><strong>Relevant.</strong> The same hook reads what the user types (C1). Passwords are captured as they are entered, before any storage protection is involved, so no storage design bears on it at all. It is also the row that bears on the attacker model's exclusions: it would capture an administrator password typed into an ordinary window, though not one typed into a Windows elevation prompt (D1a). <em>Relies on:</em> <a href="#Conditions">C1</a>, <a href="#Conditions">D1a</a>.</td>
+</tr>
+<tr>
+<td>Denial of Service</td>
+<td><strong>Relevant.</strong> A program in the zone can block or consume the user's input (C1). The user cannot sign in. The failure is obvious, and of no value to an attacker who is after the stored asset. <em>Relies on:</em> <a href="#Conditions">C1</a>.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="https-cookie">HTTPS + cookie</h4>
+<table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tampering</td>
+<td><strong>Relevant, as a consequence of <a href="#Web%20site">Web site Spoofing</a>.</strong> On the network path itself TLS protects this flow (C5, D2a). The way to change it from inside the zone is to make the browser trust a certificate the attacker holds, which is the root row. Requests and responses can then be altered inside a session the user believes is protected.</td>
+</tr>
+<tr>
+<td>Information Disclosure</td>
+<td><strong>Relevant, as a consequence of <a href="#Web%20site">Web site Spoofing</a>.</strong> The cookie travels inside TLS, so reading it needs the same step as altering it: the browser must trust the attacker's certificate (C5, D2a). The session cookie is then taken in transit, without touching the file this stage's main finding concerns - a second route to the same asset.</td>
+</tr>
+<tr>
+<td>Denial of Service</td>
+<td><strong>Relevant.</strong> A program in the zone can block the browser's network access or change its proxy settings (C1). The user cannot browse. It does not reach the asset, and it is immediately visible. <em>Relies on:</em> <a href="#Conditions">C1</a>.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="writes-plaintext">writes plaintext</h4>
+<table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tampering</td>
+<td><strong>Relevant, as a consequence of <a href="#Cookies%20DB%20%28plaintext%29">Cookies DB (plaintext) Tampering</a>.</strong> Nothing protects the path between the browser's write and the file: a process in the zone can write the same file between the browser's own writes. The browser persists, and later reads back, cookies the attacker chose.</td>
+</tr>
+<tr>
+<td>Information Disclosure</td>
+<td><strong>Relevant, as a consequence of <a href="#Chrome">Chrome Tampering</a>.</strong> What crosses this flow is the cookie value in the clear (C2). Observing it at the moment of writing requires code inside the browser, since the write is a local call; the simpler route to the same data is to read the file afterwards, recorded at <a href="#Cookies%20DB%20%28plaintext%29">Cookies DB (plaintext) Information Disclosure</a>.</td>
+</tr>
+<tr>
+<td>Denial of Service</td>
+<td><strong>Relevant.</strong> A process in the zone can lock the file or fill the volume so the write fails (C1). Cookies are not persisted and the user is signed out at the next restart. <em>Relies on:</em> <a href="#Conditions">C1</a>.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="writes-dpapi-blob">writes DPAPI blob</h4>
+<table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tampering</td>
+<td><strong>Relevant, as a consequence of <a href="#Chrome">Chrome Tampering</a>.</strong> Altering what is written on this path requires code in the browser. What the attacker can do without that is write the file directly, recorded at <a href="#Login%20Data%20%28DPAPI%29">Login Data (DPAPI) Tampering</a>. Either way a password the user never typed is stored as though it had been.</td>
+</tr>
+<tr>
+<td>Information Disclosure</td>
+<td><strong>Not relevant.</strong> What crosses this flow is already a DPAPI blob (C3), so reading it in transit yields nothing that reading the file would not. The step that turns the blob into a password is the unprotect call, recorded at <a href="#DPAPI%20%28user%20scope%29">DPAPI (user scope) Spoofing</a>. Compare the same row on <code>writes plaintext</code>, where the value crosses in the clear: this is the asymmetry of the design in a single pair of rows. <em>Relies on:</em> <a href="#Conditions">C3</a>.</td>
+</tr>
+<tr>
+<td>Denial of Service</td>
+<td><strong>Relevant.</strong> As for the cookie write: a process in the zone can lock the file or fill the volume (C1), and the password is not saved. <em>Relies on:</em> <a href="#Conditions">C1</a>.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="protect-unprotect">protect / unprotect</h4>
+<table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tampering</td>
+<td><strong>Relevant, as a consequence of <a href="#Chrome">Chrome Tampering</a>.</strong> The call is made inside the browser's own process, so altering it requires code there. What hooking it achieves is recorded at <a href="#DPAPI%20%28user%20scope%29">DPAPI (user scope) Tampering</a>.</td>
+</tr>
+<tr>
+<td>Information Disclosure</td>
+<td><strong>Relevant, as a consequence of <a href="#Chrome">Chrome Tampering</a>.</strong> The password in the clear crosses this call in both directions. Reading it requires code in the process; from outside, the attacker's simpler route is to make the call itself, recorded at <a href="#DPAPI%20%28user%20scope%29">DPAPI (user scope) Spoofing</a>.</td>
+</tr>
+<tr>
+<td>Denial of Service</td>
+<td><strong>Relevant, as a consequence of <a href="#DPAPI%20%28user%20scope%29">DPAPI (user scope) Denial of Service</a>.</strong> If the account's master keys have been destroyed, this call fails and the browser cannot recover the saved passwords.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="unprotect-as-user">unprotect as user</h4>
+<table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tampering</td>
+<td><strong>Not relevant.</strong> Both ends of this flow belong to the attacker's side of the picture: its own process, and the service it is calling. There is no party whose data could be altered in transit to their disadvantage. What matters about this flow is not that it can be tampered with but that it succeeds at all, recorded at <a href="#DPAPI%20%28user%20scope%29">DPAPI (user scope) Spoofing</a>. <em>Relies on:</em> <a href="#Conditions">C10</a>.</td>
+</tr>
+<tr>
+<td>Information Disclosure</td>
+<td><strong>Not relevant.</strong> The plaintext returned here goes to the process that asked for it, which is the attacker; there is no third party to disclose it to. The loss of the saved passwords is recorded at <a href="#Login%20Data%20%28DPAPI%29">Login Data (DPAPI) Information Disclosure</a> and its cause at <a href="#DPAPI%20%28user%20scope%29">DPAPI (user scope) Spoofing</a>. <em>Relies on:</em> <a href="#Conditions">C10</a>.</td>
+</tr>
+<tr>
+<td>Denial of Service</td>
+<td><strong>Not relevant.</strong> Preventing this particular call would deny the attacker its own request, which is not a threat to the system. Availability of the service to legitimate callers is recorded at <a href="#DPAPI%20%28user%20scope%29">DPAPI (user scope) Denial of Service</a>. <em>Relies on:</em> <a href="#Conditions">C10</a>.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="copies-plaintext">copies plaintext</h4>
+<table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tampering</td>
+<td><strong>Relevant, as a consequence of <a href="#Cookies%20DB%20%28plaintext%29">Cookies DB (plaintext) Tampering</a>.</strong> The flow is drawn in one direction, but file access in the zone is not one-way: the same open that reads the file can write it.</td>
+</tr>
+<tr>
+<td>Information Disclosure</td>
+<td><strong>Relevant, as a consequence of <a href="#Cookies%20DB%20%28plaintext%29">Cookies DB (plaintext) Information Disclosure</a>.</strong> This flow is the attack in a single step: open the file, read the column, send the result. It is drawn because it needs no technique more advanced than reading a file the account owns - no exploit, no privilege, nothing the operating system would consider unusual.</td>
+</tr>
+<tr>
+<td>Denial of Service</td>
+<td><strong>Relevant, as a consequence of <a href="#Cookies%20DB%20%28plaintext%29">Cookies DB (plaintext) Denial of Service</a>.</strong> The access that permits the copy equally permits deletion: nothing about opening the file distinguishes reading it from removing it. An attacker who wanted to cover its tracks, or simply to disrupt, deletes the file after copying it, and the user is signed out everywhere.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Threats recorded outside this table (3.2).</strong> Spoofing and Repudiation of the <em>attacker's own</em> program are not analysed: the attacker is the attacker model, not an element in scope, and <code>Other local process</code> is in the table as an ordinary program of the user's rather than as the adversary. Threats to the remote site's servers, and the site's ability to detect a replayed cookie, belong to D3. Everything on the network path between the browser and the site belongs to D2.</p>
+<p><strong>Mitigations.</strong></p>
+<ul>
+<li><strong>Encrypt the cookie values at rest.</strong> Addresses <a href="#Cookies%20DB%20%28plaintext%29">Cookies DB (plaintext) Information Disclosure</a> and weakens <a href="#copies%20plaintext">copies plaintext Information Disclosure</a>. It removes the one-step read; it does nothing against an attacker that can also obtain the key.</li>
+<li><strong>Bind the protected data to the application, not only to the account.</strong> Addresses <a href="#DPAPI%20%28user%20scope%29">DPAPI (user scope) Spoofing</a> and, through it, <a href="#Login%20Data%20%28DPAPI%29">Login Data (DPAPI) Information Disclosure</a>. Additional entropy known only to the browser raises the cost; a service that verified which executable was calling would be the stronger form.</li>
+<li><strong>Run the browser under a separate account or at a different integrity level.</strong> Addresses <a href="#Chrome">Chrome Tampering</a>, <a href="#Chrome">Chrome Information Disclosure</a> and <a href="#Other%20local%20process">Other local process Information Disclosure</a> at once, by making C1 false. It is the most effective change available here and the least likely to be adopted, because it breaks how people use a desktop.</li>
+<li><strong>Keep a record the account cannot edit.</strong> Addresses <a href="#User">User Repudiation</a>, <a href="#Chrome">Chrome Repudiation</a> and <a href="#DPAPI%20%28user%20scope%29">DPAPI (user scope) Repudiation</a>. It does not prevent the theft; it makes the theft discoverable.</li>
+</ul>
+<h3 id="conditions">Conditions</h3>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Threat/element pairs relying on it, and other analyses that depend on it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C1.</strong> Every process in the zone runs under the same Windows account at the same integrity level, with the same file permissions, and the operating system places no barrier between them. Checkable: compare the account and integrity level of the browser and of any other program the user runs.</td>
+<td><a href="#User">User Spoofing</a>, <a href="#User">User Repudiation</a>, <a href="#Chrome">Chrome Spoofing</a>, <a href="#Chrome">Chrome Tampering</a>, <a href="#Chrome">Chrome Repudiation</a>, <a href="#Chrome">Chrome Information Disclosure</a>, <a href="#Chrome">Chrome Denial of Service</a>, <a href="#Chrome">Chrome Elevation of Privilege</a>, <a href="#DPAPI%20%28user%20scope%29">DPAPI (user scope) Spoofing</a>, <a href="#DPAPI%20%28user%20scope%29">DPAPI (user scope) Denial of Service</a>, <a href="#DPAPI%20%28user%20scope%29">DPAPI (user scope) Elevation of Privilege</a>, <a href="#Other%20local%20process">Other local process Spoofing</a>, <a href="#Other%20local%20process">Other local process Tampering</a>, <a href="#Other%20local%20process">Other local process Repudiation</a>, <a href="#Other%20local%20process">Other local process Information Disclosure</a>, <a href="#Other%20local%20process">Other local process Denial of Service</a>, <a href="#Other%20local%20process">Other local process Elevation of Privilege</a>, <a href="#Cookies%20DB%20%28plaintext%29">Cookies DB (plaintext) Tampering</a>, <a href="#Cookies%20DB%20%28plaintext%29">Cookies DB (plaintext) Information Disclosure</a>, <a href="#Cookies%20DB%20%28plaintext%29">Cookies DB (plaintext) Denial of Service</a>, <a href="#Login%20Data%20%28DPAPI%29">Login Data (DPAPI) Tampering</a>, <a href="#Login%20Data%20%28DPAPI%29">Login Data (DPAPI) Denial of Service</a>, <a href="#logs%20in">logs in Tampering</a>, <a href="#logs%20in">logs in Information Disclosure</a>, <a href="#logs%20in">logs in Denial of Service</a>, <a href="#HTTPS%20+%20cookie">HTTPS + cookie Denial of Service</a>, <a href="#writes%20plaintext">writes plaintext Denial of Service</a>, <a href="#writes%20DPAPI%20blob">writes DPAPI blob Denial of Service</a>.</td>
+</tr>
+<tr>
+<td><strong>C2.</strong> Cookie values are written to the <code>value</code> column of the <code>Cookies</code> SQLite file without encryption. Checkable: read the column.</td>
+<td><a href="#Chrome">Chrome Elevation of Privilege</a>, <a href="#Cookies%20DB%20%28plaintext%29">Cookies DB (plaintext) Information Disclosure</a>, <a href="#Login%20Data%20%28DPAPI%29">Login Data (DPAPI) Information Disclosure</a>.</td>
+</tr>
+<tr>
+<td><strong>C3.</strong> Saved passwords are written to <code>Login Data</code> as DPAPI blobs. Checkable: inspect the stored bytes for the DPAPI blob header.</td>
+<td><a href="#Login%20Data%20%28DPAPI%29">Login Data (DPAPI) Information Disclosure</a>, <a href="#writes%20DPAPI%20blob">writes DPAPI blob Information Disclosure</a>.</td>
+</tr>
+<tr>
+<td><strong>C4.</strong> The browser's DPAPI calls are made in user scope and pass no additional entropy that would tie a blob to the browser. <strong>Verified 2026-12-16</strong> against Chromium's <code>os_crypt</code> source and design notes: the optional entropy parameter is not used, and the reason given is that there is nowhere safe to keep such a secret - an argument worth putting to a class that proposes adding one.</td>
+<td><a href="#Chrome">Chrome Elevation of Privilege</a>, <a href="#DPAPI%20%28user%20scope%29">DPAPI (user scope) Spoofing</a>, <a href="#DPAPI%20%28user%20scope%29">DPAPI (user scope) Elevation of Privilege</a>, <a href="#Login%20Data%20%28DPAPI%29">Login Data (DPAPI) Tampering</a>.</td>
+</tr>
+<tr>
+<td><strong>C5.</strong> The connection to the remote site uses HTTPS and the browser validates the certificate chain. Checkable: inspect the connection and the browser's validation settings.</td>
+<td><a href="#Web%20site">Web site Spoofing</a>.</td>
+</tr>
+<tr>
+<td><strong>C6.</strong> Whether the browser sits where this account can write decides whether its binary can be replaced. <strong>Checked on the analysis machine 2026-12-16:</strong> Chrome was installed machine-wide under <code>C:\Program Files\Google\Chrome\Application</code>, which grants write access only to TrustedInstaller, SYSTEM and Administrators, and a write attempt from the user's own session failed. A per-user installation under <code>%LOCALAPPDATA%</code> would be writable. Checkable, and to be checked per machine: the verdict follows the installation.</td>
+<td><a href="#Chrome">Chrome Spoofing</a>.</td>
+</tr>
+<tr>
+<td><strong>C7.</strong> A process at this integrity level can add a certificate to the current user's root store. <strong>Verified 2026-12-16:</strong> the account owns <code>HKCU\Software\Microsoft\SystemCertificates\Root\Certificates</code> and holds Full Control of it, so no permission stands in the way. Whether a particular API path also warns the user was not tested; the registry route needs no such path.</td>
+<td><a href="#Web%20site">Web site Spoofing</a>.</td>
+</tr>
+<tr>
+<td><strong>C8.</strong> Windows does not record individual DPAPI unprotect calls where the user can review them. <strong>Verified 2026-12-16:</strong> the <code>Microsoft-Windows-Crypto-DPAPI/Operational</code> channel is enabled but carries master-key lifecycle events only - key creation and credential-key lookups - and an explicit protect/unprotect round trip added no entry to it, nor to Application or Security.</td>
+<td><a href="#DPAPI%20%28user%20scope%29">DPAPI (user scope) Repudiation</a>.</td>
+</tr>
+<tr>
+<td><strong>C9.</strong> No element in this design keeps a record of which process performed an action that the account itself cannot edit. Checkable: look for an append-only or integrity-protected log; there is none.</td>
+<td><a href="#User">User Repudiation</a>, <a href="#Chrome">Chrome Repudiation</a>, <a href="#DPAPI%20%28user%20scope%29">DPAPI (user scope) Repudiation</a>, <a href="#Other%20local%20process">Other local process Repudiation</a>.</td>
+</tr>
+<tr>
+<td><strong>C10.</strong> <strong>Convention, not a security property:</strong> what a hostile program achieves by making a call on its own behalf is recorded on the element whose weakness lets the call succeed, not on the flow that carries it.</td>
+<td><a href="#unprotect%20as%20user">unprotect as user Tampering</a>, <a href="#unprotect%20as%20user">unprotect as user Information Disclosure</a>, <a href="#unprotect%20as%20user">unprotect as user Denial of Service</a>.</td>
+</tr>
+<tr>
+<td><strong>D1.</strong> Host and platform analysis: (a) the account cannot escalate to administrator or SYSTEM, and a process at this integrity level cannot read a Windows elevation prompt; (b) file permissions keep other Windows accounts out of this user's profile.</td>
+<td>(a): <a href="#Chrome">Chrome Elevation of Privilege</a>, <a href="#DPAPI%20%28user%20scope%29">DPAPI (user scope) Elevation of Privilege</a>, <a href="#Other%20local%20process">Other local process Elevation of Privilege</a>, <a href="#logs%20in">logs in Information Disclosure</a>. (b): <a href="#Cookies%20DB%20%28plaintext%29">Cookies DB (plaintext) Information Disclosure</a>.</td>
+</tr>
+<tr>
+<td><strong>D2.</strong> Boundary analysis of the <code>HTTPS + cookie</code> flow: (a) TLS protects the flow against an attacker on the network path; (b) the remote site accepts the session cookie as proof of identity.</td>
+<td>(a): <a href="#Web%20site">Web site Spoofing</a>. (b): <a href="#Web%20site">Web site Repudiation</a>.</td>
+</tr>
+<tr>
+<td><strong>D3.</strong> The remote site's own analysis: what it logs, and whether it can detect a session cookie presented from a different machine.</td>
+<td><a href="#Web%20site">Web site Repudiation</a>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="assume-breach-review">Assume-breach review</h2>
+<h3 id="what-this-review-has-to-do-here">What this review has to do here</h3>
+<p>The main analysis already assumes the attacker runs code under the zone's identity: that <strong>is</strong> the attacker model, not an exclusion. So for this case the review does not repeat the table. Every relevant row above was reached with the attacker inside the account, and none of them changes.</p>
+<p>One exclusion does remain - the attacker is not administrator or SYSTEM (D1a) - and that is what this section removes.</p>
+<h3 id="scenario-assume-breach">Scenario (assume-breach)</h3>
+<p>As the main scenario, with one change: the attacker now also holds administrator rights, or can obtain them, and can therefore run code at high integrity and read the memory of processes outside this account.</p>
+<h3 id="analysis-assume-breach">Analysis (assume-breach)</h3>
+<p>Only the rows whose verdict depends on D1a change. They are the three "Elevation of Privilege" rows, which were the only "not relevant" verdicts in the table that rested on privilege rather than on the design.</p>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Threat</th>
+<th>Analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chrome</td>
+<td>Elevation of Privilege</td>
+<td><strong>Relevant.</strong> With administrator rights the attacker can install a service or a driver that persists outside the user's account, and can act on other accounts' data on the machine. The browser is not the route - it is simply no longer a limit. <em>Original case relied on:</em> <a href="#Conditions">D1a</a>.</td>
+</tr>
+<tr>
+<td>DPAPI (user scope)</td>
+<td>Elevation of Privilege</td>
+<td><strong>Relevant.</strong> At administrator or SYSTEM the attacker reaches the key material of <em>other</em> accounts on the machine, not only this one. The single-account reasoning that made this row not relevant no longer bounds the damage. <em>Original case relied on:</em> <a href="#Conditions">D1a</a>.</td>
+</tr>
+<tr>
+<td>Other local process</td>
+<td>Elevation of Privilege</td>
+<td><strong>Relevant.</strong> The zone stops being the boundary of the compromise: the attacker can act on every account on the machine and can disable protective software that runs as a service. <em>Original case relied on:</em> <a href="#Conditions">D1a</a>.</td>
+</tr>
+</tbody>
+</table>
+<p>Every other row in the main table is unchanged, and for one reason: they were already judged with an attacker running freely inside the account. Rather than restate forty rows, note what does <strong>not</strong> change - the cookie file was already readable, the DPAPI call already succeeded, the browser's memory was already open. Administrator rights add persistence and reach across accounts; they add nothing to the theft of this user's cookies, which needed no privilege at all.</p>
+<h3 id="conditions-assume-breach">Conditions (assume-breach)</h3>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Status under assume-breach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1 (one account, no separation)</td>
+<td><strong>Still holds</strong>, and now protects nothing at all: it was never a protection, only a description of the zone.</td>
+</tr>
+<tr>
+<td>C2, C3 (what is stored, and how)</td>
+<td><strong>Still hold.</strong> They are facts about the design and do not depend on the attacker's privilege.</td>
+</tr>
+<tr>
+<td>C4 (user-scope DPAPI, no extra entropy)</td>
+<td><strong>Still holds</strong>, and is now weaker still: at SYSTEM the attacker need not even call the service as the user.</td>
+</tr>
+<tr>
+<td>D1a (no escalation)</td>
+<td><strong>No longer holds.</strong> This is the exclusion the review removes. D1b still holds in the sense that the OS enforces permissions, but the attacker is no longer bound by them.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key insight.</strong> For this design, removing the administrator exclusion changes almost nothing, and that is the point. The attack that matters - copy one file, read one column - works at the lowest privilege the operating system offers. A design whose confidentiality rests on the account boundary has already lost to an attacker inside the account, so the question "what if the attacker is also administrator?" is nearly idle here. It becomes a real question only in a design where a privilege boundary is actually doing work.</p>
+<table>
+<thead>
+<tr>
+<th>Mitigation</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Encrypt the cookie values at rest</td>
+<td>Removes the one-step read. Does not survive an attacker who can call the unwrap path as the user -</td>
+</tr>
+<tr>
+<td>Bind the key to the application</td>
+<td>Makes the user-level attacker's position materially worse.</td>
+</tr>
+<tr>
+<td>Run the browser in a different account or integrity level</td>
+<td>Makes C1 false, which is the only change here that would alter the shape of the table rather than individual rows.</td>
+</tr>
+<tr>
+<td>Record what cannot be prevented</td>
+<td>Converts a silent theft into a detectable one. It is the only mitigation in this list that administrator rights defeat outright, since a record the account cannot edit is still a record administrator can.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="residual-risks">Residual risks</h2>
+<ul>
+<li><strong>Nothing in this design limits what a program running as the user may do.</strong> Every "not relevant" verdict in the table is about privilege - the attacker gains nothing <em>more</em> - and none of them is about containment. There is no statement anywhere in this analysis of the form "the attacker cannot reach this", because inside this zone there is nothing it cannot reach.</li>
+<li><strong>The asset leaves the machine undetected.</strong> No element records the read, the copy or the unprotect call (C9, C8), so there is no point at which the theft could be noticed from inside the design. Detection, if it happens at all, happens at the remote site (D3) and after the fact.</li>
+<li><strong>One condition varies by machine</strong> (C6). On the installation checked, the browser's binary was not writable by this account, so <a href="#Chrome">Chrome Spoofing</a> rests on default-browser registration rather than on patching the binary. Under a per-user installation both routes are open. C4, C7 and C8 were verified and are no longer a source of doubt - C7 in particular, which lets <a href="#Web%20site">Web site Spoofing</a> stand on its own rather than falling back to the network analysis.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+      <div class="md-consent" data-md-component="consent" id="__consent" hidden>
+        <div class="md-consent__overlay"></div>
+        <aside class="md-consent__inner">
+          <form class="md-consent__form md-grid md-typeset" name="consent">
+            
+
+
+  
+
+
+<h4>Cookie consent</h4>
+<p>Utilizziamo i cookie per misurare l'efficacia della documentazione.</p>
+<input class="md-toggle" type="checkbox" id="__settings" >
+<div class="md-consent__settings">
+  <ul class="task-list">
+    
+    
+    
+      
+    
+    
+      
+        
+  
+  
+    
+    
+  
+  <li class="task-list-item">
+    <label class="task-list-control">
+      <input type="checkbox" name="analytics" >
+      <span class="task-list-indicator"></span>
+      Google Analytics
+    </label>
+  </li>
+
+      
+    
+  </ul>
+</div>
+<div class="md-consent__controls">
+  
+    
+      <button class="md-button md-button--primary">Accept</button>
+    
+    
+    
+  
+    
+    
+    
+      <label class="md-button" for="__settings">Manage settings</label>
+    
+  
+</div>
+          </form>
+        </aside>
+      </div>
+      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": [], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../../../javascripts/katex.js"></script>
+      
+    
+  </body>
+</html>

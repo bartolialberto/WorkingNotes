@@ -32,7 +32,7 @@ plugins:
         - "*.gsheet"
         - "*.pdf"
         - "*.ipynb"
-        - "Threat Modeling/Browser Modeling/*"
+        - "Threat Modeling/Example - Browser HIDDEN/*"
 
 markdown_extensions:
   - toc:
@@ -45,3 +45,4 @@ extra_javascript:
 
 extra_css:
   - https://unpkg.com/katex@0/dist/katex.min.css
+  - css/custom.css

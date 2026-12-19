@@ -1,0 +1,972 @@
+{
+  "version": "2.4.1",
+  "summary": {
+    "title": "Same zone, Case 1a - separate OS processes (checkout-api / ledger-writer)",
+    "owner": "Course example",
+    "description": "SCENARIO - Case 1a: separate OS processes\n\nLAYOUT. Two processes, P1 and P2, and a data flow DF_12 between them, all in the same trust zone Z. An external actor A is connected to P1 (flow DF_A1). Two data stores in the same zone can be reached only by P2: D_app holds the application data (flow DF_2A), D_audit holds the audit records (flow DF_2U).\n\nDESIGN\n- Both processes run in a dedicated container under one service account, svc-orders, maintained by one team.\n- A is a customer's browser.\n- P1 is checkout-api. It:\n  - logs the user in (so it holds the session-signing key);\n  - validates the order;\n  - computes the total itself;\n  - turns each order into a fixed internal record: order_id (a UUID that P1 generates), user_id (from the verified session), action (one value from a fixed list), amount_cents (a bounded integer) and currency (one value from a fixed list). No free text from A goes any further;\n  - waits for P2's acknowledgement with a timeout, using a bounded queue, and fails the request cleanly if P2 doesn't answer.\n- P2 is ledger-writer. For each record it:\n  - checks the record against the fixed schema (types, ranges, allowed values) and rejects anything outside it;\n  - writes the ledger entry to D_app with parameterised queries;\n  - appends an audit entry to D_audit (verified user_id, order_id, action, amount, P2's own timestamp, outcome);\n  - acknowledges the record to P1 with a status code only.\n  The work per record is constant. If the audit write fails, the ledger write is rolled back and P2 returns an error.\n- D_app / D_audit: only P2 holds their credentials, and P1 has none. P2's database role can only insert into D_audit (no update, no delete).\n- DF_12 is a socketpair() created by a supervisor process. Only these two processes can use it.\n\nATTACKER MODEL. The attacker is outside trust zone Z. An attacker who already runs code under the zone's identity is out of scope.\n\nSCOPE. Analyse P1, P2 and the flow DF_12 between them, i.e. the elements inside trust zone Z. Out of scope, to be analysed separately: A, DF_A1 and P1's handling of A's requests (boundary analysis); D_app, D_audit, DF_2A and DF_2U (data-store analysis); the container, the OS account, images and operator access (host and platform security).",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [],
+    "reviewer": "",
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "Same zone, Case 1a",
+        "diagramType": "STRIDE",
+        "placeholder": "Case 1a: separate OS processes",
+        "thumbnail": "./content/images/thumbnail.stride.jpg",
+        "version": "2.4.1",
+        "cells": [
+          {
+            "position": {
+              "x": 300,
+              "y": 60
+            },
+            "size": {
+              "width": 900,
+              "height": 480
+            },
+            "attrs": {
+              "label": {
+                "text": "Trust zone Z"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "8b05633d-12e9-4643-a597-2651fb41b175",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Trust zone Z",
+              "description": "Trust zone Z. P1 and P2 are separate OS processes in one container, under one service account (svc-orders).",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 60,
+              "y": 200
+            },
+            "size": {
+              "width": 120,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "A"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "4 2"
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "995fb208-cc42-4636-abb3-063be55c4fe3"
+                },
+                {
+                  "group": "right",
+                  "id": "5b9ded2b-2d21-41dc-ae2c-0655cbb93b06"
+                },
+                {
+                  "group": "bottom",
+                  "id": "0eb25f41-51db-41e6-9e2c-e703210360fc"
+                },
+                {
+                  "group": "left",
+                  "id": "fda9ca77-b87b-4a1e-8936-9f0630e0f450"
+                }
+              ]
+            },
+            "id": "e3357e81-38ad-4a39-ae00-03a4132111bc",
+            "zIndex": 2,
+            "data": {
+              "name": "A",
+              "description": "A customer's browser.\n\nOut of scope here: analysed separately (boundary analysis).",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": true,
+              "reasonOutOfScope": "Out of scope here: analysed separately (boundary analysis).",
+              "threats": [],
+              "hasOpenThreats": false,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 380,
+              "y": 200
+            },
+            "size": {
+              "width": 120,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "P1"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "cff97ec7-dbed-481c-afc4-7132ae8645e7"
+                },
+                {
+                  "group": "right",
+                  "id": "20821f58-d5a8-4767-80b0-20b067fc5652"
+                },
+                {
+                  "group": "bottom",
+                  "id": "8ef74752-c764-4661-962f-9e11e567b89f"
+                },
+                {
+                  "group": "left",
+                  "id": "9dc0ddb8-7f23-46ca-ae1a-8c8e3945aab9"
+                }
+              ]
+            },
+            "id": "84ccc856-13fd-4d8c-8e7e-199f0987410f",
+            "zIndex": 3,
+            "data": {
+              "name": "P1",
+              "description": "checkout-api. It:\n- logs the user in (so it holds the session-signing key);\n- validates the order;\n- computes the total itself;\n- turns each order into a fixed internal record: order_id (a UUID that P1 generates), user_id (from the verified session), action (one value from a fixed list), amount_cents (a bounded integer) and currency (one value from a fixed list). No free text from A goes any further;\n- waits for P2's acknowledgement with a timeout, using a bounded queue, and fails the request cleanly if P2 doesn't answer.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 700,
+              "y": 200
+            },
+            "size": {
+              "width": 120,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "P2"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "fb60bd30-3b25-4ad2-b0d5-7293226cb742"
+                },
+                {
+                  "group": "right",
+                  "id": "4fe35b79-d390-45fb-ab1f-12f50c9a2935"
+                },
+                {
+                  "group": "bottom",
+                  "id": "6cc1c767-3943-4863-a665-16e7c8cad04d"
+                },
+                {
+                  "group": "left",
+                  "id": "16648741-d6c0-4c61-90f7-7323cce5bb66"
+                }
+              ]
+            },
+            "id": "28acde8d-9400-4adb-845d-9c9248106b05",
+            "zIndex": 4,
+            "data": {
+              "name": "P2",
+              "description": "ledger-writer. For each record it:\n- checks the record against the fixed schema (types, ranges, allowed values) and rejects anything outside it;\n- writes the ledger entry to D_app with parameterised queries;\n- appends an audit entry to D_audit (verified user_id, order_id, action, amount, P2's own timestamp, outcome);\n- acknowledges the record to P1 with a status code only.\nThe work per record is constant. If the audit write fails, the ledger write is rolled back and P2 returns an error.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 1020,
+              "y": 200
+            },
+            "size": {
+              "width": 140,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "D_app"
+              },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "4 2"
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "4 2"
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "94e1fd23-d3f2-4946-a2da-54bcc6714698"
+                },
+                {
+                  "group": "right",
+                  "id": "49ebc990-e08d-4212-8dad-7ebafda74538"
+                },
+                {
+                  "group": "bottom",
+                  "id": "518ccb41-a913-431d-af7b-13cc6ba3c0e8"
+                },
+                {
+                  "group": "left",
+                  "id": "27c8857b-c9de-4539-87af-a64511b7889e"
+                }
+              ]
+            },
+            "id": "3c3c2800-a32d-4421-b697-48eb25ebb850",
+            "zIndex": 5,
+            "data": {
+              "name": "D_app",
+              "description": "Application data (the ledger). Only P2 holds its credentials; P1 has none.\n\nOut of scope here: analysed separately (data-store analysis).",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": true,
+              "reasonOutOfScope": "Out of scope here: analysed separately (data-store analysis).",
+              "threats": [],
+              "hasOpenThreats": false,
+              "isALog": false,
+              "storesCredentials": false,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "position": {
+              "x": 700,
+              "y": 440
+            },
+            "size": {
+              "width": 140,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "D_audit"
+              },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "4 2"
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "4 2"
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "9e779b87-7ae0-4be4-8fa0-dd439ba14be0"
+                },
+                {
+                  "group": "right",
+                  "id": "bed29b62-60ca-4279-ae02-2894dcd22c8d"
+                },
+                {
+                  "group": "bottom",
+                  "id": "779b45b6-68b0-465d-8aa8-fff59bf04b33"
+                },
+                {
+                  "group": "left",
+                  "id": "9f551c22-cfd3-4a18-86c6-6517ca914901"
+                }
+              ]
+            },
+            "id": "1a38f3fa-f4e7-4435-82ed-0cd6b7d307d4",
+            "zIndex": 6,
+            "data": {
+              "name": "D_audit",
+              "description": "Audit records. Only P2 holds its credentials; P1 has none. P2's database role can only insert into D_audit (no update, no delete).\n\nOut of scope here: analysed separately (data-store analysis).",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": true,
+              "reasonOutOfScope": "Out of scope here: analysed separately (data-store analysis).",
+              "threats": [],
+              "hasOpenThreats": false,
+              "isALog": true,
+              "storesCredentials": false,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "4 2"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "DF_A1",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "DF_A1",
+              "description": "A's requests to P1.\n\nOut of scope here: analysed separately (boundary analysis).",
+              "outOfScope": true,
+              "reasonOutOfScope": "Out of scope here: analysed separately (boundary analysis).",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "id": "8040a481-9aea-4a2b-b8e6-bffbd38bb2fe",
+            "source": {
+              "cell": "e3357e81-38ad-4a39-ae00-03a4132111bc",
+              "port": "5b9ded2b-2d21-41dc-ae2c-0655cbb93b06"
+            },
+            "target": {
+              "cell": "84ccc856-13fd-4d8c-8e7e-199f0987410f",
+              "port": "9dc0ddb8-7f23-46ca-ae1a-8c8e3945aab9"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "none"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "DF_12",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "DF_12",
+              "description": "A socketpair() created by a supervisor process; only P1 and P2 can use it. Carries the fixed record from P1 to P2; P2 answers with a status code only.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "id": "92d8565e-4454-4746-a379-c26b6cfbd39b",
+            "source": {
+              "cell": "84ccc856-13fd-4d8c-8e7e-199f0987410f",
+              "port": "20821f58-d5a8-4767-80b0-20b067fc5652"
+            },
+            "target": {
+              "cell": "28acde8d-9400-4adb-845d-9c9248106b05",
+              "port": "16648741-d6c0-4c61-90f7-7323cce5bb66"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": "4 2"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "DF_2A",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "DF_2A",
+              "description": "P2's reads and writes on D_app.\n\nOut of scope here: analysed separately (data-store analysis).",
+              "outOfScope": true,
+              "reasonOutOfScope": "Out of scope here: analysed separately (data-store analysis).",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "id": "ff488911-75c9-4c3d-9113-9d8e9229fe9e",
+            "source": {
+              "cell": "28acde8d-9400-4adb-845d-9c9248106b05",
+              "port": "4fe35b79-d390-45fb-ab1f-12f50c9a2935"
+            },
+            "target": {
+              "cell": "3c3c2800-a32d-4421-b697-48eb25ebb850",
+              "port": "27c8857b-c9de-4539-87af-a64511b7889e"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "4 2"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "DF_2U",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "DF_2U",
+              "description": "P2's audit writes to D_audit.\n\nOut of scope here: analysed separately (data-store analysis).",
+              "outOfScope": true,
+              "reasonOutOfScope": "Out of scope here: analysed separately (data-store analysis).",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "id": "22a29b63-ec69-448c-8343-a411dbd672d8",
+            "source": {
+              "cell": "28acde8d-9400-4adb-845d-9c9248106b05",
+              "port": "6cc1c767-3943-4863-a665-16e7c8cad04d"
+            },
+            "target": {
+              "cell": "1a38f3fa-f4e7-4435-82ed-0cd6b7d307d4",
+              "port": "9e779b87-7ae0-4be4-8fa0-dd439ba14be0"
+            },
+            "vertices": []
+          }
+        ]
+      }
+    ],
+    "diagramTop": 1,
+    "threatTop": 0
+  }
+}

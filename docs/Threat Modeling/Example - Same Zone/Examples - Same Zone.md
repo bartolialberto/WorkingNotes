@@ -1,30 +1,43 @@
-## Key question: how to reason within a trust zone
+## How to reason within a trust zone
 
-**Scenario**: two processes and a data flow **in the same trust zone**, an external actor connected to one of the processes, and two data stores that **only P2** can reach, in the same zone:
-
-- **D_app** holds the application data;
-- **D_audit** holds the audit records.
+### Scenario 
+Two processes and a data flow **in the same trust zone**, an external actor connected to one of the processes; two data stores that **only P2** can reach: **D_app** that holds the application data and **D_audit** that holds the audit records.
 
 ![Same Zone Threat Dragon.png](Same Zone Threat Dragon.png)
 
-**Attacker model**: the attacker is **outside** the zone. An attacker who already runs code under the zone's identity is **out of scope**. Each case lists the assumptions for keeping the attacker outside the zone. The end of the document revisits the case where the exclusion fails.
+### Attacker model
+The attacker is **outside** the zone. An attacker who already runs code under the zone's identity is **out of scope**. 
 
-**Key question**: which STRIDE threats apply to the elements *inside* the zone. 
+### Analyzed cases. 
+We consider four cases, resulting from the combinations of:
 
-Each case has three parts:
+- P1 and P2 are separate OS processes, or are different modules of the same OS process;
+- All threats are judged not relevant, or some threats are judged relevant.
 
-- **Scenario**: the design being analysed;
-- **Analysis**: the threat table (only for P1, P2 and DF_12);
-- **Conditions**: what the "not relevant" judgements rely on:
+At the end of the document we revisit the cases assuming the attacker is inside the zone.
+### Threats that are not relevant
+We analyze only threats for P1, P2, DF_12. The key point is that deciding that a threat is **not relevant** or does not apply is a **documented assumption**. It relies on a set of:
 
-    - A **design condition** that can be **checked** (by review, test or configuration);
-    - A **dependency** on another analysis (a finding in that analyses reopens this judgement).
- 
- The following are not analysed (they are meant to be analysed **separately**):
+* **design conditions** that can be **checked** (by review, test or configuration);
+- **dependencies** on another analysis (a finding in that analyses reopens this judgement):
+      
+    -  **boundary analysis**: A, DF_A1, and the threats A poses directly to P1 (login bypass, bugs in P1's own request handling);
+    - **data-store analysis**: D_app, D_audit and their flows (DF_2A, DF_2U);
+    - **host and platform security**: the container, the OS account, images, operator access.
 
-  -  the **boundary analysis**: A, DF_A1, and the threats A poses directly to P1 (login bypass, bugs in P1's own request handling);
-  - the **data-store analysis**: D_app, D_audit and their flows (DF_2A, DF_2U);
-  - **host and platform security**: the container, the OS account, images, operator access.
+The assumption has to be revisited whenever one of them changes.
+
+### Accompanying files
+
+* I defined the scenarios and the attacker model.
+* I asked Claude to generate threat analyses for each case: for each case, an analysis where all threats are judged not relevant and another where some threats are judged relevant. Threat analyses by Claude are in this document (heavily edited and polished by me) and in files for `Threat Dragon`. 
+* I then asked Claude to analyze the very same scenarios with `pytm`.
+
+You may want to look at the following files:
+
+- [Input](docs/Threat%20Modeling/Example%20-%20Same%20Zone/Input/index.md) Listing of Threat Dragon and pytm models for each scenario; without any associated threat.
+- [Output - Threat Dragon](docs/Threat%20Modeling/Example%20-%20Same%20Zone/Output%20-%20Threat%20Dragon/index.md) Listing of the same Threat Dragon models as above, with the threats found by Claude. For each model, an HTML report listing all the threats, conditions and dependencies in an easier to read format (reports produced with a vibe-coded script that takes the Threat Dragon model as input).
+- [Output - pytm](docs/Threat%20Modeling/Example%20-%20Same%20Zone/Output%20-%20pytm/index.md) Listing of the same pytm models as above, with the threats found by pytm itself (as driven by Claude). For each model, an easier to read HTML report.
 
 ---
 
@@ -292,15 +305,16 @@ In all four cases, deciding that a threat doesn't apply is a **documented assump
 
 ## Attacker runs code within the trust zone
 
-If the attacker can run code as the zone's account then the analysis of threats is deeply different. We focus on only one case for brevity.
-### Separate OS processes
+* The most realistic route is a failure of [D1a](#c1a-d1) "no route for A to code execution in P1": a bug in P1's request handling, a vulnerable dependency, a poisoned package in the build.
+ * Other routes break [D2](#c1a-d2) "no other code runs as `svc-orders`": a stolen deployment credential that allows `exec` into the container, or a debugging shell left behind.
+ 
+ If the attacker can run code as the zone's account then the analysis of threats is deeply different. The STRIDE question becomes "**how far can damage spread once the most exposed process is compromised, and do we accept that?**"
+
+**The OS account is the real security boundary**: everything that shares it can be reached once the attacker is in. Separating P1 and P2 into different processes adds reliability, but **no isolation** between them.
+
+### Separate OS processes (case 1)
 
 As in [Case 1a](#case-1a) (separate OS processes within the same container).
-
-**How the attacker gets there.**
-
- * The most realistic route is a failure of [D1a](#c1a-d1) "no route for A to code execution in P1": a bug in P1's request handling, a vulnerable dependency, a poisoned package in the build.
- * Other routes break [D2](#c1a-d2) "no other code runs as `svc-orders`": a stolen deployment credential that allows `exec` into the container, or a debugging shell left behind.
 
 ### Analysis
 
@@ -334,12 +348,6 @@ What still holds from Case 1a, and what it still protects.
 | <a id="rev-c6"></a>**[C6](#c1a-c6), insert-only role on D_audit: still holds.**                                                                                                                                                                                                                                          | Limits [P2 Repudiation](#rev-p2-r) to actions after the compromise; past entries stay intact. *Also relied on by:* the data-store analysis of D_audit.                                                                               |
 | <a id="[[#c1a-c3]]rev-c2c3"></a>**[C2](#c1a-c2) and [C3](#c1a-c3), schema check and parameterised queries: still hold for P2's code, but no longer protect anything** once P1 is compromised (it sends valid but false records, <a id="[[#c1a-c3]]rev-c2c3"></a>[C1](#c1a-c1) no longer valid) or P2 is (it skips them). | [P2 Tampering](#rev-p2-t), [DF_12 Tampering](#rev-df12-t) (now relevant).                                                                                                                                                            |
 
-### Key insight
-
-With this attacker model, **the OS account is the real security boundary**: everything that shares it can be reached once the attacker is in. Separating P1 and P2 into different processes adds reliability, but **no isolation** between them.
-
-The STRIDE question becomes "**how far can damage spread once the most exposed process is compromised, and do we accept that?**"
-
 ### Mitigations
 
 | Mitigation | Effect |
@@ -354,27 +362,10 @@ The STRIDE question becomes "**how far can damage spread once the most exposed p
 | **Read-only filesystem**, signed images | Blocks binaries being replaced and changes that survive restarts. |
 | **Supervisor and resource limits** outside the account (systemd or Kubernetes, cgroups) | Contains the kill/restart loop and the flooding, although a compromised P1 can still slow its own service. |
 
-### In-process scenario (Case 2a)
+### In-process scenario (Case 2)
 
 If P1 and P2 are modules of **one** OS process ([Case 2a](#case-2a)), a same-account attacker simply controls the whole process, including the store credentials in its memory. No threat *between* the modules remains to analyse, and **no mitigation inside the process** can separate them.
 
 Only the host-level controls (debugger access, non-dumpable, read-only filesystem) and the store-side controls (least-privilege roles, audit P2 can't skip, external append-only copy) apply, and they protect the process as a whole. Thus, if we assume that the attacker is within the trust zone, then these controls are irrelevant.
 
 
-
----
-
-## Threat Dragon Models
-
-- [Threat Dragon Model - Case 1a: separate OS processes, all threats not relevant](same-zone-1a-separate-processes.json)
-- [Analysis Report (HTML) - Case 1a: separate OS processes, all threats not relevant](same-zone-1a-separate-processes-report.html)
-- [Threat Dragon Model - Case 1b: separate OS processes, some threats relevant](same-zone-1b-separate-processes.json)
-- [Analysis Report (HTML) - Case 1b: separate OS processes, some threats relevant](same-zone-1b-separate-processes-report.html)
-- [Threat Dragon Model - Case 2a: modules of one OS process, all threats not relevant](same-zone-2a-one-process.json)
-- [Analysis Report (HTML) - Case 2a: modules of one OS process, all threats not relevant](same-zone-2a-one-process-report.html)
-- [Threat Dragon Model - Case 2b: modules of one OS process, some threats relevant](same-zone-2b-one-process.json)
-- [Analysis Report (HTML) - Case 2b: modules of one OS process, some threats relevant](same-zone-2b-one-process-report.html)
-- [Threat Dragon Model - Case 1a revisited: attacker runs code in the zone](same-zone-1a-revisited-attacker-in-zone.json)
-- [Analysis Report (HTML) - Case 1a revisited: attacker runs code in the zone](same-zone-1a-revisited-attacker-in-zone-report.html)
-- [Threat Dragon Model - Case 2a revisited: attacker runs code in the zone](same-zone-2a-revisited-attacker-in-zone.json)
-- [Analysis Report (HTML) - Case 2a revisited: attacker runs code in the zone](same-zone-2a-revisited-attacker-in-zone-report.html)

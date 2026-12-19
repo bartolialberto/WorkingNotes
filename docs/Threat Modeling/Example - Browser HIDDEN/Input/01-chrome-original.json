@@ -1,0 +1,1535 @@
+{
+  "version": "2.6.2",
+  "summary": {
+    "title": "Chrome on Windows, stage 1 - cookie values in the clear",
+    "owner": "Course example",
+    "description": "SCENARIO - Stage 1: Chrome on Windows with cookie values in the clear (roughly the\nstate of things up to about 2013).\n\n- Zone. One Windows session, one OS account. Every process in the diagram except the\n  remote site runs as that account, at the same integrity level, with the same file\n  permissions. The user is inside the zone.\n- Chrome. chrome.exe, running as the user. It keeps the session cookies and the saved\n  passwords, and it is the only program here that is supposed to read them.\n- Cookies DB. The Cookies SQLite file in the user's profile. Cookie values are written\n  to the 'value' column exactly as received, with no encryption. (The\n  'encrypted_value' column arrived later, by migration.)\n- Login Data. The Login Data SQLite file. Saved passwords are stored as DPAPI blobs in\n  'password_value'.\n- DPAPI (user scope). The Windows key-protection service, called through\n  CryptProtectData and CryptUnprotectData in user scope. It protects and unprotects for\n  the account: nothing in the call conveys which executable is asking, and the browser\n  passes no additional entropy that would tie a blob to itself.\n- Other local process. Any other program the user runs (an installer, a utility, a\n  game, a document the user opened). It has the same file permissions as the browser\n  and may open the browser's process.\n- Channels. 'logs in' is the user typing at the keyboard. 'HTTPS + cookie' is a TLS\n  connection to the remote site, with certificate validation. The flows between the\n  browser and the local files and services are ordinary file access and Win32 calls;\n  'unprotect as user' and 'copies plaintext' are the same kind of call and file access,\n  made by another program of the account.\n- Credentials and keys. The cookies are bearer tokens: presenting one is sufficient,\n  because authentication has already happened. The DPAPI master key that protects the\n  saved passwords belongs to the account and lives in the user's own profile.\n- Audit. None. No element keeps a tamper-evident record of which process did what, and\n  the browser's own history and preference files are writable by every process in the\n  zone.\n- Limits and supervision. None: no rate limit, no supervision, nothing that notices a\n  file being copied.\n\nATTACKER MODEL. The attacker is a program the user was tricked into running: an\ninstaller, a utility, a document that opened something. It executes under the\nlogged-in user's own Windows account, at the same integrity level as the browser, with\nno administrator rights. It starts with the user's file permissions, the ability to\ncall Win32 APIs as the user, and the ability to send data off the machine. Its goal is\nthe user's cookies and saved passwords. There is no attacker element in the diagram:\n'Other local process' is an ordinary program of the user's.\nOut of scope: an attacker who is already administrator or SYSTEM; physical access or\nthe disk taken offline; attacks on the remote site's own servers.\n\nSCOPE. Every element in the diagram is in scope. Analysed separately: the network path\nbetween the browser and the remote site (boundary analysis); the remote site's own\nlogs and its ability to detect a replayed cookie; local privilege escalation, file\npermissions against other Windows accounts and the integrity of the operating system\n(host and platform analysis).",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [],
+    "reviewer": "",
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "Chrome with cookie values in the clear",
+        "diagramType": "STRIDE",
+        "placeholder": "Stage 1: cookie values in the clear",
+        "thumbnail": "./content/images/thumbnail.stride.jpg",
+        "version": "2.6.2",
+        "cells": [
+          {
+            "position": {
+              "x": 30,
+              "y": 150
+            },
+            "size": {
+              "width": 1190,
+              "height": 700
+            },
+            "attrs": {
+              "label": {
+                "text": "User's Windows session - one OS account, no separation between its processes"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "19da51ec-1b30-4794-a40b-b5fae76b00fb",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "User's Windows session - one OS account, no separation between its processes",
+              "description": "A single OS account. Every process the user starts runs as that account, at the same integrity level, with the same access to this user's files.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "containedElements": [
+                "35f3634d-0f16-40bc-9417-02e3878d3cf3",
+                "ab3998c7-d485-4ef4-88f7-a308d0b1bdf5",
+                "c5201ace-6439-4393-9dc9-b351b0935204",
+                "2ae926d9-c778-4889-920c-ddd380d90ad8",
+                "9cfd4e48-a17d-48c3-a18a-27a5ad3ecac7",
+                "4d65606a-d640-4701-862a-03324311195e"
+              ],
+              "crossingFlows": [
+                "1b014914-1aa2-4843-a5a1-8702df2b72ed"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 30,
+              "y": 25
+            },
+            "size": {
+              "width": 620,
+              "height": 95
+            },
+            "attrs": {
+              "text": {
+                "text": "CHROME ON WINDOWS, ROUGHLY PRE-2013.\nSaved passwords are stored as DPAPI blobs. Cookie values are\nstored in the SQLite 'value' column in the clear."
+              }
+            },
+            "visible": true,
+            "shape": "td-text-block",
+            "zIndex": 2,
+            "id": "6a43e292-0099-46c5-bea0-f60eb72245ac",
+            "data": {
+              "type": "tm.Text",
+              "name": "CHROME ON WINDOWS, ROUGHLY PRE-2013.\nSaved passwords are stored as DPAPI blobs. Cookie values are\nstored in the SQLite 'value' column in the clear.",
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 60,
+              "y": 200
+            },
+            "size": {
+              "width": 180,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "User"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 2,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "9f594dc9-98a1-4fcd-a018-6032f446c932"
+                },
+                {
+                  "group": "right",
+                  "id": "3ccbb5d1-3f0b-4639-b3cd-09ffff48ba8b"
+                },
+                {
+                  "group": "bottom",
+                  "id": "39a2a3bb-1126-4b64-912a-a565c80ea6b2"
+                },
+                {
+                  "group": "left",
+                  "id": "4ff62ce9-82e1-4987-8f53-ec8c37e93046"
+                }
+              ]
+            },
+            "id": "35f3634d-0f16-40bc-9417-02e3878d3cf3",
+            "data": {
+              "name": "User",
+              "description": "The human using the machine; owns the Windows account.",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 190
+            },
+            "size": {
+              "width": 200,
+              "height": 110
+            },
+            "attrs": {
+              "text": {
+                "text": "Chrome"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 3,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "00a0b6c9-8542-44a8-a429-bd563f40e466"
+                },
+                {
+                  "group": "right",
+                  "id": "25e645f0-93ae-41da-8976-5e03be23fd6c"
+                },
+                {
+                  "group": "bottom",
+                  "id": "5300e7a7-647a-4021-abc4-3a704252bcf3"
+                },
+                {
+                  "group": "left",
+                  "id": "2f6fc51f-4cf0-4ba8-b245-bf0c7b7561d3"
+                }
+              ]
+            },
+            "id": "ab3998c7-d485-4ef4-88f7-a308d0b1bdf5",
+            "data": {
+              "name": "Chrome",
+              "description": "chrome.exe, running as the user. Keeps the session cookies and the saved passwords. Writes cookie values straight to disk; calls DPAPI before writing saved passwords.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 1320,
+              "y": 200
+            },
+            "size": {
+              "width": 180,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Web site"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 4,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "74a1604f-3269-4418-8a72-3a8d4d533568"
+                },
+                {
+                  "group": "right",
+                  "id": "29375f6f-789b-4e6f-80c0-f11c03c4dd54"
+                },
+                {
+                  "group": "bottom",
+                  "id": "722304ec-8f2b-4af7-ba32-80592a286448"
+                },
+                {
+                  "group": "left",
+                  "id": "dc60a9f7-2aa4-4077-a09e-89298682a31d"
+                }
+              ]
+            },
+            "id": "47f5609d-dbce-48cb-9ed3-b17b75e77f6b",
+            "data": {
+              "name": "Web site",
+              "description": "A remote site; receives the session cookie.",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 400,
+              "y": 470
+            },
+            "size": {
+              "width": 200,
+              "height": 110
+            },
+            "attrs": {
+              "text": {
+                "text": "DPAPI (user scope)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 5,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "76f57dde-a3d0-4e6c-aca6-06ce9b270c3a"
+                },
+                {
+                  "group": "right",
+                  "id": "29ca52a8-1ac9-41d4-9d44-56c5190ae32e"
+                },
+                {
+                  "group": "bottom",
+                  "id": "22e2343a-b81d-43c7-9e79-7c3cfe541d07"
+                },
+                {
+                  "group": "left",
+                  "id": "c1fe3800-69b9-4af0-9ab6-59abb0bffa9d"
+                }
+              ]
+            },
+            "id": "c5201ace-6439-4393-9dc9-b351b0935204",
+            "data": {
+              "name": "DPAPI (user scope)",
+              "description": "The Windows key-protection service, called in user scope through CryptProtectData / CryptUnprotectData. Protects and unprotects for the account; nothing in the call conveys which executable is asking. The browser passes no additional entropy.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 820,
+              "y": 330
+            },
+            "size": {
+              "width": 220,
+              "height": 90
+            },
+            "attrs": {
+              "text": {
+                "text": "Cookies DB (plaintext)"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 6,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "f9127256-d8a6-45aa-9e5d-2e14e14cbe41"
+                },
+                {
+                  "group": "right",
+                  "id": "f55563cc-901c-46ee-b93d-0840b081a733"
+                },
+                {
+                  "group": "bottom",
+                  "id": "5dd5aed6-6259-4d68-a087-841c32ca2818"
+                },
+                {
+                  "group": "left",
+                  "id": "b897e006-b615-470d-8c65-4b6049b4541a"
+                }
+              ]
+            },
+            "id": "2ae926d9-c778-4889-920c-ddd380d90ad8",
+            "data": {
+              "name": "Cookies DB (plaintext)",
+              "description": "The Cookies SQLite file in the user's profile. Cookie values sit in the 'value' column in the clear.",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "isALog": false,
+              "storesCredentials": false,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "position": {
+              "x": 820,
+              "y": 560
+            },
+            "size": {
+              "width": 220,
+              "height": 90
+            },
+            "attrs": {
+              "text": {
+                "text": "Login Data (DPAPI)"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 7,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "4e9840d4-3a95-43bc-8ebe-9f51bd828d91"
+                },
+                {
+                  "group": "right",
+                  "id": "57acf2a5-87ae-4eb0-81d4-d2ec8a288e4a"
+                },
+                {
+                  "group": "bottom",
+                  "id": "d4d7ffa5-b69e-4c40-aab5-ad7b7d39ecf6"
+                },
+                {
+                  "group": "left",
+                  "id": "6977ea11-7a37-4128-8cc4-46f4152a0c15"
+                }
+              ]
+            },
+            "id": "9cfd4e48-a17d-48c3-a18a-27a5ad3ecac7",
+            "data": {
+              "name": "Login Data (DPAPI)",
+              "description": "The Login Data SQLite file. Saved passwords are stored as DPAPI blobs in 'password_value'.",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "isALog": false,
+              "storesCredentials": false,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "position": {
+              "x": 60,
+              "y": 470
+            },
+            "size": {
+              "width": 200,
+              "height": 90
+            },
+            "attrs": {
+              "text": {
+                "text": "Other local process"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 8,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "7692ae1c-f130-49a4-8978-6d71afd95cdb"
+                },
+                {
+                  "group": "right",
+                  "id": "c029148e-cf7a-4a96-ab63-5d216cc4d42a"
+                },
+                {
+                  "group": "bottom",
+                  "id": "418cf4ba-4de1-4ace-b6a2-1e8f82ee1061"
+                },
+                {
+                  "group": "left",
+                  "id": "b2ce703d-51db-44dc-977d-6650ab7cb3df"
+                }
+              ]
+            },
+            "id": "4d65606a-d640-4701-862a-03324311195e",
+            "data": {
+              "name": "Other local process",
+              "description": "Any other program running under this user account - an installer, a utility, a game, a document the user opened. Same file permissions as the browser; may open the browser's process.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "none"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "logs in",
+              "description": "The user signs in to sites at the keyboard; the browser offers to remember the credentials and keeps the resulting session cookie.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Data Flow"
+                  },
+                  "labelText": {
+                    "text": "logs in",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "id": "8d625cab-a823-4cfc-81ba-fc0df9bf0362",
+            "source": {
+              "cell": "35f3634d-0f16-40bc-9417-02e3878d3cf3",
+              "port": "3ccbb5d1-3f0b-4639-b3cd-09ffff48ba8b"
+            },
+            "target": {
+              "cell": "ab3998c7-d485-4ef4-88f7-a308d0b1bdf5",
+              "port": "2f6fc51f-4cf0-4ba8-b245-bf0c7b7561d3"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "none"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "writes plaintext",
+              "description": "Cookie values go to disk exactly as received.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Data Flow"
+                  },
+                  "labelText": {
+                    "text": "writes plaintext",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "id": "60a7bed0-2a19-449d-b6bc-55557dc2149b",
+            "source": {
+              "cell": "ab3998c7-d485-4ef4-88f7-a308d0b1bdf5",
+              "port": "25e645f0-93ae-41da-8976-5e03be23fd6c"
+            },
+            "target": {
+              "cell": "2ae926d9-c778-4889-920c-ddd380d90ad8",
+              "port": "b897e006-b615-470d-8c65-4b6049b4541a"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "none"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "writes DPAPI blob",
+              "description": "Saved passwords are passed through CryptProtectData before being written.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Data Flow"
+                  },
+                  "labelText": {
+                    "text": "writes DPAPI blob",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "id": "21c0b111-7426-4c36-8d1c-dd26a2dc0eb6",
+            "source": {
+              "cell": "ab3998c7-d485-4ef4-88f7-a308d0b1bdf5",
+              "port": "25e645f0-93ae-41da-8976-5e03be23fd6c"
+            },
+            "target": {
+              "cell": "9cfd4e48-a17d-48c3-a18a-27a5ad3ecac7",
+              "port": "6977ea11-7a37-4128-8cc4-46f4152a0c15"
+            },
+            "vertices": [
+              {
+                "x": 720,
+                "y": 605
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "none"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "protect / unprotect",
+              "description": "The browser calls DPAPI for passwords only; cookies never take this path.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "Win32 API",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Data Flow"
+                  },
+                  "labelText": {
+                    "text": "protect / unprotect",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "id": "92f7a53f-8af0-4528-b975-27489b89461c",
+            "source": {
+              "cell": "ab3998c7-d485-4ef4-88f7-a308d0b1bdf5",
+              "port": "5300e7a7-647a-4021-abc4-3a704252bcf3"
+            },
+            "target": {
+              "cell": "c5201ace-6439-4393-9dc9-b351b0935204",
+              "port": "76f57dde-a3d0-4e6c-aca6-06ce9b270c3a"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "none"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "unprotect as user",
+              "description": "The same API call, made by another program of the account. (It also reads Login Data first; that read is not drawn.)",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "Win32 API",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Data Flow"
+                  },
+                  "labelText": {
+                    "text": "unprotect as user",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "id": "237b852c-d23c-4dbe-8f89-33d2f701d46d",
+            "source": {
+              "cell": "4d65606a-d640-4701-862a-03324311195e",
+              "port": "c029148e-cf7a-4a96-ab63-5d216cc4d42a"
+            },
+            "target": {
+              "cell": "c5201ace-6439-4393-9dc9-b351b0935204",
+              "port": "c1fe3800-69b9-4af0-9ab6-59abb0bffa9d"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "none"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "copies plaintext",
+              "description": "Another program of the account opens the Cookies file and reads the 'value' column.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Data Flow"
+                  },
+                  "labelText": {
+                    "text": "copies plaintext",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "id": "3bb61afa-af38-45d0-b41c-ef791f7d877c",
+            "source": {
+              "cell": "4d65606a-d640-4701-862a-03324311195e",
+              "port": "418cf4ba-4de1-4ace-b6a2-1e8f82ee1061"
+            },
+            "target": {
+              "cell": "2ae926d9-c778-4889-920c-ddd380d90ad8",
+              "port": "f55563cc-901c-46ee-b93d-0840b081a733"
+            },
+            "vertices": [
+              {
+                "x": 450,
+                "y": 770
+              },
+              {
+                "x": 990,
+                "y": 770
+              },
+              {
+                "x": 1120,
+                "y": 460
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "none"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "HTTPS + cookie",
+              "description": "The session cookie in normal use, over TLS with certificate validation.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [],
+              "trustBoundaryIds": [
+                "19da51ec-1b30-4794-a40b-b5fae76b00fb"
+              ]
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Data Flow"
+                  },
+                  "labelText": {
+                    "text": "HTTPS + cookie",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "id": "1b014914-1aa2-4843-a5a1-8702df2b72ed",
+            "source": {
+              "cell": "ab3998c7-d485-4ef4-88f7-a308d0b1bdf5",
+              "port": "00a0b6c9-8542-44a8-a429-bd563f40e466"
+            },
+            "target": {
+              "cell": "47f5609d-dbce-48cb-9ed3-b17b75e77f6b",
+              "port": "dc60a9f7-2aa4-4077-a09e-89298682a31d"
+            },
+            "vertices": [
+              {
+                "x": 740,
+                "y": 177
+              },
+              {
+                "x": 1100,
+                "y": 177
+              },
+              {
+                "x": 1300,
+                "y": 220
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "diagramTop": 1,
+    "threatTop": 0
+  }
+}

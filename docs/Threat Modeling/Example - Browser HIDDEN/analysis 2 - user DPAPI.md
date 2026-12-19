@@ -1,8 +1,5 @@
 # Chrome on Windows - User-scoped DPAPI
 
-- [Threat Dragon model](Browser%20-%20Threat%20Dragon/02-dpapi-user-bound.json)  
-- [Threat Dragon model with threats](Browser%20-%20Threat%20Dragon/02-dpapi-user-bound-analysed.json)  
-- [Threat Dragon with threats (HTML Report)](Browser%20-%20Threat%20Dragon/02-dpapi-user-bound-report.html)
 ## Summary
 
 Of the 37 applicable threats, 33 are relevant and 4 are not. The encryption in this design is real and it does real work: the cookie file on its own is now ciphertext, so the one-step theft that defined stage 1 no longer works, and because the values are protected with authenticated encryption an attacker without the key cannot alter them undetectably either. What has not changed is who may obtain the key. The master key is wrapped by DPAPI in user scope, and that call succeeds for any process running as the user, so the attacker reads `Local State`, asks the operating system to unwrap the key, and decrypts the file: three steps instead of one, every one of them available to a program with no privileges at all. Four threats are independent of storage altogether and are unchanged from stage 1: reading the browser's memory, injecting code into it, capturing keystrokes, and acting as the user at the keyboard. The judgements rest on host and platform security (D1) and on the network and remote-site analyses (D2, D3).

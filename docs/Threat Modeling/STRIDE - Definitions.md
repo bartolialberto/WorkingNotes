@@ -1,4 +1,4 @@
-# STRIDE definitions 
+# STRIDE Definitions 
 
 ## STRIDE-per-element: which threats apply to which element
 
@@ -14,7 +14,7 @@
 A threat belongs to the element **where the weakness is**, not to the element the attack passes through. Two examples:
 
 - Crafted input sent over a legitimate channel exploits the *receiving process*, so it's a Process threat.
-- A Data Flow threat needs something to happen to the data *while it travels* ()read, changed, replayed, dropped or delayed).
+- A Data Flow threat needs something to happen to the data *while it travels* (read, changed, replayed, dropped or delayed).
 
 ---
 
