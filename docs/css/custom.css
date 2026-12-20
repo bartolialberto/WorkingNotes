@@ -1,4 +1,498 @@
+/* ==========================================================================
+   Custom theme for the Working Notes website (MkDocs Material)
+   Same look as the Computer Networks and Cybersecurity course sites, in the
+   site's own teal and with a single light colour scheme.
+   Everything is driven by the variables below: to re-brand the site,
+   change only the "Brand palette" block.
+   ========================================================================== */
+
+/* ---------- Brand palette ---------------------------------------------- */
+:root {
+  --brand-900: #004d40;   /* deep teal          */
+  --brand-700: #00796b;   /* dark teal          */
+  --brand-500: #009688;   /* main teal          */
+  --brand-300: #4db6ac;   /* light teal         */
+  --brand-accent: #26a69a;
+  --brand-link: #00695c;  /* teal dark enough to be readable on white */
+  --header-gradient: linear-gradient(100deg, #004d40 0%, #00796b 55%, #009688 100%);
+  --brand-radius: 12px;
+}
+
+/* ---------- Material colour mapping (light) ---------------------------- */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color:        var(--brand-700);
+  --md-primary-fg-color--light: var(--brand-500);
+  --md-primary-fg-color--dark:  var(--brand-900);
+  --md-primary-bg-color:        #ffffff;
+  --md-accent-fg-color:         var(--brand-500);
+  --md-typeset-a-color:         var(--brand-link);
+
+  --page-bg:      #f2f7f6;   /* around the content card */
+  --card-bg:      #ffffff;   /* the content card        */
+  --item-bg:      #f8fcfb;   /* images                  */
+  --card-border:  #d6e9e6;
+  --card-shadow:  0 1px 2px rgba(0, 77, 64, .06), 0 4px 14px rgba(0, 77, 64, .06);
+  --card-shadow-hover: 0 4px 10px rgba(0, 77, 64, .10), 0 12px 28px rgba(0, 77, 64, .12);
+  --muted:        #4f6b66;
+}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+body,
+.md-main {
+  background: var(--page-bg);
+}
+
+/* Header: teal gradient */
+.md-header,
+.md-tabs {
+  background: var(--header-gradient);
+}
+.md-header {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .25);
+}
+.md-tabs {
+  border-top: 1px solid rgba(255, 255, 255, .08);
+}
+.md-tabs__link {
+  font-weight: 500;
+  opacity: .75;
+  transition: opacity .2s;
+}
+.md-tabs__link--active,
+.md-tabs__link:hover {
+  opacity: 1;
+}
+.md-tabs__item--active .md-tabs__link {
+  color: #fff;
+  box-shadow: inset 0 -3px 0 #ffffff;
+  padding-bottom: .35rem;
+}
+
+/* Round logo with a subtle neon ring */
+.md-header__button.md-logo img,
+.md-nav__button.md-logo img {
+  height: 1.9rem;
+  width: 1.9rem;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .85), 0 0 10px rgba(255, 255, 255, .6);
+}
+.md-header__title {
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+
+/* Always show the site name: disable Material's swap to the page title
+   when scrolling */
+.md-header__title--active .md-header__topic {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  z-index: 0;
+}
+.md-header__title .md-header__topic + .md-header__topic {
+  display: none;
+}
+
+/* Search box */
+.md-search__form {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .12);
+}
+.md-search__form:hover {
+  background: rgba(255, 255, 255, .2);
+}
+
+/* The page content becomes a floating card */
+.md-content__inner {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--brand-radius);
+  box-shadow: var(--card-shadow);
+  padding: 1.2rem 1.8rem 1.8rem;
+  margin-top: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+.md-content__inner::before {
+  display: none;     /* remove Material's top spacer */
+}
+
+/* Hide the redundant site title on top of the sidebar (existing rule).
+   Desktop only: on phones/tablets .md-nav__title holds the drawer header
+   and the "back" arrow of each submenu, so it must stay visible. */
+@media screen and (min-width: 76.25em) {
+  .md-nav__title {
+    display: none;
+  }
+}
+
+/* ---------- Sidebar navigation ----------------------------------------- */
+.md-sidebar--primary .md-nav__link {
+  border-radius: 8px;
+  padding: .3rem .6rem;
+  margin-top: .15rem;
+  transition: background-color .15s, color .15s;
+}
+.md-sidebar--primary .md-nav__link:hover {
+  background: color-mix(in srgb, var(--md-accent-fg-color) 10%, transparent);
+}
+.md-sidebar--primary .md-nav__link--active {
+  background: color-mix(in srgb, var(--md-accent-fg-color) 15%, transparent);
+  color: var(--md-typeset-a-color);
+  font-weight: 600;
+}
+/* Section label on top of the sidebar (with navigation.tabs) */
+@media screen and (min-width: 76.25em) {
+  .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__link {
+    background: var(--page-bg);
+    box-shadow: 0 0 .4rem .4rem var(--page-bg);
+    color: var(--muted);
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__link:hover {
+    background: var(--page-bg);
+  }
+}
+
+/* Left sidebar = pages: teal links, so they are not confused with the
+   right sidebar (sections of the current page, kept neutral grey) */
+.md-sidebar--primary .md-nav__item:not(.md-nav__item--nested) > .md-nav__link {
+  color: var(--md-typeset-a-color);
+  font-weight: 500;
+}
+.md-sidebar--primary .md-nav__item:not(.md-nav__item--nested) > .md-nav__link--active {
+  font-weight: 700;
+}
+/* ...except the page TOC that phones show inside the left drawer */
+.md-sidebar--primary .md-nav--secondary .md-nav__item:not(.md-nav__item--nested) > .md-nav__link,
+.md-sidebar--primary .md-nav--secondary .md-nav__item > .md-nav__link {
+  color: var(--md-default-fg-color--light);
+  font-weight: 400;
+}
+.md-sidebar--primary .md-nav--primary .md-nav--secondary > .md-nav__title {
+  background: var(--page-bg);
+  color: var(--muted);
+}
+
+/* Right sidebar = sections of this page: neutral text, "Indice" label */
+.md-sidebar--secondary .md-nav__link {
+  color: var(--md-default-fg-color--light);
+}
+.md-sidebar--secondary .md-nav__link:hover {
+  color: var(--md-default-fg-color);
+}
+.md-sidebar--secondary .md-nav__link--active {
+  color: var(--md-default-fg-color);
+  font-weight: 600;
+}
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--secondary .md-nav--secondary > .md-nav__title {
+    display: block;
+    background: var(--page-bg);
+    box-shadow: 0 0 .4rem .4rem var(--page-bg);
+    color: var(--muted);
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+}
+
+/* ==========================================================================
+   Typography
+   ========================================================================== */
+.md-typeset {
+  font-size: .8rem;
+  line-height: 1.7;
+}
+
+.md-typeset h1 {
+  font-weight: 800;
+  color: var(--md-default-fg-color);
+  letter-spacing: -.02em;
+  margin-bottom: 1.2em;
+  padding-bottom: .4em;
+  position: relative;
+}
+.md-typeset h1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 4rem;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--brand-500), var(--brand-accent));
+}
+
+.md-typeset h2 {
+  font-weight: 700;
+  letter-spacing: -.01em;
+  margin-top: 2em;
+  line-height: 1.3;
+}
+
+/* All headings share the text colour: levels differ only in size/weight */
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6 {
+  color: var(--md-default-fg-color);
+}
+.md-typeset h3 {
+  font-weight: 650;
+}
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6 {
+  font-weight: 600;
+}
+
+.md-typeset strong {
+  font-weight: 650;
+}
+
+/* ---------- Links ------------------------------------------------------- */
+.md-typeset a {
+  font-weight: 500;
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size .25s ease, color .15s;
+  overflow-wrap: anywhere;   /* long URLs never overflow on phones */
+}
+.md-typeset a:hover,
+.md-typeset a:focus {
+  background-size: 100% 1.5px;
+}
+/* no underline animation on header permalinks / buttons */
+.md-typeset .headerlink,
+.md-typeset .md-button {
+  background-image: none;
+}
+
+/* External-link marker */
+.md-content a[href^="http"]:not([href*="bartolialberto.github.io"])::after {
+  content: "";
+  display: inline-block;
+  width: .7em;
+  height: .7em;
+  margin-left: .22em;
+  vertical-align: .05em;
+  background-color: currentColor;
+  opacity: .55;
+  -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3ZM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg>') center / contain no-repeat;
+          mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3ZM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg>') center / contain no-repeat;
+}
+
+/* ==========================================================================
+   Lists
+   ========================================================================== */
+
+/* Custom bullets */
+.md-typeset ul li::marker {
+  color: var(--brand-accent);
+}
+
+/* Top-level list items: gradient dots instead of the default bullets */
+[dir] .md-typeset > ul {
+  list-style: none;
+  margin-left: 0;
+  padding-left: 0;
+}
+[dir] .md-typeset > ul > li {
+  position: relative;
+  margin-left: 0;
+  padding-left: 1.3rem;
+}
+.md-typeset > ul > li::before {
+  content: "";
+  position: absolute;
+  left: .2rem;
+  top: .72em;
+  width: .45rem;
+  height: .45rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand-500), var(--brand-accent));
+}
+
+/* Nested lists (same font and colour as the rest of the text) */
+.md-typeset > ul > li ul {
+  margin-top: .4rem;
+  margin-bottom: .2rem;
+}
+
+/* Ordered lists: numbered badges */
+[dir] .md-typeset > ol {
+  counter-reset: item;
+  list-style: none;
+  margin-left: 0;
+}
+[dir] .md-typeset > ol > li {
+  counter-increment: item;
+  position: relative;
+  margin-left: 0;
+  padding-left: 2.1rem;
+}
+.md-typeset > ol > li::before {
+  content: counter(item);
+  position: absolute;
+  left: 0;
+  top: .15em;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: .68rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--brand-500), var(--brand-accent));
+}
+
+/* ==========================================================================
+   Other content elements
+   ========================================================================== */
+.md-typeset blockquote {
+  border-left: 4px solid var(--brand-accent);
+  background: color-mix(in srgb, var(--brand-accent) 7%, transparent);
+  border-radius: 0 8px 8px 0;
+  padding: .4rem 1rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset code {
+  border-radius: 6px;
+}
+.md-typeset pre > code {
+  border-radius: 10px;
+}
+
+/* Images: rounded frame */
+.md-content .md-typeset img:not(.twemoji):not(.emojione):not(.gemoji) {
+  box-sizing: border-box;      /* padding/border stay within max-width */
+  max-width: 100%;
+  height: auto;
+  padding: .5rem;
+  background: var(--item-bg);
+  border: 1px solid var(--card-border);
+  border-left: 4px solid var(--brand-500);
+  border-radius: 10px;
+  box-shadow: var(--card-shadow);
+  margin: .4rem 0;
+}
+
+.md-typeset table:not([class]) {
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+}
+.md-typeset table:not([class]) th {
+  background: var(--brand-700);
+  color: #fff;
+}
+.md-typeset table:not([class]) tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--brand-500) 4%, transparent);
+}
+
+.md-typeset hr {
+  border-bottom: 2px dashed var(--card-border);
+  margin: 2em 0;
+}
+
+/* Footer: same background as the header. The metadata bar stays
+   transparent, so the gradient runs through the whole footer. */
+.md-footer {
+  background: var(--header-gradient);
+}
+.md-footer-meta {
+  background: transparent;
+}
+
+/* Back-to-top button */
+.md-top {
+  background: var(--brand-500);
+  color: #fff;
+}
+.md-top:hover {
+  background: var(--brand-accent);
+  color: #fff;
+}
+
+/* ==========================================================================
+   Responsive tweaks
+   ========================================================================== */
+
+/* Tablets and phones: the drawer header uses the same gradient */
+@media screen and (max-width: 76.2344em) {
+  .md-nav--primary .md-nav__title[for="__drawer"] {
+    background: var(--header-gradient);
+  }
+  /* Submenu header with the "back" arrow */
+  .md-nav--primary .md-nav .md-nav__title {
+    background: color-mix(in srgb, var(--brand-500) 12%, var(--md-default-bg-color));
+    color: var(--md-typeset-a-color);
+  }
+  .md-nav--primary .md-nav__title .md-nav__button.md-logo img {
+    height: 2.8rem;
+    width: 2.8rem;
+  }
+  .md-sidebar--primary .md-nav__link {
+    padding: .45rem .8rem;     /* bigger touch targets */
+  }
+}
+
+/* Phones */
+@media screen and (max-width: 44.9844em) {
+  .md-typeset {
+    font-size: .78rem;
+  }
+  .md-content__inner {
+    margin: .5rem .3rem 1rem;
+    padding: .4rem .8rem 1rem;
+    border-radius: 10px;
+  }
+  .md-typeset h1 {
+    font-size: 1.6em;
+  }
+  .md-typeset h2 {
+    font-size: 1.3em;
+  }
+  .md-typeset > ul > li ul,
+  .md-typeset > ul > li ol {
+    margin-left: .8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset *,
+  .md-typeset *::before,
+  .md-typeset *::after {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   Site-specific rules (kept from the previous custom.css)
+   ========================================================================== */
+
+/* Collapsible blocks (<details>) in the theme colour */
 .md-typeset details { border-color: var(--md-primary-fg-color); }
 .md-typeset details > summary { background-color: color-mix(in srgb, var(--md-primary-fg-color) 10%, transparent); }
 .md-typeset details > summary::before { background-color: var(--md-primary-fg-color); }
 .md-typeset details:focus-within { box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--md-primary-fg-color) 10%, transparent); }
+
+/* HTML tables whose rows carry their own background (e.g. the LLM / tool
+   rows of the readable trace tables): keep it instead of the zebra stripes */
+.md-typeset table:not([class]) tr[style] > td {
+  background: transparent;
+}

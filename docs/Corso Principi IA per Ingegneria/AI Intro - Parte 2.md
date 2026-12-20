@@ -23,8 +23,6 @@ _[Corso Principi di Intelligenza Artificiale per Ingegneria](https://bartoli.ing
 
 ## LLM nella vostra vita professionale e personale
 
-
-
 ### Quando usarli
 
 * [Writing to think](https://fs.blog/writing-to-think/) The reason they teach writing to kids in school is not to generate endless essays on history or books but to create a space to practice reasoning. By delegating writing to AI, my son might be reducing his time spent doing homework. But he’s missing the chance to think more clearly about the topic at hand. Writing forces you to slow down, focus your attention, and think deeply. …Writing is the process by which you realize that you do not understand what you are talking about. **(If you want to read only one thing from this collection, then read this one).**  
@@ -32,25 +30,8 @@ _[Corso Principi di Intelligenza Artificiale per Ingegneria](https://bartoli.ing
 
 ### Prestazioni reali
 
-* Vedi [Hallucinations](../LLM%20Analyses/Hallucinations.md).
+* Vedi [Hallucinations](../LLM%20Analyses/Hallucinations.md), [Accuracy](../LLM%20Analyses/Accuracy.md), [Reliability](../LLM%20Analyses/Reliability.md), [Summarization](../LLM%20Analyses/Summarization.md).
 * Nelle attività di **coding** sono ormai diventati uno strumento irrinunciabile. La necessità di persone competenti però rimane e rimarrà. Chi afferma il contrario non sa di cosa sta parlando (secondo me e secondo molti). Vedi [LLM Coding](../LLM%20Internals/Coding.md),
-
-### Economic impact
-
-* [Ford hired AI and sacked humans. It backfired badly](https://www.independent.co.uk/tech/ford-ai-automation-humans-hiring-artificial-intelligence-b3004733.html) Ford has admitted to rehiring hundreds of human workers after its aggressive AI adoption strategy backfired. The US automaker hired over 350 veteran engineers, referred to internally as “gray beards”, over the past three years in order to address mistakes made by automated systems. The staff will lead quality reviews after the automation issues cost the company billions of dollars, Bloomberg reported, while some workers will also help improve and train the AI systems (June 2026).  
-* [Starbucks scraps AI inventory tool across North America](https://www.reuters.com/business/starbucks-scraps-ai-inventory-tool-across-north-america-2026-05-21/#:~:text=Starbucks%20) Starbucks terminated an AI program workers used for automating certain inventory counts this week, nine months after deploying it across its North American ‌stores (May 2026).  
-* [After redeploying 4000 employees and automating their work with AI agents, Salesforce executives admit: we were more confident about LLM capabilities](https://timesofindia.indiatimes.com/technology/tech-news/after-laying-off-4000-employees-and-automating-with-ai-agents-salesforce-executives-admit-we-were-more-confident-about-/articleshow/126121875.cms) Salesforce, one of the world's most valuable enterprise software companies, is pulling back from its heavy reliance of LLM after encountering reliability issues that have shaken executive confidence.
-
-* [The GenAI Divide  STATE OF AI IN  BUSINESS 2025 \- MIT](https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf) Despite $30–40 billion in enterprise investment into GenAI, this report uncovers a surprising result in that 95% of organizations are getting zero return (July 2025).  
-* [Is AI Profitable?](https://isaiprofitable.com) This site tracks cumulative spend versus revenue across most major AI companies in one place, allowing you to see approximately how much money is flowing into the industry and how far it is from breaking even (January 2026).  
-
-
-### Invention vs Innovation
-
-* [AI as Normal Technology](https://www.normaltech.ai/p/ai-as-normal-technology) We explain why we think that transformative economic and societal impacts will be slow (on the timescale of decades), making a critical distinction between AI methods, AI applications, and AI adoption, arguing that the three happen at different timescales (April 2025).
-* [From Spark to System (Part I) - Why the Real AI Revolution Hasn’t Happened Yet](https://voiceinthemachine.com/2026/03/27/from-spark-to-system/) The thing everyone is calling the AI revolution...may not be the revolution at all. It may be the precondition for one... we are misreading the moment. We are celebrating the spark when what matters is the system that makes the spark reliable, scalable, and safe enough to hand to the world...Invention is the creation of something genuinely new: a concept, a technique, an architecture that did not exist before. Innovation is the application of something, new or existing, in a way that creates value for real people in the real world. The two are not the same thing, and conflating them has been one of the most persistent and costly errors in technology development generally, and in AI specifically (Roberto Pieraccini, March 2026).
-* [AI Mania Is Eviscerating Global Decision-Making](https://hermit-tech.com/blog/ai-mania-is-eviscerating-global-decisionmaking) All of the AI projects we have observed as a team are failing. Every single one – we have seen 0% success in a year and a half, not only amongst projects we have been asked to participate in, but even within projects that we have observed in passing while doing totally unrelated work. Even if you grant that AI tooling accelerates specific workloads, the method and scale of the current investments is senseless (July 2026). 
-* [Four Time Scales for Technology Development and Deployment](https://rodneybrooks.com/four-time-scales-for-technology-development-and-deployment/) People think that when they hear about a new research result it is going to change everything. And then they believe the hype about how soon it will do so, as hype-notists manipulate capital markets through their promises...It really does take decades...to deploy a technology at large enough scale that it reshapes the world’s economy (Rodney Brooks, August 2026).
 
 ## Advanced Topics
 

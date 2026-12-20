@@ -17,10 +17,29 @@ extra:
 
 theme:
   name: material
-  palette:
-    primary: teal
   logo:
     bernabeusmall.png
+  favicon: bernabeusmall.png
+  font:
+    text: Inter
+    code: JetBrains Mono
+  # Same look as the Computer Networks and Cybersecurity sites, in teal.
+  # A single light scheme: the colours are defined in docs/css/custom.css
+  # (primary/accent: custom), so there is no light/dark toggle.
+  palette:
+    scheme: default
+    primary: custom
+    accent: custom
+  # Navigation stays in the left sidebar (no navigation.tabs).
+  features:
+    - search.suggest
+    - search.highlight
+    - navigation.instant
+    - navigation.tracking
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - content.code.copy
 
 plugins:
   - search
@@ -47,6 +66,7 @@ extra_javascript:
   - https://unpkg.com/katex@0/dist/contrib/auto-render.min.js
   - javascripts/katex.js
   - javascripts/mermaid-participant-colors.js
+  - javascripts/reset-nav.js
   
 extra_css:
   - https://unpkg.com/katex@0/dist/katex.min.css
