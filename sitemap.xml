@@ -2,146 +2,158 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://bartolialberto.github.io/WorkingNotes/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://bartolialberto.github.io/WorkingNotes/Corso%20Principi%20IA%20per%20Ingegneria/AI%20Intro%20-%20Parte%201/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://bartolialberto.github.io/WorkingNotes/Corso%20Principi%20IA%20per%20Ingegneria/AI%20Intro%20-%20Parte%202/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://bartolialberto.github.io/WorkingNotes/Corso%20Principi%20IA%20per%20Ingegneria/Array%20e%20Matrici/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://bartolialberto.github.io/WorkingNotes/Corso%20Principi%20IA%20per%20Ingegneria/Not%20LIsted/AI%20Intro%20-%20Allucinazione/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://bartolialberto.github.io/WorkingNotes/Cybersecurity/AI%20in%20cybersec/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://bartolialberto.github.io/WorkingNotes/Cybersecurity/Crime/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://bartolialberto.github.io/WorkingNotes/Cybersecurity/Driver%20abuse/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://bartolialberto.github.io/WorkingNotes/Cybersecurity/Economics/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://bartolialberto.github.io/WorkingNotes/Cybersecurity/IoC/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://bartolialberto.github.io/WorkingNotes/Cybersecurity/Persistence/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://bartolialberto.github.io/WorkingNotes/Cybersecurity/Phishing/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://bartolialberto.github.io/WorkingNotes/Cybersecurity/Secure%20Development/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://bartolialberto.github.io/WorkingNotes/Cybersecurity/Secure%20email/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://bartolialberto.github.io/WorkingNotes/Cybersecurity/Technical%20Quirks/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
-         <loc>https://bartolialberto.github.io/WorkingNotes/LLM/Coding/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <loc>https://bartolialberto.github.io/WorkingNotes/LLM%20Analyses/Accuracy/</loc>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
-         <loc>https://bartolialberto.github.io/WorkingNotes/LLM/LLM%20Internals/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <loc>https://bartolialberto.github.io/WorkingNotes/LLM%20Analyses/Hallucinations/</loc>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
-         <loc>https://bartolialberto.github.io/WorkingNotes/LLM/LLM%20Performance/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <loc>https://bartolialberto.github.io/WorkingNotes/LLM%20Analyses/Reliability/</loc>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
-         <loc>https://bartolialberto.github.io/WorkingNotes/LLM/LLM%20and%20Cybersecurity/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <loc>https://bartolialberto.github.io/WorkingNotes/LLM%20Analyses/Summarization/</loc>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
-         <loc>https://bartolialberto.github.io/WorkingNotes/LLM/LLM%20vs%20AI%20Agents/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <loc>https://bartolialberto.github.io/WorkingNotes/LLM%20Internals/Coding/</loc>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
-         <loc>https://bartolialberto.github.io/WorkingNotes/LLM/Training/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <loc>https://bartolialberto.github.io/WorkingNotes/LLM%20Internals/LLM%20Internals/</loc>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
-         <loc>https://bartolialberto.github.io/WorkingNotes/LLM/Vulnerability/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <loc>https://bartolialberto.github.io/WorkingNotes/LLM%20Internals/LLM%20and%20Cybersecurity/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://bartolialberto.github.io/WorkingNotes/LLM%20Internals/LLM%20vs%20AI%20Agents/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://bartolialberto.github.io/WorkingNotes/LLM%20Internals/Training/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://bartolialberto.github.io/WorkingNotes/LLM%20Internals/Vulnerability/</loc>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://bartolialberto.github.io/WorkingNotes/TLS/AitM%20-%20HTTPS/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://bartolialberto.github.io/WorkingNotes/TLS/QUIC/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://bartolialberto.github.io/WorkingNotes/TLS/Understanding_MITM_proxies_with_HTTPS/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://bartolialberto.github.io/WorkingNotes/Threat%20Modeling/STRIDE%20-%20Definitions/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://bartolialberto.github.io/WorkingNotes/Threat%20Modeling/STRIDE%20Methodological%20Points/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://bartolialberto.github.io/WorkingNotes/Threat%20Modeling/Threat%20Dragon%20vs%20pytm/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://bartolialberto.github.io/WorkingNotes/Threat%20Modeling/Example%20-%20Same%20Zone/Examples%20-%20Same%20Zone/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://bartolialberto.github.io/WorkingNotes/Threat%20Modeling/Example%20-%20Same%20Zone/Input/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://bartolialberto.github.io/WorkingNotes/Threat%20Modeling/Example%20-%20Same%20Zone/Output%20-%20Threat%20Dragon/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://bartolialberto.github.io/WorkingNotes/Threat%20Modeling/Example%20-%20Same%20Zone/Output%20-%20pytm/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://bartolialberto.github.io/WorkingNotes/Windows/Application%20Control/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://bartolialberto.github.io/WorkingNotes/Windows/Credential%20Storage/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://bartolialberto.github.io/WorkingNotes/Windows/Integrity%201/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://bartolialberto.github.io/WorkingNotes/Windows/WinRM%20and%20PsExec/</loc>
-         <lastmod>2026-12-19</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
 </urlset>

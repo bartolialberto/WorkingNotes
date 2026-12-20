@@ -8,7 +8,7 @@
       
       
       
-        <link rel="canonical" href="https://bartolialberto.github.io/WorkingNotes/LLM/LLM%20vs%20AI%20Agents/">
+        <link rel="canonical" href="https://bartolialberto.github.io/WorkingNotes/LLM%20Internals/LLM%20vs%20AI%20Agents/">
       
       
         <link rel="prev" href="../LLM%20and%20Cybersecurity/">
@@ -88,7 +88,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#how-an-llm-invokes-a-software" class="md-skip">
+        <a href="#internal-architeture" class="md-skip">
           Skip to content
         </a>
       
@@ -714,6 +714,172 @@
       
   
   
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM Analyses
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LLM Analyses
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LLM%20Analyses/Accuracy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accuracy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LLM%20Analyses/Hallucinations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hallucinations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LLM%20Analyses/Reliability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reliability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LLM%20Analyses/Summarization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Summarization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
     
   
   
@@ -727,17 +893,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    LLM
+    LLM Internals
   
 
     
@@ -748,12 +914,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
   
-    LLM
+    LLM Internals
   
 
           </label>
@@ -802,34 +968,6 @@
     
   
     LLM Internals
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../LLM%20Performance/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    LLM Performance
   
 
     
@@ -934,6 +1072,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#internal-architeture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Internal Architeture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-an-llm-invokes-a-software" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -963,23 +1112,6 @@
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Tool-use pattern">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#key-differences" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Key differences
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1170,10 +1302,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
             
   
   
@@ -1191,8 +1323,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1308,10 +1440,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
@@ -1329,8 +1461,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1439,10 +1571,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_4" >
         
           
-          <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7_4" id="__nav_7_4_label" tabindex="0">
             
   
   
@@ -1460,8 +1592,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1514,10 +1646,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_4_2" >
         
           
-          <label class="md-nav__link" for="__nav_6_4_2" id="__nav_6_4_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7_4_2" id="__nav_7_4_2_label" tabindex="0">
             
   
   
@@ -1535,8 +1667,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_4_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_4_2">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_7_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_4_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1597,10 +1729,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_4_3" >
         
           
-          <label class="md-nav__link" for="__nav_6_4_3" id="__nav_6_4_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7_4_3" id="__nav_7_4_3_label" tabindex="0">
             
   
   
@@ -1618,8 +1750,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_4_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_4_3">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_7_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_4_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1680,10 +1812,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_4_4" >
         
           
-          <label class="md-nav__link" for="__nav_6_4_4" id="__nav_6_4_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7_4_4" id="__nav_7_4_4_label" tabindex="0">
             
   
   
@@ -1701,8 +1833,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_4_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_4_4">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_7_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_4_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1778,10 +1910,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
             
   
   
@@ -1799,8 +1931,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1954,6 +2086,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#internal-architeture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Internal Architeture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-an-llm-invokes-a-software" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1983,23 +2126,6 @@
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Tool-use pattern">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#key-differences" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Key differences
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -2121,6 +2247,7 @@
 
 
 <h1 id="llm-vs-ai-agents">LLM vs AI Agents</h1>
+<h2 id="internal-architeture">Internal Architeture</h2>
 <p>While a LLM serves as the core engine, tools like Claude, Gemini, ChatGPT (chatbots), Claude Code (agentic coding), NotebookLM (retrieval-grounded) are comprehensive AI tools built by layering additional modules onto that core model.</p>
 <p>Standalone LLMs have several <strong>inherent limitations</strong>:</p>
 <ul>
@@ -2147,276 +2274,354 @@
 <p>We will consider this example: <code>"What's the current inflation rate in the US, and how does it compare to a year ago?".</code> This clearly needs live data.</p>
 <table>
 <thead>
-<tr>
-<th>#</th>
-<th>Call</th>
-<th>Purpose</th>
-<th>Can be skipped/merged?</th>
-</tr>
+<tr><th>#</th><th>Call target</th><th>Step</th><th>Description</th></tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
+<td>LLM</td>
 <td>Query planning</td>
-<td>Decide to search + generate queries</td>
-<td>Sometimes merged into the main model deciding to invoke a "search" tool directly (tool-use pattern)</td>
+<td>The orchestrator asks the LLM whether a search is needed and, if so, to generate one or more effective search queries (the user's raw question is often a bad search query as-is).</td>
+</tr>
+<tr>
+<td colspan="4" style="background: rgba(249, 168, 37, 0.08);">
+<div style="display: flex; flex-wrap: wrap; gap: 1em;">
+<div style="flex: 1 1 20em; min-width: 0;">
+<strong>LLM input</strong>
+<pre><code style="white-space: pre-wrap; word-break: break-word;">System: You are a query planner. Given a user question, decide if a web search is needed. If so, output 1-3 concise search queries as JSON.
+
+User question: "What's the current inflation rate in the US, and how does it compare to a year ago?"</code></pre>
+</div>
+<div style="flex: 1 1 20em; min-width: 0;">
+<strong>LLM output</strong>
+<pre><code style="white-space: pre-wrap; word-break: break-word;">{
+  "needs_search": true,
+  "queries": [
+    "US inflation rate August 2026",
+    "US inflation rate one year ago comparison"
+  ]
+}</code></pre>
+</div>
+</div>
+</td>
+</tr>
+<tr style="background: rgba(38, 166, 154, 0.08);">
+<td></td>
+<td>External tool</td>
+<td>Execute web searches</td>
+<td>The orchestrator invokes an external command, (e.g., Bing API, Google Custom Search) with each query from Call 1. Returns, say, 10 results per query: titles, URLs, snippets.</td>
 </tr>
 <tr>
 <td>2</td>
-<td>Relevance filtering</td>
-<td>Pick best sources from raw results</td>
-<td>Often replaced by simple heuristics (top-N by rank)</td>
+<td>LLM</td>
+<td>Relevance filtering &amp; Re-ranking</td>
+<td>The orchestrator asks the LLM to choose which results are actually worth reading in full, since fetching and processing every page is expensive.</td>
+</tr>
+<tr>
+<td colspan="4" style="background: rgba(249, 168, 37, 0.08);">
+<div style="display: flex; flex-wrap: wrap; gap: 1em;">
+<div style="flex: 1 1 20em; min-width: 0;">
+<strong>LLM input</strong>
+<pre><code style="white-space: pre-wrap; word-break: break-word;">System: Given these search results, select the 4 most relevant and authoritative sources for answering the question below. Return their indices only.
+
+Question: "What's the current inflation rate in the US..."
+
+Results:
+1. [BLS.gov] "Consumer Price Index Summary" - bls.gov/news.release/cpi.nlm...
+2. [Reuters] "US inflation eases to X% in July" - reuters.com/...
+3. [random blog] "My thoughts on the economy" - medium.com/...
+... (17 more)</code></pre>
+</div>
+<div style="flex: 1 1 20em; min-width: 0;">
+<strong>LLM output</strong>
+<pre><code style="white-space: pre-wrap; word-break: break-word;">{
+  "selected_indices": [1, 2, 5, 8]
+}</code></pre>
+</div>
+</div>
+</td>
+</tr>
+<tr style="background: rgba(38, 166, 154, 0.08);">
+<td></td>
+<td>External tool</td>
+<td>Fetch full web page content</td>
+<td>The orchestrator invokes an external tool for fetching the actual page content for the selected URLs (via <code>web_fetch</code>-style tool), possibly stripping HTML/boilerplate.</td>
 </tr>
 <tr>
 <td>3</td>
-<td>Per-source extraction</td>
-<td>Compress each page to relevant facts</td>
-<td>Often skipped; raw snippets fed directly to Call 4 instead</td>
+<td>LLM</td>
+<td>Per-source extraction/summarization</td>
+<td>The orchestrator asks the LLM to extract just the relevant facts from each fetched page, so that the final synthesis LLM call will have a context small and focused.</td>
+</tr>
+<tr>
+<td colspan="4" style="background: rgba(249, 168, 37, 0.08);">
+<p><em>(run once per source, so potentially 4 separate calls here)</em></p>
+<div style="display: flex; flex-wrap: wrap; gap: 1em;">
+<div style="flex: 1 1 20em; min-width: 0;">
+<strong>LLM input</strong>
+<pre><code style="white-space: pre-wrap; word-break: break-word;">System: Extract only the facts relevant to this question from the following article. Be concise.
+
+Question: "What's the current inflation rate in the US..."
+
+Article (BLS.gov): [~2000 words of CPI report text]</code></pre>
+</div>
+<div style="flex: 1 1 20em; min-width: 0;">
+<strong>LLM output</strong>
+<pre><code style="white-space: pre-wrap; word-break: break-word;">The BLS reports the Consumer Price Index rose 2.7% year-over-year in July 2026, compared to 3.1% the same month last year.</code></pre>
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td>4</td>
+<td>LLM</td>
 <td>Final synthesis</td>
-<td>Write the actual answer</td>
-<td>Never skipped — this is the core call</td>
+<td>The orchestrator asks the LLM to answer the question based on the selected facts. The output of this call is the text that the user experiences as "the response."</td>
+</tr>
+<tr>
+<td colspan="4" style="background: rgba(249, 168, 37, 0.08);">
+<div style="display: flex; flex-wrap: wrap; gap: 1em;">
+<div style="flex: 1 1 20em; min-width: 0;">
+<strong>LLM input</strong>
+<pre><code style="white-space: pre-wrap; word-break: break-word;">System: Answer the user's question using only the provided source summaries. Cite sources by name inline.
+
+User question: "What's the current inflation rate in the US, and how does it compare to a year ago?"
+
+Source summaries:
+[BLS.gov]: CPI rose 2.7% YoY in July 2026, vs 3.1% a year earlier.
+[Reuters]: Inflation eased for the third consecutive month, driven by...
+[source 3]: ...
+[source 4]: ...</code></pre>
+</div>
+<div style="flex: 1 1 20em; min-width: 0;">
+<strong>LLM output</strong>
+<pre><code style="white-space: pre-wrap; word-break: break-word;">As of July 2026, the U.S. inflation rate (CPI) stands at 2.7% year-over-year, according to the Bureau of Labor Statistics. That's down from 3.1% a year ago, continuing a three-month easing trend reported by Reuters, largely attributed to...</code></pre>
+</div>
+</div>
+</td>
 </tr>
 </tbody>
 </table>
-<h4 id="step-1-llm-call-query-planning-search-query-generation">Step 1 - LLM call: Query planning / search query generation</h4>
-<p>The orchestrator decides <em>whether</em> to search, and if so, it generates one or more effective search queries (the user's raw question is often a bad search query as-is).</p>
-<p><strong>LLM Input</strong>:</p>
-<p><code>System: You are a query planner. Given a user question, decide if a web  search is needed. If so, output 1-3 concise search queries as JSON.</code></p>
-<p><code>User question: "What's the current inflation rate in the US, and how does it compare to a year ago?"</code></p>
-<p><strong>LLM Output</strong>:</p>
-<p><code>{</code><br />
-<code>"needs_search": true,</code><br />
-<code>"queries": [</code><br />
-<code>"US inflation rate August 2026",</code><br />
-<code>"US inflation rate one year ago comparison"</code><br />
-<code>]</code><br />
-<code>}</code></p>
-<h4 id="step-2-external-command-execute-the-searches">Step 2 - External Command: Execute the search(es)</h4>
-<p>The orchestrator invokes an external command, (e.g., Bing API, Google Custom Search) with each query from Call 1. Returns, say, 10 results per query: titles, URLs, snippets.</p>
-<h4 id="step-3-llm-call-relevance-filtering-re-ranking">Step 3 - LLM call: Relevance filtering / re-ranking</h4>
-<p>Assuming the command returned \~20 raw results, the orchestrator decides which 3-5 are actually worth reading in full, since fetching and processing every page is expensive. Then, it invokes the LLM with a dedicated prompt.</p>
-<p><strong>LLM Input</strong>:</p>
-<p><code>System: Given these search results, select the 4 most relevant and authoritative sources for answering the question below. Return their indices only.</code></p>
-<p><code>Question: "What's the current inflation rate in the US..."</code></p>
-<p><code>Results:</code><br />
-<code>1. [BLS.gov] "Consumer Price Index Summary" - bls.gov/news.release/cpi.nlm...</code><br />
-<code>2. [Reuters] "US inflation eases to X% in July" - reuters.com/...</code><br />
-<code>3. [random blog] "My thoughts on the economy" - medium.com/...</code><br />
-<code>... (17 more)</code></p>
-<p><strong>LLM Output</strong>:</p>
-<p><code>{"selected_indices": [1, 2, 5, 8]}</code></p>
-<h4 id="step-4-external-command-fetch-full-page-content">Step 4 - External Command — Fetch full page content</h4>
-<p>The orchestrator fetches the actual page content for the 4 selected URLs (via <code>web_fetch</code>-style tool), possibly stripping HTML/boilerplate. </p>
-<h4 id="step-5-llm-call-per-source-extractionsummarization">Step 5 - LLM call: Per-source extraction/summarization</h4>
-<p>The orchestrator asks the LLM to extract just the relevant facts from each fetched page, so that the final synthesis LLM call will have a context small and focused. Alternatively, one could skip this and just truncate/concatenate raw snippets instead, trading quality for fewer LLM calls.</p>
-<p><strong><code>LLM Input</code></strong> <em>(run once per source, so potentially 4 separate calls here)</em><code>:</code></p>
-<p><code>System: Extract only the facts relevant to this question from the following article. Be concise.</code></p>
-<p><code>Question: "What's the current inflation rate in the US..."</code></p>
-<p><code>Article (BLS.gov): [~2000 words of CPI report text]</code></p>
-<p><strong><code>LLM Output</code></strong> <em>(per source)</em><code>:</code></p>
-<p><code>The BLS reports the Consumer Price Index rose 2.7% year-over-year</code> <br />
-<code>in July 2026, compared to 3.1% the same month last year.</code></p>
-<h4 id="step-6-llm-call-final-synthesis-answer-generation">Step 6 - LLM call: Final synthesis / answer generation</h4>
-<p>This is the "real" answer-writing LLM call — the one the user experiences as "the response."</p>
-<p><strong>LLM Input</strong>:</p>
-<p><code>System: Answer the user's question using only the provided source summaries. Cite sources by name inline.</code></p>
-<p><code>User question: "What's the current inflation rate in the US, and how does it compare to a year ago?"</code></p>
-<p><code>Source summaries:</code><br />
-<code>[BLS.gov]: CPI rose 2.7% YoY in July 2026, vs 3.1% a year earlier.</code><br />
-<code>[Reuters]: Inflation eased for the third consecutive month, driven by...</code><br />
-<code>[source 3]: ...</code><br />
-<code>[source 4]: ...</code></p>
-<p><strong><code>LLM Output</code></strong><code>:</code></p>
-<p><code>As of July 2026, the U.S. inflation rate (CPI) stands at 2.7% year-over-year, according to the Bureau of Labor Statistics. That's down from 3.1% a year ago, continuing a three-month easing trend  reported by Reuters, largely attributed to...</code></p>
-<p>This is the text actually shown to the user.</p>
+
+<pre class="mermaid"><code>sequenceDiagram
+    autonumber
+    actor User
+    participant O as Orchestrator
+    participant LLM as LLM
+    participant ToolSearch as Tool Search API
+    participant ToolFetch as Tool Web Fetch
+
+    User-&gt;&gt;O: Asks: US inflation now vs a year ago?
+
+    rect rgba(249, 168, 37, 0.12)
+    O-&gt;&gt;LLM: Call 1 · Query planning
+    Note over O,LLM: SYSTEM: You are a query planner.&lt;br/&gt;Decide whether a web search is needed and&lt;br/&gt;output 1–3 concise search queries as JSON.&lt;br/&gt;USER: What's the current inflation rate in the US,&lt;br/&gt;and how does it compare to a year ago?
+    LLM--&gt;&gt;O: Search decision + queries
+    Note over O,LLM: {"needs_search": true,&lt;br/&gt; "queries": ["US inflation rate August 2026",&lt;br/&gt;             "US inflation rate one year ago comparison"]}
+    end
+
+    rect rgba(38, 166, 154, 0.14)
+    loop for each query
+        O-&gt;&gt;ToolSearch: Run search(query)
+        ToolSearch--&gt;&gt;O: ~10 results (title, URL, snippet)
+    end
+    end
+
+    rect rgba(249, 168, 37, 0.12)
+    O-&gt;&gt;LLM: Call 2 · Relevance filtering of ~20 results
+    Note over O,LLM: SYSTEM: Select the 4 most relevant and authoritative&lt;br/&gt;sources for the question. Return only their indices.&lt;br/&gt;QUESTION: What's the current inflation rate in the US ...&lt;br/&gt;1. BLS.gov – Consumer Price Index Summary&lt;br/&gt;2. Reuters – US inflation eases to X% in July&lt;br/&gt;3. medium.com – My thoughts on the economy&lt;br/&gt;... (17 more)
+    LLM--&gt;&gt;O: Indices of the selected sources
+    Note over O,LLM: {"selected_indices": [1, 2, 5, 8]}
+    end
+
+    rect rgba(38, 166, 154, 0.14)
+    loop for each selected URL
+        O-&gt;&gt;ToolFetch: Fetch page, strip HTML
+        ToolFetch--&gt;&gt;O: Full page text
+    end
+    end
+
+    rect rgba(249, 168, 37, 0.12)
+    loop Call 3 · once per source (4 calls, parallel)
+        O-&gt;&gt;LLM: Per-source extraction
+        Note over O,LLM: SYSTEM: Extract only the facts relevant to the question.&lt;br/&gt;Be concise.&lt;br/&gt;ARTICLE: [BLS.gov CPI report, ~2000 words]
+        LLM--&gt;&gt;O: Relevant facts for this source
+        Note over O,LLM: The BLS reports the Consumer Price Index rose 2.7%&lt;br/&gt;year-over-year in July 2026, compared with 3.1%&lt;br/&gt;the same month last year.
+    end
+    end
+
+    rect rgba(249, 168, 37, 0.12)
+    O-&gt;&gt;LLM: Call 4 · Final synthesis
+    Note over O,LLM: SYSTEM: Answer using only&lt;br/&gt;the provided source summaries.&lt;br/&gt;Cite sources inline by name.&lt;br/&gt;QUESTION: What's the current inflation rate in the US ...&lt;br/&gt;SOURCES:&lt;br/&gt;[BLS.gov] CPI +2.7% YoY (July 2026), 3.1% a year earlier&lt;br/&gt;[Reuters] Inflation eased for the third consecutive month...&lt;br/&gt;[source 3] ...  [source 4] ...
+    LLM--&gt;&gt;O: Final answer with citations
+    Note over O,LLM: As of July 2026, US CPI inflation is 2.7% year-over-year&lt;br/&gt;(Bureau of Labor Statistics), down from 3.1% a year ago,&lt;br/&gt;continuing a three-month easing trend reported by Reuters...
+    end
+
+    O--&gt;&gt;User: Shows the answer</code></pre>
 <h2 id="tool-use-pattern">Tool-use pattern</h2>
-<p>Many modern chatbots use a different technique, based on the tool-use pattern. This is simpler to build and more flexible: the LLM adapts its own strategy — searching again if results are poor, stopping early if the first search already answers the question.</p>
+<p>Many modern chatbots use a different technique, based on the tool-use pattern. This pattern is simpler to build and more flexible. It is the LLM that adapts its own strategy, searching again if results are poor, stopping early if the first search already answers the question. On the other hand, controlling cost/latency is harder precisely because  you don't know upfront how many iterations it'll take.</p>
 <table>
 <thead>
-<tr>
-<th></th>
-<th>Multi-stage pipeline</th>
-<th>Tool-use pattern</th>
-</tr>
+<tr><th>#</th><th>Call target</th><th>Request</th><th>Response</th></tr>
 </thead>
 <tbody>
 <tr>
-<td>Number of calls</td>
-<td>3-6, mostly fixed</td>
-<td>2 to N, dynamic — model decides when it has enough info</td>
+<td>1</td>
+<td>LLM</td>
+<td>Before any conversation happens, the orchestrator defines what tools are available, as a schema (not natural language). This schema is sent alongside every request to the LLM.</td>
+<td>The LLM produces a short natural-language lead-in <em>and</em> a structured tool-call request. The <code>stop_reason: "tool_use"</code> tells the orchestrator "<em>pause here, I need a tool result before I can continue</em>."</td>
 </tr>
 <tr>
-<td>Flexibility</td>
-<td>Rigid, predetermined steps</td>
-<td>Model can decide to search again, fetch a full page, or stop early</td>
+<td colspan="4" style="background: rgba(249, 168, 37, 0.08);">
+<div style="display: flex; flex-wrap: wrap; gap: 1em;">
+<div style="flex: 1 1 20em; min-width: 0;">
+<strong>LLM input</strong>
+<pre><code style="white-space: pre-wrap; word-break: break-word;">System: You are a helpful assistant with access to a web_search tool. Use it when you need current information you don't already know.
+
+Tools available:
+[
+  {
+    "name": "web_search",
+    "description": "Search the web for current information",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "The search query"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  }
+]
+
+Conversation:
+User: What's the current inflation rate in the US, and how does it compare to a year ago?</code></pre>
+</div>
+<div style="flex: 1 1 20em; min-width: 0;">
+<strong>LLM output</strong>
+<pre><code style="white-space: pre-wrap; word-break: break-word;">{
+  "stop_reason": "tool_use",
+  "content": [
+    {
+      "type": "text",
+      "text": "I'll look up the current inflation data for you."
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_01A2b3",
+      "name": "web_search",
+      "input": {
+        "query": "US inflation rate 2026 vs year ago"
+      }
+    }
+  ]
+}</code></pre>
+</div>
+</div>
+</td>
+</tr>
+<tr style="background: rgba(38, 166, 154, 0.08);">
+<td></td>
+<td>External tool: Web search</td>
+<td>The orchestrator sees <code>stop_reason: "tool_use"</code>, extracts the <code>input.query</code>, and actually calls the search API.</td>
+<td></td>
 </tr>
 <tr>
-<td>Cost control</td>
-<td>Easier — can use cheap models for intermediate steps</td>
-<td>Harder — every call uses the same (often expensive) capable model</td>
+<td>2</td>
+<td>LLM</td>
+<td>The orchestrator appends the tool result to the <strong>same conversation</strong> and sends it back to the LLM. The LLM invocation includes the <em>entire prior conversation</em> (the model has no memory between calls — the full history must be resent each time).</td>
+<td>This time <code>stop_reason: "end_turn"</code> signals the model is done — no more tool calls needed, this text goes straight to the user.</td>
 </tr>
 <tr>
-<td>Query generation</td>
-<td>Separate dedicated call</td>
-<td>Folded into Call 1 (model writes the query itself as part of tool_use)</td>
-</tr>
-<tr>
-<td>Relevance filtering</td>
-<td>Separate call</td>
-<td>Folded into Call 2 (model reads raw results and picks what matters itself)</td>
-</tr>
-<tr>
-<td>Per-source extraction</td>
-<td>Separate calls (parallel)</td>
-<td>Folded into Call 2 (model reads snippets/pages directly)</td>
-</tr>
-<tr>
-<td>Final synthesis</td>
-<td>Separate call</td>
-<td>Same Call 2</td>
+<td colspan="4" style="background: rgba(249, 168, 37, 0.08);">
+<div style="display: flex; flex-wrap: wrap; gap: 1em;">
+<div style="flex: 1 1 20em; min-width: 0;">
+<strong>LLM input</strong>
+<pre><code style="white-space: pre-wrap; word-break: break-word;">(full previous conversation followed by)
+Tool result (id: toolu_01A2b3):
+[
+  {
+    "title": "Consumer Price Index Summary",
+    "url": "bls.gov/...",
+    "snippet": "CPI rose 2.7% over the 12 months ending July 2026..."
+  },
+  {
+    "title": "US inflation eases to 2.7% in July",
+    "url": "reuters.com/...",
+    "snippet": "Inflation continued its downward trend, easing from..."
+  },
+  ...
+]</code></pre>
+</div>
+<div style="flex: 1 1 20em; min-width: 0;">
+<strong>LLM output</strong>
+<pre><code style="white-space: pre-wrap; word-break: break-word;">{
+  "stop_reason": "end_turn",
+  "content": [
+    {
+      "type": "text",
+      "text": "As of July 2026, U.S. inflation (CPI) is 2.7% year-over-year, according to the Bureau of Labor Statistics. That's down from roughly 3.1% a year earlier, continuing a multi-month easing trend reported by Reuters."
+    }
+  ]
+}</code></pre>
+</div>
+</div>
+</td>
 </tr>
 </tbody>
 </table>
-<p>Before any conversation happens, the orchestrator defines what tools are available, as a schema (not natural language). This schema is sent alongside every request to the LLM.</p>
-<p><code>{</code><br />
-<code>"name": "web_search",</code><br />
-<code>"description": "Search the web for current information",</code><br />
-<code>"input_schema": {</code><br />
-<code>"type": "object",</code><br />
-<code>"properties": {</code><br />
-<code>"query": { "type": "string", "description": "The search query" }</code><br />
-<code>},</code><br />
-<code>"required": ["query"]</code><br />
-<code>}</code><br />
-<code>}</code></p>
-<h4 id="step-1-llm-call">Step 1 -  LLM Call</h4>
-<p><strong>LLM Input</strong> (full message sent to the model):</p>
-<p><code>System: You are a helpful assistant with access to a web_search tool. Use it when you need current information you don't already know.</code></p>
-<p><code>Tools available: [web_search schema above]</code></p>
-<p><code>Conversation:</code><br />
-<code>User: What's the current inflation rate in the US, and how does it compare to a year ago?</code></p>
-<p><strong>LLM Output</strong> (the model's raw response — note it's not plain text, it's a structured object):</p>
-<p><code>{</code><br />
-<code>"stop_reason": "tool_use",</code><br />
-<code>"content": [</code><br />
-<code>{</code><br />
-<code>"type": "text",</code><br />
-<code>"text": "I'll look up the current inflation data for you."</code><br />
-<code>},</code><br />
-<code>{</code><br />
-<code>"type": "tool_use",</code><br />
-<code>"id": "toolu_01A2b3",</code><br />
-<code>"name": "web_search",</code><br />
-<code>"input": { "query": "US inflation rate 2026 vs year ago" }</code><br />
-<code>}</code><br />
-<code>]</code><br />
-<code>}</code></p>
-<p>Two things happen in this single call: the model produces a short natural-language lead-in <em>and</em> a structured tool-call request, in the same generation pass. The <code>stop_reason: "tool_use"</code> tells the orchestrating code "<em>pause here, I need a tool result before I can continue</em>."</p>
-<h4 id="step-2-external-command-execute-the-searches_1">Step 2 - External Command: Execute the search(es)</h4>
-<p>The orchestrator sees <code>stop_reason: "tool_use"</code>, extracts the <code>input.query</code>, and actually calls the search API. Returns something like:</p>
-<p><code>[</code><br />
-<code>{"title": "Consumer Price Index Summary", "url": "bls.gov/...",</code> <br />
-<code>"snippet": "CPI rose 2.7% over the 12 months ending July 2026..."},</code><br />
-<code>{"title": "US inflation eases to 2.7% in July", "url": "reuters.com/...",</code> <br />
-<code>"snippet": "Inflation continued its downward trend, easing from..."},</code><br />
-<code>{"title": "...", "url": "...", "snippet": "..."}</code><br />
-<code>]</code></p>
-<h4 id="step-3-llm-call">Step 3 - LLM Call</h4>
-<p>The orchestrator appends the tool result to the <strong>same conversation</strong> and sends it back to the LLM. The LLM invocation includes the <em>entire prior conversation</em> (the model has no memory between calls — the full history must be resent each time, as covered earlier for the Artifacts API).</p>
-<p><strong>LLM Input</strong>:</p>
-<p><code>System: You are a helpful assistant with access to a web_search tool...</code></p>
-<p><code>Conversation:</code><br />
-<code>User: What's the current inflation rate in the US, and how does it compare to a year ago?</code></p>
-<p><code>Assistant: [tool_use: web_search(query="US inflation rate 2026 vs year ago")]</code></p>
-<p><code>Tool result (id: toolu_01A2b3):</code><br />
-<code>[</code><br />
-<code>{"title": "Consumer Price Index Summary", "url": "bls.gov/...",</code> <br />
-<code>"snippet": "CPI rose 2.7% over the 12 months ending July 2026..."},</code><br />
-<code>{"title": "US inflation eases to 2.7% in July", "url": "reuters.com/...",</code> <br />
-<code>"snippet": "Inflation continued its downward trend, easing from..."},</code><br />
-<code>...</code><br />
-<code>]</code></p>
-<p><strong>LLM Output</strong>:</p>
-<p><code>{</code><br />
-<code>"stop_reason": "end_turn",</code><br />
-<code>"content": [</code><br />
-<code>{</code><br />
-<code>"type": "text",</code><br />
-<code>"text": "As of July 2026, U.S. inflation (CPI) is 2.7% year-over-year, according to the Bureau of Labor Statistics. That's down from roughly 3.1% a year earlier, continuing a multi-month easing trend reported by Reuters."</code><br />
-<code>}</code><br />
-<code>]</code><br />
-<code>}</code></p>
-<p>This time <code>stop_reason: "end_turn"</code> signals the model is done — no more tool calls needed, this text goes straight to the user.</p>
-<p>The loop isn't hardcoded to exactly 2 calls — it repeats until the model stops requesting tools. E.g., if the snippets weren't detailed enough, Call 2's output might itself be another <code>tool_use</code> block (e.g., calling <code>web_fetch</code> on the BLS URL for the full report), producing a Call 3 with that page's content, and so on. Each iteration of this loop is one LLM call. Simple questions resolve in 2 calls (1 tool-request + 1 final-answer); complex research questions might take 5-10 iterations if the model chooses to search multiple times, fetch full pages, or refine queries based on what it finds.</p>
-<h3 id="key-differences">Key differences</h3>
-<p>The tool-use pattern is simpler to build and more flexible: the LLM adapts its own strategy — searching again if results are poor, stopping early if the first search already answers the question, but it's harder to control cost/latency precisely since you don't know upfront how many iterations it'll take.</p>
-<p>Furthermore, every LLM call typically has to use a model capable enough to reason about tool selection — you can't easily swap in a cheap model for "just the filtering step" the way you could in the explicit pipeline.</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>Multi-stage pipeline</th>
-<th>Tool-use pattern</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Query generation</td>
-<td>Separate dedicated call</td>
-<td>Folded into Call 1 (model writes the query itself as part of tool_use)</td>
-</tr>
-<tr>
-<td>Relevance filtering</td>
-<td>Separate call</td>
-<td>Folded into Call 2 (model reads raw results and picks what matters itself)</td>
-</tr>
-<tr>
-<td>Per-source extraction</td>
-<td>Separate calls (parallel)</td>
-<td>Folded into Call 2 (model reads snippets/pages directly)</td>
-</tr>
-<tr>
-<td>Final synthesis</td>
-<td>Separate call</td>
-<td>Same Call 2</td>
-</tr>
-<tr>
-<td>Number of calls</td>
-<td>3-6, mostly fixed</td>
-<td>2 to N, dynamic — model decides when it has enough info</td>
-</tr>
-<tr>
-<td>Flexibility</td>
-<td>Rigid, predetermined steps</td>
-<td>Model can decide to search again, fetch a full page, or stop early</td>
-</tr>
-<tr>
-<td>Cost control</td>
-<td>Easier — can use cheap models for intermediate steps</td>
-<td>Harder — every call uses the same (often expensive) capable model</td>
-</tr>
-</tbody>
-</table>
+
+<p>The loop is not hardcoded to exactly 2 calls — it repeats until the model stops requesting tools. E.g., if the snippets weren't detailed enough, Call 2's output might itself be another <code>tool_use</code> block (e.g., calling <code>web_fetch</code> on the BLS URL for the full report), producing a Call 3 with that page's content, and so on. Simple questions resolve in 2 calls (1 tool-request + 1 final-answer); complex research questions might take 5-10 iterations if the model chooses to search multiple times, fetch full pages, or refine queries based on what it finds.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    autonumber
+    actor User
+    participant O as Orchestrator
+    participant LLM as LLM
+    participant ToolExec as Tool web_search / web_fetch
+
+    User-&gt;&gt;O: Asks: US inflation now vs a year ago?
+
+    rect rgba(249, 168, 37, 0.12)
+    O-&gt;&gt;LLM: Call 1 · system prompt + tool schema + question
+    Note over O,LLM: SYSTEM: You are a helpful assistant with a web_search tool.&lt;br/&gt;Use it when you need current information you don't know.&lt;br/&gt;TOOLS: [{"name": "web_search",&lt;br/&gt;"description": "Search the web for current information",&lt;br/&gt;"input_schema": {"type": "object",&lt;br/&gt;"properties": {"query": {"type": "string",&lt;br/&gt;"description": "The search query"}},&lt;br/&gt;"required": ["query"]}}]&lt;br/&gt;USER: What's the current inflation rate in the US,&lt;br/&gt;and how does it compare to a year ago?
+    LLM--&gt;&gt;O: Lead-in text + tool request (stop_reason = tool_use)
+    Note over O,LLM: {"stop_reason": "tool_use",&lt;br/&gt;"content": [&lt;br/&gt;{"type": "text",&lt;br/&gt;"text": "I'll look up the current inflation data for you."},&lt;br/&gt;{"type": "tool_use", "id": "toolu_01A2b3",&lt;br/&gt;"name": "web_search",&lt;br/&gt;"input": {"query": "US inflation rate 2026 vs year ago"}}]}
+    end
+
+    loop while stop_reason = tool_use (simple question: 2 calls, research: 5–10)
+        rect rgba(38, 166, 154, 0.14)
+        O-&gt;&gt;ToolExec: Run the requested tool with its input
+        ToolExec--&gt;&gt;O: Tool result (e.g. search results: BLS, Reuters, ...)
+        end
+
+        rect rgba(249, 168, 37, 0.12)
+        O-&gt;&gt;LLM: Call n+1 · FULL history resent + tool_result
+        Note over O,LLM: SYSTEM: (same as Call 1) + TOOLS: (same schema)&lt;br/&gt;USER: What's the current inflation rate in the US ...&lt;br/&gt;ASSISTANT: tool_use web_search&lt;br/&gt;{"query": "US inflation rate 2026 vs year ago"}&lt;br/&gt;TOOL_RESULT (toolu_01A2b3):&lt;br/&gt;1. BLS – CPI rose 2.7% over the 12 months ending July 2026&lt;br/&gt;2. Reuters – US inflation eases to 2.7% in July&lt;br/&gt;3. ...
+        alt more information needed
+            LLM--&gt;&gt;O: Another tool request (stop_reason = tool_use)
+            Note over O,LLM: {"stop_reason": "tool_use",&lt;br/&gt;"content": [{"type": "tool_use", "name": "web_fetch",&lt;br/&gt;"input": {"url": "(BLS CPI report URL)"}}]}
+        else enough information
+            LLM--&gt;&gt;O: Final answer (stop_reason = end_turn)
+            Note over O,LLM: {"stop_reason": "end_turn",&lt;br/&gt;"content": [{"type": "text",&lt;br/&gt;"text": "As of July 2026, US CPI inflation is 2.7%&lt;br/&gt;year-over-year per the Bureau of Labor Statistics,&lt;br/&gt;down from roughly 3.1% a year earlier, continuing&lt;br/&gt;a multi-month easing trend reported by Reuters."}]}
+        end
+        end
+    end
+
+    O--&gt;&gt;User: Shows the answer</code></pre>
 <h2 id="chain-of-prompting">Chain-of-Prompting</h2>
-<p>Chain of Prompting requires an <strong>orchestrator</strong> software that breaks down a complex problem into a sequence of smaller sub-problems, each addressed in <strong>separate runs</strong> of the LLM. The orchestrator manages the flow of data between the multiple LLM calls. The output of one run (the answer to a sub-problem) is used as context for the next run, so that the context for each step is small and focused. Steps can be run in parallel (e.g., checking 50 functions independently). <strong>Verification checkpoints</strong> can be inserted so errors don't silently compound through the chain</p>
-<p>General heuristic:</p>
-<ul>
-<li>If the problem is a <strong>single chain of logical implications</strong>  </li>
-<li>CoT is natural and sufficient.  </li>
-<li>If the problem is a <strong>search over a large space</strong> combined with a <strong>need to verify hypotheses against ground truth</strong> (code execution, a proof checker, a compiler)  </li>
-<li>Chain-of-prompting (often paired with tool use) tends to outperform pure CoT.</li>
-</ul>
-<p>In practice, sophisticated systems often combine both: chain-of-prompting at the macro level, with a CoT reasoning trace happening <em>within</em> each individual stage.</p>
+<p>If the problem is a <strong>single chain of logical implications</strong>  Chain-of-Thought is natural and sufficient, i.e., it can be solved by an LLM.  If the problem is a <strong>search over a large space</strong> combined with a <strong>need to verify hypotheses against ground truth</strong> (code execution, a proof checker, a compiler)  then <em>Chain-of-prompting</em> paired with tool use outperform pure CoT.</p>
+<p>Chain of Prompting requires an <strong>orchestrator</strong> software that breaks down a complex problem into a sequence of smaller sub-problems, each addressed in <strong>separate runs</strong> of the LLM. The orchestrator manages the flow of data between the multiple LLM calls. The output of one run (the answer to a sub-problem) is used as context for the next run, so that the context for each step is small and focused. Steps can be run in parallel (e.g., checking 50 functions independently). <strong>Verification checkpoints</strong> can be inserted so errors don't silently compound through the chain.</p>
 <p>As an example, consider the task of finding a vulnerability in a codebase. Here, a single linear CoT tends to break down, because the task isn't a deduction chain:</p>
 <ul>
 <li>It is a <strong>search problem</strong> across a large space (many files, many possible vulnerability classes).  </li>
 <li>It needs <strong>verification against ground truth</strong> (does the exploit actually trigger? what does the compiler/interpreter say?).  </li>
 <li>Different parts of the analysis are logically independent (a SQL injection check and a buffer overflow check don't depend on each other's reasoning).</li>
 </ul>
-<p>A more effective structure is <strong>chain-of-prompting</strong>, where each stage is a separate, focused prompt/tool call with its own context:</p>
+<p>A more effective structure is CoP, where each stage is a separate, focused prompt/tool call with its own context:</p>
 <ul>
 <li><strong>Stage 1 — Recon</strong>: <code>"List all user-input entry points in this codebase</code>"<br />
   → produces a list of functions/routes.  </li>
@@ -2432,7 +2637,7 @@
 <li><em>Does a system have a predefined collection of prompt chains and chooses the most suitable for the specific problem?</em>  </li>
 <li><em>If so, how does it identify the most suitable?</em></li>
 </ul>
-<p>Real systems implement chain-of-prompting in a few distinct architectural patterns. Many real systems do maintain a predefined library of chains, with selection typically done via a lightweight classification step (either an LLM call or an embedding-similarity lookup). However the field has been trending toward more dynamic plan generation, where the boundary between "picking a chain" and "writing a new chain" gets blurry.</p>
+<p>Many real systems do maintain a predefined library of chains, with selection typically done via a lightweight classification step (either an LLM call or an embedding-similarity lookup). However the field has been trending toward more dynamic plan generation, where the boundary between "picking a chain" and "writing a new chain" gets blurry.</p>
 <h3 id="static-hand-written-chains-no-selection-needed">Static, hand-written chains (no selection needed)</h3>
 <p>The simplest and still most common approach in production: a developer writes a <strong>fixed pipeline</strong> for a <strong>known task type</strong>. There's no "choosing" at runtime because the chain <em>is</em> the application.</p>
 <p>Example: a customer-support triage tool might always run:</p>
@@ -2655,6 +2860,8 @@
         <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
       
         <script src="../../javascripts/katex.js"></script>
+      
+        <script src="../../javascripts/mermaid-participant-colors.js"></script>
       
     
   </body>
