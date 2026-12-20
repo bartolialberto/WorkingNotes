@@ -1,0 +1,1325 @@
+{
+  "version": "2.6.2",
+  "summary": {
+    "title": "Chrome on Windows, stage 1 - encrypted passwords, cookie values in the clear - threats",
+    "owner": "Course example",
+    "description": "SCENARIO - Stage 1: Chrome on Windows with encrypted passwords and cookie values in the clear (roughly the state of things up to about 2013).\n\nSTRIDE-PER-ELEMENT ANALYSIS\nAttacker model: able to execute code under the user's account, without administrator rights. 32 applicable threats: 20 relevant (15 at the root, 5 as consequences), 12 not relevant (0 of them defeated by the design). Every applicable threat is recorded, including those that are not relevant (status Not applicable, or Mitigated where the design defeats them). Severity is not assessed (TBD). Threat Dragon has no field for a condition, so each threat's description ends with 'Relies on: <ids>', and the conditions are listed here. Threats are named '<element> <threat>'.\n\nCONDITIONS AND DEPENDENCIES\nC1. One OS account: Chrome and every program the user runs, the attacker's included, run as the same account at the same integrity level, with no separation between them. Relied on by: Chrome Denial of Service; Chrome Elevation of Privilege; Chrome Spoofing; User Spoofing; logs in Denial of Service; logs in Information Disclosure; logs in Tampering.\nC2. Chrome calls DPAPI in user scope with no secret of its own (no optional entropy the attacker could not also read), so DPAPI authenticates the calling account and nothing else. Relied on by: Chrome Spoofing; DPAPI (user scope) Information Disclosure.\nC3. Windows auditing of DPAPI activity and of access to the Chrome profile files is off, which is the Windows default; and if on, whether its events name the calling program. (to verify) Relied on by: DPAPI (user scope) Repudiation; User Repudiation.\nC4. Chrome's browser process keeps the default process security descriptor, which lets other processes of the same account open it to read its memory and create threads in it. (to verify) Relied on by: Chrome Information Disclosure; Chrome Tampering.\nC5. Chrome is installed system-wide under Program Files, which the account cannot write. A per-user installation, under the user's profile, is writable by the account. (to verify) Relied on by: Chrome Tampering.\nC6. Cookies and Login Data keep the default permissions of the user's profile, which give the account full control. Relied on by: Cookies DB (plaintext) Denial of Service; Cookies DB (plaintext) Information Disclosure; Cookies DB (plaintext) Tampering; Passwords (DPAPI) Denial of Service; Passwords (DPAPI) Information Disclosure; Passwords (DPAPI) Tampering.\nC7. The account can delete or overwrite its own DPAPI master key files under %APPDATA%\\Microsoft\\Protect. (to verify) Relied on by: DPAPI (user scope) Denial of Service; DPAPI (user scope) Tampering.\nC8. Convention, not a security property: what code injected into Chrome does is recorded on Chrome, not on the flows Chrome takes part in. Relied on by: Access to Cookies Denial of Service; Access to Cookies Information Disclosure; Access to Cookies Tampering; Access to Passwords Denial of Service; Access to Passwords Information Disclosure; Access to Passwords Tampering; DPAPI (user scope) Spoofing; Data Flow Denial of Service; Data Flow Information Disclosure; Data Flow Tampering.\nD1. Host and platform analysis: (a) the account cannot escalate to administrator or SYSTEM; (b) code running as the account cannot write to the Local Security Authority or the kernel, nor read or change the local RPC traffic or file input/output of other processes; (c) the Windows sign-in and elevation prompts run on the secure desktop, out of reach of input hooks on the user's desktop. Relied on by: Access to Cookies Denial of Service; Access to Cookies Information Disclosure; Access to Cookies Tampering; Access to Passwords Denial of Service; Access to Passwords Information Disclosure; Access to Passwords Tampering; DPAPI (user scope) Elevation of Privilege; DPAPI (user scope) Spoofing; DPAPI (user scope) Tampering; Data Flow Denial of Service; Data Flow Information Disclosure; Data Flow Tampering; logs in Information Disclosure.\nD2. Remote-site analysis: whether a site detects or limits a session cookie replayed from another machine, and what it records. Relied on by: Cookies DB (plaintext) Information Disclosure; User Repudiation.\n\nMITIGATIONS\nM1. Run only approved programs under the account: application control, such as Windows Defender Application Control or AppLocker. This removes the attacker's starting point rather than any one threat.\nM2. Detect programs other than Chrome that open Chrome's profile files or Chrome's process: endpoint detection rules. Detective only.\nM3. Limit what a stolen session cookie is worth at the site: short session lifetimes, re-authentication before sensitive actions, sign-out that ends the session on the server. Depends on each site (D2).\nM4. Use a second factor at the sites. It limits the use of stolen or logged passwords, not of stolen session cookies.\nM5. Turn on auditing of DPAPI activity and of access to the profile files, and keep the events where the account cannot erase them.\nM6. Install Chrome system-wide, so that the account cannot replace its files (C5).",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [],
+    "reviewer": "",
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "Chrome with cookie values in the clear",
+        "diagramType": "STRIDE",
+        "placeholder": "Stage 1: cookie values in the clear",
+        "thumbnail": "./content/images/thumbnail.stride.jpg",
+        "version": "2.6.2",
+        "cells": [
+          {
+            "position": {
+              "x": -10.000000000001705,
+              "y": 130.00000000000273
+            },
+            "size": {
+              "width": 1030,
+              "height": 540
+            },
+            "attrs": {
+              "label": {
+                "text": "User's Windows session - one OS account, no separation between its processes"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "19da51ec-1b30-4794-a40b-b5fae76b00fb",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "User's Windows session - one OS account, no separation between its processes",
+              "description": "A single OS account. Every process the user starts runs as that account, at the same integrity level, with the same access to this user's files.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "containedElements": [
+                "35f3634d-0f16-40bc-9417-02e3878d3cf3",
+                "ab3998c7-d485-4ef4-88f7-a308d0b1bdf5",
+                "c5201ace-6439-4393-9dc9-b351b0935204",
+                "2ae926d9-c778-4889-920c-ddd380d90ad8",
+                "9cfd4e48-a17d-48c3-a18a-27a5ad3ecac7"
+              ],
+              "crossingFlows": [
+                "1ce271a6-8afd-4b29-8b91-1fedecca173b",
+                "8d625cab-a823-4cfc-81ba-fc0df9bf0362",
+                "7bfa0c35-be69-4cf8-9da0-be545c0aa67d"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 60,
+              "y": 200
+            },
+            "size": {
+              "width": 180,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "User"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 2,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "9f594dc9-98a1-4fcd-a018-6032f446c932"
+                },
+                {
+                  "group": "right",
+                  "id": "3ccbb5d1-3f0b-4639-b3cd-09ffff48ba8b"
+                },
+                {
+                  "group": "bottom",
+                  "id": "39a2a3bb-1126-4b64-912a-a565c80ea6b2"
+                },
+                {
+                  "group": "left",
+                  "id": "4ff62ce9-82e1-4987-8f53-ec8c37e93046"
+                }
+              ]
+            },
+            "id": "35f3634d-0f16-40bc-9417-02e3878d3cf3",
+            "data": {
+              "name": "User",
+              "description": "The human using the machine; owns the Windows account.",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "f3b34bfd-e809-5c3f-80e5-4d808b5237c3",
+                  "title": "User Spoofing",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Spoofing",
+                  "description": "Relevant. Code running as the account is the user to every element in the zone. It can start Chrome on the user's profile, or send input to the running Chrome, and Chrome acts for it with the user's cookies and saved passwords. Impact: any action at any site where the user is signed in, without extracting anything. Relies on: C1.",
+                  "mitigation": "M1: Run only approved programs under the account: application control, such as Windows Defender Application Control or AppLocker. This removes the attacker's starting point rather than any one threat. M3: Limit what a stolen session cookie is worth at the site: short session lifetimes, re-authentication before sensitive actions, sign-out that ends the session on the server. Depends on each site (D2).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 1,
+                  "score": ""
+                },
+                {
+                  "id": "0d1bd7b7-d9cd-568c-8e0e-a82e441c2f34",
+                  "title": "User Repudiation",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Repudiation",
+                  "description": "Relevant. Everything the attacker does in the zone is done as the account: opening the profile files, calling DPAPI, driving Chrome. Nothing in the design records which program did it (C3). Sites see requests carrying the user's cookies; whether a site records or flags a session replayed from another machine is D2. Impact: the user cannot show that actions taken in their name were not theirs, and an investigation has little to work with. Relies on: C3, D2.",
+                  "mitigation": "M5: Turn on auditing of DPAPI activity and of access to the profile files, and keep the events where the account cannot erase them.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 2,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 420,
+              "y": 185
+            },
+            "size": {
+              "width": 200,
+              "height": 110
+            },
+            "attrs": {
+              "text": {
+                "text": "Chrome"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 3,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "00a0b6c9-8542-44a8-a429-bd563f40e466"
+                },
+                {
+                  "group": "right",
+                  "id": "25e645f0-93ae-41da-8976-5e03be23fd6c"
+                },
+                {
+                  "group": "bottom",
+                  "id": "5300e7a7-647a-4021-abc4-3a704252bcf3"
+                },
+                {
+                  "group": "left",
+                  "id": "2f6fc51f-4cf0-4ba8-b245-bf0c7b7561d3"
+                }
+              ]
+            },
+            "id": "ab3998c7-d485-4ef4-88f7-a308d0b1bdf5",
+            "data": {
+              "name": "Chrome",
+              "description": "chrome.exe, running as the user. Keeps the session cookies and the saved passwords. Writes cookie values straight to disk; calls DPAPI before writing saved passwords.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "814f7f1b-a110-5ba0-898b-77f5937ccd6a",
+                  "title": "Chrome Spoofing",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Spoofing",
+                  "description": "Relevant. Chrome has no identity of its own towards the other elements: the files open for the account, and DPAPI answers the account (C1, C2). The attacker's process does what Chrome does. It reads the password blobs from Login Data and passes them to CryptUnprotectData, which returns the plaintext. Impact: every saved password, in the clear, for one API call per entry. Relies on: C1, C2.",
+                  "mitigation": "M1: Run only approved programs under the account: application control, such as Windows Defender Application Control or AppLocker. This removes the attacker's starting point rather than any one threat. M2: Detect programs other than Chrome that open Chrome's profile files or Chrome's process: endpoint detection rules. Detective only.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 3,
+                  "score": ""
+                },
+                {
+                  "id": "4e56554f-852b-5b37-a6a8-adb835314663",
+                  "title": "Chrome Tampering",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "Relevant. Another process of the same account can open chrome.exe for writing and create a thread in it, and so run its own code inside the browser (C4). Where Chrome is installed per user, it can instead replace Chrome's executable or libraries on disk (C5). The browser process is not sandboxed: Chromium's sandbox confines the renderer processes, not the browser process. Impact: the attacker sees and changes everything the browser handles, including pages, typed passwords and cookies. Relies on: C4, C5.",
+                  "mitigation": "M1: Run only approved programs under the account: application control, such as Windows Defender Application Control or AppLocker. This removes the attacker's starting point rather than any one threat. M2: Detect programs other than Chrome that open Chrome's profile files or Chrome's process: endpoint detection rules. Detective only. M6: Install Chrome system-wide, so that the account cannot replace its files (C5).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 4,
+                  "score": ""
+                },
+                {
+                  "id": "af1e9d58-6bc1-5dac-a6af-6cbad5a2095d",
+                  "title": "Chrome Repudiation",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Repudiation",
+                  "description": "Relevant, as a consequence of Chrome Tampering. Code injected into Chrome sends its requests through the browser, with the user's cookies. Chrome records them, if at all, as the user's own browsing; nothing marks them as coming from injected code. Why nothing else records them is in User Repudiation.",
+                  "mitigation": "No mitigation identified in this analysis.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": ""
+                },
+                {
+                  "id": "29cd9e07-8ab8-54bf-81e6-c3398d1f7707",
+                  "title": "Chrome Information Disclosure",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "Relevant. The browser process holds session cookies in memory to send them, and saved passwords when it fills them. A process of the same account can open it for reading and scan its memory (C4). Impact: the same secrets the stores hold, plus anything in memory that the stores do not hold. Relies on: C4.",
+                  "mitigation": "M1: Run only approved programs under the account: application control, such as Windows Defender Application Control or AppLocker. This removes the attacker's starting point rather than any one threat. M2: Detect programs other than Chrome that open Chrome's profile files or Chrome's process: endpoint detection rules. Detective only.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 6,
+                  "score": ""
+                },
+                {
+                  "id": "b021ac6c-230d-55fb-8b47-52a8a6921bb3",
+                  "title": "Chrome Denial of Service",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Denial of service",
+                  "description": "Relevant. A process of the same account can terminate or suspend chrome.exe (C1). Impact: the user has no browser until it is restarted. This is a nuisance, not a goal, for this attacker. Relies on: C1.",
+                  "mitigation": "No mitigation identified in this analysis.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 7,
+                  "score": ""
+                },
+                {
+                  "id": "10459bdd-d213-5e49-a355-17e9cf4a1041",
+                  "title": "Chrome Elevation of Privilege",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Elevation of privilege",
+                  "description": "Relevant, as a consequence of Chrome Tampering. Code injected into Chrome gains no operating-system privilege: Chrome runs as the same account at the same integrity level (C1). It does gain the application credentials Chrome holds, the session cookies and saved passwords, and with them the user's authority at every site. In this stage those credentials are also reachable without injection (Cookies DB (plaintext) Information Disclosure, Chrome Spoofing). Relies on: C1.",
+                  "mitigation": "No mitigation identified in this analysis.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 780,
+              "y": 185
+            },
+            "size": {
+              "width": 200,
+              "height": 110
+            },
+            "attrs": {
+              "text": {
+                "text": "DPAPI\n(user scope)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 5,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "76f57dde-a3d0-4e6c-aca6-06ce9b270c3a"
+                },
+                {
+                  "group": "right",
+                  "id": "29ca52a8-1ac9-41d4-9d44-56c5190ae32e"
+                },
+                {
+                  "group": "bottom",
+                  "id": "22e2343a-b81d-43c7-9e79-7c3cfe541d07"
+                },
+                {
+                  "group": "left",
+                  "id": "c1fe3800-69b9-4af0-9ab6-59abb0bffa9d"
+                }
+              ]
+            },
+            "id": "c5201ace-6439-4393-9dc9-b351b0935204",
+            "data": {
+              "name": "DPAPI\n(user scope)",
+              "description": "The Windows key-protection service, called in user scope through CryptProtectData / CryptUnprotectData. Protects and unprotects for the account; nothing in the call conveys which executable is asking. ",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "a765fff1-a385-557e-9afe-bb5b17b91664",
+                  "title": "DPAPI (user scope) Spoofing",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Spoofing",
+                  "description": "Not relevant. To pose as DPAPI, the attacker would have to answer Chrome's calls in its place. Doing that inside Chrome's process means injecting code into it, which is recorded on Chrome Tampering (C8). Taking over the Local Security Authority, or its local endpoint, is not possible from the account (D1b). Relies on: C8, D1b.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: C8, D1b.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 9,
+                  "score": ""
+                },
+                {
+                  "id": "d6b3e342-3806-588a-b024-095d62393a9c",
+                  "title": "DPAPI (user scope) Tampering",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "Not relevant. DPAPI's logic and the master keys in use are in the Local Security Authority, a SYSTEM process the account cannot open for writing (D1b). The account can write its own master key files (C7), but they are encrypted under a key derived from the user's logon secret. Altering them makes them unusable, which is DPAPI (user scope) Denial of Service; it does not let the attacker steer what DPAPI does. Relies on: C7, D1b.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: C7, D1b.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 10,
+                  "score": ""
+                },
+                {
+                  "id": "57681c23-f125-5a7a-88e5-1fc7b8a37bed",
+                  "title": "DPAPI (user scope) Repudiation",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Repudiation",
+                  "description": "Relevant. An unprotect call made by the attacker is, to DPAPI, a call by the account. Windows can audit DPAPI activity, but whether that policy is on here, and whether its events name the calling program, is not established (C3). Impact: the theft of the saved passwords leaves no record that tells it apart from Chrome's own use. Relies on: C3.",
+                  "mitigation": "M5: Turn on auditing of DPAPI activity and of access to the profile files, and keep the events where the account cannot erase them.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 11,
+                  "score": ""
+                },
+                {
+                  "id": "3e9259cc-8607-5d83-be62-e416ba6c4939",
+                  "title": "DPAPI (user scope) Information Disclosure",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "Relevant, as a consequence of Chrome Spoofing. DPAPI returns the plaintext to the attacker's process because it answers the account (C2). This is the point where the saved passwords lose their protection. Relies on: C2.",
+                  "mitigation": "No mitigation identified in this analysis.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 12,
+                  "score": ""
+                },
+                {
+                  "id": "1cbe9c2f-2964-5f91-87cf-1c4253929993",
+                  "title": "DPAPI (user scope) Denial of Service",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Denial of service",
+                  "description": "Relevant. The account can delete or corrupt its own master key files (C7). Every blob protected under them then fails to decrypt, and Chrome loses the saved passwords. Impact: loss of the saved passwords; of little value to an attacker whose goal is to steal them. Relies on: C7.",
+                  "mitigation": "No mitigation identified in this analysis.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 13,
+                  "score": ""
+                },
+                {
+                  "id": "3b38f901-2215-5c91-b64d-aa394960b6a3",
+                  "title": "DPAPI (user scope) Elevation of Privilege",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Elevation of privilege",
+                  "description": "Not relevant. In user scope DPAPI acts only for the calling account: it gives a process of the account nothing the account does not already own. Turning a request into SYSTEM rights would need a flaw in the Local Security Authority, which belongs to the host and platform analysis (D1a). Relies on: D1a.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: D1a.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 14,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 220,
+              "y": 510
+            },
+            "size": {
+              "width": 220,
+              "height": 90
+            },
+            "attrs": {
+              "text": {
+                "text": "Cookies DB (plaintext)"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 6,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "f9127256-d8a6-45aa-9e5d-2e14e14cbe41"
+                },
+                {
+                  "group": "right",
+                  "id": "f55563cc-901c-46ee-b93d-0840b081a733"
+                },
+                {
+                  "group": "bottom",
+                  "id": "5dd5aed6-6259-4d68-a087-841c32ca2818"
+                },
+                {
+                  "group": "left",
+                  "id": "b897e006-b615-470d-8c65-4b6049b4541a"
+                }
+              ]
+            },
+            "id": "2ae926d9-c778-4889-920c-ddd380d90ad8",
+            "data": {
+              "name": "Cookies DB (plaintext)",
+              "description": "The Cookies SQLite file in the user's profile. Cookie values sit in the 'value' column in the clear.",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "25b2b118-2e2c-51ce-8feb-d5073c0b6634",
+                  "title": "Cookies DB (plaintext) Tampering",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "Relevant. The file has the profile's default permissions, which give the account full control (C6). The attacker writes rows into it, for instance a session cookie for an account of its own at a site, so that the user works in that account and leaves data there. If Chrome holds the file open, the attacker waits until it exits or terminates it (Chrome Denial of Service). Impact: the user's sessions are no longer the ones the user opened. Relies on: C6.",
+                  "mitigation": "M1: Run only approved programs under the account: application control, such as Windows Defender Application Control or AppLocker. This removes the attacker's starting point rather than any one threat.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 15,
+                  "score": ""
+                },
+                {
+                  "id": "bc2ed7a2-cf2a-5e6c-91fc-4178fd1553cf",
+                  "title": "Cookies DB (plaintext) Information Disclosure",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "Relevant. The attacker copies the Cookies file (C6) and reads the cookie values, which are stored in the clear. No API call, key or privilege is needed. The values are live session cookies: replayed from another machine, they sign the attacker in to the user's sites without the password or a second factor, until the site ends the session (D2). Impact: takeover of every signed-in account for as long as its session lasts. Relies on: C6, D2.",
+                  "mitigation": "M1: Run only approved programs under the account: application control, such as Windows Defender Application Control or AppLocker. This removes the attacker's starting point rather than any one threat. M2: Detect programs other than Chrome that open Chrome's profile files or Chrome's process: endpoint detection rules. Detective only. M3: Limit what a stolen session cookie is worth at the site: short session lifetimes, re-authentication before sensitive actions, sign-out that ends the session on the server. Depends on each site (D2).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 16,
+                  "score": ""
+                },
+                {
+                  "id": "0835ca75-d9cb-587e-83c8-e61ca682e1f1",
+                  "title": "Cookies DB (plaintext) Denial of Service",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Denial of service",
+                  "description": "Relevant. The attacker deletes or corrupts the file (C6). Impact: the user is signed out of every site; the attacker gains nothing from it. Relies on: C6.",
+                  "mitigation": "No mitigation identified in this analysis.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 17,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true,
+              "isALog": false,
+              "storesCredentials": false,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "position": {
+              "x": 560,
+              "y": 510
+            },
+            "size": {
+              "width": 220,
+              "height": 90
+            },
+            "attrs": {
+              "text": {
+                "text": "Passwords (DPAPI)"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 7,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "4e9840d4-3a95-43bc-8ebe-9f51bd828d91"
+                },
+                {
+                  "group": "right",
+                  "id": "57acf2a5-87ae-4eb0-81d4-d2ec8a288e4a"
+                },
+                {
+                  "group": "bottom",
+                  "id": "d4d7ffa5-b69e-4c40-aab5-ad7b7d39ecf6"
+                },
+                {
+                  "group": "left",
+                  "id": "6977ea11-7a37-4128-8cc4-46f4152a0c15"
+                }
+              ]
+            },
+            "id": "9cfd4e48-a17d-48c3-a18a-27a5ad3ecac7",
+            "data": {
+              "name": "Passwords (DPAPI)",
+              "description": "The Login Data SQLite file. Saved passwords are stored as DPAPI blobs in 'password_value' (i.e., encrypted).",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "98216e1d-8030-559d-bfa7-6d674a6a2d90",
+                  "title": "Passwords (DPAPI) Tampering",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "Relevant, as a consequence of Chrome Spoofing. Because DPAPI protects for any process of the account, the attacker can make valid blobs itself with CryptProtectData and write them into Login Data (C6). The blobs are encrypted, but nothing ties them to Chrome. Impact: Chrome fills in a password the attacker chose. Relies on: C6.",
+                  "mitigation": "No mitigation identified in this analysis.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 18,
+                  "score": ""
+                },
+                {
+                  "id": "d8259169-7282-5e68-b70c-f3641275c8a9",
+                  "title": "Passwords (DPAPI) Information Disclosure",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "Relevant, as a consequence of Chrome Spoofing. The attacker copies Login Data (C6). The password values are DPAPI blobs, and DPAPI (user scope) Information Disclosure turns them into plaintext. Impact: every saved password. Relies on: C6.",
+                  "mitigation": "M2: Detect programs other than Chrome that open Chrome's profile files or Chrome's process: endpoint detection rules. Detective only. M4: Use a second factor at the sites. It limits the use of stolen or logged passwords, not of stolen session cookies.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 19,
+                  "score": ""
+                },
+                {
+                  "id": "91eb33e1-8369-5902-aa5d-0592dfda3e45",
+                  "title": "Passwords (DPAPI) Denial of Service",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Denial of service",
+                  "description": "Relevant. As for Cookies DB (plaintext) Denial of Service: deleting or corrupting Login Data (C6) loses every saved password. Relies on: C6.",
+                  "mitigation": "No mitigation identified in this analysis.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 20,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true,
+              "isALog": false,
+              "storesCredentials": false,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Access to Cookies",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "fc302d08-f389-5cae-9e62-b3947887b270",
+                  "title": "Access to Cookies Tampering",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "Not relevant. The data in transit here is file input/output between Chrome and the file system, carried by the kernel. Another process of the account cannot change it on the way without a kernel driver (D1b) or code inside Chrome, which is recorded on Chrome Tampering (C8). What it can do to the file at rest is Cookies DB (plaintext) Tampering. Relies on: C8, D1b.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: C8, D1b.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 21,
+                  "score": ""
+                },
+                {
+                  "id": "fd48fd8e-52d6-5ed1-95ef-267d6be9b936",
+                  "title": "Access to Cookies Information Disclosure",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "Not relevant. For the reasons given in Access to Cookies Tampering. Reading the file at rest is Cookies DB (plaintext) Information Disclosure. Relies on: C8, D1b.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: C8, D1b.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 22,
+                  "score": ""
+                },
+                {
+                  "id": "a28f235d-4c15-54d0-9449-c409e50e3f54",
+                  "title": "Access to Cookies Denial of Service",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Denial of service",
+                  "description": "Not relevant. Blocking the transfer itself needs the kernel (D1b). Making the file unavailable is Cookies DB (plaintext) Denial of Service. Relies on: C8, D1b.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: C8, D1b.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 23,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [
+                "19da51ec-1b30-4794-a40b-b5fae76b00fb"
+              ]
+            },
+            "labels": [
+              "Access to Cookies"
+            ],
+            "id": "1ce271a6-8afd-4b29-8b91-1fedecca173b",
+            "source": {
+              "x": 510,
+              "y": 300
+            },
+            "target": {
+              "cell": "2ae926d9-c778-4889-920c-ddd380d90ad8",
+              "port": "f9127256-d8a6-45aa-9e5d-2e14e14cbe41"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "none"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "logs in",
+              "description": "The user signs in to sites at the keyboard; the browser offers to remember the credentials and keeps the resulting session cookie.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "4c2244ca-929d-58a5-9dc2-b7d72c9ea6c4",
+                  "title": "logs in Tampering",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "Relevant. Any process on the user's desktop can install a low-level keyboard hook (SetWindowsHookEx with WH_KEYBOARD_LL), which sees each keystroke before Chrome and can swallow it. The attacker can also inject input of its own with SendInput. User Interface Privilege Isolation blocks input only towards a higher integrity level, and Chrome runs at the same level (C1). Impact: what reaches Chrome is not what the user typed. Relies on: C1.",
+                  "mitigation": "M1: Run only approved programs under the account: application control, such as Windows Defender Application Control or AppLocker. This removes the attacker's starting point rather than any one threat.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 24,
+                  "score": ""
+                },
+                {
+                  "id": "3658b8bf-5734-536e-9f76-75afd42e0e8c",
+                  "title": "logs in Information Disclosure",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "Relevant. The same hook, or polling the key state, records every keystroke the user types into Chrome (C1): site passwords, including those never saved, and one-time codes. Impact: credentials beyond the stores' reach; one-time codes are useful only for a short time. The Windows sign-in and elevation prompts are out of reach, because they run on the secure desktop (D1c). Relies on: C1, D1c.",
+                  "mitigation": "M1: Run only approved programs under the account: application control, such as Windows Defender Application Control or AppLocker. This removes the attacker's starting point rather than any one threat. M4: Use a second factor at the sites. It limits the use of stolen or logged passwords, not of stolen session cookies.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 25,
+                  "score": ""
+                },
+                {
+                  "id": "16e8e53b-62e4-53b8-9055-a57228ff2d90",
+                  "title": "logs in Denial of Service",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Denial of service",
+                  "description": "Relevant. The hook swallows the keystrokes, so Chrome receives nothing (C1). Impact: the user cannot use the browser; a nuisance. Relies on: C1.",
+                  "mitigation": "No mitigation identified in this analysis.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 26,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [
+                "19da51ec-1b30-4794-a40b-b5fae76b00fb"
+              ]
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Data Flow"
+                  },
+                  "labelText": {
+                    "text": "logs in",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "id": "8d625cab-a823-4cfc-81ba-fc0df9bf0362",
+            "source": {
+              "cell": "35f3634d-0f16-40bc-9417-02e3878d3cf3",
+              "port": "3ccbb5d1-3f0b-4639-b3cd-09ffff48ba8b"
+            },
+            "target": {
+              "x": 470,
+              "y": 240
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Data Flow",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "7325b013-a125-5205-b047-eaf040d5c43d",
+                  "title": "Data Flow Tampering",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "Not relevant. The call runs in Chrome's process through crypt32.dll and continues to the Local Security Authority over a local remote procedure call (RPC) channel. The part inside Chrome's process is Chrome's memory, recorded on Chrome Tampering (C8). Another process of the account cannot read or change the local RPC traffic between two other processes (D1b). Relies on: C8, D1b.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: C8, D1b.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 27,
+                  "score": ""
+                },
+                {
+                  "id": "974e12ff-74e1-5516-828a-8dffa004257b",
+                  "title": "Data Flow Information Disclosure",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "Not relevant. For the reasons given in Data Flow Tampering. Reading the plaintext in Chrome's memory is Chrome Information Disclosure. Relies on: C8, D1b.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: C8, D1b.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 28,
+                  "score": ""
+                },
+                {
+                  "id": "416491d6-d807-547f-ae3d-d7f91faaa84d",
+                  "title": "Data Flow Denial of Service",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Denial of service",
+                  "description": "Not relevant. For the reasons given in Data Flow Tampering. Stopping Chrome from making the call is Chrome Denial of Service. Relies on: C8, D1b.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: C8, D1b.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 29,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Data Flow"
+            ],
+            "id": "1d1e1d06-e4d1-420f-8b1d-b45243ca247d",
+            "source": {
+              "x": 576,
+              "y": 235
+            },
+            "target": {
+              "x": 830,
+              "y": 240
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Access to Passwords",
+              "description": "Key obtained from DPAPI",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "f501cd5c-7a30-53ae-a356-9ab2570fd835",
+                  "title": "Access to Passwords Tampering",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "Not relevant. As for Access to Cookies Tampering. The file at rest is Passwords (DPAPI) Tampering. Relies on: C8, D1b.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: C8, D1b.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 30,
+                  "score": ""
+                },
+                {
+                  "id": "48aedd54-bedb-5447-9035-b08984e352ab",
+                  "title": "Access to Passwords Information Disclosure",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "Not relevant. As for Access to Cookies Information Disclosure. The file at rest is Passwords (DPAPI) Information Disclosure. Relies on: C8, D1b.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: C8, D1b.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 31,
+                  "score": ""
+                },
+                {
+                  "id": "6328ad11-6a69-523a-b5cb-22700e74fbbf",
+                  "title": "Access to Passwords Denial of Service",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Denial of service",
+                  "description": "Not relevant. As for Access to Cookies Denial of Service. The file at rest is Passwords (DPAPI) Denial of Service. Relies on: C8, D1b.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: C8, D1b.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 32,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [
+                "19da51ec-1b30-4794-a40b-b5fae76b00fb"
+              ]
+            },
+            "labels": [
+              "Access to Passwords"
+            ],
+            "id": "7bfa0c35-be69-4cf8-9da0-be545c0aa67d",
+            "source": {
+              "x": 535,
+              "y": 295
+            },
+            "target": {
+              "cell": "9cfd4e48-a17d-48c3-a18a-27a5ad3ecac7",
+              "port": "4e9840d4-3a95-43bc-8ebe-9f51bd828d91"
+            },
+            "vertices": [
+              {
+                "x": 610,
+                "y": 400
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "diagramTop": 1,
+    "threatTop": 32
+  }
+}
