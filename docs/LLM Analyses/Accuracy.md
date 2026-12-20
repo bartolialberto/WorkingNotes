@@ -37,26 +37,26 @@ I play with Gemini for extracting MITRE ATT&CK techniques from cybersecurity inc
 
 I was in Napoli for tourism. I had selected a list of 18 museums and asked Claude to build a table of their opening hours and closing days. I checked a few of them and they looked correct. I decided to go to Certosa di San Martino on a Tuesday afternoon, because I knew it would be open:
 
-![img_n1.png](../../site/LLM/img_n1.png)
+![img_n1.png](img_n1.png)
 
 It was closed (!). The reason is because Claude was wrong:
 
-![img_n2.png](../../site/LLM/img_n2.png)
+![img_n2.png](img_n2.png)
 
 ### Data Analysis (September, October 2026)
 
 Too many to comment.
 
-![img_3.png](../../site/LLM/img_3.png)
+![img_3.png](img_3.png)
 
-![img_st1.png](../../site/LLM/img_st1.png)
+![img_st1.png](img_st1.png)
 
-![img_st2.png](../../site/LLM/img_st2.png)
+![img_st2.png](img_st2.png)
 
 ### Threat Modeling (November 2026)
 
 Too many to comment.
 
-![img_4.png](../../site/LLM/img_4.png)
+![img_4.png](img_4.png)
 
-![img_5.png](../../site/LLM/img_5.png)
+![img_5.png](img_5.png)
