@@ -481,6 +481,56 @@ body,
   }
 }
 
+/* ---------- Card grid --------------------------------------------------- */
+/* One column: every card spans the full width of the content. */
+.md-typeset .grid {
+  grid-template-columns: 1fr;
+}
+
+/* ---------- Collapsible cards ------------------------------------------ */
+/*
+   Cards are <details class="card" markdown> blocks inside a
+   <div class="grid" markdown>: closed by default, opened with a click.
+   Material styles them like admonitions (blue border and icon, smaller
+   text): here the normal text size is restored and the theme colours are
+   used: primary-colour border, header with a faint tint of the same colour.
+*/
+.md-typeset .grid > details.card {
+  background-color: transparent;
+  border: .05rem solid var(--md-primary-fg-color);
+  border-radius: .4rem;         /* rounded corners */
+  overflow: hidden;             /* the header background follows the corners */
+  box-shadow: none;
+  font-size: inherit;
+  margin: 0;
+  padding: 0 .8rem;
+}
+
+.md-typeset .grid > details.card:focus-within {
+  box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--md-primary-fg-color) 10%, transparent);
+}
+
+.md-typeset .grid > details.card > summary {
+  background-color: color-mix(in srgb, var(--md-primary-fg-color) 10%, transparent);
+  margin: 0 -.8rem;
+  padding: .8rem 2rem .8rem .8rem;
+}
+
+/* keep only the arrow on the right: the info icon is not needed */
+.md-typeset .grid > details.card > summary::before {
+  display: none;
+}
+
+.md-typeset .grid > details.card > summary::after {
+  background-color: var(--md-primary-fg-color);
+  right: .6rem;
+}
+
+.md-typeset .grid > details.card > :last-child {
+  margin-bottom: .8rem;
+}
+
+
 /* ==========================================================================
    Site-specific rules (kept from the previous custom.css)
    ========================================================================== */
