@@ -1,3 +1,4 @@
-.md-nav__title {
-  display: none;
-}
+.md-typeset details { border-color: var(--md-primary-fg-color); }
+.md-typeset details > summary { background-color: color-mix(in srgb, var(--md-primary-fg-color) 10%, transparent); }
+.md-typeset details > summary::before { background-color: var(--md-primary-fg-color); }
+.md-typeset details:focus-within { box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--md-primary-fg-color) 10%, transparent); }

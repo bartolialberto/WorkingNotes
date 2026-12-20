@@ -24,7 +24,6 @@ theme:
 
 plugins:
   - search
-  - autolinks
   - awesome-pages
   - exclude:
       glob:
@@ -37,12 +36,18 @@ plugins:
 markdown_extensions:
   - toc:
       toc_depth: 2-3
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
 
 extra_javascript:
   - https://unpkg.com/katex@0/dist/katex.min.js
   - https://unpkg.com/katex@0/dist/contrib/auto-render.min.js
   - javascripts/katex.js
-
+  - javascripts/mermaid-participant-colors.js
+  
 extra_css:
   - https://unpkg.com/katex@0/dist/katex.min.css
   - css/custom.css

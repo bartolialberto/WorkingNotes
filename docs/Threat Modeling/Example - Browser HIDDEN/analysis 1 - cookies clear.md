@@ -2,7 +2,7 @@
 
 Passwords are stored encrypted, cookie values are stored in the clear. Encryption keys are maintained by the DPAPI service: they are stored in secondary storage accessible only to SYSTEM; DPAPI runs as SYSTEM and manage access control based on the requesting account. Thus, any process under the same user account can access the keys.
 
-![](docs/Threat%20Modeling/Example%20-%20Browser/cookie%20image.png)
+![](cookie%20image.png)
 
 **Attacker model.** The attacker is a program the user was tricked into running: an installer, a utility, a document that opened something. It executes under the logged-in user's own Windows account, at the same integrity level as the browser, with no administrator rights. It starts with the user's file permissions, the ability to call Win32 APIs as the user, and the ability to send data off the machine. Its goal is the user's cookies and saved passwords.
 

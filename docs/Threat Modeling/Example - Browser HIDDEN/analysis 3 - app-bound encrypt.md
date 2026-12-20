@@ -1,8 +1,8 @@
 # Chrome on Windows - app-bound encryption
 
-- [Threat Dragon model](Browser%20-%20Threat%20Dragon/03-app-bound-encryption.json)  
-- [Threat Dragon model with threats](Browser%20-%20Threat%20Dragon/03-app-bound-encryption-analysed.json)  
-- [Threat Dragon with threats (HTML Report)](Browser%20-%20Threat%20Dragon/03-app-bound-encryption-report.html)
+- [Threat Dragon model](Input/03-app-bound-encryption.json)  
+- [Threat Dragon model with threats](Output%20-%20Threat%20Dragon/03-app-bound-encryption-analysed.json)  
+- [Threat Dragon with threats (HTML Report)](Output%20-%20Threat%20Dragon/03-app-bound-encryption-analysed-report.html)
 
 ## Summary
 

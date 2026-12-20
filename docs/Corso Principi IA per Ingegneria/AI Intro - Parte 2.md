@@ -32,8 +32,8 @@ _[Corso Principi di Intelligenza Artificiale per Ingegneria](https://bartoli.ing
 
 ### Prestazioni reali
 
-* Vedi [LLM Performance](LLM Performance.md).
-* Nelle attività di **coding** sono ormai diventati uno strumento irrinunciabile. La necessità di persone competenti però rimane e rimarrà. Chi afferma il contrario non sa di cosa sta parlando (secondo me e secondo molti). Vedi [LLM Coding](Coding.md),
+* Vedi [Hallucinations](../LLM%20Analyses/Hallucinations.md).
+* Nelle attività di **coding** sono ormai diventati uno strumento irrinunciabile. La necessità di persone competenti però rimane e rimarrà. Chi afferma il contrario non sa di cosa sta parlando (secondo me e secondo molti). Vedi [LLM Coding](../LLM%20Internals/Coding.md),
 
 ### Economic impact
 

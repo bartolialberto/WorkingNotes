@@ -1,9 +1,9 @@
 {
-  "version": "2.4.1",
+  "version": "2.6.2",
   "summary": {
-    "title": "Chrome on Windows, stage 2 - user-scoped DPAPI",
+    "title": "Chrome on Windows, stage 2 - encrypted passwords and encrypted cookie values",
     "owner": "Course example",
-    "description": "SCENARIO - Stage 2: Chrome on Windows with browser secrets protected by user-scoped\nDPAPI.\n\n- Zone. One Windows session, one OS account. The browser, the key-protection service\n  and the attacker's program all run as that account at the same integrity level. The\n  trust boundary drawn around the session contains DPAPI as well.\n- Chrome. chrome.exe, running as the user. It holds the master key in memory while it\n  runs and does all encryption and decryption itself.\n- Cookies DB. The Cookies SQLite file. Values are stored as AES-GCM ciphertext under the\n  master key. The algorithm is authenticated encryption: a modified ciphertext fails to\n  decrypt rather than decrypting to something else.\n- Local State. A JSON file in the profile holding the master key in wrapped form, that\n  is, encrypted by DPAPI in user scope.\n- DPAPI (user scope). The Windows key-protection service, reached through\n  CryptUnprotectData. It decrypts for the account. Nothing in the call conveys which\n  executable is asking, and the browser passes no additional entropy that would tie the\n  wrapped key to itself.\n- Channels. 'browses' is the user at the keyboard. 'HTTPS + cookie' is a TLS connection\n  with certificate validation. The three local flows are ordinary file access and a\n  Win32 call.\n- Credentials and keys. One master key protects every cookie value. It is bound to the\n  Windows account - not to the browser, not to a password the user types, not to\n  hardware.\n- Audit. None. No element keeps a record of which process did what that the account\n  itself cannot edit.\n- Limits and supervision. None. Nothing rate-limits unwrap requests, notices an unusual\n  caller, or records that the key was handed out.\n\nATTACKER MODEL. The attacker is 'Infostealer malware': an ordinary program the user was\ntricked into running, executing under the logged-in user's own account, at the same\nintegrity level as the browser, with no special privileges. It has the user's file\npermissions, may call Win32 APIs as the user, may open other processes of the account,\nand can send data off the machine. Its goal is the cookies and the saved passwords.\nThe model draws this attacker and its three flows (reading Local State, making the\nsame DPAPI call the browser makes, decrypting the cookie file); they are not elements\nin scope.\nOut of scope: an attacker who is already administrator or SYSTEM; physical access or\nthe disk taken offline; attacks on the remote site's servers.\n\nSCOPE. In scope: User, Web site, Chrome, DPAPI (user scope), Local State, Cookies DB,\nand the flows browses, unprotect as user, reads wrapped key (from Chrome), read / write\nvalues, HTTPS + cookie. Not in scope: Infostealer malware and its flows. Analysed\nseparately: the network path to the remote site (boundary analysis) and the site's own\naccountability; local privilege escalation and file permissions against other Windows\naccounts (host and platform analysis).",
+    "description": "SCENARIO - Stage 2: Chrome on Windows with encrypted passwords and encrypted cookie values (roughly the state of things post 2013, up to about 2024).\n",
     "id": 0
   },
   "detail": {
@@ -12,60 +12,48 @@
     "diagrams": [
       {
         "id": 0,
-        "title": "Browser secrets protected with user-scoped DPAPI",
+        "title": "Chrome with cookie values in the clear",
         "diagramType": "STRIDE",
-        "placeholder": "Stage 2: user-scoped DPAPI",
+        "placeholder": "Stage 1: cookie values in the clear",
         "thumbnail": "./content/images/thumbnail.stride.jpg",
-        "version": "2.4.1",
+        "version": "2.6.2",
         "cells": [
           {
             "position": {
-              "x": 30,
-              "y": 25
+              "x": -10.000000000001705,
+              "y": 130.00000000000273
             },
             "size": {
-              "width": 620,
-              "height": 95
-            },
-            "attrs": {
-              "text": {
-                "text": "USER-SCOPED DPAPI (Chrome on Windows).\nCookie values are AES-GCM ciphertext under a master key; the master\nkey is stored wrapped by DPAPI in user scope."
-              }
-            },
-            "visible": true,
-            "shape": "td-text-block",
-            "id": "b5b57b01-0691-47cc-99db-ea151443ab16",
-            "zIndex": 2,
-            "data": {
-              "type": "tm.Text",
-              "name": "USER-SCOPED DPAPI (Chrome on Windows).\nCookie values are AES-GCM ciphertext under a master key; the master\nkey is stored wrapped by DPAPI in user scope.",
-              "hasOpenThreats": false
-            }
-          },
-          {
-            "position": {
-              "x": 30,
-              "y": 150
-            },
-            "size": {
-              "width": 1270,
-              "height": 760
+              "width": 1030,
+              "height": 540
             },
             "attrs": {
               "label": {
-                "text": "User's Windows session"
+                "text": "User's Windows session - one OS account, no separation between its processes"
               }
             },
             "visible": true,
             "shape": "trust-boundary-box",
-            "id": "4009367b-6b66-4689-a747-6c86e2d81f36",
             "zIndex": -1,
+            "id": "19da51ec-1b30-4794-a40b-b5fae76b00fb",
             "data": {
               "type": "tm.BoundaryBox",
-              "name": "User's Windows session",
-              "description": "One OS account, one integrity level. DPAPI in user scope sits inside it and serves any process this user runs.",
+              "name": "User's Windows session - one OS account, no separation between its processes",
+              "description": "A single OS account. Every process the user starts runs as that account, at the same integrity level, with the same access to this user's files.",
               "isTrustBoundary": true,
-              "hasOpenThreats": false
+              "hasOpenThreats": false,
+              "containedElements": [
+                "35f3634d-0f16-40bc-9417-02e3878d3cf3",
+                "ab3998c7-d485-4ef4-88f7-a308d0b1bdf5",
+                "c5201ace-6439-4393-9dc9-b351b0935204",
+                "2ae926d9-c778-4889-920c-ddd380d90ad8",
+                "9cfd4e48-a17d-48c3-a18a-27a5ad3ecac7"
+              ],
+              "crossingFlows": [
+                "8d625cab-a823-4cfc-81ba-fc0df9bf0362",
+                "1ce271a6-8afd-4b29-8b91-1fedecca173b",
+                "7bfa0c35-be69-4cf8-9da0-be545c0aa67d"
+              ]
             }
           },
           {
@@ -89,6 +77,7 @@
             },
             "visible": true,
             "shape": "actor",
+            "zIndex": 2,
             "ports": {
               "groups": {
                 "top": {
@@ -155,24 +144,23 @@
               "items": [
                 {
                   "group": "top",
-                  "id": "3c50bdb1-34ca-448a-9d50-1fc712b397c5"
+                  "id": "9f594dc9-98a1-4fcd-a018-6032f446c932"
                 },
                 {
                   "group": "right",
-                  "id": "ba23306c-48dc-41ca-a85c-44b476575e3e"
+                  "id": "3ccbb5d1-3f0b-4639-b3cd-09ffff48ba8b"
                 },
                 {
                   "group": "bottom",
-                  "id": "16afda22-580c-4eaf-8b34-7af98fe51e74"
+                  "id": "39a2a3bb-1126-4b64-912a-a565c80ea6b2"
                 },
                 {
                   "group": "left",
-                  "id": "a57681c2-5052-4472-ae61-942cfc2ad3c1"
+                  "id": "4ff62ce9-82e1-4987-8f53-ec8c37e93046"
                 }
               ]
             },
-            "id": "6a5b29ff-bea3-44aa-9c8f-82f7188d5843",
-            "zIndex": 2,
+            "id": "35f3634d-0f16-40bc-9417-02e3878d3cf3",
             "data": {
               "name": "User",
               "description": "The human using the machine; owns the Windows account.",
@@ -187,8 +175,8 @@
           },
           {
             "position": {
-              "x": 400,
-              "y": 190
+              "x": 420,
+              "y": 185
             },
             "size": {
               "width": 200,
@@ -206,6 +194,7 @@
             },
             "visible": true,
             "shape": "process",
+            "zIndex": 3,
             "ports": {
               "groups": {
                 "top": {
@@ -272,27 +261,26 @@
               "items": [
                 {
                   "group": "top",
-                  "id": "a3f10579-e15a-4d6a-9b6f-fb9a24232cc0"
+                  "id": "00a0b6c9-8542-44a8-a429-bd563f40e466"
                 },
                 {
                   "group": "right",
-                  "id": "264db7a0-b810-4bba-8313-467f1c13ca3e"
+                  "id": "25e645f0-93ae-41da-8976-5e03be23fd6c"
                 },
                 {
                   "group": "bottom",
-                  "id": "d847854b-e6de-4107-a7ab-27946ca71c80"
+                  "id": "5300e7a7-647a-4021-abc4-3a704252bcf3"
                 },
                 {
                   "group": "left",
-                  "id": "6e4b34fa-878c-4aa4-9e2a-4caf37d8d8cf"
+                  "id": "2f6fc51f-4cf0-4ba8-b245-bf0c7b7561d3"
                 }
               ]
             },
-            "id": "794b3233-0c89-4afc-98e6-fa181a9745ba",
-            "zIndex": 3,
+            "id": "ab3998c7-d485-4ef4-88f7-a308d0b1bdf5",
             "data": {
               "name": "Chrome",
-              "description": "chrome.exe, running as the user. Asks DPAPI to unwrap the master key, holds it in memory while it runs, and does all encryption and decryption of cookie values itself.",
+              "description": "chrome.exe, running as the user. Keeps the session cookies and the saved passwords. Writes cookie values straight to disk; calls DPAPI before writing saved passwords.",
               "type": "tm.Process",
               "isTrustBoundary": false,
               "outOfScope": false,
@@ -307,25 +295,26 @@
           },
           {
             "position": {
-              "x": 820,
-              "y": 190
+              "x": 780,
+              "y": 185
             },
             "size": {
-              "width": 220,
+              "width": 200,
               "height": 110
             },
             "attrs": {
               "text": {
-                "text": "DPAPI (user scope)"
+                "text": "DPAPI\n(user scope)"
               },
               "body": {
                 "stroke": "#333333",
                 "strokeWidth": 1.5,
-                "strokeDasharray": "none"
+                "strokeDasharray": null
               }
             },
             "visible": true,
             "shape": "process",
+            "zIndex": 5,
             "ports": {
               "groups": {
                 "top": {
@@ -392,27 +381,26 @@
               "items": [
                 {
                   "group": "top",
-                  "id": "e044f347-92b9-4b9c-b323-1cced1b7edfa"
+                  "id": "76f57dde-a3d0-4e6c-aca6-06ce9b270c3a"
                 },
                 {
                   "group": "right",
-                  "id": "fe693f7d-5929-4adf-b900-5db25d26780e"
+                  "id": "29ca52a8-1ac9-41d4-9d44-56c5190ae32e"
                 },
                 {
                   "group": "bottom",
-                  "id": "8d2fa537-c5d8-4f65-833a-03ec44b1a9f9"
+                  "id": "22e2343a-b81d-43c7-9e79-7c3cfe541d07"
                 },
                 {
                   "group": "left",
-                  "id": "a7899a6d-e920-4e71-b8f2-8b8583c3a290"
+                  "id": "c1fe3800-69b9-4af0-9ab6-59abb0bffa9d"
                 }
               ]
             },
-            "id": "be9594b9-0edb-4577-81f0-3e2a36c4e9e4",
-            "zIndex": 4,
+            "id": "c5201ace-6439-4393-9dc9-b351b0935204",
             "data": {
-              "name": "DPAPI (user scope)",
-              "description": "The Windows key-protection service, reached through CryptUnprotectData in user scope. Decrypts for the account; nothing in the call conveys which executable is asking. The browser passes no additional entropy.",
+              "name": "DPAPI\n(user scope)",
+              "description": "The Windows key-protection service, called in user scope through CryptProtectData / CryptUnprotectData. Protects and unprotects for the account; nothing in the call conveys which executable is asking. ",
               "type": "tm.Process",
               "isTrustBoundary": false,
               "outOfScope": false,
@@ -427,125 +415,8 @@
           },
           {
             "position": {
-              "x": 1400,
-              "y": 200
-            },
-            "size": {
-              "width": 180,
-              "height": 80
-            },
-            "attrs": {
-              "text": {
-                "text": "Web site"
-              },
-              "body": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
-                "strokeDasharray": "none"
-              }
-            },
-            "visible": true,
-            "shape": "actor",
-            "ports": {
-              "groups": {
-                "top": {
-                  "position": "top",
-                  "attrs": {
-                    "circle": {
-                      "r": 4,
-                      "magnet": true,
-                      "stroke": "#5F95FF",
-                      "strokeWidth": 1,
-                      "fill": "#fff",
-                      "style": {
-                        "visibility": "hidden"
-                      }
-                    }
-                  }
-                },
-                "right": {
-                  "position": "right",
-                  "attrs": {
-                    "circle": {
-                      "r": 4,
-                      "magnet": true,
-                      "stroke": "#5F95FF",
-                      "strokeWidth": 1,
-                      "fill": "#fff",
-                      "style": {
-                        "visibility": "hidden"
-                      }
-                    }
-                  }
-                },
-                "bottom": {
-                  "position": "bottom",
-                  "attrs": {
-                    "circle": {
-                      "r": 4,
-                      "magnet": true,
-                      "stroke": "#5F95FF",
-                      "strokeWidth": 1,
-                      "fill": "#fff",
-                      "style": {
-                        "visibility": "hidden"
-                      }
-                    }
-                  }
-                },
-                "left": {
-                  "position": "left",
-                  "attrs": {
-                    "circle": {
-                      "r": 4,
-                      "magnet": true,
-                      "stroke": "#5F95FF",
-                      "strokeWidth": 1,
-                      "fill": "#fff",
-                      "style": {
-                        "visibility": "hidden"
-                      }
-                    }
-                  }
-                }
-              },
-              "items": [
-                {
-                  "group": "top",
-                  "id": "dcb8d6d0-cbf1-434c-9f82-b817f4538813"
-                },
-                {
-                  "group": "right",
-                  "id": "40429527-bf81-4a38-b54d-f9879566bc70"
-                },
-                {
-                  "group": "bottom",
-                  "id": "5d90c4d0-e44e-4d96-99bf-149e5ae61694"
-                },
-                {
-                  "group": "left",
-                  "id": "7f24bd1a-5423-4f8a-97c6-219649451cf1"
-                }
-              ]
-            },
-            "id": "fbd804e3-a9ef-4bde-99f1-19daa184a530",
-            "zIndex": 5,
-            "data": {
-              "name": "Web site",
-              "description": "A remote site; receives the session cookie.",
-              "type": "tm.Actor",
-              "isTrustBoundary": false,
-              "outOfScope": false,
-              "reasonOutOfScope": "",
-              "threats": [],
-              "hasOpenThreats": false,
-              "providesAuthentication": false
-            }
-          },
-          {
-            "position": {
-              "x": 400,
-              "y": 480
+              "x": 220,
+              "y": 510
             },
             "size": {
               "width": 220,
@@ -553,108 +424,106 @@
             },
             "attrs": {
               "text": {
-                "text": "Local State"
+                "text": "Cookies DB (DPAPI)"
               },
               "topLine": {
-                "stroke": "#333333",
                 "strokeWidth": 1.5,
-                "strokeDasharray": "none"
+                "strokeDasharray": null
               },
               "bottomLine": {
-                "stroke": "#333333",
                 "strokeWidth": 1.5,
-                "strokeDasharray": "none"
+                "strokeDasharray": null
               }
             },
             "visible": true,
             "shape": "store",
-            "ports": {
-              "groups": {
-                "top": {
-                  "position": "top",
-                  "attrs": {
-                    "circle": {
-                      "r": 4,
-                      "magnet": true,
-                      "stroke": "#5F95FF",
-                      "strokeWidth": 1,
-                      "fill": "#fff",
-                      "style": {
-                        "visibility": "hidden"
-                      }
-                    }
-                  }
-                },
-                "right": {
-                  "position": "right",
-                  "attrs": {
-                    "circle": {
-                      "r": 4,
-                      "magnet": true,
-                      "stroke": "#5F95FF",
-                      "strokeWidth": 1,
-                      "fill": "#fff",
-                      "style": {
-                        "visibility": "hidden"
-                      }
-                    }
-                  }
-                },
-                "bottom": {
-                  "position": "bottom",
-                  "attrs": {
-                    "circle": {
-                      "r": 4,
-                      "magnet": true,
-                      "stroke": "#5F95FF",
-                      "strokeWidth": 1,
-                      "fill": "#fff",
-                      "style": {
-                        "visibility": "hidden"
-                      }
-                    }
-                  }
-                },
-                "left": {
-                  "position": "left",
-                  "attrs": {
-                    "circle": {
-                      "r": 4,
-                      "magnet": true,
-                      "stroke": "#5F95FF",
-                      "strokeWidth": 1,
-                      "fill": "#fff",
-                      "style": {
-                        "visibility": "hidden"
-                      }
-                    }
-                  }
-                }
-              },
-              "items": [
-                {
-                  "group": "top",
-                  "id": "379c040d-560f-4e5f-93e9-ada6025695bd"
-                },
-                {
-                  "group": "right",
-                  "id": "c74b8c32-f8ad-4268-a945-b204153b4f8f"
-                },
-                {
-                  "group": "bottom",
-                  "id": "e93724f8-d07d-4f2c-b146-1382bdf6ef62"
-                },
-                {
-                  "group": "left",
-                  "id": "fab4ee87-1236-4287-a8c8-31ef43860bdf"
-                }
-              ]
-            },
-            "id": "7a5da59a-58ba-406a-b29d-80c9f32207e0",
             "zIndex": 6,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "f9127256-d8a6-45aa-9e5d-2e14e14cbe41"
+                },
+                {
+                  "group": "right",
+                  "id": "f55563cc-901c-46ee-b93d-0840b081a733"
+                },
+                {
+                  "group": "bottom",
+                  "id": "5dd5aed6-6259-4d68-a087-841c32ca2818"
+                },
+                {
+                  "group": "left",
+                  "id": "b897e006-b615-470d-8c65-4b6049b4541a"
+                }
+              ]
+            },
+            "id": "2ae926d9-c778-4889-920c-ddd380d90ad8",
             "data": {
-              "name": "Local State",
-              "description": "A JSON file in the profile holding the master key, wrapped by DPAPI (user scope).",
+              "name": "Cookies DB (DPAPI)",
+              "description": "The Cookies SQLite file in the user's profile. Cookie values sit in the 'value' column as DPAPI blobs (i.e., encryoted).",
               "type": "tm.Store",
               "isTrustBoundary": false,
               "outOfScope": false,
@@ -669,8 +538,8 @@
           },
           {
             "position": {
-              "x": 820,
-              "y": 480
+              "x": 560,
+              "y": 510
             },
             "size": {
               "width": 220,
@@ -678,21 +547,20 @@
             },
             "attrs": {
               "text": {
-                "text": "Cookies DB"
+                "text": "Passwords (DPAPI)"
               },
               "topLine": {
-                "stroke": "#333333",
                 "strokeWidth": 1.5,
-                "strokeDasharray": "none"
+                "strokeDasharray": null
               },
               "bottomLine": {
-                "stroke": "#333333",
                 "strokeWidth": 1.5,
-                "strokeDasharray": "none"
+                "strokeDasharray": null
               }
             },
             "visible": true,
             "shape": "store",
+            "zIndex": 7,
             "ports": {
               "groups": {
                 "top": {
@@ -759,27 +627,26 @@
               "items": [
                 {
                   "group": "top",
-                  "id": "379e0d7a-f944-4616-9ec9-0bb122e1429d"
+                  "id": "4e9840d4-3a95-43bc-8ebe-9f51bd828d91"
                 },
                 {
                   "group": "right",
-                  "id": "1aeff7a7-87a0-4149-a417-6994323bdb8f"
+                  "id": "57acf2a5-87ae-4eb0-81d4-d2ec8a288e4a"
                 },
                 {
                   "group": "bottom",
-                  "id": "74f7fa9e-7fed-41a9-ad17-71d3ce2f7ddd"
+                  "id": "d4d7ffa5-b69e-4c40-aab5-ad7b7d39ecf6"
                 },
                 {
                   "group": "left",
-                  "id": "76c08c89-a6f2-41c3-ab22-76a53eb0a31c"
+                  "id": "6977ea11-7a37-4128-8cc4-46f4152a0c15"
                 }
               ]
             },
-            "id": "f3340957-424e-4a1f-93b8-4b3d38cb7115",
-            "zIndex": 7,
+            "id": "9cfd4e48-a17d-48c3-a18a-27a5ad3ecac7",
             "data": {
-              "name": "Cookies DB",
-              "description": "The Cookies SQLite file. Values are AES-GCM ciphertext under the master key (authenticated encryption).",
+              "name": "Passwords (DPAPI)",
+              "description": "The Login Data SQLite file. Saved passwords are stored as DPAPI blobs in 'password_value' (i.e., encrypted).",
               "type": "tm.Store",
               "isTrustBoundary": false,
               "outOfScope": false,
@@ -793,120 +660,133 @@
             }
           },
           {
-            "position": {
-              "x": 400,
-              "y": 760
-            },
-            "size": {
-              "width": 240,
-              "height": 90
-            },
+            "shape": "flow",
             "attrs": {
-              "text": {
-                "text": "Infostealer malware"
-              },
-              "body": {
+              "line": {
                 "stroke": "#333333",
-                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
                 "strokeDasharray": "none"
               }
             },
-            "visible": true,
-            "shape": "actor",
-            "ports": {
-              "groups": {
-                "top": {
-                  "position": "top",
-                  "attrs": {
-                    "circle": {
-                      "r": 4,
-                      "magnet": true,
-                      "stroke": "#5F95FF",
-                      "strokeWidth": 1,
-                      "fill": "#fff",
-                      "style": {
-                        "visibility": "hidden"
-                      }
-                    }
-                  }
-                },
-                "right": {
-                  "position": "right",
-                  "attrs": {
-                    "circle": {
-                      "r": 4,
-                      "magnet": true,
-                      "stroke": "#5F95FF",
-                      "strokeWidth": 1,
-                      "fill": "#fff",
-                      "style": {
-                        "visibility": "hidden"
-                      }
-                    }
-                  }
-                },
-                "bottom": {
-                  "position": "bottom",
-                  "attrs": {
-                    "circle": {
-                      "r": 4,
-                      "magnet": true,
-                      "stroke": "#5F95FF",
-                      "strokeWidth": 1,
-                      "fill": "#fff",
-                      "style": {
-                        "visibility": "hidden"
-                      }
-                    }
-                  }
-                },
-                "left": {
-                  "position": "left",
-                  "attrs": {
-                    "circle": {
-                      "r": 4,
-                      "magnet": true,
-                      "stroke": "#5F95FF",
-                      "strokeWidth": 1,
-                      "fill": "#fff",
-                      "style": {
-                        "visibility": "hidden"
-                      }
-                    }
-                  }
-                }
-              },
-              "items": [
-                {
-                  "group": "top",
-                  "id": "c21d4d3d-dda1-46ba-be5e-7ed27b9c3d02"
-                },
-                {
-                  "group": "right",
-                  "id": "17bb7719-60e5-42d5-82d2-e3797d01401f"
-                },
-                {
-                  "group": "bottom",
-                  "id": "ad147ddd-3c43-4573-9dbc-c87d69defb10"
-                },
-                {
-                  "group": "left",
-                  "id": "519889cb-d016-4ba4-86ce-037899494d25"
-                }
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "logs in",
+              "description": "The user signs in to sites at the keyboard; the browser offers to remember the credentials and keeps the resulting session cookie.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "19da51ec-1b30-4794-a40b-b5fae76b00fb"
               ]
             },
-            "id": "0ec03617-2d20-47eb-aa75-78bd7e638515",
-            "zIndex": 8,
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Data Flow"
+                  },
+                  "labelText": {
+                    "text": "logs in",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "id": "8d625cab-a823-4cfc-81ba-fc0df9bf0362",
+            "source": {
+              "cell": "35f3634d-0f16-40bc-9417-02e3878d3cf3",
+              "port": "3ccbb5d1-3f0b-4639-b3cd-09ffff48ba8b"
+            },
+            "target": {
+              "x": 470,
+              "y": 240
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
             "data": {
-              "name": "Infostealer malware",
-              "description": "An ordinary program the user was tricked into running, as the user, with no special privileges. Drawn for clarity; it is the attacker model, not an element in scope.",
-              "type": "tm.Actor",
+              "type": "tm.Flow",
+              "name": "Data Flow",
+              "description": "",
+              "outOfScope": false,
               "isTrustBoundary": false,
-              "outOfScope": true,
-              "reasonOutOfScope": "Not in scope: the attacker model, drawn for clarity.",
-              "threats": [],
+              "reasonOutOfScope": "",
               "hasOpenThreats": false,
-              "providesAuthentication": false
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Data Flow"
+            ],
+            "id": "1d1e1d06-e4d1-420f-8b1d-b45243ca247d",
+            "source": {
+              "x": 576,
+              "y": 235
+            },
+            "target": {
+              "x": 830,
+              "y": 240
             }
           },
           {
@@ -914,314 +794,51 @@
             "attrs": {
               "line": {
                 "stroke": "#333333",
-                "strokeWidth": 1.5,
                 "targetMarker": {
                   "name": "block"
                 },
                 "sourceMarker": {
                   "name": ""
                 },
-                "strokeDasharray": "none"
+                "strokeDasharray": null
               }
             },
             "width": 200,
             "height": 100,
             "zIndex": 10,
-            "labels": [
-              {
-                "markup": [
-                  {
-                    "tagName": "ellipse",
-                    "selector": "labelBody"
-                  },
-                  {
-                    "tagName": "text",
-                    "selector": "labelText"
-                  }
-                ],
-                "attrs": {
-                  "labelText": {
-                    "text": "browses",
-                    "textAnchor": "middle",
-                    "textVerticalAnchor": "middle"
-                  },
-                  "labelBody": {
-                    "ref": "labelText",
-                    "refRx": "50%",
-                    "refRy": "60%",
-                    "fill": "#fff",
-                    "strokeWidth": 0
-                  }
-                },
-                "position": {
-                  "distance": 0.5,
-                  "args": {
-                    "keepGradient": true,
-                    "ensureLegibility": true
-                  }
-                }
-              }
-            ],
             "connector": "smooth",
             "data": {
               "type": "tm.Flow",
-              "name": "browses",
-              "description": "The user at the keyboard.",
+              "name": "Access to Cookies",
+              "description": "Key obtained from DPAPI",
               "outOfScope": false,
+              "isTrustBoundary": false,
               "reasonOutOfScope": "",
               "hasOpenThreats": false,
               "isBidirectional": false,
               "isEncrypted": false,
               "isPublicNetwork": false,
               "protocol": "",
-              "threats": []
+              "threats": [],
+              "trustBoundaryIds": [
+                "19da51ec-1b30-4794-a40b-b5fae76b00fb"
+              ]
             },
-            "id": "5ef538b8-70f6-432f-be6f-52771e7b748a",
-            "source": {
-              "cell": "6a5b29ff-bea3-44aa-9c8f-82f7188d5843",
-              "port": "ba23306c-48dc-41ca-a85c-44b476575e3e"
-            },
-            "target": {
-              "cell": "794b3233-0c89-4afc-98e6-fa181a9745ba",
-              "port": "6e4b34fa-878c-4aa4-9e2a-4caf37d8d8cf"
-            },
-            "vertices": []
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
-                "strokeDasharray": "none"
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
             "labels": [
-              {
-                "markup": [
-                  {
-                    "tagName": "ellipse",
-                    "selector": "labelBody"
-                  },
-                  {
-                    "tagName": "text",
-                    "selector": "labelText"
-                  }
-                ],
-                "attrs": {
-                  "labelText": {
-                    "text": "unprotect as user",
-                    "textAnchor": "middle",
-                    "textVerticalAnchor": "middle"
-                  },
-                  "labelBody": {
-                    "ref": "labelText",
-                    "refRx": "50%",
-                    "refRy": "60%",
-                    "fill": "#fff",
-                    "strokeWidth": 0
-                  }
-                },
-                "position": {
-                  "distance": 0.5,
-                  "args": {
-                    "keepGradient": true,
-                    "ensureLegibility": true
-                  }
-                }
-              }
+              "Access to Cookies"
             ],
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "unprotect as user",
-              "description": "CryptUnprotectData on the wrapped master key; nothing in the call conveys which application is asking.",
-              "outOfScope": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "Win32 API",
-              "threats": []
-            },
-            "id": "245cbc78-34c6-499e-b4db-0986aa72954b",
+            "id": "1ce271a6-8afd-4b29-8b91-1fedecca173b",
             "source": {
-              "cell": "794b3233-0c89-4afc-98e6-fa181a9745ba",
-              "port": "264db7a0-b810-4bba-8313-467f1c13ca3e"
+              "x": 510,
+              "y": 300
             },
             "target": {
-              "cell": "be9594b9-0edb-4577-81f0-3e2a36c4e9e4",
-              "port": "a7899a6d-e920-4e71-b8f2-8b8583c3a290"
-            },
-            "vertices": []
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
-                "strokeDasharray": "none"
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "labels": [
-              {
-                "markup": [
-                  {
-                    "tagName": "ellipse",
-                    "selector": "labelBody"
-                  },
-                  {
-                    "tagName": "text",
-                    "selector": "labelText"
-                  }
-                ],
-                "attrs": {
-                  "labelText": {
-                    "text": "reads wrapped key",
-                    "textAnchor": "middle",
-                    "textVerticalAnchor": "middle"
-                  },
-                  "labelBody": {
-                    "ref": "labelText",
-                    "refRx": "50%",
-                    "refRy": "60%",
-                    "fill": "#fff",
-                    "strokeWidth": 0
-                  }
-                },
-                "position": {
-                  "distance": 0.5,
-                  "args": {
-                    "keepGradient": true,
-                    "ensureLegibility": true
-                  }
-                }
-              }
-            ],
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "reads wrapped key",
-              "description": "The browser reads the DPAPI-protected master key from disk.",
-              "outOfScope": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "",
-              "threats": []
-            },
-            "id": "93c45491-7d18-4335-973f-5143c2613502",
-            "source": {
-              "cell": "794b3233-0c89-4afc-98e6-fa181a9745ba",
-              "port": "d847854b-e6de-4107-a7ab-27946ca71c80"
-            },
-            "target": {
-              "cell": "7a5da59a-58ba-406a-b29d-80c9f32207e0",
-              "port": "379c040d-560f-4e5f-93e9-ada6025695bd"
-            },
-            "vertices": []
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
-                "strokeDasharray": "none"
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "labels": [
-              {
-                "markup": [
-                  {
-                    "tagName": "ellipse",
-                    "selector": "labelBody"
-                  },
-                  {
-                    "tagName": "text",
-                    "selector": "labelText"
-                  }
-                ],
-                "attrs": {
-                  "labelText": {
-                    "text": "read / write values",
-                    "textAnchor": "middle",
-                    "textVerticalAnchor": "middle"
-                  },
-                  "labelBody": {
-                    "ref": "labelText",
-                    "refRx": "50%",
-                    "refRy": "60%",
-                    "fill": "#fff",
-                    "strokeWidth": 0
-                  }
-                },
-                "position": {
-                  "distance": 0.5,
-                  "args": {
-                    "keepGradient": true,
-                    "ensureLegibility": true
-                  }
-                }
-              }
-            ],
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "read / write values",
-              "description": "Cookie values are decrypted after reading and encrypted before writing.",
-              "outOfScope": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": true,
-              "isPublicNetwork": false,
-              "protocol": "",
-              "threats": []
-            },
-            "id": "a2722b4e-0580-4467-a3bd-829639485dd6",
-            "source": {
-              "cell": "794b3233-0c89-4afc-98e6-fa181a9745ba",
-              "port": "264db7a0-b810-4bba-8313-467f1c13ca3e"
-            },
-            "target": {
-              "cell": "f3340957-424e-4a1f-93b8-4b3d38cb7115",
-              "port": "379e0d7a-f944-4616-9ec9-0bb122e1429d"
+              "cell": "2ae926d9-c778-4889-920c-ddd380d90ad8",
+              "port": "f9127256-d8a6-45aa-9e5d-2e14e14cbe41"
             },
             "vertices": [
               {
-                "x": 700,
+                "x": 430,
                 "y": 400
               }
             ]
@@ -1231,340 +848,64 @@
             "attrs": {
               "line": {
                 "stroke": "#333333",
-                "strokeWidth": 1.5,
                 "targetMarker": {
                   "name": "block"
                 },
                 "sourceMarker": {
                   "name": ""
                 },
-                "strokeDasharray": "none"
+                "strokeDasharray": null
               }
             },
             "width": 200,
             "height": 100,
             "zIndex": 10,
-            "labels": [
-              {
-                "markup": [
-                  {
-                    "tagName": "ellipse",
-                    "selector": "labelBody"
-                  },
-                  {
-                    "tagName": "text",
-                    "selector": "labelText"
-                  }
-                ],
-                "attrs": {
-                  "labelText": {
-                    "text": "HTTPS + cookie",
-                    "textAnchor": "middle",
-                    "textVerticalAnchor": "middle"
-                  },
-                  "labelBody": {
-                    "ref": "labelText",
-                    "refRx": "50%",
-                    "refRy": "60%",
-                    "fill": "#fff",
-                    "strokeWidth": 0
-                  }
-                },
-                "position": {
-                  "distance": 0.5,
-                  "args": {
-                    "keepGradient": true,
-                    "ensureLegibility": true
-                  }
-                }
-              }
-            ],
             "connector": "smooth",
             "data": {
               "type": "tm.Flow",
-              "name": "HTTPS + cookie",
-              "description": "The session cookie in normal use, over TLS with certificate validation.",
+              "name": "Access to Passwords",
+              "description": "Key obtained from DPAPI",
               "outOfScope": false,
+              "isTrustBoundary": false,
               "reasonOutOfScope": "",
               "hasOpenThreats": false,
               "isBidirectional": false,
-              "isEncrypted": true,
-              "isPublicNetwork": true,
-              "protocol": "HTTPS",
-              "threats": []
-            },
-            "id": "849b93ec-ff1a-43b8-9ea8-f9b980407099",
-            "source": {
-              "cell": "794b3233-0c89-4afc-98e6-fa181a9745ba",
-              "port": "a3f10579-e15a-4d6a-9b6f-fb9a24232cc0"
-            },
-            "target": {
-              "cell": "fbd804e3-a9ef-4bde-99f1-19daa184a530",
-              "port": "dcb8d6d0-cbf1-434c-9f82-b817f4538813"
-            },
-            "vertices": [
-              {
-                "x": 500,
-                "y": 177
-              },
-              {
-                "x": 1490,
-                "y": 177
-              }
-            ]
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
-                "strokeDasharray": "none"
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "labels": [
-              {
-                "markup": [
-                  {
-                    "tagName": "ellipse",
-                    "selector": "labelBody"
-                  },
-                  {
-                    "tagName": "text",
-                    "selector": "labelText"
-                  }
-                ],
-                "attrs": {
-                  "labelText": {
-                    "text": "decrypts values",
-                    "textAnchor": "middle",
-                    "textVerticalAnchor": "middle"
-                  },
-                  "labelBody": {
-                    "ref": "labelText",
-                    "refRx": "50%",
-                    "refRy": "60%",
-                    "fill": "#fff",
-                    "strokeWidth": 0
-                  }
-                },
-                "position": {
-                  "distance": 0.5,
-                  "args": {
-                    "keepGradient": true,
-                    "ensureLegibility": true
-                  }
-                }
-              }
-            ],
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "decrypts values",
-              "description": "With the master key in hand, the malware reads and decrypts the cookie file.",
-              "outOfScope": true,
-              "reasonOutOfScope": "Not in scope: the attacker model, drawn for clarity.",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
               "isEncrypted": false,
               "isPublicNetwork": false,
               "protocol": "",
-              "threats": []
+              "threats": [],
+              "trustBoundaryIds": [
+                "19da51ec-1b30-4794-a40b-b5fae76b00fb"
+              ]
             },
-            "id": "202f54a7-47ed-4e34-ac05-0101f03c58cc",
+            "labels": [
+              "Access to Passwords"
+            ],
+            "id": "7bfa0c35-be69-4cf8-9da0-be545c0aa67d",
             "source": {
-              "cell": "0ec03617-2d20-47eb-aa75-78bd7e638515",
-              "port": "c21d4d3d-dda1-46ba-be5e-7ed27b9c3d02"
+              "x": 535,
+              "y": 295
             },
             "target": {
-              "cell": "f3340957-424e-4a1f-93b8-4b3d38cb7115",
-              "port": "74f7fa9e-7fed-41a9-ad17-71d3ce2f7ddd"
+              "cell": "9cfd4e48-a17d-48c3-a18a-27a5ad3ecac7",
+              "port": "4e9840d4-3a95-43bc-8ebe-9f51bd828d91"
             },
             "vertices": [
               {
-                "x": 930,
-                "y": 700
-              }
-            ]
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
-                "strokeDasharray": "none"
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "labels": [
-              {
-                "markup": [
-                  {
-                    "tagName": "ellipse",
-                    "selector": "labelBody"
-                  },
-                  {
-                    "tagName": "text",
-                    "selector": "labelText"
-                  }
-                ],
-                "attrs": {
-                  "labelText": {
-                    "text": "reads wrapped key",
-                    "textAnchor": "middle",
-                    "textVerticalAnchor": "middle"
-                  },
-                  "labelBody": {
-                    "ref": "labelText",
-                    "refRx": "50%",
-                    "refRy": "60%",
-                    "fill": "#fff",
-                    "strokeWidth": 0
-                  }
-                },
-                "position": {
-                  "distance": 0.5,
-                  "args": {
-                    "keepGradient": true,
-                    "ensureLegibility": true
-                  }
-                }
+                "x": 610,
+                "y": 400
               }
             ],
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "reads wrapped key",
-              "description": "The malware reads Local State with the user's file permissions.",
-              "outOfScope": true,
-              "reasonOutOfScope": "Not in scope: the attacker model, drawn for clarity.",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "",
-              "threats": []
-            },
-            "id": "1d7aaad7-b184-49b5-b559-b5cdcbb9a763",
-            "source": {
-              "cell": "0ec03617-2d20-47eb-aa75-78bd7e638515",
-              "port": "519889cb-d016-4ba4-86ce-037899494d25"
-            },
-            "target": {
-              "cell": "7a5da59a-58ba-406a-b29d-80c9f32207e0",
-              "port": "e93724f8-d07d-4f2c-b146-1382bdf6ef62"
-            },
-            "vertices": [
-              {
-                "x": 330,
-                "y": 700
-              }
-            ]
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
-                "strokeDasharray": "none"
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "labels": [
-              {
-                "markup": [
-                  {
-                    "tagName": "ellipse",
-                    "selector": "labelBody"
-                  },
-                  {
-                    "tagName": "text",
-                    "selector": "labelText"
-                  }
-                ],
-                "attrs": {
-                  "labelText": {
-                    "text": "same call, succeeds",
-                    "textAnchor": "middle",
-                    "textVerticalAnchor": "middle"
-                  },
-                  "labelBody": {
-                    "ref": "labelText",
-                    "refRx": "50%",
-                    "refRy": "60%",
-                    "fill": "#fff",
-                    "strokeWidth": 0
-                  }
-                },
-                "position": {
-                  "distance": 0.5,
-                  "args": {
-                    "keepGradient": true,
-                    "ensureLegibility": true
-                  }
-                }
-              }
-            ],
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "same call, succeeds",
-              "description": "The same CryptUnprotectData call as the browser's, made by the malware as the user.",
-              "outOfScope": true,
-              "reasonOutOfScope": "Not in scope: the attacker model, drawn for clarity.",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "Win32 API",
-              "threats": []
-            },
-            "id": "59f9c0e2-5d3c-4dc5-ac98-43d4392275a5",
-            "source": {
-              "cell": "0ec03617-2d20-47eb-aa75-78bd7e638515",
-              "port": "17bb7719-60e5-42d5-82d2-e3797d01401f"
-            },
-            "target": {
-              "cell": "be9594b9-0edb-4577-81f0-3e2a36c4e9e4",
-              "port": "fe693f7d-5929-4adf-b900-5db25d26780e"
-            },
-            "vertices": [
-              {
-                "x": 1180,
-                "y": 805
-              },
-              {
-                "x": 1180,
-                "y": 245
-              }
-            ]
+            "tools": {
+              "items": [
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead"
+              ],
+              "name": null
+            }
           }
         ]
       }
