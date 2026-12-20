@@ -12,7 +12,7 @@
     "diagrams": [
       {
         "id": 0,
-        "title": "Chrome with cookie values in the clear",
+        "title": "Chrome on Windows with encrypted passwords and encrypted cookie values",
         "diagramType": "STRIDE",
         "placeholder": "Stage 1: cookie values in the clear",
         "thumbnail": "./content/images/thumbnail.stride.jpg",
@@ -890,12 +890,6 @@
               "cell": "9cfd4e48-a17d-48c3-a18a-27a5ad3ecac7",
               "port": "4e9840d4-3a95-43bc-8ebe-9f51bd828d91"
             },
-            "vertices": [
-              {
-                "x": 610,
-                "y": 400
-              }
-            ],
             "tools": {
               "items": [
                 "boundary",
@@ -905,7 +899,13 @@
                 "target-arrowhead"
               ],
               "name": null
-            }
+            },
+            "vertices": [
+              {
+                "x": 610,
+                "y": 400
+              }
+            ]
           }
         ]
       }

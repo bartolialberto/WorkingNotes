@@ -55,6 +55,10 @@ plugins:
 markdown_extensions:
   - toc:
       toc_depth: 2-3
+  # Raw HTML blocks with Markdown inside: the section cards
+  # (<div class="grid" markdown> + <details class="card" markdown>),
+  # styled in docs/css/custom.css, as on the course sites.
+  - md_in_html
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid

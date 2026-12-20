@@ -66,8 +66,8 @@
             },
             "visible": true,
             "shape": "trust-boundary-box",
-            "id": "2b3bb800-1702-4fd9-8143-8b9ac0591007",
             "zIndex": -1,
+            "id": "2b3bb800-1702-4fd9-8143-8b9ac0591007",
             "data": {
               "type": "tm.BoundaryBox",
               "name": "Trust Boundary",
@@ -926,6 +926,52 @@
             }
           },
           {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Key access",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Key access"
+            ],
+            "id": "442a110d-0a64-4dde-9c7a-8362a2e48149",
+            "source": {
+              "cell": "35badfb3-e80c-4d41-8934-5abf53f7ded4",
+              "port": "17333e22-4975-4ca0-8316-926e67897ab4"
+            },
+            "target": {
+              "cell": "c5201ace-6439-4393-9dc9-b351b0935204",
+              "port": "76f57dde-a3d0-4e6c-aca6-06ce9b270c3a"
+            }
+          },
+          {
             "position": {
               "x": 930,
               "y": 195
@@ -946,6 +992,7 @@
             },
             "visible": true,
             "shape": "process",
+            "zIndex": 11,
             "ports": {
               "groups": {
                 "top": {
@@ -1029,7 +1076,6 @@
               ]
             },
             "id": "35badfb3-e80c-4d41-8934-5abf53f7ded4",
-            "zIndex": 11,
             "data": {
               "type": "tm.Process",
               "name": "Elevator\nService",

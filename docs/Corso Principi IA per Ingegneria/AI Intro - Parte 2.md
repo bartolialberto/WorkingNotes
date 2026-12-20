@@ -3,7 +3,10 @@
 ![img_corso.png](img_corso.png)
 _[Corso Principi di Intelligenza Artificiale per Ingegneria](https://bartoli.inginf.units.it/didattica/principi-ai)_
 
-## LLM Internals
+<div class="grid" markdown>
+
+<details class="card" name="cards" markdown>
+<summary id="llm-internals"><b>LLM Internals</b></summary>
 
 * LLM explained briefly ([3Blue1Brown](https://www.3blue1brown.com/?topic=neural-networks) video lectures)  
 * [Transformer Explainer: LLM Visually Explained](https://poloclub.github.io/transformer-explainer/)  
@@ -21,19 +24,7 @@ _[Corso Principi di Intelligenza Artificiale per Ingegneria](https://bartoli.ing
 * [LLM vs AI Agents](https://bartolialberto.github.io/WorkingNotes/LLM/LLM%20vs%20AI%20Agents/)
 * [Training an LLM](https://bartolialberto.github.io/WorkingNotes/LLM/Training/)
 
-## LLM nella vostra vita professionale e personale
-
-### Quando usarli
-
-* [Writing to think](https://fs.blog/writing-to-think/) The reason they teach writing to kids in school is not to generate endless essays on history or books but to create a space to practice reasoning. By delegating writing to AI, my son might be reducing his time spent doing homework. But he’s missing the chance to think more clearly about the topic at hand. Writing forces you to slow down, focus your attention, and think deeply. …Writing is the process by which you realize that you do not understand what you are talking about. **(If you want to read only one thing from this collection, then read this one).**  
-* [Should You Use AI for a Task? Here’s a Simple Way to Decide](https://www.schneier.com/blog/archives/2026/07/should-you-use-ai-for-a-task-heres-a-simple-way-to-decide.html) The writing assignments I give my students are gym tasks, not work tasks. I ask them to write policy memos not because the world needs more policy memos. I assign them because the very act of writing, which includes thinking and outlining and drafting and editing, making and criticizing and revising arguments, will help develop the critical thinking skills they will need in their future careers. And without this constant mental exercise, those skills will atrophy (July 2026).
-
-### Prestazioni reali
-
-* Vedi [Hallucinations](../LLM%20Analyses/Hallucinations.md), [Accuracy](../LLM%20Analyses/Accuracy.md), [Reliability](../LLM%20Analyses/Reliability.md), [Summarization](../LLM%20Analyses/Summarization.md).
-* Nelle attività di **coding** sono ormai diventati uno strumento irrinunciabile. La necessità di persone competenti però rimane e rimarrà. Chi afferma il contrario non sa di cosa sta parlando (secondo me e secondo molti). Vedi [LLM Coding](../LLM%20Internals/Coding.md),
-
-## Advanced Topics
+### Advanced Topics
 
 * Foundations of LLM \- Xiao, Zhu \- [https://arxiv.org/abs/2501.09223](https://arxiv.org/abs/2501.09223)  
 * Introduction to LLM \- Jurafsky \- Stanford [https://web.stanford.edu/\~jurafsky/slp3/slides/LLM24aug.pdf](https://web.stanford.edu/~jurafsky/slp3/slides/LLM24aug.pdf)  
@@ -48,3 +39,21 @@ _[Corso Principi di Intelligenza Artificiale per Ingegneria](https://bartoli.ing
 * [Multimodal LLMs Basics: How LLMs Process Text, Images, Audio & Videos](https://blog.bytebytego.com/p/multimodal-llms-basics-how-llms-process)  
 * [But how do AI images and videos actually work?](https://www.3blue1brown.com/?topic=guest-videos&lesson=diffusion-models) 
 
+</details>
+
+<details class="card" name="cards" markdown>
+<summary id="llm-nella-vostra-vita-professionale-e-personale"><b>LLM nella vostra vita professionale e personale</b></summary>
+
+### Quando usarli
+
+* [Writing to think](https://fs.blog/writing-to-think/) The reason they teach writing to kids in school is not to generate endless essays on history or books but to create a space to practice reasoning. By delegating writing to AI, my son might be reducing his time spent doing homework. But he’s missing the chance to think more clearly about the topic at hand. Writing forces you to slow down, focus your attention, and think deeply. …Writing is the process by which you realize that you do not understand what you are talking about. **(If you want to read only one thing from this collection, then read this one).**  
+* [Should You Use AI for a Task? Here’s a Simple Way to Decide](https://www.schneier.com/blog/archives/2026/07/should-you-use-ai-for-a-task-heres-a-simple-way-to-decide.html) The writing assignments I give my students are gym tasks, not work tasks. I ask them to write policy memos not because the world needs more policy memos. I assign them because the very act of writing, which includes thinking and outlining and drafting and editing, making and criticizing and revising arguments, will help develop the critical thinking skills they will need in their future careers. And without this constant mental exercise, those skills will atrophy (July 2026).
+
+### Prestazioni reali
+
+* Vedi [Hallucinations](../LLM%20Analyses/Hallucinations.md), [Accuracy](../LLM%20Analyses/Accuracy.md), [Reliability](../LLM%20Analyses/Reliability.md), [Summarization](../LLM%20Analyses/Summarization.md).
+* Nelle attività di **coding** sono ormai diventati uno strumento irrinunciabile. La necessità di persone competenti però rimane e rimarrà. Chi afferma il contrario non sa di cosa sta parlando (secondo me e secondo molti). Vedi [LLM Coding](../LLM%20Internals/Coding.md),
+
+</details>
+
+</div>
