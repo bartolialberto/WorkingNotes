@@ -51,6 +51,7 @@ plugins:
         - "*.pdf"
         - "*.ipynb"
         - "Threat Modeling/Example - Browser HIDDEN/*"
+        - "Threat Modeling/Example - Chrome/Chrome analysis files.md"
 
 markdown_extensions:
   - toc:
