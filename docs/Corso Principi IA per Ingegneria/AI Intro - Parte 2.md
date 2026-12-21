@@ -52,7 +52,14 @@ _[Corso Principi di Intelligenza Artificiale per Ingegneria](https://bartoli.ing
 ### Prestazioni reali
 
 * Vedi [Hallucinations](../LLM%20Analyses/Hallucinations.md), [Accuracy](../LLM%20Analyses/Accuracy.md), [Reliability](../LLM%20Analyses/Reliability.md), [Summarization](../LLM%20Analyses/Summarization.md).
-* Nelle attività di **coding** sono ormai diventati uno strumento irrinunciabile. La necessità di persone competenti però rimane e rimarrà. Chi afferma il contrario non sa di cosa sta parlando (secondo me e secondo molti). Vedi [LLM Coding](../LLM%20Internals/Coding.md),
+
+### E nel mio futuro?
+
+* Nelle attività di **coding** sono ormai diventati uno strumento irrinunciabile. La necessità di persone competenti però rimane e rimarrà. Chi afferma il contrario non sa di cosa sta parlando (secondo me e secondo molti). Vedi [LLM Coding](../LLM%20Internals/Coding.md). 
+* ["Ho molti dubbi nel mio percorso di studio a causa della AI"](https://bartoli-alberto.blogspot.com/2026/12/ho-molti-dubbi-nel-mio-percorso-di.html) Mia risposta ad una domanda di uno studente del primo anno.
+* [Future of Jobs Report 2025-2030 (World Economic Forum)](https://reports.weforum.org/docs/WEF_Future_of_Jobs_Report_2025.pdf) La categoria Software and Application Developers è nelle prime 4-5 posizioni per crescita percentuale prevista (+60% per il 2030). In termini di **crescita assoluta** è di gran lunga la migliore tra le categorie tecnologiche. 
+
+![Pasted%20image%2020261221180318.png](Pasted%20image%2020261221180318.png)
 
 </details>
 

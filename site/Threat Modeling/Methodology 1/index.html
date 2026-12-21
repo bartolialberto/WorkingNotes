@@ -1460,6 +1460,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#how-detailed-should-a-dfd-be" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How detailed should a DFD be?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-should-an-os-process-correspond-to-multiple-process-elements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When should an OS process correspond to multiple process elements?
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1599,6 +1621,62 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Example%20-%20Chrome/Vivaldi%20DFD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vivaldi (Chromium) processes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Example%20-%20Chrome/Vivaldi%20DLL%20Summary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vivaldi Loaded-DLL risk summary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -2248,6 +2326,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#how-detailed-should-a-dfd-be" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How detailed should a DFD be?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-should-an-os-process-correspond-to-multiple-process-elements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When should an OS process correspond to multiple process elements?
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2355,6 +2455,44 @@
 - compromised third-party dependency or supplier
 - malicious insider with a given access level
 - attacker with a foothold on one internal host</p>
+<h2 id="how-detailed-should-a-dfd-be">How detailed should a DFD be?</h2>
+<ul>
+<li><strong>Match the level of detail to what you can change.</strong> For example, consider a browser. For a team building a web app, the browser is a single external entity, because they can't fix its internals. For the browser's own developers, the renderer/browser split is exactly what they need to analyse.</li>
+<li><strong>Split an element only where trust changes.</strong> Draw two elements when the parts run with different privileges, handle different data, or are separated by an enforced mechanism such as a process sandbox, a network or a container. Otherwise keep one element. <em>The Vivaldi example: the browser process and the renderers become separate circles only because the sandbox lies between them.</em></li>
+<li><strong>Leave out what doesn't move data across a boundary.</strong> Threads, functions, classes, libraries/DLLs, control flow are not relevant for this analysis. They may be relevant for other analyses: code review, sequence diagrams, dependency inventories. A DFD shows <strong>where data goes</strong> and <strong>who you trust</strong>, not how the code works.</li>
+</ul>
+<p>General suggestion:</p>
+<ul>
+<li>Every element and every boundary in the diagram should raise at least one threat question.</li>
+<li>If it raises none, it's too detailed.</li>
+<li>If one box hides a trust boundary, it's too coarse.</li>
+</ul>
+<h2 id="when-should-an-os-process-correspond-to-multiple-process-elements">When should an OS process correspond to multiple process elements?</h2>
+<p>One process element is normally the right level. Modules in the same OS process share one address space and one set of privileges: if an attacker compromises one, they effectively control all of them. A data flow between two such modules is just a function call in memory. </p>
+<p>There are still a few cases where splitting into modules pays off:</p>
+<ol>
+<li>
+<p><strong>An isolation mechanism inside the process enforces a boundary.</strong> Examples:</p>
+<ul>
+<li>a JavaScript engine running untrusted scripts (V8, with its heap sandbox)</li>
+<li>WebAssembly</li>
+<li>an eBPF program checked by the kernel verifier</li>
+<li>an embedded interpreter with restricted capabilities</li>
+<li>hardware compartments (Intel MPK, CHERI)</li>
+</ul>
+<p>The interesting threat is escaping that mechanism.</p>
+</li>
+<li>
+<p><strong>Only some modules handle untrusted input.</strong> In a monolithic server, the TLS stack, the image decoder or the request parser touch attacker-controlled data, while the rest doesn't. Splitting them out shows where the attack surface is and leads to specific threats, such as memory corruption in the decoder, instead of one generic "server compromised".</p>
+</li>
+<li><strong>A module enforces a security property, and you need to check it can't be bypassed.</strong> Examples: authentication, authorization, input validation, audit logging. Drawing them separately lets you ask: does every path to the database pass through the validation module? Does every sensitive action reach the audit log (repudiation)?</li>
+<li><strong>The code comes from sources you trust differently.</strong> Third-party libraries, plugins and drivers can be loaded into your process, like the 21 Intel DLLs in Vivaldi's GPU process. They have the same privileges but a different origin and patching cycle, which raises supply-chain and update questions.</li>
+</ol>
+<p><strong>Synthetic Rule:</strong></p>
+<ul>
+<li>Split a process into modules only if doing so changes the threats you would write down.</li>
+<li>Don't draw a trust boundary between modules unless something actually enforces it.</li>
+</ul>
 
 
 
