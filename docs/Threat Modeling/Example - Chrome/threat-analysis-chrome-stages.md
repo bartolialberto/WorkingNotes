@@ -21,11 +21,8 @@ Keeping the administrator or SYSTEM attacker out of scope depends on [D1a](#s1-c
 
 I have defined the models for Threat Dragon and asked Claude to execute a threat analysis.
 
-[This listing](Chrome%20analysis%20files.md) contains:
+*Commented out for the time being (vedi LEGGIMI DI HIDDEN)*
 
-* Threat Dragon models without any threat.
-* Threat Dragon models with the threats identified by Claude Code and summarized in this document
-* The above files in an easy-to-read HTML report that I generated with a vibe-coded script.
 
 ## Stage 1: Chrome on Windows - encrypted passwords, cookie values in the clear
 

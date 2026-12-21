@@ -1,0 +1,1650 @@
+{
+  "version": "2.6.2",
+  "summary": {
+    "title": "Chrome on Windows, stage 3 - encrypted passwords and encrypted cookies - AppBound encryption - threats",
+    "owner": "Course example",
+    "description": "SCENARIO - Stage 3: Chrome on Windows with encrypted passwords and encrypted cookies - AppBound encryption (post 2024).\n\nSTRIDE-PER-ELEMENT ANALYSIS\nAttacker model: able to execute code under the user's account, without administrator rights. 41 applicable threats: 20 relevant (13 at the root, 7 as consequences), 21 not relevant (2 of them defeated by the design). Every applicable threat is recorded, including those that are not relevant (status Not applicable, or Mitigated where the design defeats them). Severity is not assessed (TBD). Threat Dragon has no field for a condition, so each threat's description ends with 'Relies on: <ids>', and the conditions are listed here. Threats are named '<element> <threat>'.\n\nCONDITIONS AND DEPENDENCIES\nC1. Like in Stage 1. Relied on by: Chrome Denial of Service; Chrome Elevation of Privilege; User Spoofing; logs in Denial of Service; logs in Information Disclosure; logs in Tampering.\nC3. Like in Stage 1. (to verify) Relied on by: User Repudiation.\nC4. Like in Stage 1. (to verify) Relied on by: Chrome Information Disclosure; Chrome Tampering.\nC5. Like in Stage 1. The Elevator Service is part of the same installation. (to verify) Relied on by: Chrome Spoofing; Chrome Tampering; Elevator Service Tampering.\nC6. Like in Stage 1. Relied on by: Cookies DB (DPAPI) Denial of Service; Cookies DB (DPAPI) Information Disclosure; Cookies DB (DPAPI) Tampering; Passwords (DPAPI) Denial of Service; Passwords (DPAPI) Information Disclosure; Passwords (DPAPI) Tampering.\nC8. Like in Stage 1. Relied on by: Access to Cookies Denial of Service; Access to Cookies Information Disclosure; Access to Cookies Tampering; Access to Passwords Denial of Service; Access to Passwords Information Disclosure; Access to Passwords Tampering; Data Flow Denial of Service; Data Flow Information Disclosure; Data Flow Tampering.\nC9. The Elevator Service performs the unprotect operation only for a caller whose account and executable it has verified (given in the case description). How it identifies the executable - the path of the calling process's image, a code signature, or both - is not verified. (to verify) Relied on by: Chrome Elevation of Privilege; Chrome Spoofing; Elevator Service Information Disclosure.\nC10. The Elevator Service protects with DPAPI as SYSTEM, without the machine-wide flag (CRYPTPROTECT_LOCAL_MACHINE), so only code running as SYSTEM can unprotect. (to verify) Relied on by: Chrome Spoofing; DPAPI (application scope) Information Disclosure; DPAPI (application scope) Repudiation.\nC11. Whether the protection also includes a user-scope DPAPI layer. (to verify) Relied on by: DPAPI (application scope) Denial of Service.\nC12. A registration in the account's own registry hive cannot redirect Chrome's COM activation of the Elevator Service to another server. (to verify) Relied on by: Elevator Service Spoofing.\nC13. The Chrome version in use refuses remote debugging switches on the user's default profile. (to verify) Relied on by: Chrome Tampering.\nC14. Whether the Elevator Service records its callers, and where. (to verify) Relied on by: Elevator Service Repudiation.\nD1. Host and platform analysis: (a) like in Stage 1; (b) like in Stage 1; (c) like in Stage 1; (d) the account cannot stop, reconfigure, open for writing or replace a SYSTEM service or its files. Relied on by: Access to Cookies Denial of Service; Access to Cookies Information Disclosure; Access to Cookies Tampering; Access to Passwords Denial of Service; Access to Passwords Information Disclosure; Access to Passwords Tampering; Chrome Spoofing; DPAPI (application scope) Denial of Service; DPAPI (application scope) Elevation of Privilege; DPAPI (application scope) Information Disclosure; DPAPI (application scope) Spoofing; DPAPI (application scope) Tampering; Data Flow Denial of Service; Data Flow Information Disclosure; Data Flow Tampering; Elevator Service Denial of Service; Elevator Service Elevation of Privilege; Elevator Service Tampering; Key access Denial of Service; Key access Information Disclosure; Key access Tampering; logs in Information Disclosure.\nD2. Like in Stage 1. Relied on by: Cookies DB (DPAPI) Information Disclosure; User Repudiation.\n\nMITIGATIONS\nM1. Like in Stage 1.\nM2. Like in Stage 1.\nM3. Like in Stage 1.\nM4. Like in Stage 1.\nM5. Like in Stage 1.\nM6. Like in Stage 1. It now also keeps a program out of Chrome's path (C5).\nM7. Keep Chrome up to date, so that a remote debugging switch is refused on the user's default profile where the version supports that (C13).\nM8. Detect code injected into chrome.exe, and Chrome started with remote debugging switches: endpoint detection rules. Detective only.\nM9. Have the Elevator Service log each caller it serves, with its process and executable, where the account cannot erase it.",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [],
+    "reviewer": "",
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "Chrome with AppBound encryption",
+        "diagramType": "STRIDE",
+        "placeholder": "Stage 1: cookie values in the clear",
+        "thumbnail": "./content/images/thumbnail.stride.jpg",
+        "version": "2.6.2",
+        "cells": [
+          {
+            "position": {
+              "x": -9.999999999999773,
+              "y": 130.00000000000006
+            },
+            "size": {
+              "width": 810,
+              "height": 540
+            },
+            "attrs": {
+              "label": {
+                "text": "User's Windows session - one OS account, no separation between its processes"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "19da51ec-1b30-4794-a40b-b5fae76b00fb",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "User's Windows session - one OS account, no separation between its processes",
+              "description": "A single OS account. Every process the user starts runs as that account, at the same integrity level, with the same access to this user's files.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "containedElements": [
+                "35f3634d-0f16-40bc-9417-02e3878d3cf3",
+                "ab3998c7-d485-4ef4-88f7-a308d0b1bdf5",
+                "2ae926d9-c778-4889-920c-ddd380d90ad8",
+                "9cfd4e48-a17d-48c3-a18a-27a5ad3ecac7"
+              ],
+              "crossingFlows": [
+                "8d625cab-a823-4cfc-81ba-fc0df9bf0362",
+                "1ce271a6-8afd-4b29-8b91-1fedecca173b",
+                "7bfa0c35-be69-4cf8-9da0-be545c0aa67d"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 885,
+              "y": 160
+            },
+            "size": {
+              "width": 200,
+              "height": 350
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "2b3bb800-1702-4fd9-8143-8b9ac0591007",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "SYSTEM services",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "1d1e1d06-e4d1-420f-8b1d-b45243ca247d"
+              ],
+              "containedElements": [
+                "c5201ace-6439-4393-9dc9-b351b0935204",
+                "35badfb3-e80c-4d41-8934-5abf53f7ded4"
+              ]
+            },
+            "attrs": {
+              "label": {
+                "text": "SYSTEM services"
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 60,
+              "y": 200
+            },
+            "size": {
+              "width": 180,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "User"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 2,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "9f594dc9-98a1-4fcd-a018-6032f446c932"
+                },
+                {
+                  "group": "right",
+                  "id": "3ccbb5d1-3f0b-4639-b3cd-09ffff48ba8b"
+                },
+                {
+                  "group": "bottom",
+                  "id": "39a2a3bb-1126-4b64-912a-a565c80ea6b2"
+                },
+                {
+                  "group": "left",
+                  "id": "4ff62ce9-82e1-4987-8f53-ec8c37e93046"
+                }
+              ]
+            },
+            "id": "35f3634d-0f16-40bc-9417-02e3878d3cf3",
+            "data": {
+              "name": "User",
+              "description": "The human using the machine; owns the Windows account.",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "879a9366-c11d-5293-8292-7528efbf734b",
+                  "title": "User Spoofing",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Spoofing",
+                  "description": "Relevant. Like in Stage 1. Relies on: C1.",
+                  "mitigation": "M1: Like in Stage 1. M3: Like in Stage 1.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 1,
+                  "score": ""
+                },
+                {
+                  "id": "8fe156b3-250b-5b3a-823f-605e209fdc89",
+                  "title": "User Repudiation",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Repudiation",
+                  "description": "Relevant. Like in Stage 1. Relies on: C3, D2.",
+                  "mitigation": "M5: Like in Stage 1.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 2,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 420,
+              "y": 185
+            },
+            "size": {
+              "width": 200,
+              "height": 110
+            },
+            "attrs": {
+              "text": {
+                "text": "Chrome"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "none"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 3,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "00a0b6c9-8542-44a8-a429-bd563f40e466"
+                },
+                {
+                  "group": "right",
+                  "id": "25e645f0-93ae-41da-8976-5e03be23fd6c"
+                },
+                {
+                  "group": "bottom",
+                  "id": "5300e7a7-647a-4021-abc4-3a704252bcf3"
+                },
+                {
+                  "group": "left",
+                  "id": "2f6fc51f-4cf0-4ba8-b245-bf0c7b7561d3"
+                }
+              ]
+            },
+            "id": "ab3998c7-d485-4ef4-88f7-a308d0b1bdf5",
+            "data": {
+              "name": "Chrome",
+              "description": "chrome.exe, running as the user. Keeps the session cookies and the saved passwords. Encrypts cookie values and saved passwords before writing them, with protection obtained through the Elevator Service.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "adaf708d-996f-5020-9e9b-ed43fdfc0a3c",
+                  "title": "Chrome Spoofing",
+                  "status": "Mitigated",
+                  "severity": "TBD",
+                  "type": "Spoofing",
+                  "description": "Not relevant. The Elevator Service checks the calling executable as well as the account (C9), and DPAPI in SYSTEM scope does not unprotect for the account (C10). A program other than Chrome fails the check. A genuine copy of chrome.exe run from another folder fails it if the check is by path, but not if it is by code signature alone; which it is, is not verified here (C9). Placing a program at Chrome's own path needs write access to Chrome's installation folder, which the account lacks when Chrome is installed system-wide (C5). Making the real Chrome do the work instead is Chrome Tampering. Relies on: C5, C9, C10, D1a.",
+                  "mitigation": "Defeated by the design. Relies on: C5, C9, C10, D1a.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 3,
+                  "score": ""
+                },
+                {
+                  "id": "3db0ae86-bfe7-569e-830d-cb9e5e24c70b",
+                  "title": "Chrome Tampering",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "Relevant. Like in Stage 1, and it is now the attacker's main path to the stores. Code injected into the real chrome.exe (C4) runs under Chrome's executable identity, so the Elevator Service performs the unprotect operation for it; or it simply reads values Chrome has already decrypted. A second path needs no injection: the attacker starts the real chrome.exe on the user's profile with a remote debugging switch and asks it for the cookies through the DevTools protocol. Whether the Chrome version in use still allows that on the user's default profile is not verified here (C13). With a per-user installation, replacing Chrome's files remains open (C5). Impact: the same cookies and passwords as before, obtained by acting on the browser rather than on its files. Relies on: C4, C5, C13.",
+                  "mitigation": "M1: Like in Stage 1. M2: Like in Stage 1. M6: Like in Stage 1. It now also keeps a program out of Chrome's path (C5). M7: Keep Chrome up to date, so that a remote debugging switch is refused on the user's default profile where the version supports that (C13). M8: Detect code injected into chrome.exe, and Chrome started with remote debugging switches: endpoint detection rules. Detective only.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 4,
+                  "score": ""
+                },
+                {
+                  "id": "671ef09f-fcf7-5175-a7d0-7a26d4ca3724",
+                  "title": "Chrome Repudiation",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Repudiation",
+                  "description": "Relevant, as a consequence of Chrome Tampering. Like in Stage 1.",
+                  "mitigation": "No mitigation identified in this analysis.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": ""
+                },
+                {
+                  "id": "f49c547a-b439-533b-ab9c-bfeaed5c585d",
+                  "title": "Chrome Information Disclosure",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "Relevant. Like in Stage 1. Relies on: C4.",
+                  "mitigation": "M1: Like in Stage 1. M2: Like in Stage 1.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 6,
+                  "score": ""
+                },
+                {
+                  "id": "1dfca828-2d6e-5772-bd0a-c3be93bd75c9",
+                  "title": "Chrome Denial of Service",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Denial of service",
+                  "description": "Relevant. Like in Stage 1. Relies on: C1.",
+                  "mitigation": "No mitigation identified in this analysis.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 7,
+                  "score": ""
+                },
+                {
+                  "id": "7a3c2ac7-e108-5fbd-8d0a-42b3e377e040",
+                  "title": "Chrome Elevation of Privilege",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Elevation of privilege",
+                  "description": "Relevant, as a consequence of Chrome Tampering. Like in Stage 1, with one addition: the executable identity the Elevator Service checks is now a credential (C9), and injected code acquires it. Unlike in Stage 1, Chrome's credentials are no longer reachable without acting on Chrome (Chrome Spoofing). Relies on: C1, C9.",
+                  "mitigation": "No mitigation identified in this analysis.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 885,
+              "y": 360
+            },
+            "size": {
+              "width": 200,
+              "height": 110
+            },
+            "attrs": {
+              "text": {
+                "text": "DPAPI\nApplication scope"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 5,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "76f57dde-a3d0-4e6c-aca6-06ce9b270c3a"
+                },
+                {
+                  "group": "right",
+                  "id": "29ca52a8-1ac9-41d4-9d44-56c5190ae32e"
+                },
+                {
+                  "group": "bottom",
+                  "id": "22e2343a-b81d-43c7-9e79-7c3cfe541d07"
+                },
+                {
+                  "group": "left",
+                  "id": "c1fe3800-69b9-4af0-9ab6-59abb0bffa9d"
+                }
+              ]
+            },
+            "id": "c5201ace-6439-4393-9dc9-b351b0935204",
+            "data": {
+              "name": "DPAPI\nApplication scope",
+              "description": "The Windows key-protection service, called in SYSTEM scope.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "0db6ddd9-8d2f-57c6-b7f3-d1cf50152854",
+                  "title": "DPAPI (application scope) Spoofing",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Spoofing",
+                  "description": "Not relevant. Its only caller is the Elevator Service. Answering in DPAPI's place would mean running code inside that SYSTEM service or inside the Local Security Authority (D1b, D1d). Relies on: D1b, D1d.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: D1b, D1d.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 9,
+                  "score": ""
+                },
+                {
+                  "id": "d6cc336f-4077-5cf1-a1f9-592c790ba9d8",
+                  "title": "DPAPI (application scope) Tampering",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "Not relevant. DPAPI's logic and SYSTEM's master keys belong to SYSTEM; the account can write to neither (D1b). Relies on: D1b.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: D1b.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 10,
+                  "score": ""
+                },
+                {
+                  "id": "464ba452-b3a0-5717-9835-f12c5b4c26c2",
+                  "title": "DPAPI (application scope) Repudiation",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Repudiation",
+                  "description": "Not relevant. The account cannot have DPAPI unprotect in SYSTEM scope (C10). Every request reaches it through the Elevator Service, and accountability for those requests is Elevator Service Repudiation. Relies on: C10.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: C10.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 11,
+                  "score": ""
+                },
+                {
+                  "id": "251dca33-ca02-5bc2-89fc-826b5e7dc42a",
+                  "title": "DPAPI (application scope) Information Disclosure",
+                  "status": "Mitigated",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "Not relevant. DPAPI in SYSTEM scope unprotects only for SYSTEM (C10); a call made by the account fails. The plaintext leaves zone B only through Elevator Service Information Disclosure. Relies on: C10, D1a.",
+                  "mitigation": "Defeated by the design. Relies on: C10, D1a.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 12,
+                  "score": ""
+                },
+                {
+                  "id": "451e1ad9-a5dc-5111-8b6f-c7973dbb597c",
+                  "title": "DPAPI (application scope) Denial of Service",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Denial of service",
+                  "description": "Not relevant. SYSTEM's master keys are outside the account's reach (D1b). If the protection also has a user-scope layer (C11), the account can break that layer: Like DPAPI (user scope) Denial of Service in Stage 1. Relies on: C11, D1b.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: C11, D1b.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 13,
+                  "score": ""
+                },
+                {
+                  "id": "3120e014-1c0c-5860-87c6-cb8295b8031f",
+                  "title": "DPAPI (application scope) Elevation of Privilege",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Elevation of privilege",
+                  "description": "Not relevant. Like DPAPI (user scope) Elevation of Privilege in Stage 1. Relies on: D1a.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: D1a.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 14,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 220,
+              "y": 510
+            },
+            "size": {
+              "width": 220,
+              "height": 90
+            },
+            "attrs": {
+              "text": {
+                "text": "Cookies DB (DPAPI)"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 6,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "f9127256-d8a6-45aa-9e5d-2e14e14cbe41"
+                },
+                {
+                  "group": "right",
+                  "id": "f55563cc-901c-46ee-b93d-0840b081a733"
+                },
+                {
+                  "group": "bottom",
+                  "id": "5dd5aed6-6259-4d68-a087-841c32ca2818"
+                },
+                {
+                  "group": "left",
+                  "id": "b897e006-b615-470d-8c65-4b6049b4541a"
+                }
+              ]
+            },
+            "id": "2ae926d9-c778-4889-920c-ddd380d90ad8",
+            "data": {
+              "name": "Cookies DB (DPAPI)",
+              "description": "The Cookies SQLite file in the user's profile. Cookie values stored as DPAPI blobs (i.e., encrypted)",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "92372e88-3ace-5bd9-9a8a-5674e3c92d04",
+                  "title": "Cookies DB (DPAPI) Tampering",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "Relevant, as a consequence of Chrome Tampering. Writing a valid value needs the plaintext key, or a protect operation, which the attacker obtains only through Chrome (Elevator Service Information Disclosure). Without it, the attacker can only delete values, which is Cookies DB (DPAPI) Denial of Service. Once it has it: Like Passwords (DPAPI) Tampering in Stage 1. Relies on: C6.",
+                  "mitigation": "No mitigation identified in this analysis.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 15,
+                  "score": ""
+                },
+                {
+                  "id": "4c269e21-0fcd-5f3f-9353-70e528b8fb4e",
+                  "title": "Cookies DB (DPAPI) Information Disclosure",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "Relevant, as a consequence of Chrome Tampering. The attacker still copies the file (C6), but decrypting the values needs the Elevator Service, which serves only Chrome (Chrome Spoofing). The path is therefore Chrome Tampering. Impact, once there: Like Cookies DB (plaintext) Information Disclosure in Stage 1 (D2). Relies on: C6, D2.",
+                  "mitigation": "M1: Like in Stage 1. M2: Like in Stage 1. M3: Like in Stage 1.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 16,
+                  "score": ""
+                },
+                {
+                  "id": "7285a0cc-fa33-54b7-a26a-f02159ec69dc",
+                  "title": "Cookies DB (DPAPI) Denial of Service",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Denial of service",
+                  "description": "Relevant. Like Cookies DB (plaintext) Denial of Service in Stage 1. Relies on: C6.",
+                  "mitigation": "No mitigation identified in this analysis.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 17,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true,
+              "isALog": false,
+              "storesCredentials": false,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "position": {
+              "x": 560,
+              "y": 510
+            },
+            "size": {
+              "width": 220,
+              "height": 90
+            },
+            "attrs": {
+              "text": {
+                "text": "Passwords (DPAPI)"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 7,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "4e9840d4-3a95-43bc-8ebe-9f51bd828d91"
+                },
+                {
+                  "group": "right",
+                  "id": "57acf2a5-87ae-4eb0-81d4-d2ec8a288e4a"
+                },
+                {
+                  "group": "bottom",
+                  "id": "d4d7ffa5-b69e-4c40-aab5-ad7b7d39ecf6"
+                },
+                {
+                  "group": "left",
+                  "id": "6977ea11-7a37-4128-8cc4-46f4152a0c15"
+                }
+              ]
+            },
+            "id": "9cfd4e48-a17d-48c3-a18a-27a5ad3ecac7",
+            "data": {
+              "name": "Passwords (DPAPI)",
+              "description": "The Login Data SQLite file. Saved passwords are stored as DPAPI blobs in 'password_value' (i.e., encrypted).",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "3d05f383-c834-5050-8a40-25d5b335e0a0",
+                  "title": "Passwords (DPAPI) Tampering",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "Relevant, as a consequence of Chrome Tampering. As for Cookies DB (DPAPI) Tampering. Relies on: C6.",
+                  "mitigation": "No mitigation identified in this analysis.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 18,
+                  "score": ""
+                },
+                {
+                  "id": "798ee46a-2f14-5c36-bb32-3ccccce933e5",
+                  "title": "Passwords (DPAPI) Information Disclosure",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "Relevant, as a consequence of Chrome Tampering. As for Cookies DB (DPAPI) Information Disclosure, for the saved passwords. Relies on: C6.",
+                  "mitigation": "M4: Like in Stage 1.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 19,
+                  "score": ""
+                },
+                {
+                  "id": "9f86c885-90ec-56c3-a838-28edde1fe169",
+                  "title": "Passwords (DPAPI) Denial of Service",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Denial of service",
+                  "description": "Relevant. Like in Stage 1. Relies on: C6.",
+                  "mitigation": "No mitigation identified in this analysis.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 20,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true,
+              "isALog": false,
+              "storesCredentials": false,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "none"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "logs in",
+              "description": "The user signs in to sites at the keyboard; the browser offers to remember the credentials and keeps the resulting session cookie.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "a9d9828a-8cc3-5f8e-9fbb-78ab36a606ba",
+                  "title": "logs in Tampering",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "Relevant. Like in Stage 1. Relies on: C1.",
+                  "mitigation": "M1: Like in Stage 1.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 21,
+                  "score": ""
+                },
+                {
+                  "id": "cfbfe3e0-c65e-517b-a482-5d75bc157000",
+                  "title": "logs in Information Disclosure",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "Relevant. Like in Stage 1. Relies on: C1, D1c.",
+                  "mitigation": "M1: Like in Stage 1. M4: Like in Stage 1.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 22,
+                  "score": ""
+                },
+                {
+                  "id": "4619ffa2-8884-51b5-ac6a-b9f7546343ae",
+                  "title": "logs in Denial of Service",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Denial of service",
+                  "description": "Relevant. Like in Stage 1. Relies on: C1.",
+                  "mitigation": "No mitigation identified in this analysis.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 23,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [
+                "19da51ec-1b30-4794-a40b-b5fae76b00fb"
+              ]
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Data Flow"
+                  },
+                  "labelText": {
+                    "text": "logs in",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "id": "8d625cab-a823-4cfc-81ba-fc0df9bf0362",
+            "source": {
+              "cell": "35f3634d-0f16-40bc-9417-02e3878d3cf3",
+              "port": "3ccbb5d1-3f0b-4639-b3cd-09ffff48ba8b"
+            },
+            "target": {
+              "x": 470,
+              "y": 240
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Access to Cookies",
+              "description": "Key obtained from DPAPI",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "51c40535-6806-5b2a-9d49-67415b5ce8d0",
+                  "title": "Access to Cookies Tampering",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "Not relevant. Like in Stage 1. Relies on: C8, D1b.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: C8, D1b.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 24,
+                  "score": ""
+                },
+                {
+                  "id": "048b7e3a-ef74-55cc-9bcc-9c4c4762711a",
+                  "title": "Access to Cookies Information Disclosure",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "Not relevant. Like in Stage 1. Relies on: C8, D1b.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: C8, D1b.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 25,
+                  "score": ""
+                },
+                {
+                  "id": "814eafd9-5562-5bd7-bdc2-fb0e051d8153",
+                  "title": "Access to Cookies Denial of Service",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Denial of service",
+                  "description": "Not relevant. Like in Stage 1. Relies on: C8, D1b.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: C8, D1b.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 26,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [
+                "19da51ec-1b30-4794-a40b-b5fae76b00fb"
+              ]
+            },
+            "labels": [
+              "Access to Cookies"
+            ],
+            "id": "1ce271a6-8afd-4b29-8b91-1fedecca173b",
+            "source": {
+              "x": 510,
+              "y": 300
+            },
+            "target": {
+              "cell": "2ae926d9-c778-4889-920c-ddd380d90ad8",
+              "port": "f9127256-d8a6-45aa-9e5d-2e14e14cbe41"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Access to Passwords",
+              "description": "Key obtained from DPAPI",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "e6a25186-69cc-53ee-9d1a-0bbf044c078d",
+                  "title": "Access to Passwords Tampering",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "Not relevant. Like in Stage 1. Relies on: C8, D1b.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: C8, D1b.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 27,
+                  "score": ""
+                },
+                {
+                  "id": "e001e7e1-e5a1-5a5a-9a47-5ed2a04409a2",
+                  "title": "Access to Passwords Information Disclosure",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "Not relevant. Like in Stage 1. Relies on: C8, D1b.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: C8, D1b.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 28,
+                  "score": ""
+                },
+                {
+                  "id": "45a39a72-69e7-5d4b-938b-41ef68cca2ea",
+                  "title": "Access to Passwords Denial of Service",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Denial of service",
+                  "description": "Not relevant. Like in Stage 1. Relies on: C8, D1b.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: C8, D1b.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 29,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [
+                "19da51ec-1b30-4794-a40b-b5fae76b00fb"
+              ]
+            },
+            "labels": [
+              "Access to Passwords"
+            ],
+            "id": "7bfa0c35-be69-4cf8-9da0-be545c0aa67d",
+            "source": {
+              "x": 535,
+              "y": 295
+            },
+            "target": {
+              "cell": "9cfd4e48-a17d-48c3-a18a-27a5ad3ecac7",
+              "port": "4e9840d4-3a95-43bc-8ebe-9f51bd828d91"
+            },
+            "vertices": [
+              {
+                "x": 560,
+                "y": 320
+              },
+              {
+                "x": 610,
+                "y": 400
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Data Flow",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "b3dcf6d9-39e9-5c12-bf0d-7c1fb031a8c5",
+                  "title": "Data Flow Tampering",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "Not relevant. Like in Stage 1. Relies on: C8, D1b.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: C8, D1b.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 30,
+                  "score": ""
+                },
+                {
+                  "id": "85cde2a8-8466-56dd-85ad-067c4d30fb33",
+                  "title": "Data Flow Information Disclosure",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "Not relevant. Like in Stage 1. Relies on: C8, D1b.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: C8, D1b.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 31,
+                  "score": ""
+                },
+                {
+                  "id": "f34be18e-db7b-5e37-8258-4c912a1ef964",
+                  "title": "Data Flow Denial of Service",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Denial of service",
+                  "description": "Not relevant. Like in Stage 1. Relies on: C8, D1b.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: C8, D1b.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 32,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [
+                "2b3bb800-1702-4fd9-8143-8b9ac0591007"
+              ]
+            },
+            "labels": [
+              "Data Flow"
+            ],
+            "id": "1d1e1d06-e4d1-420f-8b1d-b45243ca247d",
+            "source": {
+              "x": 576,
+              "y": 235
+            },
+            "target": {
+              "cell": "35badfb3-e80c-4d41-8934-5abf53f7ded4",
+              "port": "fdf95649-d512-4414-815f-84e766d76363"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Key access",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "f92844e2-62b0-5129-93b2-b71fa40f3272",
+                  "title": "Key access Tampering",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "Not relevant. The call runs inside the Elevator Service's process and continues to the Local Security Authority over local RPC. Both ends run as SYSTEM: the account can neither open the service's process nor read or change the local RPC traffic (D1b, D1d). Relies on: D1b, D1d.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: D1b, D1d.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 33,
+                  "score": ""
+                },
+                {
+                  "id": "314bdc61-2089-5b48-b1c2-de7a70e16407",
+                  "title": "Key access Information Disclosure",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "Not relevant. For the reasons given in Key access Tampering. The plaintext leaves zone B only through Elevator Service Information Disclosure. Relies on: D1b, D1d.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: D1b, D1d.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 34,
+                  "score": ""
+                },
+                {
+                  "id": "59b2264b-6046-56d8-9ae5-7c22993030db",
+                  "title": "Key access Denial of Service",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Denial of service",
+                  "description": "Not relevant. For the reasons given in Key access Tampering. Stopping the service is Elevator Service Denial of Service. Relies on: D1b, D1d.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: D1b, D1d.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 35,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Key access"
+            ],
+            "id": "1ea2b02d-2ade-4233-afa6-8653b4c6184f",
+            "source": {
+              "cell": "35badfb3-e80c-4d41-8934-5abf53f7ded4",
+              "port": "17333e22-4975-4ca0-8316-926e67897ab4"
+            },
+            "target": {
+              "cell": "c5201ace-6439-4393-9dc9-b351b0935204",
+              "port": "76f57dde-a3d0-4e6c-aca6-06ce9b270c3a"
+            }
+          },
+          {
+            "position": {
+              "x": 930,
+              "y": 195
+            },
+            "size": {
+              "width": 110,
+              "height": 90
+            },
+            "attrs": {
+              "text": {
+                "text": "Elevator\nService"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 11,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "185ae8aa-663e-4c3a-85f1-21f412fcfa64"
+                },
+                {
+                  "group": "right",
+                  "id": "043d110a-1e20-4b05-978a-50fa83a0e658"
+                },
+                {
+                  "group": "bottom",
+                  "id": "17333e22-4975-4ca0-8316-926e67897ab4"
+                },
+                {
+                  "group": "left",
+                  "id": "fdf95649-d512-4414-815f-84e766d76363"
+                }
+              ]
+            },
+            "id": "35badfb3-e80c-4d41-8934-5abf53f7ded4",
+            "data": {
+              "type": "tm.Process",
+              "name": "Elevator\nService",
+              "description": "A privileged Windows service running as SYSTEM. It unwraps the app-bound key, but only for a caller whose executable identity it has verified.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "bdc0797b-b0e2-5b2b-82d9-e3530465f7ed",
+                  "title": "Elevator Service Spoofing",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Spoofing",
+                  "description": "Relevant. Chrome reaches the service through COM activation. If a registration in the account's own registry hive could redirect that activation to a server of the attacker's (C12), the fake service would see whatever Chrome sends it and could answer with values of its choosing. What that yields depends on the exchange, which is not verified here. Impact, if C12 does not hold: at the least, Chrome's stored values become unreadable to Chrome; at worst, values protected after the redirection are readable by the attacker. Relies on: C12.",
+                  "mitigation": "No mitigation identified in this analysis.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 36,
+                  "score": ""
+                },
+                {
+                  "id": "0cebb416-23f6-5a2b-a01e-1940a572275f",
+                  "title": "Elevator Service Tampering",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Tampering",
+                  "description": "Not relevant. The service runs as SYSTEM, and its executable is part of the system-wide installation. The account can neither open the process for writing nor replace the file (D1d, C5). Requests the account sends it are considered on Elevator Service Elevation of Privilege. Relies on: C5, D1d.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: C5, D1d.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 37,
+                  "score": ""
+                },
+                {
+                  "id": "a13e64b0-85d2-58bf-b99d-b06b4098180f",
+                  "title": "Elevator Service Repudiation",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Repudiation",
+                  "description": "Relevant. Like DPAPI (user scope) Repudiation in Stage 1, for the calls to the Elevator Service. Relies on: C14.",
+                  "mitigation": "M9: Have the Elevator Service log each caller it serves, with its process and executable, where the account cannot erase it.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 38,
+                  "score": ""
+                },
+                {
+                  "id": "7373f262-62ca-5768-a7b9-1f8ef687fe55",
+                  "title": "Elevator Service Information Disclosure",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Information disclosure",
+                  "description": "Relevant, as a consequence of Chrome Tampering. The service returns the plaintext to any caller that passes its checks, and code injected into Chrome, or a Chrome the attacker started, passes them (C9). This is the point where the stored values lose their protection. Relies on: C9.",
+                  "mitigation": "M8: Detect code injected into chrome.exe, and Chrome started with remote debugging switches: endpoint detection rules. Detective only.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 39,
+                  "score": ""
+                },
+                {
+                  "id": "a9c42d3b-0dac-5b05-b0e5-e364b1c39de9",
+                  "title": "Elevator Service Denial of Service",
+                  "status": "NotApplicable",
+                  "severity": "TBD",
+                  "type": "Denial of service",
+                  "description": "Not relevant. The account cannot stop, disable or reconfigure a SYSTEM service (D1d). Making the stored values unusable is a matter of the user's own files, on Cookies DB (DPAPI) Denial of Service and Passwords (DPAPI) Denial of Service. Relies on: D1d.",
+                  "mitigation": "Not relevant; no mitigation needed. Relies on: D1d.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 40,
+                  "score": ""
+                },
+                {
+                  "id": "1abfa1ab-7ca0-5989-ac9e-42676aba7be6",
+                  "title": "Elevator Service Elevation of Privilege",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Elevation of privilege",
+                  "description": "Relevant. The service runs as SYSTEM and accepts requests from programs of the account. A flaw in how it handles them would give the attacker SYSTEM rights, which the attacker model otherwise excludes (D1a). No such flaw is asserted here. The claim that there is none cannot be checked, so this row is recorded as residual risk. Impact, if a flaw exists: the attacker leaves the account and controls the machine. Relies on: D1a.",
+                  "mitigation": "No mitigation identified in this analysis.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 41,
+                  "score": ""
+                }
+              ]
+            }
+          }
+        ],
+        "description": "stage 3 - encrypted passwords and encrypted cookies - AppBound encryption"
+      }
+    ],
+    "diagramTop": 1,
+    "threatTop": 41
+  }
+}
