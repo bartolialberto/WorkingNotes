@@ -8,13 +8,13 @@
       
       
       
-        <link rel="canonical" href="https://bartolialberto.github.io/WorkingNotes/Threat%20Modeling/STRIDE%20Methodological%20Points/">
+        <link rel="canonical" href="https://bartolialberto.github.io/WorkingNotes/Threat%20Modeling/Methodology%201/">
       
       
-        <link rel="prev" href="../STRIDE%20-%20Definitions/">
+        <link rel="prev" href="../../TLS/Understanding_MITM_proxies_with_HTTPS/">
       
       
-        <link rel="next" href="../Threat%20Dragon%20vs%20pytm/">
+        <link rel="next" href="../Methodology%202/">
       
       
         
@@ -25,7 +25,7 @@
     
     
       
-        <title>STRIDE Methodological Points - Working Notes</title>
+        <title>Methodology 1 - Working Notes</title>
       
     
     
@@ -88,7 +88,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#1-not-relevant-is-an-assumption" class="md-skip">
+        <a href="#threats-vs-dfds" class="md-skip">
           Skip to content
         </a>
       
@@ -123,7 +123,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              STRIDE Methodological Points
+              Methodology 1
             
           </span>
         </div>
@@ -1319,34 +1319,6 @@
                 
   
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../STRIDE%20-%20Definitions/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    STRIDE Definitions
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
     
   
   
@@ -1364,7 +1336,7 @@
   <span class="md-ellipsis">
     
   
-    STRIDE Methodological Points
+    Methodology 1
   
 
     
@@ -1382,7 +1354,7 @@
   <span class="md-ellipsis">
     
   
-    STRIDE Methodological Points
+    Methodology 1
   
 
     
@@ -1406,10 +1378,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-not-relevant-is-an-assumption" class="md-nav__link">
+  <a href="#threats-vs-dfds" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. "Not relevant" is an assumption
+        Threats vs DFDs
       
     </span>
   </a>
@@ -1417,10 +1389,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-the-attacker-model-drives-design-decisions" class="md-nav__link">
+  <a href="#trust-zone" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. The attacker model drives design decisions
+        Trust Zone
       
     </span>
   </a>
@@ -1428,10 +1400,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-conditions-must-be-checkable" class="md-nav__link">
+  <a href="#trust-boundary" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Conditions must be checkable
+        Trust Boundary
       
     </span>
   </a>
@@ -1439,134 +1411,52 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-never-assume-no-vulnerabilities" class="md-nav__link">
+  <a href="#threat-assessment" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Never assume "no vulnerabilities"
+        Threat Assessment
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Threat Assessment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#likelihood-vs-impact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Likelihood vs Impact
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#5-file-the-threat-where-the-weakness-is" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#threats-solved-or-not-relevant" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. File the threat where the weakness is
+        Threats "solved" or "not relevant"
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#6-a-shared-trust-zone-does-not-clean-data-from-outside" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#attacker-model" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6. A shared trust zone does not clean data from outside
+        Attacker model
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#7-prefer-conditions-each-element-enforces-for-itself" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. Prefer conditions each element enforces for itself
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#8-name-the-dependencies-on-other-analyses" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8. Name the dependencies on other analyses
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#9-an-out-of-scope-exclusion-must-have-an-owner" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9. An out-of-scope exclusion must have an owner
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#10-make-chains-explicit" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10. Make chains explicit
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#11-only-x-may-is-code-structure-not-a-boundary" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        11. "Only X may…" is code structure, not a boundary
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#12-separate-processes-are-not-isolation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        12. Separate processes are not isolation
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#13-test-the-design-against-a-stronger-attacker" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        13. Test the design against a stronger attacker
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#14-make-the-documentation-traceable" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        14. Make the documentation traceable
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#15-separate-structural-from-semantic-integrity" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        15. Separate structural from semantic integrity
-      
-    </span>
-  </a>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1574,6 +1464,62 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Methodology%202/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methodology 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../STRIDE%20-%20Definitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    STRIDE Definitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1622,10 +1568,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_5" >
         
           
-          <label class="md-nav__link" for="__nav_7_4" id="__nav_7_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7_5" id="__nav_7_5_label" tabindex="0">
             
   
   
@@ -1643,8 +1589,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1705,10 +1651,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_6" >
         
           
-          <label class="md-nav__link" for="__nav_7_5" id="__nav_7_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7_6" id="__nav_7_6_label" tabindex="0">
             
   
   
@@ -1726,8 +1672,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1744,14 +1690,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../Example%20-%20Same%20Zone/Examples%20-%20Same%20Zone/" class="md-nav__link">
+      <a href="../Example%20-%20Same%20Zone/Threat%20Analysis%20-%20Same%20Zone/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Examples   Same Zone
+    Threat Analysis   Same Zone
   
 
     
@@ -1780,10 +1726,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_5_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_6_2" >
         
           
-          <label class="md-nav__link" for="__nav_7_5_2" id="__nav_7_5_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7_6_2" id="__nav_7_6_2_label" tabindex="0">
             
   
   
@@ -1801,8 +1747,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_7_5_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7_5_2">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_7_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_6_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1863,10 +1809,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_5_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_6_3" >
         
           
-          <label class="md-nav__link" for="__nav_7_5_3" id="__nav_7_5_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7_6_3" id="__nav_7_6_3_label" tabindex="0">
             
   
   
@@ -1884,8 +1830,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_7_5_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7_5_3">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_7_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_6_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1946,10 +1892,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_5_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_6_4" >
         
           
-          <label class="md-nav__link" for="__nav_7_5_4" id="__nav_7_5_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7_6_4" id="__nav_7_6_4_label" tabindex="0">
             
   
   
@@ -1967,8 +1913,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_7_5_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7_5_4">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_7_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_6_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2220,10 +2166,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-not-relevant-is-an-assumption" class="md-nav__link">
+  <a href="#threats-vs-dfds" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. "Not relevant" is an assumption
+        Threats vs DFDs
       
     </span>
   </a>
@@ -2231,10 +2177,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-the-attacker-model-drives-design-decisions" class="md-nav__link">
+  <a href="#trust-zone" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. The attacker model drives design decisions
+        Trust Zone
       
     </span>
   </a>
@@ -2242,10 +2188,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-conditions-must-be-checkable" class="md-nav__link">
+  <a href="#trust-boundary" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Conditions must be checkable
+        Trust Boundary
       
     </span>
   </a>
@@ -2253,134 +2199,52 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-never-assume-no-vulnerabilities" class="md-nav__link">
+  <a href="#threat-assessment" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Never assume "no vulnerabilities"
+        Threat Assessment
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Threat Assessment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#likelihood-vs-impact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Likelihood vs Impact
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#5-file-the-threat-where-the-weakness-is" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#threats-solved-or-not-relevant" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. File the threat where the weakness is
+        Threats "solved" or "not relevant"
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#6-a-shared-trust-zone-does-not-clean-data-from-outside" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#attacker-model" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6. A shared trust zone does not clean data from outside
+        Attacker model
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#7-prefer-conditions-each-element-enforces-for-itself" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. Prefer conditions each element enforces for itself
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#8-name-the-dependencies-on-other-analyses" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8. Name the dependencies on other analyses
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#9-an-out-of-scope-exclusion-must-have-an-owner" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9. An out-of-scope exclusion must have an owner
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#10-make-chains-explicit" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10. Make chains explicit
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#11-only-x-may-is-code-structure-not-a-boundary" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        11. "Only X may…" is code structure, not a boundary
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#12-separate-processes-are-not-isolation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        12. Separate processes are not isolation
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#13-test-the-design-against-a-stronger-attacker" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        13. Test the design against a stronger attacker
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#14-make-the-documentation-traceable" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        14. Make the documentation traceable
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#15-separate-structural-from-semantic-integrity" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        15. Separate structural from semantic integrity
-      
-    </span>
-  </a>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2401,126 +2265,96 @@
 
 
 
-  <h1>STRIDE Methodological Points</h1>
-
-<h2 id="1-not-relevant-is-an-assumption">1. "Not relevant" is an assumption</h2>
-<p><strong>"Not relevant" is a documented assumption, not a fact.</strong> It must list what it relies on and be revisited when any of that changes.</p>
-<details>
-<summary><i>Example</i></summary>
-For example, "Tampering of data store D_app through P2" could be "not relevant" relying on condition "P2 builds every query with parameters". When a later release adds a search feature that pastes the user's text into SQL, the reviewer should find this row through the condition it cites and reopens it; a bare "not relevant" would have stayed silently wrong.
-</details>
-
-<hr />
-<h2 id="2-the-attacker-model-drives-design-decisions">2. The attacker model drives design decisions</h2>
-<p><strong>The attacker model drives design decisions</strong>. For each component you assume an attacker could compromise, everything that shares its identity or privilege domain is within the attacker's reach. If that reach includes something that must stay protected, the design needs a boundary that a mechanism actually enforces (a separate identity or privilege domain) between the component and what must be protected. No security control should depend only on a component the attacker might control.</p>
-<details>
-<summary><i>Example</i></summary>
-For example, consider P1, P2, data stores accessible only to P2, all in the same trust zone. If you assume P1 can be compromised and want to protect P2's rights over the stores (risk to be avoided), the fix is to split P1 and P2 into separate processes under separate accounts, and to generate the audit somewhere P2 can't bypass.
-</details>
-
-<hr />
-<h2 id="3-conditions-must-be-checkable">3. Conditions must be checkable</h2>
-<p><strong>Conditions must be checkable</strong>: a design property, a configuration or a test that a reviewer can verify (parameterised queries, insert-only role, schema check, no native code).</p>
-<details>
-<summary><i>Example</i></summary>
-For example, "P2 writes the audit carefully" cannot be checked. "P2 connects to D_audit with a role that has INSERT but no UPDATE or DELETE" can instead be verified and "every query in P2 is parameterised" can be enforced by a linter.
-</details>
-
-<hr />
-<h2 id="4-never-assume-no-vulnerabilities">4. Never assume "no vulnerabilities"</h2>
-<p><strong>Never assume</strong> "component X has <strong>no vulnerabilities</strong>" or "validation is <strong>perfect</strong>". It is a corollary of the previous point: it is not checkable. If a judgement can only stand on such a claim record it as <strong>residual risk</strong>.</p>
-<details>
-<summary><i>Example</i></summary>
-For example, do not write "P1's JSON parser has no bugs, so P1 cannot be taken over". Write the checkable part as a condition (a maintained parser, pinned version, fuzzed in CI) and record "an unknown parser flaw gives code execution in P1" as <b>residual risk</b>.
-</details>
-
-<hr />
-<h2 id="5-file-the-threat-where-the-weakness-is">5. File the threat where the weakness is</h2>
-<p>File a threat on the element <strong>where the weakness is</strong>, <strong>not on the element the attack passes through</strong>. </p>
-<details>
-<summary><i>Example</i></summary>
- Crafted input sent over a legitimate channel exploits the receiving process, so it's a Process threat, not a Data Flow threat; it should be mitigated by the Process, not by the Data Flow. A Data Flow threat needs something to happen to the data while it travels (read, changed, replayed, dropped or delayed). The mitigation, e.g., HTTPS, is applied to the Data Flow. Information disclosure on a Data Store is a threat on the Data Store itself. The mitigation, e.g., encryption or stricter access control, is applied to the Data Store.
-</details>
-
-<hr />
-<h2 id="6-a-shared-trust-zone-does-not-clean-data-from-outside">6. A shared trust zone does not clean data from outside</h2>
-<p>A <strong>shared trust zone</strong> removes threats <strong>between</strong> elements, <strong>not</strong> threats carried <strong>through</strong> <strong>them</strong> by data that came <strong>from outside</strong>.</p>
-<details>
-<summary><i>Example</i></summary>
-For example, processes P1 and P2 run in the same zone, so P2 does not need to authenticate P1 and there is Spoofing threat on P1. But P1 could forward to P2 data that was by an external actor; if P2 pastes those data into a SQL query on a data store, SQL injection could result, carried through P1 from outside the zone.
-</details>
-
-<hr />
-<h2 id="7-prefer-conditions-each-element-enforces-for-itself">7. Prefer conditions each element enforces for itself</h2>
-<p><strong>Prefer conditions each element enforces for itself</strong> over conditions about its neighbours. A receiver that checks the schema, or a type that enforces its own invariants, makes an element's structural safety independent of upstream bugs. This is <strong>defence in depth</strong> expressed as a modelling rule.</p>
-<details>
-<summary><i>Example</i></summary>
-For example, instead of "P2 is safe because P1 only forwards well-formed orders", let P2 validate each order against a schema and build an <code>Order</code> type whose constructor rejects negative quantities. A bug or a compromise in P1 can then no longer make P2 misbehave: P2 behavior relies on P2 alone.
-</details>
-
-<hr />
-<h2 id="8-name-the-dependencies-on-other-analyses">8. Name the dependencies on other analyses</h2>
-<p><strong>Name the dependencies on other analyses</strong> (boundary, host and platform, data stores) and record which rows rely on them. Analyses aren't independent, so a finding in one must reopen the others.</p>
-<details>
-<summary><i>Example</i></summary>
-For example, "Information Disclosure of D_audit: not relevant, only P2 can reach it" relies on file permissions, which belong to the host analysis ("D_audit's folder is readable only by svc-orders"). Record that dependency on the threat: if the host analysis later finds a backup job, running under another account, that reads the folder, this threat must be reopened.
-</details>
-
-<hr />
-<h2 id="9-an-out-of-scope-exclusion-must-have-an-owner">9. An out-of-scope exclusion must have an owner</h2>
-<p><strong>An out-of-scope exclusion must have an owner.</strong> An exclusion is usually a dependency on the analyses that prevent that path. When an in-scope threat opens the path, the exclusion breaks..</p>
-<details>
-<summary><i>Example</i></summary>
-For example,  an excluded attacker "code running as the zone's account" is often reachable through in-scope paths, such as code execution gained through a boundary-facing process. The excluded attacker is now reachable from inside the scope: the analysis must be redone with that attacker in the zone.
-</details>
-
-<hr />
-<h2 id="10-make-chains-explicit">10. Make chains explicit</h2>
-<p><strong>Make chains explicit.</strong> When one threat enables others (code execution in P2 → Tampering, Information Disclosure and Elevation of Privilege in P1), mark the follow-on threats "relevant, as a consequence of …" and point to the root. Fix the root, and limit how far the damage can spread. Record each consequence once, on the element where it happens.</p>
-<details>
-<summary><i>Example</i></summary>
-For example, P1 and P2 in the same zone. Code execution in P2 (Elevation of Privilege on P2, the root) lets the attacker read P1's session-signing key, because both run as one account. Record "Information Disclosure on P1: relevant, as a consequence of P2's Elevation of Privilege" once, on P1. Then fix or mitigate P2 and limit the spread (separate accounts for P1 and P2).
-</details>
-
-<hr />
-<h2 id="11-only-x-may-is-code-structure-not-a-boundary">11. "Only X may…" is code structure, not a boundary</h2>
-<p>A rule "<strong>only X may do something</strong>" is <strong>code structure</strong>, not a <strong>security boundary</strong>. Such a rule is only as strong as the mechanism that enforces it. Don't base a judgement on them unless something enforces them.</p>
-<details>
-<summary><i>Example</i></summary>
-For example, "only P2 writes to D_audit" is true of the code: only P2 contains the write. But P1 runs under the same account and can read the same database credentials, so a compromised P1 can write too. The rule becomes a boundary only when the database grants the write to an account P1 does not have.
-</details>
-
-<hr />
-<h2 id="12-separate-processes-are-not-isolation">12. Separate processes are not isolation</h2>
-<p><strong>Separate processes give reliability; isolation needs separate identities</strong> (accounts, security domains, credentials) and something enforcing them.</p>
-<details>
-<summary><i>Example</i></summary>
-For example, if cookies and passwords are encrypted with a key managed by DPAPI, then all processes under the same account can read the encryption key. Thus, an infostealer that is a separate process from the Browser can read the encryption key from DPAPI, because both run as the same user.
-</details>
-
-<hr />
-<h2 id="13-test-the-design-against-a-stronger-attacker">13. Test the design against a stronger attacker</h2>
-<p><strong>State the attacker model, and test the design against a stronger one</strong> ("assume breach" of the most exposed component). The difference between the two analyses is the written justification for isolation measures.</p>
-<details>
-<summary><i>Example</i></summary>
-For example, P1 and P2 in the same trust zone and with the same account; P2 manages the audit log D_audit. With an attacker that operates from outside of the zone by sending requests to P1, there might be no relevant threat. Under "assume P1 is breached", there might be threats that become relevant, e.g., the attacker can modify D_audit because P1 and P2 run under the same account. These could be reasons for giving P2 its own account.
-</details>
-
-<hr />
-<h2 id="14-make-the-documentation-traceable">14. Make the documentation traceable</h2>
-<p><strong>Make the documentation traceable.</strong> Give each condition and dependency an ID, cite the IDs in each row, link them both ways, and keep a table from conditions to rows. When a condition changes, the rows to revisit are then obvious.</p>
-<details>
-<summary><i>Example</i></summary>
-For example, Condition1 could be "P2 uses parameterised queries only" and Dependency-1 could be "D_audit's folder is readable only by svc-orders"; each threat cites the relevant assumptions ("relies on: C1, H1"). When a release drops parameterisation, you look up Condition-1 and reopen exactly the threats that depend on that condition.
-</details>
-
-<hr />
-<h2 id="15-separate-structural-from-semantic-integrity">15. Separate structural from semantic integrity</h2>
-<p>Separate <strong>structural integrity</strong> from <strong>semantic integrity</strong>. Every component should make sure that <strong>no input can change what it does</strong>. That it can do alone. It can't usually check whether a value is semantically correct; only the component that created the value can. So in the analysis, record the first as the receiver's own condition and the second as a dependency on the producer.</p>
-<details>
-<summary><i>Example</i></summary>
-For example, P2 receives an order whose user_id P1 copied from a request header. P2 can make sure on its own that the order fits the schema and that user_id is a positive integer that never changes which code runs (structural). It cannot know whether user_id is really the logged-in user: only P1, which authenticated the user, can (semantic). Record the first as P2's condition and the second as a dependency on P1.
-</details>
+<h1 id="methodology-1">Methodology 1</h1>
+<h2 id="threats-vs-dfds">Threats vs DFDs</h2>
+<p>Because a DFD abstracts away much of the <strong>execution substrate</strong> (OS, container runtime, hypervisor, shared libraries, supply chain), threats originating in that substrate usually are <strong>invisible</strong> in the DFD.</p>
+<p>Threat modeling is inherently an expert judgment exercise: it is the <strong>analyst</strong> that decides which threats are plausible given the architecture, the adversary model, and the existing controls.</p>
+<p>The trust-zone topology is the <strong>single most important structural cue</strong> that disciplines that judgment.</p>
+<p><strong>Data flows that cross a zone boundary</strong> deserve special attention and usually need a explicit security control. They are a place to ask "what if the thing on the other side is hostile?"</p>
+<h2 id="trust-zone">Trust Zone</h2>
+<p>OWASP definition: “<em>logical areas with uniform trust assumptions</em>”. </p>
+<p>It is a logical <strong>partition</strong> of the modeled system, grouping elements with <strong>uniform</strong> trust assumptions, that is:</p>
+<ul>
+<li>with the same <strong>trust level</strong>,  </li>
+<li>with the same <strong>mechanisms</strong> for enforcing <strong>authentication</strong> and <strong>authorization</strong>;  </li>
+<li>with the same <strong>input validation assumptions</strong>.</li>
+</ul>
+<p>Most importantly, a trust zone is an <strong>assumption</strong> about the oversight and the controls in that area. It is <strong>not</strong> an intrinsic property of the architecture or of the DFD: it is a <strong>modeling artifact</strong> that reflects the judgment of the analyst.</p>
+<p>Defining general examples is not possible, because of the reasons just pointed out. What follows is just a set of typical examples:</p>
+<ul>
+<li>Processes associated with the <strong>same account</strong> and running on the <strong>same machine</strong> are in the <strong>same</strong> trust zone.  </li>
+<li>In certain operating systems, for example Windows, processes of the same account may be associated with different privilege levels (called integrity levels in Windows). In those cases, processes of the <strong>same account</strong> but <strong>different privilege levels</strong> must be in <strong>different</strong> trust zones.  </li>
+<li>Processes running on different machines are placed in different trust zones. However, this is not a rule: at coarser abstraction level (e.g., a system based on Active Directory), processes associated with the same domain account and the same privilege level, could belong to the same trust zone even if they run on different workstations.</li>
+</ul>
+<p>Trust zones may be <strong>hierarchical</strong>. For example, a zone ZA may contain zones ZB1 and ZB2. This fact might be a consequence of:</p>
+<ul>
+<li>ZB1 and ZB2 have different mechanisms for enforcing access control decisions (e.g., they are different containers on the same virtual or physical machine, or, they are different virtual machines on the same physical machine);  </li>
+<li>it is important to include ZA explicitly in the modeling.</li>
+</ul>
+<p>Trust zones are <strong>not</strong> required to be disjoint: the same element may fall under different zone definitions depending on the dimension being modeled (network segment, privilege domain, organizational unit). </p>
+<h2 id="trust-boundary">Trust Boundary</h2>
+<p>A trust boundary is the locus where <strong>data or control passes between different trust zones</strong> (more precisely, between trust zones with different trust assumptions). The responsibility for enforcing the security policy shifts, thus the analyst must identify the controls (or absence thereof) at that crossing. Typical boundary controls include:</p>
+<ul>
+<li>authentication,  </li>
+<li>authorization,  </li>
+<li>input validation and sanitization,  </li>
+<li>encryption,  </li>
+<li>rate limiting,  </li>
+<li>logging/monitoring. </li>
+</ul>
+<p>The receiving zone must <strong>not</strong> assume that data conforms to its security policy merely because it arrived from another zone. The boundary is precisely the point at which independent verification is needed. A high-trust sending zone may reduce the required verification, but it never eliminates it.</p>
+<p>Trust boundaries are <strong>directional</strong>: the controls required for a flow from low-trust to high-trust differ from those for the reverse direction, and each direction must be analyzed separately. </p>
+<p>A trust boundary is the primary locus of adversarial opportunity, because it is where trust assumptions change and thus there might be missing controls.  </p>
+<p>In STRIDE <strong>every trust boundary crossing should be analyzed systematically</strong>, because that is where data and control transition from a certain trust environment to a different one. Often the trust level also differs (e.g., low to high), but the defining condition is that the environments differ: security-policy decisions taken and enforced in one zone cannot be applied blindly in the other and must be verified. Both <strong>data</strong> flows and <strong>control</strong> flows (e.g., remote procedure calls, command channels, configuration pushes) are boundary crossings and are equally in scope for STRIDE analysis. </p>
+<p>A compromise in the execution environment of a certain trust zone should be confined to the elements in that trust zone. This containment is only as strong as the controls at the boundary and the isolation of the shared execution substrate; it is an assumption to be validated, not a guarantee.  </p>
+<h2 id="threat-assessment">Threat Assessment</h2>
+<h3 id="likelihood-vs-impact">Likelihood vs Impact</h3>
+<p>Likelihood tends to be <strong>more difficult to estimate</strong> than Impact, because it is more dependent on the analyst's skill. More independent assessments may be useful.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Low Impact</th>
+<th>High Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Low Likelihood</strong></td>
+<td>Usually considered not relevant</td>
+<td>Do <strong>not</strong> discard.<br><br>Keep in the list as<br>"<em>known residual risk, accepted</em>".</td>
+</tr>
+<tr>
+<td><strong>High Likelihood</strong></td>
+<td>It depends</td>
+<td>Must be addressed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="threats-solved-or-not-relevant">Threats "solved" or "not relevant"</h3>
+<ol>
+<li>Categorize the <strong>reason</strong>:<ol>
+<li><strong>out of scope</strong> by stated assumption (e.g., low likelihood);</li>
+<li><strong>mitigated</strong> by named control;</li>
+<li><strong>accepted</strong> residual risk;</li>
+</ol>
+</li>
+<li>Specify <strong>owner</strong> and <strong>review date</strong>.</li>
+</ol>
+<p>That makes the subjective parts explicit, and the people who disagree with a judgment can see exactly which assumption to challenge.</p>
+<h3 id="attacker-model">Attacker model</h3>
+<p>STRIDE does <strong>not</strong> make any assumption about attackers. It is a methodology for <strong>enumerating</strong> threats ("what could go wrong with this element?"), <strong>not</strong> for assessing their <strong>relevance</strong> ("who would do it? is it difficult?"). Threats should <strong>not</strong> be generated from attacker profiles.</p>
+<p>The attacker model is useful for filtering and prioritizing threats:
+- <strong>scope</strong> of the analysis;
+- rate <strong>likelihood</strong>.</p>
+<p>The attacker model usually takes this form: "<em>an actor who starts at this side of this boundary with this privilege.</em>" For example, the anonymous internet attacker starts outside the outermost boundary, the authenticated user starts inside the application zone, and so on.</p>
+<p>A possible list:
+- anonymous internet attacker
+- authenticated low-privilege user
+- malicious or compromised tenant
+- compromised third-party dependency or supplier
+- malicious insider with a given access level
+- attacker with a foothold on one internal host</p>
 
 
 
@@ -2558,7 +2392,7 @@ For example, P2 receives an order whose user_id P1 copied from a request header.
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../STRIDE%20-%20Definitions/" class="md-footer__link md-footer__link--prev" aria-label="Previous: STRIDE Definitions">
+          <a href="../../TLS/Understanding_MITM_proxies_with_HTTPS/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Understanding MITM proxies with HTTPS">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -2568,20 +2402,20 @@ For example, P2 receives an order whose user_id P1 copied from a request header.
                 Previous
               </span>
               <div class="md-ellipsis">
-                STRIDE Definitions
+                Understanding MITM proxies with HTTPS
               </div>
             </div>
           </a>
         
         
           
-          <a href="../Threat%20Dragon%20vs%20pytm/" class="md-footer__link md-footer__link--next" aria-label="Next: Threat Dragon vs pytm">
+          <a href="../Methodology%202/" class="md-footer__link md-footer__link--next" aria-label="Next: Methodology 2">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Threat Dragon vs pytm
+                Methodology 2
               </div>
             </div>
             <div class="md-footer__button md-icon">
