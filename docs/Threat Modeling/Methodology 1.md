@@ -96,3 +96,43 @@ A possible list:
 - compromised third-party dependency or supplier
 - malicious insider with a given access level
 - attacker with a foothold on one internal host
+
+## How detailed should a DFD be?
+
+- **Match the level of detail to what you can change.** For example, consider a browser. For a team building a web app, the browser is a single external entity, because they can't fix its internals. For the browser's own developers, the renderer/browser split is exactly what they need to analyse.
+- **Split an element only where trust changes.** Draw two elements when the parts run with different privileges, handle different data, or are separated by an enforced mechanism such as a process sandbox, a network or a container. Otherwise keep one element. _The Vivaldi example: the browser process and the renderers become separate circles only because the sandbox lies between them._
+- **Leave out what doesn't move data across a boundary.** Threads, functions, classes, libraries/DLLs, control flow are not relevant for this analysis. They may be relevant for other analyses: code review, sequence diagrams, dependency inventories. A DFD shows **where data goes** and **who you trust**, not how the code works.
+
+General suggestion:
+
+- Every element and every boundary in the diagram should raise at least one threat question.
+- If it raises none, it's too detailed.
+- If one box hides a trust boundary, it's too coarse.
+
+## When should an OS process correspond to multiple process elements?
+
+One process element is normally the right level. Modules in the same OS process share one address space and one set of privileges: if an attacker compromises one, they effectively control all of them. A data flow between two such modules is just a function call in memory. 
+
+There are still a few cases where splitting into modules pays off:
+
+1. **An isolation mechanism inside the process enforces a boundary.** Examples:
+    
+    - a JavaScript engine running untrusted scripts (V8, with its heap sandbox)
+    - WebAssembly
+    - an eBPF program checked by the kernel verifier
+    - an embedded interpreter with restricted capabilities
+    - hardware compartments (Intel MPK, CHERI)
+    
+    The interesting threat is escaping that mechanism.
+    
+2. **Only some modules handle untrusted input.** In a monolithic server, the TLS stack, the image decoder or the request parser touch attacker-controlled data, while the rest doesn't. Splitting them out shows where the attack surface is and leads to specific threats, such as memory corruption in the decoder, instead of one generic "server compromised".
+3. **A module enforces a security property, and you need to check it can't be bypassed.** Examples: authentication, authorization, input validation, audit logging. Drawing them separately lets you ask: does every path to the database pass through the validation module? Does every sensitive action reach the audit log (repudiation)?
+4. **The code comes from sources you trust differently.** Third-party libraries, plugins and drivers can be loaded into your process, like the 21 Intel DLLs in Vivaldi's GPU process. They have the same privileges but a different origin and patching cycle, which raises supply-chain and update questions.
+
+**Synthetic Rule:**
+
+- Split a process into modules only if doing so changes the threats you would write down.
+- Don't draw a trust boundary between modules unless something actually enforces it.
+
+
+
