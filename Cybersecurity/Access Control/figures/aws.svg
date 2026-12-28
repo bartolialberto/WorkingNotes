@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 420" width="1100" height="420" role="img" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title>API request requests an operation; AWS authorization checks it before it reaches Bucket, virtual machine, ...</title>
+<rect width="1100" height="420" fill="#fff"/>
+<rect x="15" y="44" width="190" height="72" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="110.0" y="87.3" font-size="21" text-anchor="middle" font-weight="normal" fill="#000">API request</text>
+<polygon points="213,44 402,44 402,22 448,80 402,138 402,116 213,116" fill="#FFC000"/>
+<text x="319.0" y="74.8" font-size="21" text-anchor="middle" font-weight="normal" fill="#000">GetObject,</text>
+<text x="319.0" y="100.0" font-size="21" text-anchor="middle" font-weight="normal" fill="#000">RunInstances, ...</text>
+<rect x="456" y="15" width="200" height="130" fill="#fff" stroke="#000" stroke-width="5"/>
+<text x="556.0" y="74.2" font-size="23" text-anchor="middle" font-weight="bold" fill="#000">AWS</text>
+<text x="556.0" y="101.8" font-size="23" text-anchor="middle" font-weight="bold" fill="#000">authorization</text>
+<polygon points="664,44 803,44 803,22 849,80 803,138 803,116 664,116" fill="#FFC000"/>
+<rect x="857" y="44" width="228" height="72" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="971.0" y="74.8" font-size="21" text-anchor="middle" font-weight="normal" fill="#000">Bucket, virtual</text>
+<text x="971.0" y="100.0" font-size="21" text-anchor="middle" font-weight="normal" fill="#000">machine, ...</text>
+<rect x="15" y="165" width="370" height="90" rx="6" fill="#F5F5F5" stroke="#777" stroke-dasharray="5 4"/>
+<text x="27" y="190" font-size="16" text-anchor="start" font-weight="bold" fill="#B45F06">Attributes of the subject</text>
+<text x="27" y="217" font-size="16" text-anchor="start" font-weight="normal" fill="#000"><tspan font-weight="bold">Identity:</tspan> user/bob (or none)</text>
+<text x="27" y="241" font-size="16" text-anchor="start" font-weight="normal" fill="#000"><tspan font-weight="bold">Others:</tspan> address, time, ...</text>
+<rect x="15" y="267" width="370" height="138" rx="6" fill="#F5F5F5" stroke="#777" stroke-dasharray="5 4"/>
+<text x="27" y="292" font-size="16" text-anchor="start" font-weight="bold" fill="#B45F06">Stored with the identity</text>
+<text x="27" y="319" font-size="16" text-anchor="start" font-weight="normal" fill="#000"><tspan font-weight="bold">Attributes:</tspan> groups</text>
+<text x="27" y="343" font-size="16" text-anchor="start" font-weight="normal" fill="#000"><tspan font-weight="bold">Identity-based rights:</tspan> (policies)</text>
+<text x="47" y="367" font-size="16" text-anchor="start" font-weight="normal" fill="#000">reports/* → s3:GetObject</text>
+<text x="27" y="391" font-size="16" text-anchor="start" font-weight="normal" fill="#000"><tspan font-weight="bold">Privileges:</tspan> root user</text>
+<rect x="715" y="165" width="370" height="114" rx="6" fill="#F5F5F5" stroke="#777" stroke-dasharray="5 4"/>
+<text x="727" y="190" font-size="16" text-anchor="start" font-weight="bold" fill="#B45F06">Stored with the resource</text>
+<text x="727" y="217" font-size="16" text-anchor="start" font-weight="normal" fill="#000"><tspan font-weight="bold">ACL:</tspan> only for some resources</text>
+<text x="747" y="241" font-size="16" text-anchor="start" font-weight="normal" fill="#000">user/bob → s3:GetObject</text>
+<text x="727" y="265" font-size="16" text-anchor="start" font-weight="normal" fill="#000"><tspan font-weight="bold">Others:</tspan> tags (labels)</text>
+</svg>
