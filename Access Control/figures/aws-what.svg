@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 737" width="980" height="737" role="img"><title>AWS: operations and access rights</title><defs><pattern id="deny" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#C62828" fill-opacity=".10"/><line x1="0" y1="0" x2="0" y2="9" stroke="#C62828" stroke-width="3.5" stroke-opacity=".6"/></pattern></defs><rect width="980" height="737" fill="white"/><text x="490" y="34" font-family="Arial, Helvetica, sans-serif" font-size="26" text-anchor="middle" font-weight="bold" fill="#262626">AWS: operations and access rights</text>
+<rect x="14" y="52" width="952" height="42" rx="4" fill="#F3F3F3" fill-opacity="1" stroke="#262626" stroke-width="2"/>
+<text x="24" y="79" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Resource</text>
+<text x="130" y="79" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">a bucket, a container of objects (files)</text>
+<text x="24" y="166" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">Access rights</text>
+<text x="342" y="166" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#262626">Operations</text>
+<rect x="12" y="178" width="956" height="50" rx="12" fill="#5BAA5B" fill-opacity="0.4" stroke="#5BAA5B" stroke-width="2.5"/>
+<text x="24" y="209" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">s3:ListBucket</text>
+<rect x="222" y="184" width="240" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="342" y="209" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">List the names</text>
+<rect x="12" y="232" width="956" height="50" rx="12" fill="#4A90D9" fill-opacity="0.4" stroke="#4A90D9" stroke-width="2.5"/>
+<text x="24" y="263" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">s3:GetObject</text>
+<rect x="222" y="238" width="240" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="342" y="263" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Read an object</text>
+<rect x="12" y="286" width="956" height="50" rx="12" fill="#FFE600" fill-opacity="0.4" stroke="#FFE600" stroke-width="2.5"/>
+<text x="24" y="317" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">s3:PutObject</text>
+<rect x="222" y="292" width="240" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="342" y="317" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Add or replace an object</text>
+<rect x="12" y="340" width="956" height="50" rx="12" fill="#C2185B" fill-opacity="0.4" stroke="#C2185B" stroke-width="2.5"/>
+<text x="24" y="371" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">s3:DeleteObject</text>
+<rect x="222" y="346" width="240" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="342" y="371" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Delete an object</text>
+<rect x="12" y="394" width="956" height="50" rx="12" fill="#9B7FCB" fill-opacity="0.4" stroke="#9B7FCB" stroke-width="2.5"/>
+<text x="24" y="425" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">s3:PutBucketPolicy</text>
+<rect x="222" y="400" width="240" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="342" y="425" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Change the ACL</text>
+<rect x="476" y="238" width="90" height="92" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="521" y="290" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Copy</text>
+<rect x="578" y="238" width="90" height="146" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="623" y="317" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Move</text>
+<text x="832" y="122" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#262626">Sets of access rights</text>
+<text x="780" y="147" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">Read Only</text>
+<text x="780" y="166" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">Access</text>
+<rect x="752" y="174" width="56" height="274" rx="12" fill="white" fill-opacity="0.35" stroke="#262626" stroke-width="2.5"/>
+<circle cx="780" cy="203.0" r="10" fill="#262626"/>
+<circle cx="780" cy="257.0" r="10" fill="#262626"/>
+<text x="884" y="147" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">Full</text>
+<text x="884" y="166" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">Access</text>
+<rect x="856" y="174" width="56" height="274" rx="12" fill="white" fill-opacity="0.35" stroke="#262626" stroke-width="2.5"/>
+<circle cx="884" cy="203.0" r="10" fill="#262626"/>
+<circle cx="884" cy="257.0" r="10" fill="#262626"/>
+<circle cx="884" cy="311.0" r="10" fill="#262626"/>
+<circle cx="884" cy="365.0" r="10" fill="#262626"/>
+<circle cx="884" cy="419.0" r="10" fill="#262626"/>
+<rect x="0" y="464" width="980" height="134" rx="0" fill="#F1F5F7" fill-opacity="1" stroke="none" stroke-width="0"/>
+<path d="M0,464 H980" fill="none" stroke="#546E7A" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="24" y="492" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">Containers: an account has its own access rights</text>
+<rect x="24" y="506" width="297.333" height="80" rx="10" fill="#2AA6A6" fill-opacity="0.4" stroke="#2AA6A6" stroke-width="2.5"/>
+<rect x="32" y="514" width="281.333" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="172.667" y="539" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Create a bucket</text>
+<text x="172.667" y="574" font-family="Consolas, Menlo, monospace" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">s3:CreateBucket</text>
+<rect x="341.333" y="506" width="297.333" height="80" rx="10" fill="#8D6E63" fill-opacity="0.4" stroke="#8D6E63" stroke-width="2.5"/>
+<rect x="349.333" y="514" width="281.333" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="490" y="539" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Create a user</text>
+<text x="490" y="574" font-family="Consolas, Menlo, monospace" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">iam:CreateUser</text>
+<rect x="658.667" y="506" width="297.333" height="80" rx="10" fill="#F07800" fill-opacity="0.4" stroke="#F07800" stroke-width="2.5"/>
+<rect x="666.667" y="514" width="281.333" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="807.333" y="539" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Change the rights of a user</text>
+<text x="807.333" y="574" font-family="Consolas, Menlo, monospace" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">iam:PutUserPolicy</text>
+<rect x="0" y="614" width="980" height="123" rx="0" fill="#F6ECD2" fill-opacity="1" stroke="none" stroke-width="0"/>
+<path d="M0,614 H980" fill="none" stroke="#C9B27C" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="33.0,624.0 35.7,631.3 43.5,631.6 37.4,636.4 39.5,643.9 33.0,639.6 26.5,643.9 28.6,636.4 22.5,631.6 30.3,631.3" fill="#FFC000" stroke="#262626" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="52" y="642" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">Peculiar to AWS</text>
+<text x="24" y="674" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">The sets are optional:</text>
+<text x="218.022" y="674" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">an entry can also mention single access rights, or all of them with s3:*.</text>
+<text x="24" y="699" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Conditions:</text>
+<text x="131.968" y="699" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">an access right can hold only from the network of the office, only after a login</text>
+<text x="24" y="724" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">with a second factor, or only for the objects with a certain tag.</text></svg>

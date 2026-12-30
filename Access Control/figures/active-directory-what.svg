@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 923" width="980" height="923" role="img"><title>Active Directory: operations and access rights</title><defs><pattern id="deny" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#C62828" fill-opacity=".10"/><line x1="0" y1="0" x2="0" y2="9" stroke="#C62828" stroke-width="3.5" stroke-opacity=".6"/></pattern></defs><rect width="980" height="923" fill="white"/><text x="490" y="34" font-family="Arial, Helvetica, sans-serif" font-size="26" text-anchor="middle" font-weight="bold" fill="#262626">Active Directory: operations and access rights</text>
+<rect x="14" y="52" width="952" height="42" rx="4" fill="#F3F3F3" fill-opacity="1" stroke="#262626" stroke-width="2"/>
+<text x="24" y="79" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Resource</text>
+<text x="130" y="79" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">an object: a person, a group, a computer...</text>
+<text x="24" y="166" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">Access rights</text>
+<text x="192" y="166" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#262626">Operations</text>
+<rect x="12" y="178" width="956" height="50" rx="12" fill="#4A90D9" fill-opacity="0.4" stroke="#4A90D9" stroke-width="2.5"/>
+<text x="24" y="209" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">RP</text>
+<rect x="72" y="184" width="240" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="192" y="209" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Read a property</text>
+<rect x="12" y="232" width="956" height="50" rx="12" fill="#F07800" fill-opacity="0.4" stroke="#F07800" stroke-width="2.5"/>
+<text x="24" y="263" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">WP</text>
+<rect x="72" y="238" width="240" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="192" y="263" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Modify a property</text>
+<rect x="12" y="286" width="956" height="50" rx="12" fill="#FFE600" fill-opacity="0.4" stroke="#FFE600" stroke-width="2.5"/>
+<text x="24" y="317" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">WS</text>
+<rect x="72" y="292" width="240" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="192" y="317" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Add oneself to a group</text>
+<rect x="12" y="340" width="956" height="50" rx="12" fill="#5BAA5B" fill-opacity="0.4" stroke="#5BAA5B" stroke-width="2.5"/>
+<text x="24" y="371" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">CA</text>
+<rect x="72" y="346" width="240" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="192" y="371" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Reset a password</text>
+<rect x="12" y="394" width="956" height="50" rx="12" fill="#C2185B" fill-opacity="0.4" stroke="#C2185B" stroke-width="2.5"/>
+<text x="24" y="425" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">SD</text>
+<rect x="72" y="400" width="240" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="192" y="425" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Delete the object</text>
+<rect x="12" y="448" width="956" height="50" rx="12" fill="#9B7FCB" fill-opacity="0.4" stroke="#9B7FCB" stroke-width="2.5"/>
+<text x="24" y="479" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">WD</text>
+<rect x="72" y="454" width="240" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="192" y="479" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Change the ACL</text>
+<rect x="12" y="502" width="956" height="50" rx="12" fill="#90A4AE" fill-opacity="0.4" stroke="#90A4AE" stroke-width="2.5"/>
+<text x="24" y="533" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">WO</text>
+<rect x="72" y="508" width="240" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="192" y="533" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Become the owner</text>
+<rect x="326" y="238" width="300" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="476" y="263" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Change the members of a group</text>
+<text x="790" y="142" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#262626">Sets of access rights</text>
+<text x="690" y="166" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">GR</text>
+<rect x="662" y="174" width="56" height="382" rx="12" fill="white" fill-opacity="0.35" stroke="#262626" stroke-width="2.5"/>
+<circle cx="690" cy="203.0" r="10" fill="#262626"/>
+<text x="790" y="166" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">GW</text>
+<rect x="762" y="174" width="56" height="382" rx="12" fill="white" fill-opacity="0.35" stroke="#262626" stroke-width="2.5"/>
+<circle cx="790" cy="257.0" r="10" fill="#262626"/>
+<circle cx="790" cy="311.0" r="10" fill="#262626"/>
+<text x="890" y="166" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">GA</text>
+<rect x="862" y="174" width="56" height="382" rx="12" fill="white" fill-opacity="0.35" stroke="#262626" stroke-width="2.5"/>
+<circle cx="890" cy="203.0" r="10" fill="#262626"/>
+<circle cx="890" cy="257.0" r="10" fill="#262626"/>
+<circle cx="890" cy="311.0" r="10" fill="#262626"/>
+<circle cx="890" cy="365.0" r="10" fill="#262626"/>
+<circle cx="890" cy="419.0" r="10" fill="#262626"/>
+<circle cx="890" cy="473.0" r="10" fill="#262626"/>
+<circle cx="890" cy="527.0" r="10" fill="#262626"/>
+<text x="24" y="580" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">Operations that no access right allows</text>
+<rect x="24" y="594" width="287.99" height="38" rx="4" fill="#E6E6E6" fill-opacity="1" stroke="#8C8C8C" stroke-width="2.5"/>
+<text x="167.995" y="619" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Add a computer to the domain</text>
+<text x="329.99" y="619" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">with a privilege: by default everybody has it, for 10 computers</text>
+<rect x="0" y="650" width="980" height="134" rx="0" fill="#F1F5F7" fill-opacity="1" stroke="none" stroke-width="0"/>
+<path d="M0,650 H980" fill="none" stroke="#546E7A" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="24" y="678" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">Containers: an OU has its own access rights</text>
+<rect x="24" y="692" width="456" height="80" rx="10" fill="#2AA6A6" fill-opacity="0.4" stroke="#2AA6A6" stroke-width="2.5"/>
+<rect x="32" y="700" width="440" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="252" y="725" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Create an object inside</text>
+<text x="252" y="760" font-family="Consolas, Menlo, monospace" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">CC</text>
+<rect x="500" y="692" width="456" height="80" rx="10" fill="#8D6E63" fill-opacity="0.4" stroke="#8D6E63" stroke-width="2.5"/>
+<rect x="508" y="700" width="440" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="728" y="725" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Delete an object inside</text>
+<text x="728" y="760" font-family="Consolas, Menlo, monospace" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">DC</text>
+<rect x="0" y="800" width="980" height="123" rx="0" fill="#F6ECD2" fill-opacity="1" stroke="none" stroke-width="0"/>
+<path d="M0,800 H980" fill="none" stroke="#C9B27C" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="33.0,810.0 35.7,817.3 43.5,817.6 37.4,822.4 39.5,829.9 33.0,825.6 26.5,829.9 28.6,822.4 22.5,817.6 30.3,817.3" fill="#FFC000" stroke="#262626" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="52" y="828" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">Peculiar to Active Directory</text>
+<text x="24" y="860" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Limited rights:</text>
+<text x="156.99" y="860" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">an entry can concern one property, such as the telephone, or one kind of object.</text>
+<text x="24" y="885" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">CA covers special operations:</text>
+<text x="289.406" y="885" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">each has a name, such as Reset Password. An entry can mention only one.</text>
+<text x="24" y="910" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Identities are also resources:</text>
+<text x="281.089" y="910" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">changing the members of a group gives them its access rights.</text></svg>
