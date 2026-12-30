@@ -2,7 +2,7 @@
 
 ACLs and identity-based rights are enough for many security requirements, but not for all of them. This document describes 5 realistic requirements that they cannot express, or that would be impractical to express with them. All of them can be implemented with **rules within the reference monitor, valid for the whole system**: for each requirement, the document describes the rule and its effect.
 
-The terms are those of [ACL-long.md](ACL%20Framework.md). The rules are simplified: they illustrate the idea, not all the details.
+The terms are those of [ACL Framework](ACL%20Framework.md). The rules are simplified: they illustrate the idea, not all the details.
 
 ## What we need to know
 
@@ -52,7 +52,7 @@ They correspond to the requirements of every reference monitor: the first means 
 
 | Requirement | With DAC | Labels required | What the rule guarantees |
 | --- | --- | --- | --- |
-| 1. No sharing at the owner's discretion | Impossible to guarantee | Role of the subject, kind of document | Only teachers read the original document. For its copies, requirement 2 is necessary |
+| 1. No sharing at the owner's discretion | Impossible in Linux; only in part in Windows | Role of the subject, kind of document | Only teachers read the original document. For its copies, requirement 2 is necessary |
 | 2. Confidentiality follows the content | Impossible to guarantee | Level of the subject and of the resource | The content does not reach a lower level within the system |
 | 3. A compromised service stays confined | Impractical | Program that the process executes, kind of resource | The service accesses only the resources that it needs, whoever controls it |
 | 4. What comes from the Internet cannot modify what is trusted | Impractical | Integrity level of the subject and of the resource | The program cannot modify the documents, if it starts with the correct level |
@@ -65,7 +65,7 @@ They correspond to the requirements of every reference monitor: the first means 
 > Exam papers can be read only by teachers. Not even the teacher who wrote a paper can give access to anyone else.
 
 - **Example**: Alice, a teacher, writes `exam.docx`. Bob, a student who helps her, asks to see it. Alice adds to the ACL an entry that allows Bob to read.
-- **Why DAC is not enough**: Alice is the owner, and by default an owner can change the ACL. The requirement is satisfied only as long as all the teachers respect it. One could give the ownership of all the papers to an administrator, but then an administrator must act for each new document.
+- **Why DAC is not enough**: Alice is the owner, and by default an owner can change the ACL. The requirement is satisfied only as long as all the teachers respect it. One could give the ownership of all the papers to an administrator, but then an administrator must act for each new document. In Windows, an entry for the special group `Owner Rights` can prevent Alice from changing the ACL, but not from creating a copy with a different ACL in another folder.
 - **Labels**: the subject has a *role* (`teacher`, `student`); the document has a *kind* (`exam`).
 - **Rule**: a subject can read a resource with label `exam` only if it has label `teacher`.
 - **Effect**: the entry added by Alice has no effect: the ACL allows Bob, but the rule does not.
@@ -133,7 +133,7 @@ In Linux, the ACL is examined first and the rules later; in Windows, the integri
 
 ## Support in the systems of the other documents
 
-The systems are those of [ACL.md](ACL%20Summary%20Tables.md) and [ACL-long.md](ACL%20Framework.md).
+The systems are those of [ACL Summary Tables](ACL%20Summary%20Tables.md) and [ACL Framework](ACL%20Framework.md).
 
 - **Yes** means that the system has mandatory access control in the sense of this document.
 - **In part** means that the administrators can set rules for the whole system or organization, which the owners of the resources cannot avoid. However, the rules are not a general mechanism based on labels.

@@ -72,8 +72,10 @@ extra_javascript:
   - javascripts/katex.js
   - javascripts/mermaid-participant-colors.js
   - javascripts/reset-nav.js
+  - javascripts/compare.js     # menus of the page "Compare the systems" (Access Control)
   - javascripts/goatcounter.js   # GoatCounter analytics, besides Google Analytics
   
 extra_css:
   - https://unpkg.com/katex@0/dist/katex.min.css
   - css/custom.css
+  - css/compare.css

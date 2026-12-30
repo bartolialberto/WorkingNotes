@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 1013" width="980" height="1013" role="img"><title>Postfix: who can do what</title><defs><pattern id="deny" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#C62828" fill-opacity=".10"/><line x1="0" y1="0" x2="0" y2="9" stroke="#C62828" stroke-width="3.5" stroke-opacity=".6"/></pattern></defs><rect width="980" height="1013" fill="white"/><text x="490" y="34" font-family="Arial, Helvetica, sans-serif" font-size="26" text-anchor="middle" font-weight="bold" fill="#262626">Postfix: who can do what</text>
+<rect x="14" y="52" width="952" height="74" rx="4" fill="#F3F3F3" fill-opacity="1" stroke="#262626" stroke-width="2"/>
+<text x="24" y="79" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Resource</text>
+<text x="130" y="79" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">the mail server of example.com</text>
+<text x="24" y="111" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Operations</text>
+<circle cx="141" cy="105" r="12" fill="#262626"/>
+<text x="141" y="111" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">I</text>
+<text x="160" y="111" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">write to example.com</text>
+<circle cx="367.049375" cy="105" r="12" fill="#262626"/>
+<text x="367.049" y="111" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">O</text>
+<text x="386.049" y="111" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">write outside (relay)</text>
+<circle cx="580.0909375" cy="105" r="12" fill="#262626"/>
+<text x="580.091" y="111" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">S</text>
+<text x="599.091" y="111" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">send as office</text>
+<rect x="28" y="155" width="612" height="198" rx="12" fill="#4A90D9" fill-opacity="0.3" stroke="#4A90D9" stroke-width="2.5"/>
+<rect x="188" y="357" width="58" height="58" rx="12" fill="#FFC000" fill-opacity="0.3" stroke="#FFC000" stroke-width="2.5"/>
+<rect x="734" y="159" width="214" height="124" rx="12" fill="#5BAA5B" fill-opacity="0.3" stroke="#5BAA5B" stroke-width="2.5"/>
+<rect x="503" y="294" width="286" height="118" rx="12" fill="url(#deny)" fill-opacity="1" stroke="#C62828" stroke-width="2.5"/>
+<circle cx="61" cy="188" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="61" y="194" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IO</text>
+<circle cx="139" cy="188" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="139" y="194" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IO</text>
+<circle cx="217" cy="188" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="217" y="194" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IO</text>
+<circle cx="295" cy="188" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="295" y="194" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IO</text>
+<circle cx="373" cy="188" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="373" y="194" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IO</text>
+<circle cx="451" cy="188" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="451" y="194" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IO</text>
+<circle cx="529" cy="188" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="529" y="194" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IO</text>
+<circle cx="607" cy="188" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="607" y="194" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IO</text>
+<rect x="663" y="166" width="44" height="44" rx="6" fill="#262626" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="685" y="194" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">I</text>
+<rect x="741" y="166" width="44" height="44" rx="6" fill="#262626" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="763" y="194" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IO</text>
+<rect x="819" y="166" width="44" height="44" rx="6" fill="#262626" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="841" y="194" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IO</text>
+<rect x="897" y="166" width="44" height="44" rx="6" fill="#262626" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="919" y="194" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IO</text>
+<circle cx="61" cy="254" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="61" y="260" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IO</text>
+<circle cx="139" cy="254" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="139" y="260" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IO</text>
+<circle cx="217" cy="254" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="217" y="260" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IO</text>
+<circle cx="295" cy="254" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="295" y="260" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IO</text>
+<circle cx="373" cy="254" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="373" y="260" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IO</text>
+<circle cx="451" cy="254" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="451" y="260" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IO</text>
+<circle cx="529" cy="254" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="529" y="260" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IO</text>
+<circle cx="607" cy="254" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="607" y="260" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IO</text>
+<rect x="663" y="232" width="44" height="44" rx="6" fill="#262626" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="685" y="260" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">I</text>
+<rect x="741" y="232" width="44" height="44" rx="6" fill="#262626" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="763" y="260" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IO</text>
+<rect x="819" y="232" width="44" height="44" rx="6" fill="#262626" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="841" y="260" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IO</text>
+<rect x="897" y="232" width="44" height="44" rx="6" fill="#262626" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="919" y="260" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IO</text>
+<circle cx="61" cy="320" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="61" y="326" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IO</text>
+<circle cx="139" cy="320" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="139" y="326" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IO</text>
+<circle cx="217" cy="320" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="217" y="326" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IO</text>
+<circle cx="295" cy="320" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="295" y="326" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IO</text>
+<circle cx="373" cy="320" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="373" y="326" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IO</text>
+<circle cx="451" cy="320" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="451" y="326" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IO</text>
+<circle cx="529" cy="320" r="23" fill="white" stroke="#262626" stroke-width="2.5"/>
+<circle cx="607" cy="320" r="23" fill="white" stroke="#262626" stroke-width="2.5"/>
+<rect x="663" y="298" width="44" height="44" rx="6" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<rect x="741" y="298" width="44" height="44" rx="6" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<rect x="819" y="298" width="44" height="44" rx="6" fill="#262626" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="841" y="326" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">I</text>
+<rect x="897" y="298" width="44" height="44" rx="6" fill="#262626" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="919" y="326" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">I</text>
+<rect x="39" y="364" width="44" height="44" rx="6" fill="#262626" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="61" y="392" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">I</text>
+<rect x="117" y="364" width="44" height="44" rx="6" fill="#262626" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="139" y="392" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">I</text>
+<circle cx="217" cy="386" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="217" y="392" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IOS</text>
+<rect x="273" y="364" width="44" height="44" rx="6" fill="#262626" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="295" y="392" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">I</text>
+<rect x="351" y="364" width="44" height="44" rx="6" fill="#262626" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="373" y="392" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">I</text>
+<rect x="429" y="364" width="44" height="44" rx="6" fill="#262626" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="451" y="392" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">I</text>
+<rect x="507" y="364" width="44" height="44" rx="6" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<rect x="585" y="364" width="44" height="44" rx="6" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<rect x="663" y="364" width="44" height="44" rx="6" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<rect x="741" y="364" width="44" height="44" rx="6" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<rect x="819" y="364" width="44" height="44" rx="6" fill="#262626" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="841" y="392" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">I</text>
+<rect x="897" y="364" width="44" height="44" rx="6" fill="#262626" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="919" y="392" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">I</text>
+<rect x="281.551" y="140" width="104.897" height="22" rx="11" fill="white" fill-opacity="1" stroke="#4A90D9" stroke-width="2.5"/>
+<text x="334" y="157" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#262626">any identity</text>
+<rect x="189.88" y="408" width="54.24" height="22" rx="11" fill="white" fill-opacity="1" stroke="#FFC000" stroke-width="2.5"/>
+<text x="217" y="425" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#262626">carol</text>
+<rect x="786.319" y="144" width="109.362" height="22" rx="11" fill="white" fill-opacity="1" stroke="#5BAA5B" stroke-width="2.5"/>
+<text x="841" y="161" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#262626">mynetworks</text>
+<rect x="607.773" y="405" width="76.455" height="22" rx="11" fill="white" fill-opacity="1" stroke="#C62828" stroke-width="2.5"/>
+<text x="646" y="422" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#262626">blocked</text>
+<text x="24" y="464" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">In most systems</text>
+<rect x="24" y="477" width="34" height="22" rx="6" fill="#4A90D9" fill-opacity="0.4" stroke="#4A90D9" stroke-width="2.5"/>
+<text x="70" y="494" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">any identity</text>
+<text x="189.033" y="494" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">relay allowed</text>
+<rect x="24" y="506" width="34" height="22" rx="6" fill="#FFC000" fill-opacity="0.4" stroke="#FFC000" stroke-width="2.5"/>
+<text x="70" y="523" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">carol</text>
+<text x="189.033" y="523" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">relay; sender office</text>
+<text x="24" y="560" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">Only in some systems</text>
+<rect x="24" y="573" width="34" height="22" rx="6" fill="#5BAA5B" fill-opacity="0.4" stroke="#5BAA5B" stroke-width="2.5"/>
+<text x="70" y="590" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">mynetworks</text>
+<text x="189.033" y="590" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">relay, for some addresses</text>
+<polygon points="410.8,575.0 413.0,580.9 419.3,581.2 414.4,585.2 416.1,591.3 410.8,587.8 405.5,591.3 407.2,585.2 402.2,581.2 408.5,580.9" fill="#FFC000" stroke="#262626" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="24" y="602" width="34" height="22" rx="6" fill="url(#deny)" fill-opacity="1" stroke="#C62828" stroke-width="2.5"/>
+<text x="70" y="619" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">blocked</text>
+<text x="189.033" y="619" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#C62828">reject, for some addresses</text>
+<rect x="24" y="631" width="34" height="22" rx="6" fill="#8C8C8C" fill-opacity="0.4" stroke="#8C8C8C" stroke-width="2.5"/>
+<text x="70" y="648" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">everybody</text>
+<text x="189.033" y="648" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">write inside: no rule rejects it</text>
+<polygon points="432.1,633.0 434.3,638.9 440.7,639.2 435.7,643.2 437.4,649.3 432.1,645.8 426.8,649.3 428.5,643.2 423.6,639.2 429.9,638.9" fill="#FFC000" stroke="#262626" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="24" y="677" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">There are no owners and no privileges.</text>
+<text x="506" y="464" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">What some subjects obtain</text>
+<circle cx="533" cy="502" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="533" y="508" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IO</text>
+<text x="570" y="498" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">a session with an identity</text>
+<text x="570" y="519" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">can write to everybody</text>
+<circle cx="533" cy="558" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="533" y="564" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IOS</text>
+<text x="570" y="554" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">carol</text>
+<text x="570" y="575" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">can also use the sender office</text>
+<rect x="511" y="592" width="44" height="44" rx="6" fill="#262626" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="533" y="620" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">IO</text>
+<text x="570" y="610" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">the web server, in mynetworks</text>
+<text x="570" y="631" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">relays, although it has no identity</text>
+<rect x="511" y="648" width="44" height="44" rx="6" fill="#262626" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="533" y="676" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">I</text>
+<text x="570" y="666" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">a server outside</text>
+<text x="570" y="687" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">can only write to example.com</text>
+<circle cx="533" cy="726" r="23" fill="white" stroke="#262626" stroke-width="2.5"/>
+<text x="570" y="722" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">an identity, from a blocked address</text>
+<text x="570" y="743" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">nothing: one rejection is enough</text>
+<text x="24" y="792" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">How the entries are combined</text>
+<rect x="24" y="806" width="254.262" height="38" rx="6" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="151.131" y="831" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">client address</text>
+<path d="M282.262,825 H298.262" fill="none" stroke="#262626" stroke-width="3" stroke-linejoin="round"/>
+<path d="M308.262,825 l-12,-7 v14 Z" fill="#262626"/>
+<rect x="312.262" y="806" width="192.244" height="38" rx="6" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="408.384" y="831" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">sender</text>
+<path d="M508.506,825 H524.506" fill="none" stroke="#262626" stroke-width="3" stroke-linejoin="round"/>
+<path d="M534.506,825 l-12,-7 v14 Z" fill="#262626"/>
+<rect x="538.506" y="806" width="175.256" height="38" rx="6" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="626.134" y="831" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">relay</text>
+<path d="M717.762,825 H733.762" fill="none" stroke="#262626" stroke-width="3" stroke-linejoin="round"/>
+<path d="M743.762,825 l-12,-7 v14 Z" fill="#262626"/>
+<rect x="747.762" y="806" width="208.238" height="38" rx="6" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="851.881" y="831" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">recipient</text>
+<text x="24" y="869" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">A message must pass all the lists. In each one, the first rule that decides ends the list.</text>
+<rect x="0" y="890" width="980" height="123" rx="0" fill="#F6ECD2" fill-opacity="1" stroke="none" stroke-width="0"/>
+<path d="M0,890 H980" fill="none" stroke="#C9B27C" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="33.0,900.0 35.7,907.3 43.5,907.6 37.4,912.4 39.5,919.9 33.0,915.6 26.5,919.9 28.6,912.4 22.5,907.6 30.3,907.3" fill="#FFC000" stroke="#262626" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="52" y="918" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">Peculiar to Postfix</text>
+<text x="24" y="950" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Many subjects have no identity:</text>
+<text x="304.031" y="950" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">for them, the rules consider the network address.</text>
+<text x="24" y="975" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">What no rule rejects is accepted.</text>
+<text x="312.069" y="975" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">In most systems it is denied.</text>
+<text x="24" y="1000" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">The order of the rules matters:</text>
+<text x="293.037" y="1000" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">an OK ends its list, and the next rules of that list are not examined.</text></svg>

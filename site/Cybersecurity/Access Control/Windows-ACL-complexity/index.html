@@ -1,0 +1,3909 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://bartolialberto.github.io/WorkingNotes/Cybersecurity/Access%20Control/Windows-ACL-complexity/">
+      
+      
+        <link rel="prev" href="../Windows%20AD-ACL-complexity%201/">
+      
+      
+        <link rel="next" href="../../../LLM%20Analyses/Accuracy/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../bernabeusmall.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Windows and Active Directory: why it is difficult to know who can do what - Working Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+      <link rel="stylesheet" href="../../../css/custom.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-EJTSMX9L1M"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-EJTSMX9L1M",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-EJTSMX9L1M",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>if("undefined"!=typeof __md_analytics){var consent=__md_get("__consent");consent&&consent.analytics&&__md_analytics()}</script>
+  
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#what-we-need-to-know" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://bartoli.inginf.units.it" title="Working Notes" class="md-header__button md-logo" aria-label="Working Notes" data-md-component="logo">
+      
+  <img src="../../../bernabeusmall.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Working Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Windows and Active Directory: why it is difficult to know who can do what
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://bartoli.inginf.units.it" title="Working Notes" class="md-nav__button md-logo" aria-label="Working Notes" data-md-component="logo">
+      
+  <img src="../../../bernabeusmall.png" alt="logo">
+
+    </a>
+    Working Notes
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Working Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corso Principi IA per Ingegneria
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Corso Principi IA per Ingegneria
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Corso%20Principi%20IA%20per%20Ingegneria/AI%20Intro%20-%20Parte%201/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parte 1 - Machine Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Corso%20Principi%20IA%20per%20Ingegneria/AI%20Intro%20-%20Parte%202/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parte 2 - LLM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Corso%20Principi%20IA%20per%20Ingegneria/Array%20e%20Matrici/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Array (Vettori) e Matrici
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cybersecurity
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cybersecurity
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%20in%20cybersec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI in Cybersec
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Crime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Driver%20abuse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Driver abuse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Economics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attack Economics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../IoC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IoC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Persistence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Persistence in Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Phishing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phishing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Secure%20Development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Secure Software Development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Secure%20email/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Secure Email
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Technical%20Quirks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical quirks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_11" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_11" id="__nav_3_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Access Control
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_11_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Access Control
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ACL%20Framework/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Access Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ACL%20Summary%20Tables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ACL Summary Tables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Mandatory-access-control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security requirements that need mandatory access control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Windows%20AD-ACL-complexity%201/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows Active Directory: from complexity to privilege escalation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows and Active Directory: why it is difficult to know who can do what
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows and Active Directory: why it is difficult to know who can do what
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-we-need-to-know" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What we need to know
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#who-identities-and-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who: identities and groups
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Who: identities and groups">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#preliminary-the-groups-created-by-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preliminary: the groups created by default
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-each-identity-belongs-to-many-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Each identity belongs to many groups
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-many-groups-are-created-by-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Many groups are created by default
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-some-groups-do-not-have-a-list-of-members" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Some groups do not have a list of members
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-access-rights-and-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What: access rights and operations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What: access rights and operations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#4-there-are-many-access-rights-and-many-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. There are many access rights and many operations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-the-right-may-be-on-another-resource" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. The right may be on another resource
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-acl-is-evaluated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the ACL is evaluated
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How the ACL is evaluated">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#6-allow-and-deny-can-be-together" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Allow and deny can be together
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-inheritance-adds-entries-to-the-acl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Inheritance adds entries to the ACL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-inheritance-may-give-contradictory-indications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Inheritance may give contradictory indications
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#beyond-the-acl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Beyond the ACL
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Beyond the ACL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#9-owners-and-privileges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Owners and privileges
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-several-checks-in-sequence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Several checks in sequence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-changes-do-not-have-immediate-effect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Changes do not have immediate effect
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-indirect-power" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Indirect power
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#putting-all-together" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Putting all together
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Putting all together">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#windows-can-bob-delete-csharedplantxt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows: can Bob delete C:\Shared\plan.txt?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#active-directory-can-dave-reset-the-password-of-alice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Active Directory: can Dave reset the password of Alice?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#can-a-tool-give-the-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Can a tool give the answer?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#is-windows-badly-designed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Is Windows badly designed?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sources">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#microsoft-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Microsoft documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other sources
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM Analyses
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LLM Analyses
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLM%20Analyses/Accuracy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accuracy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLM%20Analyses/Economics%20and%20Technology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Economics and Technology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLM%20Analyses/Hallucinations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hallucinations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLM%20Analyses/Reliability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reliability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLM%20Analyses/Summarization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Summarization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM Internals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LLM Internals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLM%20Internals/Coding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM and Coding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLM%20Internals/LLM%20Internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLM%20Internals/LLM%20and%20Cybersecurity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM and Cybersecurity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLM%20Internals/LLM%20vs%20AI%20Agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM vs AI Agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLM%20Internals/Training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Training an LLM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLM%20Internals/Vulnerability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vulnerability search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TLS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    TLS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../TLS/AitM%20-%20HTTPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TLS and HTTPS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../TLS/QUIC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    QUIC and HTTP/3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../TLS/Understanding_MITM_proxies_with_HTTPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Understanding MITM proxies with HTTPS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat Modeling
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Threat Modeling
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Threat%20Modeling/Methodology%201/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methodology 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Threat%20Modeling/Methodology%202/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methodology 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Threat%20Modeling/STRIDE%20-%20Definitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    STRIDE Definitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Threat%20Modeling/Threat%20Dragon%20vs%20pytm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat Dragon vs pytm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_5" id="__nav_7_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Example   Chrome
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Example   Chrome
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Threat%20Modeling/Example%20-%20Chrome/Vivaldi%20DFD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vivaldi (Chromium) processes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Threat%20Modeling/Example%20-%20Chrome/Vivaldi%20DLL%20Summary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vivaldi Loaded-DLL risk summary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Threat%20Modeling/Example%20-%20Chrome/threat-analysis-chrome-stages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat analysis: Chrome on Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_6" id="__nav_7_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Example   Same Zone
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Example   Same Zone
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Threat%20Modeling/Example%20-%20Same%20Zone/Threat%20Analysis%20-%20Same%20Zone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat Analysis   Same Zone
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_6_2" id="__nav_7_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_7_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Input
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Threat%20Modeling/Example%20-%20Same%20Zone/Input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_6_3" id="__nav_7_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Output   Threat Dragon
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_7_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Output   Threat Dragon
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Threat%20Modeling/Example%20-%20Same%20Zone/Output%20-%20Threat%20Dragon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Output - Threat Dragon
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_6_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_6_4" id="__nav_7_6_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Output   pytm
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_7_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_6_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Output   pytm
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Threat%20Modeling/Example%20-%20Same%20Zone/Output%20-%20pytm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Output - pytm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Windows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Windows/Application%20Control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application and Behavior Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Windows/Credential%20Storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Credential Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Windows/Integrity%201/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows Integrity Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Windows/WinRM%20and%20PsExec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WinRM and PsExec
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-we-need-to-know" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What we need to know
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#who-identities-and-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who: identities and groups
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Who: identities and groups">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#preliminary-the-groups-created-by-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preliminary: the groups created by default
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-each-identity-belongs-to-many-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Each identity belongs to many groups
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-many-groups-are-created-by-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Many groups are created by default
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-some-groups-do-not-have-a-list-of-members" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Some groups do not have a list of members
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-access-rights-and-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What: access rights and operations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What: access rights and operations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#4-there-are-many-access-rights-and-many-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. There are many access rights and many operations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-the-right-may-be-on-another-resource" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. The right may be on another resource
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-acl-is-evaluated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the ACL is evaluated
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How the ACL is evaluated">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#6-allow-and-deny-can-be-together" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Allow and deny can be together
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-inheritance-adds-entries-to-the-acl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Inheritance adds entries to the ACL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-inheritance-may-give-contradictory-indications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Inheritance may give contradictory indications
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#beyond-the-acl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Beyond the ACL
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Beyond the ACL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#9-owners-and-privileges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Owners and privileges
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-several-checks-in-sequence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Several checks in sequence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-changes-do-not-have-immediate-effect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Changes do not have immediate effect
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-indirect-power" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Indirect power
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#putting-all-together" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Putting all together
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Putting all together">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#windows-can-bob-delete-csharedplantxt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows: can Bob delete C:\Shared\plan.txt?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#active-directory-can-dave-reset-the-password-of-alice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Active Directory: can Dave reset the password of Alice?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#can-a-tool-give-the-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Can a tool give the answer?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#is-windows-badly-designed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Is Windows badly designed?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sources">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#microsoft-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Microsoft documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other sources
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="windows-and-active-directory-why-it-is-difficult-to-know-who-can-do-what">Windows and Active Directory: why it is difficult to know who can do what</h1>
+<p>Suppose we have a file on a Windows computer. The question is simple: <strong>who can read it? Who can delete it?</strong></p>
+<p>Windows stores the access rights in the ACL of the file, so it seems enough to look at the ACL. In practice, finding the answer is very difficult. The rules are clear and precise, but there are many of them, and the information required is scattered in many places.</p>
+<p>This document lists 12 reasons. For each one there are two examples:</p>
+<ul>
+<li><strong>Windows</strong>: a single computer, <code>PC1</code>, with its own identities and groups;</li>
+<li><strong>Active Directory</strong>: an organization with many computers, whose identities and groups are stored in a central archive.</li>
+</ul>
+<p>The terms are those of <a href="../ACL%20Framework/">ACL Framework</a>, sections "Windows" and "Windows Active Directory". The examples are simplified: they illustrate the idea, not all the details.</p>
+<p>The last section shows how an attacker can exploit this complexity in Active Directory.</p>
+<h2 id="what-we-need-to-know">What we need to know</h2>
+<ul>
+<li>An <strong>ACL</strong> is a list of <strong>entries</strong>. Each entry <strong>allows</strong> or <strong>denies</strong> some access rights to an identity or to a group.</li>
+<li>A right that no entry mentions is denied.</li>
+<li>A file <strong>inherits</strong> entries from the folder that contains it. The entries written directly on the file are called <strong>explicit</strong>.</li>
+<li>In <strong>Active Directory</strong> (AD), the identities and the groups are objects, and have an ACL too. They are placed in containers called <strong>organizational units</strong> (OU), similar to folders. A name such as <code>CORP\Bob</code> indicates an identity of the domain <code>CORP</code>, that is, of the organization.</li>
+</ul>
+<h2 id="overview">Overview</h2>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Reason</th>
+<th>In one sentence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Who</strong></td>
+<td>1. Many groups for each identity</td>
+<td>The rights of all the groups add up.</td>
+</tr>
+<tr>
+<td></td>
+<td>2. Groups created by default</td>
+<td>Identities are in groups that nobody has chosen.</td>
+</tr>
+<tr>
+<td></td>
+<td>3. Groups without a list of members</td>
+<td>Windows decides who is in them at the moment of access.</td>
+</tr>
+<tr>
+<td><strong>What</strong></td>
+<td>4. Many access rights and operations</td>
+<td>There are tens of rights and hundreds of operations, and the mapping is not one-to-one.</td>
+</tr>
+<tr>
+<td></td>
+<td>5. Right on another resource</td>
+<td>The ACL of the resource may not contain the answer.</td>
+</tr>
+<tr>
+<td><strong>How the ACL is evaluated</strong></td>
+<td>6. Allow and deny together</td>
+<td>One entry is not enough to know the answer.</td>
+</tr>
+<tr>
+<td></td>
+<td>7. Inheritance adds entries</td>
+<td>The ACL contains entries written elsewhere, by others.</td>
+</tr>
+<tr>
+<td></td>
+<td>8. Inheritance may contradict</td>
+<td>Two entries say the opposite, and "deny always wins" is false.</td>
+</tr>
+<tr>
+<td><strong>Beyond the ACL</strong></td>
+<td>9. Owners and privileges</td>
+<td>Some identities have rights that the ACL does not show.</td>
+</tr>
+<tr>
+<td></td>
+<td>10. Several checks in sequence</td>
+<td>The ACL allows, but another check denies.</td>
+</tr>
+<tr>
+<td></td>
+<td>11. Changes do not have immediate effect</td>
+<td>The ACL and the groups say one thing, a running program can do another.</td>
+</tr>
+<tr>
+<td></td>
+<td>12. Indirect power</td>
+<td>Whoever controls an identity or a group obtains its rights.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="who-identities-and-groups">Who: identities and groups</h2>
+<h3 id="preliminary-the-groups-created-by-default">Preliminary: the groups created by default</h3>
+<p>This list is not to be memorized. It shows <strong>how many</strong> groups exist before anybody creates one, and is useful for understanding better the consequences of reasons 1 and 2.</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Groups created by default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows</strong>: each computer</td>
+<td><strong>19</strong></td>
+</tr>
+<tr>
+<td><strong>Active Directory</strong>: the domain</td>
+<td><strong>53</strong>: 18 with the same names as those of a single computer, and 35 more</td>
+</tr>
+<tr>
+<td><strong>Both</strong>: special groups, without a list of members (reason 3)</td>
+<td><strong>30</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The numbers are those of the Microsoft documentation. They change slightly with the version of Windows and with the components installed: for example, <code>DnsAdmins</code> exists only where the DNS server has been installed.</p>
+<p><strong>Windows: 19 groups on each computer</strong></p>
+<table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Groups</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Administration</td>
+<td><code>Administrators</code>, <code>Power Users</code>, <code>System Managed Accounts</code>, <code>Device Owners</code></td>
+</tr>
+<tr>
+<td>Normal use</td>
+<td><code>Users</code>, <code>Guests</code></td>
+</tr>
+<tr>
+<td>Access from another computer</td>
+<td><code>Remote Desktop Users</code>, <code>Remote Management Users</code>, <code>Distributed COM Users</code>, <code>Access Control Assistance Operators</code></td>
+</tr>
+<tr>
+<td>Single administration tasks</td>
+<td><code>Backup Operators</code>, <code>Network Configuration Operators</code>, <code>Cryptographic Operators</code>, <code>Hyper-V Administrators</code>, <code>Event Log Readers</code>, <code>Performance Log Users</code>, <code>Performance Monitor Users</code></td>
+</tr>
+<tr>
+<td>Used by Windows components</td>
+<td><code>IIS_IUSRS</code>, <code>Replicator</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Active Directory: 35 more groups</strong></p>
+<p>The domain also has all the groups of the previous table, except <code>Power Users</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Groups</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Administration of the organization</td>
+<td><code>Domain Admins</code>, <code>Enterprise Admins</code>, <code>Schema Admins</code>, <code>Key Admins</code>, <code>Enterprise Key Admins</code>, <code>Group Policy Creator Owners</code></td>
+</tr>
+<tr>
+<td>Single administration tasks</td>
+<td><code>Account Operators</code>, <code>Server Operators</code>, <code>Print Operators</code>, <code>DnsAdmins</code>, <code>DHCP Administrators</code>, <code>DHCP Users</code>, <code>Storage Replica Administrators</code>, <code>Incoming Forest Trust Builders</code></td>
+</tr>
+<tr>
+<td>All the identities of a kind</td>
+<td><code>Domain Users</code>, <code>Domain Guests</code>, <code>Domain Computers</code>, <code>Domain Controllers</code>, <code>Read-only Domain Controllers</code>, <code>Enterprise Read-only Domain Controllers</code></td>
+</tr>
+<tr>
+<td>Servers with a special role</td>
+<td><code>Cert Publishers</code>, <code>Cloneable Domain Controllers</code>, <code>DnsUpdateProxy</code>, <code>RAS and IAS Servers</code>, <code>RDS Endpoint Servers</code>, <code>RDS Management Servers</code>, <code>RDS Remote Access Servers</code>, <code>Terminal Server License Servers</code></td>
+</tr>
+<tr>
+<td>Protection and compatibility</td>
+<td><code>Protected Users</code>, <code>Allowed RODC Password Replication</code>, <code>Denied RODC Password Replication</code>, <code>Pre–Windows 2000 Compatible Access</code>, <code>Windows Authorization Access</code>, <code>Certificate Service DCOM Access</code>, <code>WinRMRemoteWMIUsers__</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Special groups: 30, in both cases</strong></p>
+<p>Some of them are meaningful only in Active Directory.</p>
+<table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Groups</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How the identity has reached the computer</td>
+<td><code>Interactive</code>, <code>Console logon</code>, <code>Remote Interactive Logon</code>, <code>Terminal Server User</code>, <code>Network</code>, <code>Dialup</code>, <code>Batch</code>, <code>Service</code>, <code>Proxy</code></td>
+</tr>
+<tr>
+<td>How the identity has been verified</td>
+<td><code>Authenticated Users</code>, <code>Anonymous Logon</code>, <code>NTLM Authentication</code>, <code>Digest Authentication</code>, <code>SChannel Authentication</code>, <code>Authentication authority asserted identity</code>, <code>Service asserted identity</code>, <code>Key trust</code>, <code>Fresh Public Key identity</code>, <code>MFA key property</code>, <code>Attested key property</code></td>
+</tr>
+<tr>
+<td>Where the identity comes from</td>
+<td><code>Everyone</code>, <code>This Organization</code>, <code>Other Organization</code>, <code>Enterprise Domain Controllers</code></td>
+</tr>
+<tr>
+<td>Relation with the resource</td>
+<td><code>Creator Owner</code>, <code>Creator Group</code>, <code>Owner Rights</code>, <code>Principal Self</code></td>
+</tr>
+<tr>
+<td>Others</td>
+<td><code>Restricted</code>, <code>Window Manager\Window Manager Group</code></td>
+</tr>
+</tbody>
+</table>
+<p>Three observations:</p>
+<ul>
+<li><strong>The names do not say everything.</strong> From the names, it is not evident what a member of <code>Server Operators</code> or <code>Account Operators</code> can do, nor that <code>Backup Operators</code> can read all the files.</li>
+<li><strong>Nobody has chosen.</strong> Suppose Bob is a new identity of the domain, and nobody has inserted him in any group. When he works on <code>PC1</code>, he is already in at least 5 groups: <code>Domain Users</code>, <code>Users</code>, <code>Everyone</code>, <code>Authenticated Users</code>, <code>Interactive</code>.</li>
+<li><strong>This is only the beginning.</strong> An organization adds its own groups, such as <code>Staff</code> and <code>Tutors</code>, often more numerous than those created by default.</li>
+</ul>
+<p>To see the groups of a real system, use these PowerShell commands: <code>Get-LocalGroup</code> for a computer, <code>Get-ADGroup -Filter *</code> for a domain. The command <code>whoami /groups</code> shows the groups of the current identity, including the special ones.</p>
+<h3 id="1-each-identity-belongs-to-many-groups">1. Each identity belongs to many groups</h3>
+<p>An ACL normally mentions groups, not single identities. An identity can be in many groups, and the same identities can be in several groups at once. The rights allowed to all these groups <strong>add up</strong>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Situation</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows</strong></td>
+<td>The ACL of <code>plan.txt</code> has two entries: <code>Readers</code> can read, <code>Writers</code> can write. Bob is in both groups.</td>
+<td>Bob can read and write. No single entry says so.</td>
+</tr>
+<tr>
+<td><strong>Active Directory</strong></td>
+<td>The ACL of <code>plan.txt</code> has one entry: <code>Staff</code> can read. Bob is in <code>Tutors</code>, and <code>Tutors</code> is in <code>Staff</code>.</td>
+<td>Bob can read, but neither his name nor his group is in the ACL. In AD, groups can contain groups, on several levels.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-many-groups-are-created-by-default">2. Many groups are created by default</h3>
+<p>Windows creates many groups by itself (19 on a computer, 53 in a domain: see the preliminary subsection) and inserts identities in some of them automatically. These groups appear in many ACLs.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Situation</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows</strong></td>
+<td>The ACL of folder <code>C:\Projects</code> has an entry: <code>Users</code> can read. Alice creates on <code>PC1</code> an identity for Bob, who only has to use the printer. She does not insert him in any group.</td>
+<td>Bob can read the folder. Windows has created <code>Users</code> and has inserted in it <code>Authenticated Users</code>, that is, whoever enters with valid credentials. Alice has chosen neither of the two.</td>
+</tr>
+<tr>
+<td><strong>Active Directory</strong></td>
+<td>The ACL of a folder of <code>PC1</code> has an entry: <code>Users</code> can read. Then <code>PC1</code> joins the domain.</td>
+<td>Windows inserts the group <code>Domain Users</code> in <code>Users</code>. All the persons of the organization, even thousands, can now read the folder. The ACL has not changed.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-some-groups-do-not-have-a-list-of-members">3. Some groups do not have a list of members</h3>
+<p>For some special groups, nobody can see or change the members. Windows decides who belongs to them according to <strong>how</strong> the access occurs.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Situation</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows</strong></td>
+<td>The ACL of <code>plan.txt</code> has one entry: <code>INTERACTIVE</code> can read. This group contains whoever is working directly on the computer.</td>
+<td>Bob can read the file while he works on <code>PC1</code>. He cannot read it from another computer through the network. The identity is the same.</td>
+</tr>
+<tr>
+<td><strong>Active Directory</strong></td>
+<td>The ACL of <code>plan.txt</code> has one entry: <code>Authenticated Users</code> can read.</td>
+<td>Whoever has entered with valid credentials can read: all the persons of the domain, but also the computers, which have identities too. There is no list to look at.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-access-rights-and-operations">What: access rights and operations</h2>
+<h3 id="4-there-are-many-access-rights-and-many-operations">4. There are many access rights and many operations</h3>
+<p><strong>How many access rights?</strong> Each kind of resource has its own. The following table counts the elementary rights, that is, those that cannot be divided further.</p>
+<table>
+<thead>
+<tr>
+<th>Kind of resource</th>
+<th>Access rights</th>
+<th>Some examples</th>
+<th>Operations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File or folder</td>
+<td><strong>14</strong></td>
+<td>read data, append data, read attributes, delete, change the ACL</td>
+<td>about <strong>130</strong> functions</td>
+</tr>
+<tr>
+<td>Service</td>
+<td><strong>13</strong></td>
+<td>start, stop, pause, change the configuration</td>
+<td>about <strong>20</strong> functions</td>
+</tr>
+<tr>
+<td>Registry key</td>
+<td><strong>10</strong></td>
+<td>read a value, write a value, create a subkey</td>
+<td>about <strong>40</strong> functions</td>
+</tr>
+<tr>
+<td>Process</td>
+<td><strong>17</strong></td>
+<td>terminate, read the memory, write the memory</td>
+<td>not counted</td>
+</tr>
+<tr>
+<td>Object of Active Directory</td>
+<td><strong>14</strong>, but see below</td>
+<td>read a property, write a property, create an object</td>
+<td>only <strong>6</strong> kinds of request: search, compare, add, delete, modify, rename or move</td>
+</tr>
+</tbody>
+</table>
+<p>The operations are the functions listed in the Microsoft documentation; for Active Directory, the requests of the LDAP standard that concern objects. The numbers give the order of magnitude: some functions do not require any right. There are also other kinds of resources, such as printers, network shares and threads.</p>
+<p><strong>In Active Directory, 14 is only apparently a small number</strong>, because many rights can be limited to a part of the object:</p>
+<ul>
+<li>the rights to read and write a property can concern any one of more than <strong>1400</strong> kinds of property; an account of a person can have more than <strong>350</strong>;</li>
+<li>the right to create an object can concern any one of more than <strong>250</strong> kinds of object;</li>
+<li>the "special" right corresponds in fact to more than <strong>50</strong> different rights, such as <code>Reset Password</code>.</li>
+</ul>
+<p><strong>Windows shows a simplified view.</strong> For files, the 14 elementary rights are grouped in a few sets with a simple name. "Modify" contains 11 of them, "Full control" all 14. The three additional ones are the most dangerous: delete the content of a folder, change the ACL, become the owner.</p>
+<p><strong>The mapping between operations and access rights is not one-to-one.</strong> Knowing the two lists is thus not enough:</p>
+<table>
+<thead>
+<tr>
+<th>Difficulty</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One operation, <strong>different rights</strong> depending on its parameters</td>
+<td>The function <code>CreateFile</code> opens a file: it may require the right to read, to write or to delete, depending on what the program declares. In AD, "modify" requires a different right for each property.</td>
+</tr>
+<tr>
+<td>One operation, <strong>several rights together</strong></td>
+<td>Moving a file to another folder requires the right to delete it from the first folder <strong>and</strong> the right to create files in the second one.</td>
+</tr>
+<tr>
+<td>One operation, <strong>alternative rights</strong></td>
+<td>Deleting a file requires a right on the file <strong>or</strong> another right on its folder (reason 5).</td>
+</tr>
+<tr>
+<td>One right, <strong>much more than its name says</strong></td>
+<td>"Change the configuration" of a service includes choosing which program the service executes. Whoever has it can execute any program with the identity of the service, often a very powerful one.</td>
+</tr>
+<tr>
+<td>Same internal code, <strong>different meanings</strong></td>
+<td>Windows stores each right as a number. The number <code>0x20</code> means "execute" for a file, "enter" for a folder, "stop" for a service, "write the memory" for a process, "write a property" for an object of AD.</td>
+</tr>
+</tbody>
+</table>
+<p>The consequence is that a simple question may have a complex answer:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Situation</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows</strong></td>
+<td>Alice wants Bob to be able to change <code>plan.txt</code>. She chooses "Full control" instead of "Modify", because the two seem similar.</td>
+<td>Bob can also change the ACL of the file, and thus let other persons in. This right is one of the three that "Modify" does not include.</td>
+</tr>
+<tr>
+<td><strong>Active Directory</strong></td>
+<td>The helpdesk has the right to "write" on the account of Bob, which can have more than 350 properties.</td>
+<td>"Write" is not a sufficient answer: the entry may concern all the properties or only one, such as the telephone number. One must look at the details of the entry.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="5-the-right-may-be-on-another-resource">5. The right may be on another resource</h3>
+<p>Reason 4 has shown that the mapping is complex. This is the case that causes most mistakes: the right that decides is <strong>on another resource</strong>, not on the one that we are examining.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Situation</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows</strong></td>
+<td>Bob does not have the right to delete <code>plan.txt</code>. He has the right "delete subfolders and files" on the folder that contains it.</td>
+<td>Bob can delete the file. Looking only at the ACL of the file, one would say the opposite.</td>
+</tr>
+<tr>
+<td><strong>Active Directory</strong></td>
+<td>We want to know who can insert Bob in group <code>Staff</code>. We look at the ACL of Bob's account, and find nothing.</td>
+<td>The right required is on the <strong>group</strong>: "write the property <em>members</em>". Nothing on Bob's account shows it.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-the-acl-is-evaluated">How the ACL is evaluated</h2>
+<h3 id="6-allow-and-deny-can-be-together">6. Allow and deny can be together</h3>
+<p>An ACL can contain entries that allow and entries that deny. Finding an entry that allows is not enough: one must verify that no other entry denies.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Situation</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows</strong></td>
+<td>The ACL of <code>plan.txt</code> has two explicit entries: <code>Staff</code> is allowed to read, <code>Interns</code> is denied. Bob is in both groups.</td>
+<td>Bob cannot read. Whoever sees only the entry for <code>Staff</code> gives the wrong answer.</td>
+</tr>
+<tr>
+<td><strong>Active Directory</strong></td>
+<td>The ACL of an OU has two explicit entries: <code>Helpdesk</code> is allowed to create accounts, <code>Interns</code> is denied. Carol is in <code>Helpdesk</code> and in <code>Milan Office</code>, which is in <code>Interns</code>.</td>
+<td>Carol cannot create accounts. To discover it, one must also follow the groups contained in other groups.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="7-inheritance-adds-entries-to-the-acl">7. Inheritance adds entries to the ACL</h3>
+<p>A resource receives entries from the containers above it. The person who manages the resource may not know them, because someone else has written them elsewhere.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Situation</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows</strong></td>
+<td>Alice creates <code>plan.txt</code> in <code>C:\Shared</code> and adds one entry: Bob can read. The folder has an entry, inherited by its files: <code>Staff</code> can modify.</td>
+<td>Alice believes that only Bob can read her file. All the members of <code>Staff</code> can read it, and also modify it.</td>
+</tr>
+<tr>
+<td><strong>Active Directory</strong></td>
+<td>The account of Bob is in OU <code>Tutors</code>, which is in OU <code>Teaching</code>, which is in the domain. Years ago, an administrator added an entry on the whole domain: <code>Helpdesk</code> can reset passwords.</td>
+<td>The helpdesk can reset the password of Bob. The entry was written three levels above.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="8-inheritance-may-give-contradictory-indications">8. Inheritance may give contradictory indications</h3>
+<p>Two entries may say the opposite. Many people believe that "deny always wins", but it is <strong>false</strong>. Two rules come first:</p>
+<ol>
+<li>an <strong>explicit</strong> entry prevails over an inherited one;</li>
+<li>among inherited entries, that of the <strong>nearest</strong> container prevails.</li>
+</ol>
+<p>Only between entries at the same level does deny prevail over allow.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Situation</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows</strong></td>
+<td>Folder <code>C:\Shared</code> denies reading to <code>Interns</code>, and its files inherit the entry. The file <code>plan.txt</code> has an explicit entry: Bob can read. Bob is in <code>Interns</code>.</td>
+<td>Bob <strong>can</strong> read. The explicit allow prevails over the inherited deny.</td>
+</tr>
+<tr>
+<td><strong>Active Directory</strong></td>
+<td>An entry on the whole domain denies <code>Interns</code> the right to reset passwords. An entry on OU <code>Students</code> allows it.</td>
+<td>The members of <code>Interns</code> <strong>can</strong> reset the passwords of the students. Both entries are inherited, but the OU is nearer than the domain.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="beyond-the-acl">Beyond the ACL</h2>
+<h3 id="9-owners-and-privileges">9. Owners and privileges</h3>
+<p>Some rights do not appear as entries in the ACL. The <strong>owner</strong> of a resource can, by default, change its ACL, even if no entry says so. A <strong>privilege</strong> is a right on the whole computer, which may avoid the ACLs.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Situation</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows</strong></td>
+<td>The ACL of <code>salaries.txt</code> has only one entry: Alice can read. Bob is in group <code>Backup Operators</code>, which has the privilege of making copies of all the files.</td>
+<td>Bob can read the content of the file by means of a backup program. The ACL does not mention him.</td>
+</tr>
+<tr>
+<td><strong>Active Directory</strong></td>
+<td>Carol, a technician, created group <code>Tutors</code>. She is thus its owner. Later she moves to another office, and all the entries that mention her are removed.</td>
+<td>Carol can still change the ACL of the group, and give herself all the rights again.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="10-several-checks-in-sequence">10. Several checks in sequence</h3>
+<p>An operation may have to pass more than one check, each with its own rules. The ACL of the resource is only one of them.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Situation</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows</strong></td>
+<td>Folder <code>C:\Shared</code> is accessible through the network. There are two ACLs: that of the network share, which allows only reading, and that of the folder, which allows Bob to modify.</td>
+<td>Bob can modify the files while he works on <code>PC1</code>. Through the network, he can only read them: both ACLs must allow the operation.</td>
+</tr>
+<tr>
+<td><strong>Active Directory</strong></td>
+<td>A server contains <code>plan.txt</code>. Both its ACLs allow Bob to read. The administrators of the domain have set a rule for all the servers: <code>Interns</code> cannot access them through the network. Bob is in <code>Interns</code>.</td>
+<td>Bob cannot read the file from his computer. The reason is not in any ACL of that server.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="11-changes-do-not-have-immediate-effect">11. Changes do not have immediate effect</h3>
+<p>When Bob logs on, Windows prepares a list of his groups, called <strong>access token</strong>. His programs use that list, which is not updated until he logs on again.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Situation</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows</strong></td>
+<td><code>Writers</code> can modify <code>plan.txt</code>. Alice removes Bob from <code>Writers</code> while he is working on the computer.</td>
+<td>Bob can still modify the file, until he logs off. The ACL and the list of members say the opposite.</td>
+</tr>
+<tr>
+<td><strong>Active Directory</strong></td>
+<td>Alice removes Bob from group <code>Staff</code> in AD. Bob is working on his computer and uses files on three servers.</td>
+<td>Each computer may continue to use the old groups for some time. Moreover, AD is stored in several servers, and the change takes time to reach all of them.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-indirect-power">12. Indirect power</h3>
+<p>A person may have no right on a resource, but be able to <strong>obtain</strong> it, by controlling an identity or a group that has it.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Situation</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows</strong></td>
+<td>The ACL of <code>exams.txt</code> has one entry: <code>Teachers</code> can read. Carol is not in <code>Teachers</code>, but is an administrator of the computer.</td>
+<td>Carol can insert herself in <code>Teachers</code>, log on again and read the file.</td>
+</tr>
+<tr>
+<td><strong>Active Directory</strong></td>
+<td>Only Alice can read <code>exams.txt</code>. Dave works at the helpdesk and can reset the password of Alice.</td>
+<td>Dave can choose a new password for Alice, enter with her identity and read the file. The ACL of the file mentions neither Dave nor the helpdesk.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="putting-all-together">Putting all together</h2>
+<p>The following two cases combine several reasons. In both, looking at a single entry suggests an answer, and the answer is wrong.</p>
+<h3 id="windows-can-bob-delete-csharedplantxt">Windows: can Bob delete <code>C:\Shared\plan.txt</code>?</h3>
+<p><strong>It seems that he cannot.</strong> Bob is in group <code>Interns</code>, and the ACL of the file has an entry that denies <code>Interns</code> the right to delete.</p>
+<p>Let us analyze. The overall scenario is the following. Bob is in groups <code>Interns</code> and <code>Assistants</code>, and there are two ACLs to consider:</p>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Entries of the ACL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File <code>plan.txt</code></td>
+<td>Explicit: Bob can read<br>Inherited: <code>Interns</code> is <strong>denied</strong> the right to delete<br>Inherited: <code>Staff</code> can modify</td>
+</tr>
+<tr>
+<td>Folder <code>C:\Shared</code></td>
+<td><code>Assistants</code> has "Full control", for this folder only</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><em>Which groups?</em> Those of Bob are <code>Interns</code> and <code>Assistants</code>. The entry for <code>Staff</code> does not concern him (reason 1).</li>
+<li><em>What does the ACL of the file say?</em> The explicit entry allows only reading. The inherited entry for <code>Interns</code> denies deleting (reasons 6 and 7). This ACL confirms the first impression.</li>
+<li><em>Are there other ways?</em> A file can also be deleted by whoever has the right "delete subfolders and files" on the folder (reason 5).</li>
+<li><em>Does Bob have it?</em> "Full control" includes it (reason 4), and Bob is in <code>Assistants</code>.</li>
+</ol>
+<p><strong>Yes, Bob can delete the file</strong>, although the ACL of the file denies it.</p>
+<h3 id="active-directory-can-dave-reset-the-password-of-alice">Active Directory: can Dave reset the password of Alice?</h3>
+<p><strong>It seems that he cannot.</strong> Dave is in group <code>Interns</code>, and the ACL of the whole domain has an entry that denies <code>Interns</code> the right to reset passwords.</p>
+<p>Let us analyze. The overall scenario is the following. Dave is in <code>Interns</code>, but also in <code>Milan Office</code>, which is in <code>Helpdesk</code>. The account of Alice is in OU <code>Teachers</code>. There are three ACLs to consider:</p>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Entries of the ACL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Whole domain</td>
+<td><code>Interns</code> is <strong>denied</strong> the right to reset passwords</td>
+</tr>
+<tr>
+<td>OU <code>Teachers</code></td>
+<td><code>Helpdesk</code> can reset passwords</td>
+</tr>
+<tr>
+<td>Account of Alice</td>
+<td>No explicit entry; it inherits the two above</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><em>Which groups?</em> <code>Interns</code>, <code>Milan Office</code> and, through the latter, <code>Helpdesk</code> (reason 1).</li>
+<li><em>Which entries concern him?</em> Both, and they say the opposite (reason 6).</li>
+<li><em>Which one prevails?</em> Both are inherited (reason 7). The OU is nearer to the account than the domain, so its entry comes first (reason 8).</li>
+</ol>
+<p><strong>Yes, Dave can reset the password</strong>, and can thus also read all the files of Alice (reason 12).</p>
+<h2 id="can-a-tool-give-the-answer">Can a tool give the answer?</h2>
+<p>Only in part. In the advanced security settings of a file, Windows has a tab called <em>Effective Access</em> (<em>Effective Permissions</em> in older versions). Given <strong>one identity</strong> and <strong>one resource</strong>, it calculates the access rights. This is useful for reasons 1, 6, 7 and 8. However:</p>
+<ul>
+<li>it does not consider everything: for example, the groups that depend on how the access occurs (reason 3);</li>
+<li>it does not show indirect power (reason 12);</li>
+<li>it answers the question "what can Bob do on this file?". The question "<strong>who</strong> can access this file?" is much harder: it would require repeating the calculation for all the identities.</li>
+</ul>
+<h2 id="is-windows-badly-designed">Is Windows badly designed?</h2>
+<p>Not necessarily. Each mechanism exists for a good reason: groups avoid writing one entry for each person, inheritance avoids writing the same ACL on thousands of files, and deny allows exceptions. Linux is simpler to understand, but it can also express less.</p>
+<p>The complexity has a cost, however. If nobody is able to say who can access a resource, nobody notices that someone can do too much. This is one of the reasons why the <strong>least-privilege principle</strong> is so often violated in practice.</p>
+<p>Some habits reduce the problem:</p>
+<ul>
+<li>give rights to groups, not to single identities;</li>
+<li>use few levels of groups contained in other groups;</li>
+<li>avoid deny entries, and explicit entries on single files;</li>
+<li>write entries on few folders and OUs, and let inheritance do the rest.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<h3 id="microsoft-documentation">Microsoft documentation</h3>
+<ul>
+<li><strong>Groups</strong><ul>
+<li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc771990%28v=ws.11%29">Groups of a computer</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups">Groups of a domain and groups in groups</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-special-identities-groups">Groups without a list of members</a></li>
+</ul>
+</li>
+<li><strong>Access rights and operations on files</strong><ul>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/fileio/file-access-rights-constants">Rights on files</a></li>
+<li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc732880%28v=ws.11%29">Sets of rights on files</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/fileio/file-management-functions">Functions on files</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-deletefilew">Deleting a file</a></li>
+</ul>
+</li>
+<li><strong>Access rights and operations on other resources</strong><ul>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/services/service-security-and-access-rights">Rights on services</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/services/service-functions">Functions on services</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-key-security-and-access-rights">Rights on registry keys</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-functions">Functions on the registry</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/procthread/process-security-and-access-rights">Rights on processes</a></li>
+</ul>
+</li>
+<li><strong>Access rights in Active Directory</strong><ul>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/api/iads/ne-iads-ads_rights_enum">Rights on AD objects</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/adschema/extended-rights">Special rights in AD</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/adschema/r-user-force-change-password">Reset Password</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/adschema/classes-all">Kinds of object in AD</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/adschema/attributes-all">Kinds of property in AD</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/adschema/c-user">Properties of a person</a></li>
+</ul>
+</li>
+<li><strong>How access is decided</strong><ul>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/order-of-aces-in-a-dacl">Order of the entries</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/owner-of-a-new-object">Owner</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/privilege-constants">Privileges</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/access-tokens">Access token</a></li>
+<li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc754178%28v=ws.11%29">Share and folder</a></li>
+<li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/deny-access-to-this-computer-from-the-network">Denying access through the network</a></li>
+<li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc772184%28v=ws.11%29">Effective permissions</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="other-sources">Other sources</h3>
+<ul>
+<li><strong>LDAP</strong><ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc4511">LDAP standard (RFC 4511)</a></li>
+</ul>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../Windows%20AD-ACL-complexity%201/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Windows Active Directory: from complexity to privilege escalation">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Windows Active Directory: from complexity to privilege escalation
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../../LLM%20Analyses/Accuracy/" class="md-footer__link md-footer__link--next" aria-label="Next: Accuracy">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Accuracy
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+      <div class="md-consent" data-md-component="consent" id="__consent" hidden>
+        <div class="md-consent__overlay"></div>
+        <aside class="md-consent__inner">
+          <form class="md-consent__form md-grid md-typeset" name="consent">
+            
+
+
+  
+
+
+<h4>Cookie consent</h4>
+<p>Utilizziamo i cookie per misurare l'efficacia della documentazione.</p>
+<input class="md-toggle" type="checkbox" id="__settings" >
+<div class="md-consent__settings">
+  <ul class="task-list">
+    
+    
+    
+      
+    
+    
+      
+        
+  
+  
+    
+    
+  
+  <li class="task-list-item">
+    <label class="task-list-control">
+      <input type="checkbox" name="analytics" >
+      <span class="task-list-indicator"></span>
+      Google Analytics
+    </label>
+  </li>
+
+      
+    
+  </ul>
+</div>
+<div class="md-consent__controls">
+  
+    
+      <button class="md-button md-button--primary">Accept</button>
+    
+    
+    
+  
+    
+    
+    
+      <label class="md-button" for="__settings">Manage settings</label>
+    
+  
+</div>
+          </form>
+        </aside>
+      </div>
+      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["search.suggest", "search.highlight", "navigation.instant", "navigation.tracking", "navigation.top", "navigation.footer", "toc.follow", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../../javascripts/katex.js"></script>
+      
+        <script src="../../../javascripts/mermaid-participant-colors.js"></script>
+      
+        <script src="../../../javascripts/reset-nav.js"></script>
+      
+        <script src="../../../javascripts/goatcounter.js"></script>
+      
+    
+  </body>
+</html>

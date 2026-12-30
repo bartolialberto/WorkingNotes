@@ -9,9 +9,9 @@ This document lists 12 reasons. For each one there are two examples:
 - **Windows**: a single computer, `PC1`, with its own identities and groups;
 - **Active Directory**: an organization with many computers, whose identities and groups are stored in a central archive.
 
-The terms are those of [ACL Framework](ACL Framework.md), sections "Windows" and "Windows Active Directory". The examples are simplified: they illustrate the idea, not all the details.
+The terms are those of [ACL Framework](ACL%20Framework.md), sections "Windows" and "Windows Active Directory". The examples are simplified: they illustrate the idea, not all the details.
 
-The last section shows how an attacker can exploit this complexity in Active Directory.
+Another document shows how an attacker can exploit this complexity in Active Directory: [From complexity to privilege escalation](Windows%20AD-ACL-complexity%201.md).
 
 ## What we need to know
 

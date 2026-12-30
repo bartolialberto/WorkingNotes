@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 790" width="980" height="790" role="img"><title>PostgreSQL: operations and access rights</title><defs><pattern id="deny" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#C62828" fill-opacity=".10"/><line x1="0" y1="0" x2="0" y2="9" stroke="#C62828" stroke-width="3.5" stroke-opacity=".6"/></pattern></defs><rect width="980" height="790" fill="white"/><text x="490" y="34" font-family="Arial, Helvetica, sans-serif" font-size="26" text-anchor="middle" font-weight="bold" fill="#262626">PostgreSQL: operations and access rights</text>
+<rect x="14" y="52" width="952" height="42" rx="4" fill="#F3F3F3" fill-opacity="1" stroke="#262626" stroke-width="2"/>
+<text x="24" y="79" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Resource</text>
+<text x="130" y="79" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">a table</text>
+<text x="84" y="166" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#262626">Access rights</text>
+<text x="480" y="166" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#262626">Operations</text>
+<rect x="12" y="178" width="956" height="50" rx="12" fill="#FFE600" fill-opacity="0.4" stroke="#FFE600" stroke-width="2.5"/>
+<text x="24" y="209" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">INSERT</text>
+<rect x="150" y="184" width="220" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="260" y="209" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Add rows</text>
+<rect x="12" y="232" width="956" height="50" rx="12" fill="#F07800" fill-opacity="0.4" stroke="#F07800" stroke-width="2.5"/>
+<text x="24" y="263" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">UPDATE</text>
+<rect x="150" y="238" width="220" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="260" y="263" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Modify all the rows</text>
+<rect x="12" y="286" width="956" height="50" rx="12" fill="#4A90D9" fill-opacity="0.4" stroke="#4A90D9" stroke-width="2.5"/>
+<text x="24" y="317" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">SELECT</text>
+<rect x="150" y="292" width="220" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="260" y="317" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Read rows</text>
+<rect x="12" y="340" width="956" height="50" rx="12" fill="#C2185B" fill-opacity="0.4" stroke="#C2185B" stroke-width="2.5"/>
+<text x="24" y="371" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">DELETE</text>
+<rect x="150" y="346" width="220" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="260" y="371" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Delete all the rows</text>
+<rect x="12" y="394" width="956" height="50" rx="12" fill="#8D6E63" fill-opacity="0.4" stroke="#8D6E63" stroke-width="2.5"/>
+<text x="24" y="425" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">TRUNCATE</text>
+<rect x="150" y="400" width="220" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="260" y="425" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Empty the table</text>
+<rect x="386" y="238" width="200" height="92" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="486" y="279" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Modify the rows</text>
+<text x="486" y="301" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">of one student</text>
+<rect x="602" y="292" width="200" height="92" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="702" y="333" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Delete the rows</text>
+<text x="702" y="355" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">of one student</text>
+<text x="884" y="142" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#262626">Set of access rights</text>
+<text x="884" y="166" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">ALL</text>
+<rect x="856" y="174" width="56" height="274" rx="12" fill="white" fill-opacity="0.35" stroke="#262626" stroke-width="2.5"/>
+<circle cx="884" cy="203.0" r="10" fill="#262626"/>
+<circle cx="884" cy="257.0" r="10" fill="#262626"/>
+<circle cx="884" cy="311.0" r="10" fill="#262626"/>
+<circle cx="884" cy="365.0" r="10" fill="#262626"/>
+<circle cx="884" cy="419.0" r="10" fill="#262626"/>
+<text x="24" y="472" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">Operations that no access right allows</text>
+<rect x="24" y="486" width="167.326" height="38" rx="4" fill="#E6E6E6" fill-opacity="1" stroke="#8C8C8C" stroke-width="2.5"/>
+<text x="107.663" y="511" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Change the ACL</text>
+<rect x="205.326" y="486" width="205.007" height="38" rx="4" fill="#E6E6E6" fill-opacity="1" stroke="#8C8C8C" stroke-width="2.5"/>
+<text x="307.829" y="511" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Change the columns</text>
+<rect x="424.333" y="486" width="161.028" height="38" rx="4" fill="#E6E6E6" fill-opacity="1" stroke="#8C8C8C" stroke-width="2.5"/>
+<text x="504.847" y="511" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Delete the table</text>
+<text x="603.362" y="511" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">only the owner and the superusers</text>
+<rect x="0" y="542" width="980" height="134" rx="0" fill="#F1F5F7" fill-opacity="1" stroke="none" stroke-width="0"/>
+<path d="M0,542 H980" fill="none" stroke="#546E7A" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="24" y="570" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">Containers: their access rights are different from those of a table</text>
+<rect x="24" y="584" width="297.333" height="80" rx="10" fill="#2AA6A6" fill-opacity="0.4" stroke="#2AA6A6" stroke-width="2.5"/>
+<rect x="32" y="592" width="281.333" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="172.667" y="617" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Connect to a database</text>
+<text x="172.667" y="652" font-family="Consolas, Menlo, monospace" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">CONNECT</text>
+<rect x="341.333" y="584" width="297.333" height="80" rx="10" fill="#5BAA5B" fill-opacity="0.4" stroke="#5BAA5B" stroke-width="2.5"/>
+<rect x="349.333" y="592" width="281.333" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="490" y="617" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Use the tables of a schema</text>
+<text x="490" y="652" font-family="Consolas, Menlo, monospace" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">USAGE</text>
+<rect x="658.667" y="584" width="297.333" height="80" rx="10" fill="#9B7FCB" fill-opacity="0.4" stroke="#9B7FCB" stroke-width="2.5"/>
+<rect x="666.667" y="592" width="281.333" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="807.333" y="617" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Create tables in a schema</text>
+<text x="807.333" y="652" font-family="Consolas, Menlo, monospace" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">CREATE</text>
+<rect x="0" y="692" width="980" height="98" rx="0" fill="#F6ECD2" fill-opacity="1" stroke="none" stroke-width="0"/>
+<path d="M0,692 H980" fill="none" stroke="#C9B27C" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="33.0,702.0 35.7,709.3 43.5,709.6 37.4,714.4 39.5,721.9 33.0,717.6 26.5,721.9 28.6,714.4 22.5,709.6 30.3,709.3" fill="#FFC000" stroke="#262626" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="52" y="720" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">Peculiar to PostgreSQL</text>
+<text x="24" y="752" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Rights on columns:</text>
+<text x="199.982" y="752" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">SELECT, INSERT and UPDATE can concern only some columns, such as score.</text>
+<text x="24" y="777" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Rules on rows:</text>
+<text x="161.007" y="777" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">they are not access rights. They restrict what the access rights allow.</text></svg>

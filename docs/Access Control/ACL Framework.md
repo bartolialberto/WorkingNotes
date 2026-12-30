@@ -1,6 +1,8 @@
-# Access Control
+## Access Control
 
 The following sections describe a general framework and then examples of several systems. Examples are meant to be illustrative, not exhaustive.
+
+The page [Compare the systems](Compare%20the%20systems.md) shows the diagrams of any two systems side by side.
 
 While the general framework has a clean structuring, real systems are much more complex. They use different names for similar concepts, identical names for different concepts, apply a mix of the various components and mechanisms of the general framework.
 
@@ -38,6 +40,7 @@ An identity is meaningful only within its system: `alice` in Linux and `alice` i
 Each section specifies what an identity corresponds to in that system. Many systems keep a record for each identity, called *account*.
 
 A **group** is a set of identities.
+
 ### Subject, operation, resource
 
 - **Subject**: the active entity that issues the operation, such as a process or a request. A subject is associated with an identity or, in some systems, with **no identity**. A subject has one or more **attributes**: what the reference monitor knows about the subject and can use for deciding. The most important is the identity; others may be groups, roles or the network address.
@@ -73,6 +76,10 @@ Each element of the list is an **entry**, which says:
 
 The reference monitor compares the attributes of the subject with the "who" of the entries. This is why attributes such as groups and roles are important: with an entry for group `staff`, there is no need for one entry for each member.
 
+When several entries apply to the same subject, each system has its own rule for combining them: for example, adding all the rights allowed, or considering only the first entry that applies.
+
+In some systems a resource has an **owner**, an identity that can change its ACL.
+
 An ACL answers easily the question "who can access this resource?". The question "which resources can be accessed by this identity?" requires examining the ACLs of all the resources.
 
 ### Identity-based rights: stored with the identity
@@ -83,6 +90,8 @@ Some systems use ACLs, others identity-based rights, others both.
 
 Do not confuse identity-based rights with **attributes**, such as groups and roles, which are also stored with the identity. An attribute says *who* the subject is, and has no effect until an ACL mentions it. An identity-based right says *what* the subject can do.
 
+The word *role* has different meanings in different systems: a set of identities, as in Tomcat; a single identity, as in AWS; a **set of access rights**, as in Google Cloud. In PostgreSQL, both identities and groups are called roles.
+
 ### Privileges: rights on the whole system
 
 A **privilege** is a right that does not refer to a specific resource, but to the **whole system**. It is not a cell of the access matrix. A privilege can:
@@ -91,6 +100,75 @@ A **privilege** is a right that does not refer to a specific resource, but to th
 - allow an operation that **does not concern a single resource**: for example, shutting down the computer.
 
 Privileges are stored with the identity or with its groups. 
+
+### Containers
+
+A **container** is a resource that contains other resources, such as a folder or a project. In some systems, the entries of a container also apply to its content (**inheritance**). In others, each resource has only its own ACL.
+
+With inheritance, a single entry can give access to many resources, including future ones.
+
+### Expressiveness
+
+In principle, each cell of the access matrix could contain any set of access rights, independently of all the other cells. In practice, this is not the case: some policies cannot be specified at all, others can be specified only with difficulty.
+
+**Constraints**: no configuration satisfies the policy.
+
+- **Operations that cannot be distinguished.** Operations that depend on the same access right can only be allowed or denied together. In Linux, the right `w` on a file allows both adding data at the end and modifying the existing data: an ACL cannot allow only the former.
+- **Decisions that cannot be assigned.** In Linux, only the owner of a resource and `root` can change its ACL. This ability cannot be given to other identities, nor taken away from the owner.
+
+**Difficulties**: a configuration exists, but it is inconvenient and easy to get wrong.
+
+- **Exceptions.** Consider the policy "all the members of the group, except `bob`". If the system can **deny** an access right explicitly, as in Windows, one more entry is enough. If it can only allow, as in PostgreSQL, one must create another group without `bob`, and keep the two groups aligned whenever a member changes.
+
+The **expressiveness** of a system is the set of security policies that can be specified in it. It depends only on the constraints, not on the difficulties. In practice, however, difficulties matter too: a configuration that is difficult to write often ends up giving more access rights than necessary.
+
+Different systems have different expressiveness. [Windows vs Linux](Windows-vs-Linux-ACL.md) describes 5 realistic requirements that can be satisfied with the ACLs of Windows, but not with those of Linux. More expressiveness is not necessarily an advantage: it also makes it more difficult to understand who can do what (see [Windows ACL complexity](Windows-ACL-complexity.md)). 
+
+## Hardware
+
+### A hypothetical CPU
+
+This system does not exist, but it is similar to real ones. It is the simplest example of the general framework: two subjects, one kind of resource, three operations.
+
+![A hypothetical CPU: a circuit between the privilege level and the memory pages](figures/hypothetical-cpu.svg)
+
+- **Reference monitor**: a hardware device, conceptually placed between the CPU and the memory, through which every access to memory passes. It allows an operation only if the ACL of the page gives the corresponding right to the current level.
+- **Subject**: the **privilege level** at which the CPU is executing, `high` or `low`. The operating system is executed at level `high`, all the other programs at level `low`.
+- **Identity**: the level itself. 
+- **Attributes of the subject**: only the level.
+- **Resource**: a **memory page**, that is, a block of memory of fixed size, such as 4096 bytes.
+- **Operation**: read (`R`), write (`W`) or execute (`X`), that is, fetch an instruction from the page in order to execute it.
+- **Access right**: `R`, `W` or `X`. Each operation requires exactly the right with the same name.
+- **ACL**: every page has one, with two entries: the rights of `high` and those of `low`.
+- **How it is specified**: the ACLs are stored in memory, in some pages that only `high` can write. The operating system can thus change them, the other programs cannot. This protects the reference monitor from tampering.
+- **Complete mediation**: the check occurs at **every** access, including the fetch of each instruction. 
+
+**IMPORTANT** The privilege level of the CPU has **nothing** to do with the concept of privilege at the operating system level. **Hardware** and **operating system** are **different** abstraction levels. A process that runs with high privilege (e.g., because it is associated with the `root` account) has the CPU that runs with either `low` privilege or `high` privilege depending on the code being executed (user program or system call); whenever that process will issue a system call, the corresponding request will be granted by the operating system.
+
+The access matrix is so small that it can be written in full. Each column is the ACL of a page:
+
+| | Code of the operating system | Data of the operating system | Pages with the ACLs | Code of a program | Data of a program |
+| --- | --- | --- | --- | --- | --- |
+| **`high`** | `R`, `X` | `R`, `W` | `R`, `W` | `R` | `R`, `W` |
+| **`low`** | | | | `R`, `X` | `R`, `W` |
+
+Level `high` cannot execute the code of a program: the operating system thus cannot be deceived into executing, at level `high`, instructions written by others.
+
+#### From operations to access rights
+
+The correspondence between operations and access rights is one-to-one. In most of the systems described below it is not. However, a single instruction of a program may consist of several operations. The program is executed at level `low`.
+
+| Instruction | Operations and access rights required | Explanation |
+| --- | --- | --- |
+| Copy a value from memory to the CPU | `X` on the page of the instruction<br>`R` on the page of the value | Every instruction requires at least `X`, because the CPU must fetch it. |
+| Add 1 to a value in memory | `X` on the page of the instruction<br>`R` and `W` on the page of the value | The CPU reads the value, adds 1 and writes the result: two operations on the same page. |
+| Jump to an instruction in a page with data | `X` on the page with data | Denied: the page has only `R` and `W`. It does not matter whether the content looks like an instruction. |
+
+#### Example of least-privilege violation
+
+| Resource | Example | Explanation |
+| --- | --- | --- |
+| Page with data received from the network | `low`: `R`, `W`, `X` | **Need:** a program writes the data in the page and reads them.<br>**Excess:** the program can also execute the content of the page.<br>**Risk:** an attacker sends data that are in fact instructions and, by exploiting a vulnerability of the program, makes the CPU execute them.<br>**Better:** `low`: `R`, `W` |
 
 ## Operating systems
 
@@ -114,36 +192,40 @@ Privileges are stored with the identity or with its groups.
 - **Complete mediation**: the check occurs when a file is **opened**, not at each later read or write. If a right is removed, the processes that have already opened the file can continue to use it. The checks are avoided by whoever can read the disk without passing through its files, for example by connecting it to another computer.
 - **Differences**: some operations depend on who **owns** the resource, not on `rwx`. For example, only the owner (or `root`) can change the ACL of a file.
 
+#### Diagrams: who and what
+
+Two diagrams show **who** can do what on a file: [with only the three basic entries](figures/linux-simple-who.svg) and [with additional entries](figures/linux-who.svg). A third one shows [**what** each operation requires](figures/linux-what.svg). The symbols are explained in [How to read the diagrams](ACL%20Summary%20Tables.md).
+
 #### From operations to access rights
 
 The file is `/home/alice/report.txt`. "Path" means all the directories to pass through in order to reach the resource.
 
-| Operation | Access rights required | Explanation |
-| --- | --- | --- |
-| Read a file<br>**Command:** `cat /home/alice/report.txt`<br>**Request:** `open("/home/alice/report.txt", O_RDONLY)` | `r` on `report.txt`<br>`x` on the path: `/`, `/home`, `/home/alice` | The right on the file is not enough: the process must also be able to reach it. |
-| List a directory<br>**Command:** `ls /home/alice`<br>**Request:** `open("/home/alice", O_RDONLY)` | `r` on `/home/alice`<br>`x` on the path: `/`, `/home` | The request is the same as for a file, but `r` on a directory gives only the names of the files. Reading their content is another operation, with its own rights. |
-| Add text to a file<br>**Command:** `echo hello >> /home/alice/report.txt`<br>**Request:** `open("/home/alice/report.txt", O_WRONLY)` | `w` on `report.txt`<br>`x` on the path: `/`, `/home`, `/home/alice` | `r` is not needed: a process can write to a file that it cannot read. The same rights also allow other operations, such as replacing or emptying the content. |
-| Delete a file<br>**Command:** `rm /home/alice/report.txt`<br>**Request:** `unlink("/home/alice/report.txt")` | `w` and `x` on `/home/alice`<br>`x` on the path: `/`, `/home` | **No right on the file is required**: deleting a file changes the directory that contains it. If the directory has the sticky bit, as `/tmp`, the identity must also be the owner of the file or of the directory. |
+| Operation                                                                                                                            | Access rights required                                              | Explanation                                                                                                                                                                                                        |
+| ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Read a file<br>**Command:** `cat /home/alice/report.txt`<br>**Request:** `open("/home/alice/report.txt", O_RDONLY)`                  | `r` on `report.txt`<br>`x` on the path: `/`, `/home`, `/home/alice` | The right on the file is not enough: the process must also be able to reach it.                                                                                                                                    |
+| List a directory<br>**Command:** `ls /home/alice`<br>**Request:** `open("/home/alice", O_RDONLY)`                                    | `r` on `/home/alice`<br>`x` on the path: `/`, `/home`               | The request is the same as for a file, but `r` on a directory gives only the names of the files. Reading their content is another operation, with its own rights.                                                  |
+| Add text to a file<br>**Command:** `echo hello >> /home/alice/report.txt`<br>**Request:** `open("/home/alice/report.txt", O_WRONLY)` | `w` on `report.txt`<br>`x` on the path: `/`, `/home`, `/home/alice` | `r` is not needed: a process can write to a file that it cannot read. The same rights also allow other operations, such as replacing or emptying the content.                                                      |
+| Delete a file<br>**Command:** `rm /home/alice/report.txt`<br>**Request:** `unlink("/home/alice/report.txt")`                         | `w` and `x` on `/home/alice`<br>`x` on the path: `/`, `/home`       | **No right on the file is required**: deleting a file changes the directory that contains it. If the directory has the sticky bit, as `/tmp`, the identity must also be the owner of the file or of the directory. |
 
 #### Examples of access rights
 
 Each example shows the basic entries of an ACL, except the second, which adds an entry.
 
-| Resource | Example | Explanation |
-| --- | --- | --- |
-| File `report.txt` | `-rw-r----- alice staff report.txt` | The three entries are: owner `alice` → read, write; group `staff` → read; all the others → nothing. |
-| File `report.txt` | `setfacl -m u:bob:r report.txt` | Adds to the ACL an entry that gives `bob` the right to read. There is no need to change the owner or the group, or to insert `bob` in `staff`. |
-| Directory `/home/alice` | `drwx--x--x alice staff /home/alice` | Only `alice` can list the directory. The other identities can pass through it: they can open a file inside only if they know its name and the file itself allows it. |
-| Directory `/tmp` | `drwxrwxrwt root root /tmp` | All identities can create files. The final `t` (sticky bit) means that a file can be deleted or renamed only by its owner, by the owner of the directory or by `root`. |
-| Device `/dev/ttyUSB0` | `crw-rw---- root dialout /dev/ttyUSB0` | `root` and the identities in group `dialout` can use this serial port, for example to program a laboratory board. A device is protected in the same way as a file. |
+| Resource                | Example                                | Explanation                                                                                                                                                            |
+| ----------------------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| File `report.txt`       | `-rw-r----- alice staff report.txt`    | The three entries are: owner `alice` → read, write; group `staff` → read; all the others → nothing.                                                                    |
+| File `report.txt`       | `setfacl -m u:bob:r report.txt`        | Adds to the ACL an entry that gives `bob` the right to read. There is no need to change the owner or the group, or to insert `bob` in `staff`.                         |
+| Directory `/home/alice` | `drwx--x--x alice staff /home/alice`   | Only `alice` can list the directory. The other identities can pass through it: they can open a file inside only if they know its name and the file itself allows it.   |
+| Directory `/tmp`        | `drwxrwxrwt root root /tmp`            | All identities can create files. The final `t` (sticky bit) means that a file can be deleted or renamed only by its owner, by the owner of the directory or by `root`. |
+| Device `/dev/ttyUSB0`   | `crw-rw---- root dialout /dev/ttyUSB0` | `root` and the identities in group `dialout` can use this serial port, for example to program a laboratory board. A device is protected in the same way as a file.     |
 
 #### Examples of least-privilege violations
 
-| Resource | Example | Explanation |
-| --- | --- | --- |
-| File `/var/www/site/index.php` | `-rw-rw---- alice www-data index.php` | **Need:** Alice edits the page; the web server, whose identity `www-data` is in the group with the same name, reads it.<br>**Excess:** `www-data` can also change the page.<br>**Risk:** an attacker who exploits a vulnerability in the site can insert malicious code in the page, permanently.<br>**Better:** `-rw-r----- alice www-data index.php` |
-| File `/srv/backup/students.sql` | `-rw-r--r-- root root students.sql` | **Need:** only the backup program, whose identity is `root`, uses this copy of the database.<br>**Excess:** all the identities of the system can read it. This is what often happens with default rights.<br>**Risk:** the data are protected in the database, but not in its copy.<br>**Better:** `-rw------- root root students.sql` |
-| Docker, and thus all the resources of the computer | `usermod -aG docker bob` | **Need:** Bob runs containers for his exercises.<br>**Excess:** the identities in group `docker` can ask Docker, whose identity is `root`, to start a container that sees the whole disk. In practice, `bob` becomes equivalent to `root`.<br>**Risk:** malware executed by Bob controls the whole computer, without any password.<br>**Better:** Bob uses Docker in *rootless mode*, where Docker runs with identity `bob`. |
+| Resource                                           | Example                               | Explanation                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| -------------------------------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| File `/var/www/site/index.php`                     | `-rw-rw---- alice www-data index.php` | **Need:** Alice edits the page; the web server, whose identity `www-data` is in the group with the same name, reads it.<br>**Excess:** `www-data` can also change the page.<br>**Risk:** an attacker who exploits a vulnerability in the site can insert malicious code in the page, permanently.<br>**Better:** `-rw-r----- alice www-data index.php`                                                                       |
+| File `/srv/backup/students.sql`                    | `-rw-r--r-- root root students.sql`   | **Need:** only the backup program, whose identity is `root`, uses this copy of the database.<br>**Excess:** all the identities of the system can read it. This is what often happens with default rights.<br>**Risk:** the data are protected in the database, but not in its copy.<br>**Better:** `-rw------- root root students.sql`                                                                                       |
+| Docker, and thus all the resources of the computer | `usermod -aG docker bob`              | **Need:** Bob runs containers for his exercises.<br>**Excess:** the identities in group `docker` can ask Docker, whose identity is `root`, to start a container that sees the whole disk. In practice, `bob` becomes equivalent to `root`.<br>**Risk:** malware executed by Bob controls the whole computer, without any password.<br>**Better:** Bob uses Docker in *rootless mode*, where Docker runs with identity `bob`. |
 
 Sources: [file mode](https://man7.org/linux/man-pages/man7/inode.7.html), [setfacl](https://man7.org/linux/man-pages/man1/setfacl.1.html), [Docker group](https://docs.docker.com/engine/install/linux-postinstall/), [Docker security](https://docs.docker.com/engine/security/), [path and permission checks](https://man7.org/linux/man-pages/man7/path_resolution.7.html), [open](https://man7.org/linux/man-pages/man2/open.2.html), [unlink](https://man7.org/linux/man-pages/man2/unlink.2.html).
 
@@ -161,7 +243,7 @@ Sources: [file mode](https://man7.org/linux/man-pages/man7/inode.7.html), [setfa
 - **Resource**: a *securable object*: a file, a folder, a registry key, a service and others.
 - **Operation**: a call to a Windows function, such as `CreateFile` (which also opens existing files) or `DeleteFile`. When opening a resource, the process declares which access rights it wants.
 - **Access right**: it depends on the kind of resource. For files and folders, `icacls` uses `R` read, `W` write, `RX` read and execute, `M` modify (read, write, execute and delete), `D` delete. A service has other rights, such as start and stop.
-- **ACL**: every resource can have one. Each entry **allows** or **denies** some rights to an identity or group; denies normally come first. Files and folders can inherit entries from the folder that contains them.
+- **ACL**: every resource can have one. Each entry **allows** or **denies** some rights to an identity or group. Files and folders can inherit entries from the folder that contains them. The entries written directly on the resource (*explicit*) come before the inherited ones; within each of the two parts, denies normally come first. A deny thus prevails over the allows of the same part, but an explicit allow prevails over an inherited deny.
 - **Identity-based rights**: none.
 - **Privileges**: Windows uses exactly this name. They are stored on each computer, for identities and groups. Some avoid the ACLs, such as the privilege of backup, which allows reading any file. Others allow operations on the whole system, such as shutting down the computer.
 - **How it is specified**: the ACL of files, with the command `icacls` or with the window "Properties"; `(OI)(CI)` means that files and subfolders inherit the entry. Privileges, with the security policies of the computer or by inserting an identity in a group that has them. The `icacls` commands below are written for the Command Prompt.
@@ -169,6 +251,10 @@ Sources: [file mode](https://man7.org/linux/man-pages/man7/inode.7.html), [setfa
 - **Differences**: the **owner** of a resource can, by default, change its ACL, even if no entry says so. An entry for the special group `Owner Rights` can remove this right.
 
 These rules are precise, but understanding who can do what on a given resource is difficult: see [Why it is difficult to know who can do what in Windows](Windows-ACL-complexity.md).
+
+#### Diagrams: who and what
+
+Two diagrams show **who** can do what on a file: [with a simple ACL](figures/windows-simple-who.svg) and [with explicit and inherited entries](figures/windows-who.svg). A third one shows [**what** each operation requires](figures/windows-what.svg). The symbols are explained in [How to read the diagrams](ACL%20Summary%20Tables.md).
 
 #### From operations to access rights
 
@@ -220,6 +306,10 @@ Active Directory (AD) is the archive of the identities of an organization. It is
     - a change made on one domain controller takes some time to reach the others;
     - the checks are avoided by whoever can copy the file with the archive from the disk of a domain controller.
 - **Differences**: **identities and groups are themselves resources**, with their own ACLs. Whoever can modify a group, or reset the password of an identity, can thus obtain access rights on other resources.
+
+#### Diagrams: who and what
+
+The first diagram shows [**who** can do what on one resource](figures/active-directory-who.svg), the second [**what** each operation requires](figures/active-directory-what.svg). The symbols are explained in [How to read the diagrams](ACL%20Summary%20Tables.md).
 
 #### From operations to access rights
 
@@ -278,6 +368,10 @@ Sources (Microsoft documentation): [dsacls](https://learn.microsoft.com/en-us/pr
     - declaring a dangerous permission is **not** the same as having it: the declaration only allows the app to ask;
     - an app needs no permission for its own private files.
 
+#### Diagrams: who and what
+
+The first diagram shows [**who** can do what on one resource](figures/android-who.svg), the second [**what** each operation requires](figures/android-what.svg). The symbols are explained in [How to read the diagrams](ACL%20Summary%20Tables.md).
+
 #### From operations to access rights
 
 The commands are actions of the person in the app; the requests are the calls that the app makes to Android, in simplified form.
@@ -311,6 +405,12 @@ The examples are lines of `AndroidManifest.xml`. In the first four, the prefix `
 
 Sources: [kinds of permissions](https://developer.android.com/guide/topics/permissions/overview), [requesting permissions](https://developer.android.com/training/permissions/requesting), [isolation of apps](https://source.android.com/docs/security/app-sandbox), [position](https://developer.android.com/develop/sensors-and-location/location/permissions), [camera](https://developer.android.com/reference/android/provider/MediaStore), [providers](https://developer.android.com/guide/topics/manifest/provider-element), [photo picker](https://developer.android.com/training/data-storage/shared/photo-picker), [accessibility services](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService).
 
+### Key remarks
+
+- **Windows vs Linux**: some realistic security requirements can be satisfied with the ACLs of Windows, but not with those of Linux. See [Security policy requirements that Windows can express and Linux cannot](Windows-vs-Linux-ACL.md).
+- **Windows ACL complexity**: the rules of Windows are precise, but finding out who can access a given file is very difficult. See [Why it is difficult to know who can do what](Windows-ACL-complexity.md).
+- **Windows AD complexity**: in Active Directory, an attacker can combine access rights that seem harmless, and obtain powerful ones step by step. See [From complexity to privilege escalation](Windows%20AD-ACL-complexity%201.md).
+
 ## Application servers
 
 ### PostgreSQL
@@ -334,6 +434,10 @@ PostgreSQL is a database server. All the tables below are in the schema `teachin
 - **Differences**:
     - the **owner** of a resource has all the rights on it. Some operations, such as deleting a table, depend on ownership and cannot be granted with `GRANT`;
     - in reading, the rows not allowed by the rules on rows do not cause an error: they are simply not shown.
+
+#### Diagrams: who and what
+
+The first diagram shows [**who** can do what on one resource](figures/postgresql-who.svg), the second [**what** each operation requires](figures/postgresql-what.svg). The symbols are explained in [How to read the diagrams](ACL%20Summary%20Tables.md).
 
 #### From operations to access rights
 
@@ -390,6 +494,10 @@ Tomcat is a server for web applications written in Java, i.e., for serving dynam
     - as access rights do not have names, the table below shows the **conditions** that the request must satisfy;
     - what no ACL mentions is allowed, while in most systems it is denied.
 
+#### Diagrams: who and what
+
+The first diagram shows [**who** can do what on one resource](figures/tomcat-who.svg), the second [**what** each operation requires](figures/tomcat-what.svg). The symbols are explained in [How to read the diagrams](ACL%20Summary%20Tables.md).
+
 #### From operations to access rights
 
 The server is `www.example.com`. The ACLs are those of the next table. In the commands, `-u` indicates the identity.
@@ -439,7 +547,7 @@ Exchange is a mail server. The examples are PowerShell commands for Exchange Ser
     - on a **folder**: elementary rights, such as `ReadItems` and `CreateItems`, often given in groups with a name, such as `Reviewer` and `Author`;
     - on a **mailbox**: `FullAccess`, which concerns all its content;
     - on a **sender address**: `Send As` and `Send on Behalf`.
-- **ACL**: folders, mailboxes and sender addresses have one. An entry says which rights an identity or group has.
+- **ACL**: folders, mailboxes and sender addresses have one. An entry says which rights an identity or group has. On mailboxes and sender addresses, an entry can also deny them.
 - **Identity-based rights**: they concern only administrative commands. An identity or group can have some *management roles*, that is, sets of **commands**. A *scope* says **on which mailboxes** they can be used.
 - **Privileges**: a management role without a limited scope concerns the whole organization. Some of these are very powerful, such as `ApplicationImpersonation`.
 - **How it is specified**: with PowerShell commands: `Add-MailboxFolderPermission`, `Add-MailboxPermission` and `Add-ADPermission` for the ACLs, `New-ManagementRoleAssignment` for the identity-based rights.
@@ -447,6 +555,10 @@ Exchange is a mail server. The examples are PowerShell commands for Exchange Ser
 - **Differences**:
     - **reading a mailbox and sending from it are independent**: neither right includes the other;
     - ACLs and identity-based rights are both used, but for different operations.
+
+#### Diagrams: who and what
+
+The first diagram shows [**who** can do what on one resource](figures/exchange-who.svg), the second [**what** each operation requires](figures/exchange-what.svg). The symbols are explained in [How to read the diagrams](ACL%20Summary%20Tables.md).
 
 #### From operations to access rights
 
@@ -505,6 +617,10 @@ Dovecot is a server for **reading** mail with IMAP.
     - rights are very fine: a single action in a mail program may require several of them;
     - if a command does several things, a missing right may block only a part of it, without an error. The first operation below is an example.
 
+#### Diagrams: who and what
+
+The first diagram shows [**who** can do what on one resource](figures/dovecot-who.svg), the second [**what** each operation requires](figures/dovecot-what.svg). The symbols are explained in [How to read the diagrams](ACL%20Summary%20Tables.md).
+
 #### From operations to access rights
 
 The commands are actions in a mail program; the requests are the IMAP commands that the program sends. `12` is the number of a message.
@@ -560,6 +676,10 @@ Postfix is a server for **sending** and **receiving** mail with SMTP. The domain
     - the sender checked is that of `MAIL FROM`. The one shown to the reader is in the text of the message (`From:`), and is not checked.
 - **Differences**: as access rights do not have names, the table below shows the **conditions** that the session must satisfy.
 
+#### Diagrams: who and what
+
+The first diagram shows [**who** can do what on one resource](figures/postfix-who.svg), the second [**what** each operation requires](figures/postfix-what.svg). The symbols are explained in [How to read the diagrams](ACL%20Summary%20Tables.md).
+
 #### From operations to access rights
 
 The rules are those of the next table, all applied together. In the commands, `swaks` is a program for testing mail servers.
@@ -608,12 +728,16 @@ A token is a string that a program sends with its requests in place of a passwor
 - **Access right**: there are two kinds, one for each check:
     - on a repository: levels such as *read*, *write* and *admin*;
     - in a token: **scopes**, such as `repo` or `read:org`. Each scope covers a whole category of data.
-- **ACL**: every repository has one. An entry says which level an identity or team has. The examples below do not show it.
+- **ACL**: every repository has one. An entry says which level an identity or team has. An organization can also give a base level to all its members, on all its repositories; the highest level counts. The examples below do not show the ACL.
 - **Identity-based rights**: the scopes, stored with **each token** and not with the identity as a whole. They can only reduce what the ACLs allow, never extend it.
 - **Privileges**: an *owner* of an organization has complete administrative access to it, whatever the ACLs of its repositories say.
 - **How it is specified**: on the GitHub website: the scopes when creating the token, the ACL in the settings of each repository.
 - **Complete mediation**: the check occurs at each request. However, the code already downloaded is not controlled any more. Moreover, the scopes limit only the requests with that token: the same identity can also use other means, such as the website or an SSH key.
 - **Differences**: a scope **does not indicate a single resource**. It applies to all the repositories or organizations that the identity can access.
+
+#### Diagrams: who and what
+
+The diagrams are in the next section, on fine-grained tokens, because they compare the two kinds of token.
 
 #### From operations to access rights
 
@@ -644,7 +768,7 @@ The repository `grades-web` is private and belongs to organization `uni-lab`. `g
 | Public and private repositories | `repo` | **Need:** a test program publishes the result "tests passed" next to each commit.<br>**Excess:** it can also read and change the code of all the repositories of the identity.<br>**Risk:** a token stolen from the test program exposes the private code of projects that have nothing to do with the tests.<br>**Better:** `repo:status` |
 | Workflows, that is, the programs executed automatically by GitHub Actions | `public_repo, workflow` | **Need:** a program updates the documentation pages in a public repository.<br>**Excess:** with `workflow`, it can also change the workflow files. It can thus decide **which commands GitHub executes**, possibly with access to the secrets of the repository.<br>**Risk:** an attacker with the token adds a workflow that sends those secrets, such as passwords of other services, to the outside.<br>**Better:** `public_repo`. It still covers all the public repositories: only a fine-grained token can select one. |
 
-Sources: [GitHub scopes](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps), [commit statuses](https://docs.github.com/en/rest/commits/statuses), [levels on repositories](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization), [owners of organizations](https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization).
+Sources: [GitHub scopes](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps), [commit statuses](https://docs.github.com/en/rest/commits/statuses), [levels on repositories](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization), [owners of organizations](https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization), [base level of an organization](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/setting-base-permissions-for-an-organization).
 
 ### GitHub fine-grained personal access token
 
@@ -665,6 +789,10 @@ It has the same purpose as a classic token, but its rights are more precise.
 - **How it is specified**: on the GitHub website, when creating the token, by choosing the owner of the repositories (a person or an organization), the repositories and the permissions.
 - **Complete mediation**: as for classic tokens.
 - **Differences**: repositories and permissions are chosen **separately**: each permission applies to all the repositories selected.
+
+#### Diagrams: who and what
+
+The diagrams compare the two kinds of token, classic and fine-grained. The first shows [**who** can do what on one repository](figures/github-who.svg), the second [**what** each operation requires](figures/github-what.svg). The symbols are explained in [How to read the diagrams](ACL%20Summary%20Tables.md).
 
 #### From operations to access rights
 
@@ -703,7 +831,7 @@ AWS consists of many services. The examples use S3, for storage, where a **bucke
 
 ![AWS authorization between API requests and resources](figures/aws.svg)
 
-- **Reference monitor**: the authorization mechanism of AWS, which every service uses. It considers together the identity-based rights and the ACL of the resource, if any. If one denies, the request is denied; otherwise, if one allows, it is normally accepted; if none mentions it, it is denied.
+- **Reference monitor**: the authorization mechanism of AWS, which every service uses. It considers together the identity-based rights and the ACL of the resource, if any. If one denies, the request is denied; otherwise, if one allows, it is normally accepted; if none mentions it, it is denied. If the AWS account belongs to an organization, the organization can also set limits (*service control policies*): they can only reduce the rights, never give them.
 - **Identity**: a string called **ARN**, such as `arn:aws:iam::123456789012:user/bob`; the number identifies the customer of AWS. There are two main real counterparts:
     - an *IAM user*: a person or an application, with permanent credentials;
     - an *IAM role*: an identity that does not belong to anybody. Persons, applications and virtual machines can take it temporarily. **A role in AWS is thus an identity**, while in Tomcat it is an attribute.
@@ -723,6 +851,10 @@ AWS consists of many services. The examples use S3, for storage, where a **bucke
     - actions are almost always named after operations, so the two concepts are easily confused. **They do not always coincide**, as the table shows;
     - most access rights are identity-based;
     - an access right can also be negative (`Deny`), and always prevails.
+
+#### Diagrams: who and what
+
+The first diagram shows [**who** can do what on one resource](figures/aws-who.svg), the second [**what** each operation requires](figures/aws-what.svg). The symbols are explained in [How to read the diagrams](ACL%20Summary%20Tables.md).
 
 #### From operations to access rights
 
@@ -757,7 +889,7 @@ The first two examples are identity-based rights of `webapp`, the third of `tuto
 | All objects of bucket `course` | `{"Effect": "Allow", "Action": "s3:GetObject", "Resource": "arn:aws:s3:::course/*"}` | **Need:** the same web application shows the reports.<br>**Excess:** `webapp` can read the whole bucket, including the objects in `exams/`.<br>**Risk:** a vulnerability in the application, which lets the attacker choose the name of the object, exposes the texts of the exams.<br>**Better:** `"Resource": "arn:aws:s3:::course/reports/*"` |
 | Virtual machines and all roles | `{"Effect": "Allow", "Action": ["ec2:RunInstances", "iam:PassRole"], "Resource": "*"}` | **Need:** a tutor starts virtual machines whose programs act with identity `lab-vm`.<br>**Excess:** with `iam:PassRole` on `*`, `tutor` can give a new machine **any role** that virtual machines may take, including one more powerful than `tutor`.<br>**Risk:** an attacker who obtains the credentials of `tutor` starts a machine with an administrator role, enters it and acts as administrator.<br>**Better:** a separate statement for `iam:PassRole`, with `"Resource": "arn:aws:iam::123456789012:role/lab-vm"` |
 
-Sources (AWS documentation): [S3 policies](https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html), [EC2 policies](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ExamplePolicies_EC2.html), [evaluation of policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html), [passing a role](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html), [rights for S3 operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-policy-actions.html), [identities](https://docs.aws.amazon.com/IAM/latest/UserGuide/id.html), [requests with no identity](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html), [delay of changes](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot.html), [root user](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html).
+Sources (AWS documentation): [S3 policies](https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html), [EC2 policies](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ExamplePolicies_EC2.html), [evaluation of policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html), [passing a role](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html), [rights for S3 operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-policy-actions.html), [identities](https://docs.aws.amazon.com/IAM/latest/UserGuide/id.html), [requests with no identity](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html), [delay of changes](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot.html), [root user](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html), [limits of an organization](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html).
 
 ### Google Cloud
 
@@ -765,7 +897,7 @@ Resources form a hierarchy: organization, folders, projects, single resources.
 
 ![Google Cloud authorization between API requests and resources](figures/google-cloud.svg)
 
-- **Reference monitor**: the authorization mechanism of Google Cloud, which its services use. It considers the ACL of the resource **and those of all the levels above it**. The request is accepted if at least one gives the subject a role with the permission required.
+- **Reference monitor**: the authorization mechanism of Google Cloud, which its services use. It considers the ACL of the resource **and those of all the levels above it**. The request is accepted if at least one gives the subject a role with the permission required, unless a *deny policy* forbids it.
 - **Identity**: a string similar to a mail address. Google Cloud calls it *principal*. There are two main real counterparts:
     - a *user account*, for a person: `user:bob@example.com`;
     - a *service account*, for a program or a virtual machine: `serviceAccount:webapp@course-lab.iam.gserviceaccount.com`. Below, it is called `webapp` for short.
@@ -774,7 +906,7 @@ Resources form a hierarchy: organization, folders, projects, single resources.
 - **Resource**: a bucket (a container of files), a secret, a virtual machine, a whole project and others.
 - **Operation**: a call to the Google Cloud API, such as `objects.get` on a bucket.
 - **Access right**: called **permission**, such as `storage.objects.get`. Permissions are not granted one by one, but in sets called **roles**. **A role is thus neither an identity**, as in AWS, **nor an attribute**, as in Tomcat: it is a set of access rights.
-- **ACL**: called *allow policy*. The resources of many kinds, and all the projects, folders and organizations, have one. An entry says which role an identity or group has.
+- **ACL**: called *allow policy*. The resources of many kinds, and all the projects, folders and organizations, have one. An entry says which role an identity or group has. An entry cannot deny: for this purpose there are separate lists, called *deny policies*, which can be attached only to projects, folders and organizations. A deny always prevails.
 - **Identity-based rights**: none. This is the main difference from AWS: here access rights are stored with the resources.
 - **Privileges**: none. An entry in the ACL of the organization, however, has a similar effect, because it applies to all the resources.
 - **How it is specified**: on the website or with the commands `gcloud ... add-iam-policy-binding`, which add an entry to the ACL of the resource indicated.
@@ -782,6 +914,10 @@ Resources form a hierarchy: organization, folders, projects, single resources.
 - **Differences**:
     - rights are granted in groups (roles), but checked one by one (permissions). The table below shows the permission and, in parentheses, a role that includes it;
     - a role granted on a project or folder also applies to all that it contains, and the ACL of a lower level cannot remove it.
+
+#### Diagrams: who and what
+
+The first diagram shows [**who** can do what on one resource](figures/google-cloud-who.svg), the second [**what** each operation requires](figures/google-cloud-what.svg). The symbols are explained in [How to read the diagrams](ACL%20Summary%20Tables.md).
 
 #### From operations to access rights
 
@@ -812,4 +948,4 @@ A `gcloud` command may send further requests, for example to list objects or to 
 | All secrets of project `course-lab` | `gcloud projects add-iam-policy-binding course-lab --member=serviceAccount:webapp@course-lab.iam.gserviceaccount.com --role=roles/secretmanager.secretAccessor` | **Need:** the web application reads the password of its database.<br>**Excess:** the role is in the ACL of the project, so `webapp` can read all its secrets, including future ones.<br>**Risk:** an attacker who controls the application obtains the passwords of all the other services.<br>**Better:** grant the same role only on the secret: `gcloud secrets add-iam-policy-binding db-password ...` |
 | All service accounts of project `course-lab` | `gcloud projects add-iam-policy-binding course-lab --member=group:tutors@example.com --role=roles/iam.serviceAccountUser` | **Need:** tutors, who can already create virtual machines, start machines that use service account `lab-vm`.<br>**Excess:** their identities can give a machine **any service account** of the project, including more powerful ones.<br>**Risk:** an attacker with the credentials of a tutor starts a machine with a powerful service account and acts with its rights. It is the same problem as `iam:PassRole` in AWS.<br>**Better:** grant the role only on that account: `gcloud iam service-accounts add-iam-policy-binding lab-vm@course-lab.iam.gserviceaccount.com ...` |
 
-Sources (Google Cloud documentation): [storage roles](https://cloud.google.com/storage/docs/access-control/iam-roles), [access to secrets](https://cloud.google.com/secret-manager/docs/manage-access-to-secrets), [virtual machine roles](https://cloud.google.com/compute/docs/access/iam), [logging roles](https://cloud.google.com/logging/docs/access-control), [service account roles](https://cloud.google.com/iam/docs/service-account-permissions), [hierarchy](https://cloud.google.com/iam/docs/resource-hierarchy-access-control), [storage permissions](https://cloud.google.com/storage/docs/access-control/iam-permissions), [uploading objects](https://cloud.google.com/storage/docs/uploading-objects), [delay of changes](https://cloud.google.com/iam/docs/access-change-propagation).
+Sources (Google Cloud documentation): [storage roles](https://cloud.google.com/storage/docs/access-control/iam-roles), [access to secrets](https://cloud.google.com/secret-manager/docs/manage-access-to-secrets), [virtual machine roles](https://cloud.google.com/compute/docs/access/iam), [logging roles](https://cloud.google.com/logging/docs/access-control), [service account roles](https://cloud.google.com/iam/docs/service-account-permissions), [hierarchy](https://cloud.google.com/iam/docs/resource-hierarchy-access-control), [storage permissions](https://cloud.google.com/storage/docs/access-control/iam-permissions), [uploading objects](https://cloud.google.com/storage/docs/uploading-objects), [delay of changes](https://cloud.google.com/iam/docs/access-change-propagation), [deny policies](https://cloud.google.com/iam/docs/deny-overview).

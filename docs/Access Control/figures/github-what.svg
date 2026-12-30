@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 870" width="980" height="870" role="img"><title>GitHub: operations and access rights</title><defs><pattern id="deny" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#C62828" fill-opacity=".10"/><line x1="0" y1="0" x2="0" y2="9" stroke="#C62828" stroke-width="3.5" stroke-opacity=".6"/></pattern></defs><rect width="980" height="870" fill="white"/><text x="490" y="34" font-family="Arial, Helvetica, sans-serif" font-size="26" text-anchor="middle" font-weight="bold" fill="#262626">GitHub: operations and access rights</text>
+<rect x="14" y="52" width="952" height="42" rx="4" fill="#F3F3F3" fill-opacity="1" stroke="#262626" stroke-width="2"/>
+<text x="24" y="79" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Resource</text>
+<text x="130" y="79" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">a repository</text>
+<text x="162" y="130" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Classic token</text>
+<text x="162" y="168" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#262626">scopes</text>
+<text x="498" y="130" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Fine-grained token</text>
+<text x="498" y="168" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#262626">permissions</text>
+<rect x="12" y="180" width="300" height="266" rx="12" fill="#E57398" fill-opacity="0.4" stroke="#E57398" stroke-width="2.5"/>
+<text x="24" y="319" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">repo</text>
+<rect x="12" y="450" width="300" height="50" rx="12" fill="#8D6E63" fill-opacity="0.4" stroke="#8D6E63" stroke-width="2.5"/>
+<text x="24" y="470.5" font-family="Consolas, Menlo, monospace" font-size="16" text-anchor="start" font-weight="bold" fill="#262626">delete</text>
+<text x="24" y="491.5" font-family="Consolas, Menlo, monospace" font-size="16" text-anchor="start" font-weight="bold" fill="#262626">_repo</text>
+<rect x="326" y="180" width="344" height="50" rx="12" fill="#4A90D9" fill-opacity="0.4" stroke="#4A90D9" stroke-width="2.5"/>
+<text x="338" y="200.5" font-family="Consolas, Menlo, monospace" font-size="16" text-anchor="start" font-weight="bold" fill="#262626">Contents:</text>
+<text x="338" y="221.5" font-family="Consolas, Menlo, monospace" font-size="16" text-anchor="start" font-weight="bold" fill="#262626">read</text>
+<rect x="326" y="234" width="344" height="50" rx="12" fill="#F07800" fill-opacity="0.4" stroke="#F07800" stroke-width="2.5"/>
+<text x="338" y="254.5" font-family="Consolas, Menlo, monospace" font-size="16" text-anchor="start" font-weight="bold" fill="#262626">Contents:</text>
+<text x="338" y="275.5" font-family="Consolas, Menlo, monospace" font-size="16" text-anchor="start" font-weight="bold" fill="#262626">write</text>
+<rect x="326" y="288" width="344" height="50" rx="12" fill="#5BAA5B" fill-opacity="0.4" stroke="#5BAA5B" stroke-width="2.5"/>
+<text x="338" y="308.5" font-family="Consolas, Menlo, monospace" font-size="16" text-anchor="start" font-weight="bold" fill="#262626">Issues:</text>
+<text x="338" y="329.5" font-family="Consolas, Menlo, monospace" font-size="16" text-anchor="start" font-weight="bold" fill="#262626">read</text>
+<rect x="326" y="342" width="344" height="50" rx="12" fill="#2AA6A6" fill-opacity="0.4" stroke="#2AA6A6" stroke-width="2.5"/>
+<text x="338" y="362.5" font-family="Consolas, Menlo, monospace" font-size="16" text-anchor="start" font-weight="bold" fill="#262626">Issues:</text>
+<text x="338" y="383.5" font-family="Consolas, Menlo, monospace" font-size="16" text-anchor="start" font-weight="bold" fill="#262626">write</text>
+<rect x="326" y="396" width="344" height="104" rx="12" fill="#9B7FCB" fill-opacity="0.4" stroke="#9B7FCB" stroke-width="2.5"/>
+<text x="338" y="443.5" font-family="Consolas, Menlo, monospace" font-size="16" text-anchor="start" font-weight="bold" fill="#262626">Admin.:</text>
+<text x="338" y="464.5" font-family="Consolas, Menlo, monospace" font-size="16" text-anchor="start" font-weight="bold" fill="#262626">write</text>
+<rect x="98" y="186" width="206" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="201" y="211" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Read the code</text>
+<rect x="446" y="186" width="216" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="554" y="211" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Read the code</text>
+<rect x="98" y="240" width="206" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="201" y="265" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Change the code</text>
+<rect x="446" y="240" width="216" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="554" y="265" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Change the code</text>
+<rect x="98" y="294" width="206" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="201" y="319" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Read the issues</text>
+<rect x="446" y="294" width="216" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="554" y="319" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Read the issues</text>
+<rect x="98" y="348" width="206" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="201" y="373" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Label the issues</text>
+<rect x="446" y="348" width="216" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="554" y="373" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Label the issues</text>
+<rect x="98" y="402" width="206" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="201" y="427" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Change the ACL</text>
+<rect x="446" y="402" width="216" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="554" y="427" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Change the ACL</text>
+<rect x="98" y="456" width="206" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="201" y="481" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Delete the repository</text>
+<rect x="446" y="456" width="216" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="554" y="481" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Delete the repository</text>
+<text x="830" y="144" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#262626">Sets of rights: levels in the ACL</text>
+<text x="722" y="168" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">Read</text>
+<rect x="694" y="176" width="56" height="328" rx="12" fill="white" fill-opacity="0.35" stroke="#262626" stroke-width="2.5"/>
+<circle cx="722" cy="205.0" r="10" fill="#262626"/>
+<circle cx="722" cy="313.0" r="10" fill="#262626"/>
+<text x="794" y="168" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">Triage</text>
+<rect x="766" y="176" width="56" height="328" rx="12" fill="white" fill-opacity="0.35" stroke="#262626" stroke-width="2.5"/>
+<circle cx="794" cy="205.0" r="10" fill="#262626"/>
+<circle cx="794" cy="313.0" r="10" fill="#262626"/>
+<circle cx="794" cy="367.0" r="10" fill="#262626"/>
+<text x="866" y="168" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">Write</text>
+<rect x="838" y="176" width="56" height="328" rx="12" fill="white" fill-opacity="0.35" stroke="#262626" stroke-width="2.5"/>
+<circle cx="866" cy="205.0" r="10" fill="#262626"/>
+<circle cx="866" cy="259.0" r="10" fill="#262626"/>
+<circle cx="866" cy="313.0" r="10" fill="#262626"/>
+<circle cx="866" cy="367.0" r="10" fill="#262626"/>
+<text x="938" y="168" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">Admin</text>
+<rect x="910" y="176" width="56" height="328" rx="12" fill="white" fill-opacity="0.35" stroke="#262626" stroke-width="2.5"/>
+<circle cx="938" cy="205.0" r="10" fill="#262626"/>
+<circle cx="938" cy="259.0" r="10" fill="#262626"/>
+<circle cx="938" cy="313.0" r="10" fill="#262626"/>
+<circle cx="938" cy="367.0" r="10" fill="#262626"/>
+<circle cx="938" cy="421.0" r="10" fill="#262626"/>
+<circle cx="938" cy="475.0" r="10" fill="#262626"/>
+<text x="490" y="524" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#262626">With a token, both are required: the level in the ACL, and the scope or the permission in the token.</text>
+<text x="24" y="552" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">Operations that no access right allows</text>
+<rect x="24" y="566" width="226.011" height="38" rx="4" fill="#E6E6E6" fill-opacity="1" stroke="#8C8C8C" stroke-width="2.5"/>
+<text x="137.006" y="591" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Delete the organization</text>
+<text x="268.011" y="591" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">only the owners of the organization</text>
+<rect x="0" y="622" width="980" height="134" rx="0" fill="#F1F5F7" fill-opacity="1" stroke="none" stroke-width="0"/>
+<path d="M0,622 H980" fill="none" stroke="#546E7A" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="24" y="650" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">Containers: an organization has its own access rights</text>
+<rect x="24" y="664" width="218" height="80" rx="10" fill="#AED581" fill-opacity="0.4" stroke="#AED581" stroke-width="2.5"/>
+<rect x="32" y="672" width="202" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="133" y="697" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">See the members</text>
+<text x="133" y="732" font-family="Consolas, Menlo, monospace" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">read:org</text>
+<rect x="262" y="664" width="218" height="80" rx="10" fill="#7986CB" fill-opacity="0.4" stroke="#7986CB" stroke-width="2.5"/>
+<rect x="270" y="672" width="202" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="371" y="697" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">See the members</text>
+<text x="371" y="732" font-family="Consolas, Menlo, monospace" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">Members: read</text>
+<rect x="500" y="664" width="218" height="80" rx="10" fill="#FFC000" fill-opacity="0.4" stroke="#FFC000" stroke-width="2.5"/>
+<rect x="508" y="672" width="202" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="609" y="697" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Change the members</text>
+<text x="609" y="732" font-family="Consolas, Menlo, monospace" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">admin:org</text>
+<rect x="738" y="664" width="218" height="80" rx="10" fill="#90A4AE" fill-opacity="0.4" stroke="#90A4AE" stroke-width="2.5"/>
+<rect x="746" y="672" width="202" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="847" y="697" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Change the members</text>
+<text x="847" y="732" font-family="Consolas, Menlo, monospace" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">Members: write</text>
+<rect x="0" y="772" width="980" height="98" rx="0" fill="#F6ECD2" fill-opacity="1" stroke="none" stroke-width="0"/>
+<path d="M0,772 H980" fill="none" stroke="#C9B27C" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="33.0,782.0 35.7,789.3 43.5,789.6 37.4,794.4 39.5,801.9 33.0,797.6 26.5,801.9 28.6,794.4 22.5,789.6 30.3,789.3" fill="#FFC000" stroke="#262626" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="52" y="800" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">Peculiar to GitHub</text>
+<text x="24" y="832" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Classic:</text>
+<text x="101.033" y="832" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">a scope covers many operations, and holds for all the repositories of the account.</text>
+<text x="24" y="857" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Fine-grained:</text>
+<text x="145.993" y="857" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">a permission covers one kind of data, and holds only for the repositories selected.</text></svg>

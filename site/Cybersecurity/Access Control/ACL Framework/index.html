@@ -1,0 +1,4772 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://bartolialberto.github.io/WorkingNotes/Cybersecurity/Access%20Control/ACL%20Framework/">
+      
+      
+        <link rel="prev" href="../../Technical%20Quirks/">
+      
+      
+        <link rel="next" href="../ACL%20Summary%20Tables/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../bernabeusmall.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Access Control - Working Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+      <link rel="stylesheet" href="../../../css/custom.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-EJTSMX9L1M"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-EJTSMX9L1M",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-EJTSMX9L1M",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>if("undefined"!=typeof __md_analytics){var consent=__md_get("__consent");consent&&consent.analytics&&__md_analytics()}</script>
+  
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#principle-of-complete-mediation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://bartoli.inginf.units.it" title="Working Notes" class="md-header__button md-logo" aria-label="Working Notes" data-md-component="logo">
+      
+  <img src="../../../bernabeusmall.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Working Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Access Control
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://bartoli.inginf.units.it" title="Working Notes" class="md-nav__button md-logo" aria-label="Working Notes" data-md-component="logo">
+      
+  <img src="../../../bernabeusmall.png" alt="logo">
+
+    </a>
+    Working Notes
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Working Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corso Principi IA per Ingegneria
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Corso Principi IA per Ingegneria
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Corso%20Principi%20IA%20per%20Ingegneria/AI%20Intro%20-%20Parte%201/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parte 1 - Machine Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Corso%20Principi%20IA%20per%20Ingegneria/AI%20Intro%20-%20Parte%202/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parte 2 - LLM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Corso%20Principi%20IA%20per%20Ingegneria/Array%20e%20Matrici/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Array (Vettori) e Matrici
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cybersecurity
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cybersecurity
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%20in%20cybersec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI in Cybersec
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Crime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Driver%20abuse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Driver abuse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Economics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attack Economics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../IoC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IoC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Persistence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Persistence in Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Phishing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phishing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Secure%20Development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Secure Software Development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Secure%20email/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Secure Email
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Technical%20Quirks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical quirks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_11" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_11" id="__nav_3_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Access Control
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_11_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Access Control
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Access Control
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Access Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#principle-of-complete-mediation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Principle of Complete Mediation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Principle of Complete Mediation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Identity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#subject-operation-resource" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Subject, operation, resource
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#access-rights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Access rights
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acl-stored-with-the-resource" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ACL: stored with the resource
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#identity-based-rights-stored-with-the-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Identity-based rights: stored with the identity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privileges-rights-on-the-whole-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privileges: rights on the whole system
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operating-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operating systems
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Operating systems">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#windows-active-directory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows Active Directory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#android" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Android
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#application-servers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Application servers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Application servers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PostgreSQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tomcat-web-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tomcat web server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exchange-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exchange Server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dovecot-mail-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dovecot mail server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#postfix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Postfix
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cloud-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cloud services
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cloud services">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#github-personal-access-token-classic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GitHub personal access token (classic)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#github-fine-grained-personal-access-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GitHub fine-grained personal access token
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#amazon-aws" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Amazon AWS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#google-cloud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Google Cloud
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ACL%20Summary%20Tables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ACL Summary Tables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Mandatory-access-control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security requirements that need mandatory access control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Windows%20AD-ACL-complexity%201/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows Active Directory: from complexity to privilege escalation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Windows-ACL-complexity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows and Active Directory: why it is difficult to know who can do what
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM Analyses
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LLM Analyses
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLM%20Analyses/Accuracy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accuracy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLM%20Analyses/Economics%20and%20Technology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Economics and Technology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLM%20Analyses/Hallucinations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hallucinations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLM%20Analyses/Reliability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reliability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLM%20Analyses/Summarization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Summarization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM Internals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LLM Internals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLM%20Internals/Coding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM and Coding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLM%20Internals/LLM%20Internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLM%20Internals/LLM%20and%20Cybersecurity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM and Cybersecurity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLM%20Internals/LLM%20vs%20AI%20Agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM vs AI Agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLM%20Internals/Training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Training an LLM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLM%20Internals/Vulnerability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vulnerability search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TLS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    TLS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../TLS/AitM%20-%20HTTPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TLS and HTTPS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../TLS/QUIC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    QUIC and HTTP/3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../TLS/Understanding_MITM_proxies_with_HTTPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Understanding MITM proxies with HTTPS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat Modeling
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Threat Modeling
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Threat%20Modeling/Methodology%201/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methodology 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Threat%20Modeling/Methodology%202/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methodology 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Threat%20Modeling/STRIDE%20-%20Definitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    STRIDE Definitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Threat%20Modeling/Threat%20Dragon%20vs%20pytm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat Dragon vs pytm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_5" id="__nav_7_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Example   Chrome
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Example   Chrome
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Threat%20Modeling/Example%20-%20Chrome/Vivaldi%20DFD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vivaldi (Chromium) processes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Threat%20Modeling/Example%20-%20Chrome/Vivaldi%20DLL%20Summary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vivaldi Loaded-DLL risk summary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Threat%20Modeling/Example%20-%20Chrome/threat-analysis-chrome-stages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat analysis: Chrome on Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_6" id="__nav_7_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Example   Same Zone
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Example   Same Zone
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Threat%20Modeling/Example%20-%20Same%20Zone/Threat%20Analysis%20-%20Same%20Zone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat Analysis   Same Zone
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_6_2" id="__nav_7_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_7_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Input
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Threat%20Modeling/Example%20-%20Same%20Zone/Input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_6_3" id="__nav_7_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Output   Threat Dragon
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_7_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Output   Threat Dragon
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Threat%20Modeling/Example%20-%20Same%20Zone/Output%20-%20Threat%20Dragon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Output - Threat Dragon
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_6_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_6_4" id="__nav_7_6_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Output   pytm
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_7_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_6_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Output   pytm
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Threat%20Modeling/Example%20-%20Same%20Zone/Output%20-%20pytm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Output - pytm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Windows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Windows/Application%20Control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application and Behavior Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Windows/Credential%20Storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Credential Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Windows/Integrity%201/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows Integrity Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Windows/WinRM%20and%20PsExec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WinRM and PsExec
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#principle-of-complete-mediation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Principle of Complete Mediation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Principle of Complete Mediation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Identity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#subject-operation-resource" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Subject, operation, resource
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#access-rights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Access rights
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acl-stored-with-the-resource" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ACL: stored with the resource
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#identity-based-rights-stored-with-the-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Identity-based rights: stored with the identity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privileges-rights-on-the-whole-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privileges: rights on the whole system
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operating-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operating systems
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Operating systems">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#windows-active-directory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows Active Directory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#android" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Android
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#application-servers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Application servers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Application servers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PostgreSQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tomcat-web-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tomcat web server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exchange-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exchange Server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dovecot-mail-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dovecot mail server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#postfix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Postfix
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cloud-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cloud services
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cloud services">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#github-personal-access-token-classic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GitHub personal access token (classic)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#github-fine-grained-personal-access-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GitHub fine-grained personal access token
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#amazon-aws" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Amazon AWS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#google-cloud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Google Cloud
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="access-control">Access Control</h1>
+<p>The following sections describe a general framework and then examples of several systems. Examples are meant to be illustrative, not exhaustive.</p>
+<p>While the general framework has a clean structuring, real systems are much more complex. They use different names for similar concepts, identical names for different concepts, apply a mix of the various components and mechanisms of the general framework.</p>
+<p>Violations of the <strong>least-privilege principle</strong> are described in terms of <strong>needs</strong> of persons and applications:</p>
+<ul>
+<li><strong>Need</strong>: what the person or application has to do.</li>
+<li><strong>Excess</strong>: what its identity can do beyond the need (based on the access rights of that identity).</li>
+<li><strong>Risk</strong>: what could go wrong.</li>
+<li><strong>Better</strong>: access rights closer to the need.</li>
+</ul>
+<h2 id="principle-of-complete-mediation">Principle of Complete Mediation</h2>
+<p>A <strong>subject</strong> asks to perform an <strong>operation</strong> on a <strong>resource</strong>. The <strong>reference monitor</strong> analyzes each operation and decides whether to allow it. The dashed boxes contain the information that the reference monitor can use for deciding.</p>
+<p><img alt="The reference monitor between subject and resource" src="../figures/reference-monitor.svg" /></p>
+<p>The reference monitor should satisfy three requirements:</p>
+<ol>
+<li>it is <strong>always invoked</strong>: no operation can avoid it;</li>
+<li>it is <strong>protected from tampering</strong>: subjects cannot modify it, nor the information that it uses, without authorization;</li>
+<li>it is <strong>small enough to be verified</strong> (i.e., to have "high assurance" that it contains no mistake).</li>
+</ol>
+<p>The first requirement is the principle of <strong>complete mediation</strong>: <em>every</em> access to <em>every</em> resource must be checked.</p>
+<p>Real systems satisfy this principle only in part. Each section says when the check occurs and what escapes it.</p>
+<h3 id="identity">Identity</h3>
+<p>An <strong>identity</strong> is a string, or a number, that identifies a person, an application or a service within a system. For example, <code>alice</code> may identify a person and <code>webapp</code> an application. The system does not see persons or applications: it sees only identities.</p>
+<p>How a system verifies that an entity is entitled to use an identity (<em>authentication</em>) is another problem, not treated here.</p>
+<p>An identity is meaningful only within its system: <code>alice</code> in Linux and <code>alice</code> in PostgreSQL are two different identities, even if they correspond to the same person.</p>
+<p>Each section specifies what an identity corresponds to in that system. Many systems keep a record for each identity, called <em>account</em>.</p>
+<p>A <strong>group</strong> is a set of identities.</p>
+<h3 id="subject-operation-resource">Subject, operation, resource</h3>
+<ul>
+<li><strong>Subject</strong>: the active entity that issues the operation, such as a process or a request. A subject is associated with an identity or, in some systems, with <strong>no identity</strong>. A subject has one or more <strong>attributes</strong>: what the reference monitor knows about the subject and can use for deciding. The most important is the identity; others may be groups, roles or the network address.</li>
+<li><strong>Resource</strong>: what the system protects, such as a file or a table.</li>
+<li><strong>Operation</strong>: what a subject <strong>asks to do</strong> on a resource, at a given moment.</li>
+</ul>
+<h3 id="access-rights">Access rights</h3>
+<p>Execution of a certain operation requires possession of certain <strong>access rights</strong>. Which access rights are required for each operation is part of the system design. An access right (or <strong>permission</strong>) is what an identity <strong>is allowed to do</strong> on a resource. </p>
+<p>For each operation, the reference monitor determines the access rights required, and verifies that the subject has <strong>all</strong> of them.</p>
+<p>The actual configuration of access rights across identities and resources of a system can be imagined as a table, called <strong>access matrix</strong>, with a row for each identity and a column for each resource:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>report.txt</code></th>
+<th><code>exams.txt</code></th>
+<th><code>plan.txt</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>alice</code></strong></td>
+<td>read, write</td>
+<td>read, write</td>
+<td></td>
+</tr>
+<tr>
+<td><strong><code>bob</code></strong></td>
+<td>read</td>
+<td></td>
+<td>read, write</td>
+</tr>
+<tr>
+<td><strong><code>carol</code></strong></td>
+<td>read</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>In practice the table would be very large and almost empty, so no system stores it in this form. There are two ways of storing only the cells that are not empty: by column or by row.</p>
+<h3 id="acl-stored-with-the-resource">ACL: stored with the resource</h3>
+<p>An <strong>access control list</strong> (ACL) is a <strong>column</strong> of the matrix, stored with the resource. The ACL of <code>report.txt</code> is: <code>alice</code> → read, write; <code>bob</code> → read; <code>carol</code> → read.</p>
+<p>Each element of the list is an <strong>entry</strong>, which says:</p>
+<ul>
+<li><strong>who</strong>: an identity, or a set of identities, such as a group, a role or "everybody";</li>
+<li><strong>which access rights</strong>;</li>
+<li>in some systems, whether the entry <strong>allows</strong> or <strong>denies</strong> them.</li>
+</ul>
+<p>The reference monitor compares the attributes of the subject with the "who" of the entries. This is why attributes such as groups and roles are important: with an entry for group <code>staff</code>, there is no need for one entry for each member.</p>
+<p>An ACL answers easily the question "who can access this resource?". The question "which resources can be accessed by this identity?" requires examining the ACLs of all the resources.</p>
+<h3 id="identity-based-rights-stored-with-the-identity">Identity-based rights: stored with the identity</h3>
+<p>The alternative is to store with each identity a <strong>row</strong> of the matrix. The row of <code>bob</code> is: <code>report.txt</code> → read; <code>plan.txt</code> → read, write. We call these access rights <strong>identity-based rights</strong>; textbooks call the row <em>capability list</em>. They are <strong>not an ACL</strong>. The easy and difficult questions are exchanged.</p>
+<p>Some systems use ACLs, others identity-based rights, others both.</p>
+<p>Do not confuse identity-based rights with <strong>attributes</strong>, such as groups and roles, which are also stored with the identity. An attribute says <em>who</em> the subject is, and has no effect until an ACL mentions it. An identity-based right says <em>what</em> the subject can do.</p>
+<h3 id="privileges-rights-on-the-whole-system">Privileges: rights on the whole system</h3>
+<p>A <strong>privilege</strong> is a right that does not refer to a specific resource, but to the <strong>whole system</strong>. It is not a cell of the access matrix. A privilege can:</p>
+<ul>
+<li><strong>avoid the ACLs</strong>: for example, reading any file, whatever its ACL says;</li>
+<li>allow an operation that <strong>does not concern a single resource</strong>: for example, shutting down the computer.</li>
+</ul>
+<p>Privileges are stored with the identity or with its groups. </p>
+<h2 id="operating-systems">Operating systems</h2>
+<h3 id="linux">Linux</h3>
+<p><img alt="Linux: the kernel between processes and files" src="../figures/linux.svg" /></p>
+<ul>
+<li><strong>Reference monitor</strong>: the kernel. It uses only one entry of the ACL of the resource, the first that matches the subject in this order: the owner, another single identity, a group, all the others. If the subject belongs to several groups in the ACL, one that gives the right is enough.</li>
+<li><strong>Identity</strong>: a number, called <strong>UID</strong>. Its real counterpart is the <em>user account</em> of a person (<code>alice</code>), of a service (<code>www-data</code> for the web server) or of the administrator (<code>root</code>, UID 0). Commands show the name instead of the number.</li>
+<li><strong>Subject</strong>: a process. It is always associated with an identity, normally inherited from the process that created it.</li>
+<li><strong>Attributes of the subject</strong>: the UID, the identifiers of its groups (GIDs) and the capabilities, if any.</li>
+<li><strong>Resource</strong>: a file, a directory or a device.</li>
+<li><strong>Operation</strong>: a system call, that is, a request from the process to the kernel, such as <code>open</code> or <code>unlink</code>.</li>
+<li><strong>Access right</strong>: <code>r</code>, <code>w</code> or <code>x</code>. The meaning depends on the resource:<ul>
+<li>on a file or device: <code>r</code> read the content, <code>w</code> change the content, <code>x</code> execute (files only);</li>
+<li>on a directory: <code>r</code> list the names, <code>w</code> create, rename and delete entries (only together with <code>x</code>), <code>x</code> pass through the directory to reach what is inside.</li>
+</ul>
+</li>
+<li><strong>ACL</strong>: every resource has one, besides an owner and a group. It always has three entries: for the <strong>owner</strong>, for the <strong>group</strong> of the resource and for <strong>all the others</strong>. The rights <code>rw-r-----</code> are this ACL in a compact form. Optionally, there are entries for other identities and groups. In Linux, the name ACL is normally used only for these additional entries.</li>
+<li><strong>Identity-based rights</strong>: none. With the identity, Linux stores only the groups to which it belongs.</li>
+<li><strong>Privileges</strong>: called <em>capabilities</em>. Each one is a part of the power of <code>root</code>: for example, avoiding the ACLs of all the files, or shutting down the computer. Normally only the processes with identity <code>root</code> have them.</li>
+<li><strong>How it is specified</strong>: with commands: <code>chown</code> for the owner, <code>chmod</code> for the three basic entries of the ACL, <code>setfacl</code> for the additional ones, <code>usermod</code> for the groups of an identity. <code>ls -l</code> shows the basic entries in the form <code>-rw-r----- alice staff</code>, where the first character is the type.</li>
+<li><strong>Complete mediation</strong>: the check occurs when a file is <strong>opened</strong>, not at each later read or write. If a right is removed, the processes that have already opened the file can continue to use it. The checks are avoided by whoever can read the disk without passing through its files, for example by connecting it to another computer.</li>
+<li><strong>Differences</strong>: some operations depend on who <strong>owns</strong> the resource, not on <code>rwx</code>. For example, only the owner (or <code>root</code>) can change the ACL of a file.</li>
+</ul>
+<h4 id="from-operations-to-access-rights">From operations to access rights</h4>
+<p>The file is <code>/home/alice/report.txt</code>. "Path" means all the directories to pass through in order to reach the resource.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Access rights required</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read a file<br><strong>Command:</strong> <code>cat /home/alice/report.txt</code><br><strong>Request:</strong> <code>open("/home/alice/report.txt", O_RDONLY)</code></td>
+<td><code>r</code> on <code>report.txt</code><br><code>x</code> on the path: <code>/</code>, <code>/home</code>, <code>/home/alice</code></td>
+<td>The right on the file is not enough: the process must also be able to reach it.</td>
+</tr>
+<tr>
+<td>List a directory<br><strong>Command:</strong> <code>ls /home/alice</code><br><strong>Request:</strong> <code>open("/home/alice", O_RDONLY)</code></td>
+<td><code>r</code> on <code>/home/alice</code><br><code>x</code> on the path: <code>/</code>, <code>/home</code></td>
+<td>The request is the same as for a file, but <code>r</code> on a directory gives only the names of the files. Reading their content is another operation, with its own rights.</td>
+</tr>
+<tr>
+<td>Add text to a file<br><strong>Command:</strong> <code>echo hello &gt;&gt; /home/alice/report.txt</code><br><strong>Request:</strong> <code>open("/home/alice/report.txt", O_WRONLY)</code></td>
+<td><code>w</code> on <code>report.txt</code><br><code>x</code> on the path: <code>/</code>, <code>/home</code>, <code>/home/alice</code></td>
+<td><code>r</code> is not needed: a process can write to a file that it cannot read. The same rights also allow other operations, such as replacing or emptying the content.</td>
+</tr>
+<tr>
+<td>Delete a file<br><strong>Command:</strong> <code>rm /home/alice/report.txt</code><br><strong>Request:</strong> <code>unlink("/home/alice/report.txt")</code></td>
+<td><code>w</code> and <code>x</code> on <code>/home/alice</code><br><code>x</code> on the path: <code>/</code>, <code>/home</code></td>
+<td><strong>No right on the file is required</strong>: deleting a file changes the directory that contains it. If the directory has the sticky bit, as <code>/tmp</code>, the identity must also be the owner of the file or of the directory.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples-of-access-rights">Examples of access rights</h4>
+<p>Each example shows the basic entries of an ACL, except the second, which adds an entry.</p>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Example</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File <code>report.txt</code></td>
+<td><code>-rw-r----- alice staff report.txt</code></td>
+<td>The three entries are: owner <code>alice</code> → read, write; group <code>staff</code> → read; all the others → nothing.</td>
+</tr>
+<tr>
+<td>File <code>report.txt</code></td>
+<td><code>setfacl -m u:bob:r report.txt</code></td>
+<td>Adds to the ACL an entry that gives <code>bob</code> the right to read. There is no need to change the owner or the group, or to insert <code>bob</code> in <code>staff</code>.</td>
+</tr>
+<tr>
+<td>Directory <code>/home/alice</code></td>
+<td><code>drwx--x--x alice staff /home/alice</code></td>
+<td>Only <code>alice</code> can list the directory. The other identities can pass through it: they can open a file inside only if they know its name and the file itself allows it.</td>
+</tr>
+<tr>
+<td>Directory <code>/tmp</code></td>
+<td><code>drwxrwxrwt root root /tmp</code></td>
+<td>All identities can create files. The final <code>t</code> (sticky bit) means that a file can be deleted or renamed only by its owner, by the owner of the directory or by <code>root</code>.</td>
+</tr>
+<tr>
+<td>Device <code>/dev/ttyUSB0</code></td>
+<td><code>crw-rw---- root dialout /dev/ttyUSB0</code></td>
+<td><code>root</code> and the identities in group <code>dialout</code> can use this serial port, for example to program a laboratory board. A device is protected in the same way as a file.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples-of-least-privilege-violations">Examples of least-privilege violations</h4>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Example</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File <code>/var/www/site/index.php</code></td>
+<td><code>-rw-rw---- alice www-data index.php</code></td>
+<td><strong>Need:</strong> Alice edits the page; the web server, whose identity <code>www-data</code> is in the group with the same name, reads it.<br><strong>Excess:</strong> <code>www-data</code> can also change the page.<br><strong>Risk:</strong> an attacker who exploits a vulnerability in the site can insert malicious code in the page, permanently.<br><strong>Better:</strong> <code>-rw-r----- alice www-data index.php</code></td>
+</tr>
+<tr>
+<td>File <code>/srv/backup/students.sql</code></td>
+<td><code>-rw-r--r-- root root students.sql</code></td>
+<td><strong>Need:</strong> only the backup program, whose identity is <code>root</code>, uses this copy of the database.<br><strong>Excess:</strong> all the identities of the system can read it. This is what often happens with default rights.<br><strong>Risk:</strong> the data are protected in the database, but not in its copy.<br><strong>Better:</strong> <code>-rw------- root root students.sql</code></td>
+</tr>
+<tr>
+<td>Docker, and thus all the resources of the computer</td>
+<td><code>usermod -aG docker bob</code></td>
+<td><strong>Need:</strong> Bob runs containers for his exercises.<br><strong>Excess:</strong> the identities in group <code>docker</code> can ask Docker, whose identity is <code>root</code>, to start a container that sees the whole disk. In practice, <code>bob</code> becomes equivalent to <code>root</code>.<br><strong>Risk:</strong> malware executed by Bob controls the whole computer, without any password.<br><strong>Better:</strong> Bob uses Docker in <em>rootless mode</em>, where Docker runs with identity <code>bob</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Sources: <a href="https://man7.org/linux/man-pages/man7/inode.7.html">file mode</a>, <a href="https://man7.org/linux/man-pages/man1/setfacl.1.html">setfacl</a>, <a href="https://docs.docker.com/engine/install/linux-postinstall/">Docker group</a>, <a href="https://docs.docker.com/engine/security/">Docker security</a>, <a href="https://man7.org/linux/man-pages/man7/path_resolution.7.html">path and permission checks</a>, <a href="https://man7.org/linux/man-pages/man2/open.2.html">open</a>, <a href="https://man7.org/linux/man-pages/man2/unlink.2.html">unlink</a>.</p>
+<h3 id="windows">Windows</h3>
+<p><img alt="Windows: the kernel between processes and securable objects" src="../figures/windows.svg" /></p>
+<ul>
+<li><strong>Reference monitor</strong>: a component of the kernel, which Microsoft calls <em>Security Reference Monitor</em>. For services, the program that manages them performs the same check. It examines the entries of the ACL in order, until all the rights requested are allowed or one is denied. A right that no entry mentions is denied.</li>
+<li><strong>Identity</strong>: a string called <strong>SID</strong>. Commands show a name instead, such as <code>CORP\Bob</code>, where <code>CORP</code> is the domain, that is, the organization. Its real counterpart is one of the following:<ul>
+<li>a <em>user account</em>, for a person;</li>
+<li>a <em>service account</em>, for a program that works without a person; <code>SYSTEM</code> is the most powerful one;</li>
+<li>a <em>computer account</em>, for a computer of the domain.</li>
+</ul>
+</li>
+<li><strong>Subject</strong>: a process or a thread. It is always associated with an identity.</li>
+<li><strong>Attributes of the subject</strong>: they are in the <strong>access token</strong> of the process: the identity, its groups and its privileges. The token is created when the identity logs on.</li>
+<li><strong>Resource</strong>: a <em>securable object</em>: a file, a folder, a registry key, a service and others.</li>
+<li><strong>Operation</strong>: a call to a Windows function, such as <code>CreateFile</code> (which also opens existing files) or <code>DeleteFile</code>. When opening a resource, the process declares which access rights it wants.</li>
+<li><strong>Access right</strong>: it depends on the kind of resource. For files and folders, <code>icacls</code> uses <code>R</code> read, <code>W</code> write, <code>RX</code> read and execute, <code>M</code> modify (read, write, execute and delete), <code>D</code> delete. A service has other rights, such as start and stop.</li>
+<li><strong>ACL</strong>: every resource can have one. Each entry <strong>allows</strong> or <strong>denies</strong> some rights to an identity or group; denies normally come first. Files and folders can inherit entries from the folder that contains them.</li>
+<li><strong>Identity-based rights</strong>: none.</li>
+<li><strong>Privileges</strong>: Windows uses exactly this name. They are stored on each computer, for identities and groups. Some avoid the ACLs, such as the privilege of backup, which allows reading any file. Others allow operations on the whole system, such as shutting down the computer.</li>
+<li><strong>How it is specified</strong>: the ACL of files, with the command <code>icacls</code> or with the window "Properties"; <code>(OI)(CI)</code> means that files and subfolders inherit the entry. Privileges, with the security policies of the computer or by inserting an identity in a group that has them. The <code>icacls</code> commands below are written for the Command Prompt.</li>
+<li><strong>Complete mediation</strong>: as in Linux, the check occurs when a resource is <strong>opened</strong>, not at each later read or write. The token is not updated: if an identity is removed from a group, the processes already started keep the old attributes. The checks are avoided by whoever reads the disk from another computer, unless the disk is encrypted.</li>
+<li><strong>Differences</strong>: the <strong>owner</strong> of a resource can, by default, change its ACL, even if no entry says so. An entry for the special group <code>Owner Rights</code> can remove this right.</li>
+</ul>
+<p>These rules are precise, but understanding who can do what on a given resource is difficult: see <a href="../Windows-ACL-complexity/">Why it is difficult to know who can do what in Windows</a>.</p>
+<h4 id="from-operations-to-access-rights_1">From operations to access rights</h4>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Access rights required</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read a file<br><strong>Command:</strong> <code>type C:\Shared\plan.txt</code><br><strong>Request:</strong> <code>CreateFile("C:\Shared\plan.txt", GENERIC_READ)</code></td>
+<td><code>R</code> on <code>plan.txt</code></td>
+<td>Unlike in Linux, no right on the folders of the path is normally required: by default, all the identities have a privilege that avoids that check.</td>
+</tr>
+<tr>
+<td>Open a file for reading and writing<br><strong>Command</strong> (PowerShell): <code>[IO.File]::Open("C:\Shared\plan.txt", "Open", "ReadWrite")</code><br><strong>Request:</strong> <code>CreateFile("C:\Shared\plan.txt", GENERIC_READ + GENERIC_WRITE)</code></td>
+<td><code>R</code> and <code>W</code> on <code>plan.txt</code></td>
+<td>All the rights declared are required together. If the identity has only <code>R</code>, the whole request is denied, even if the program would then only read.</td>
+</tr>
+<tr>
+<td>Delete a file<br><strong>Command:</strong> <code>del C:\Shared\plan.txt</code><br><strong>Request:</strong> <code>DeleteFile("C:\Shared\plan.txt")</code></td>
+<td><code>D</code> on <code>plan.txt</code><br><strong>or</strong> "delete subfolders and files" on <code>C:\Shared</code></td>
+<td>One of the two is enough. In Linux, instead, only the rights on the directory matter. <code>M</code> includes <code>D</code>.</td>
+</tr>
+<tr>
+<td>Start a service<br><strong>Command:</strong> <code>sc start LabService</code><br><strong>Request:</strong> <code>StartService(LabService)</code></td>
+<td>Start (<code>RP</code>) on <code>LabService</code></td>
+<td>The right concerns the service, not the file of its program. The command also shows the state of the service: this is another operation, with its own right (<code>LC</code>).</td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples-of-access-rights_1">Examples of access rights</h4>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Example</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File <code>report.docx</code></td>
+<td><code>icacls report.docx /grant CORP\Bob:(R)</code></td>
+<td>Adds an entry to the ACL: <code>CORP\Bob</code> can read the file.</td>
+</tr>
+<tr>
+<td>Folder <code>C:\Shared</code></td>
+<td><code>icacls C:\Shared /grant CORP\Staff:(OI)(CI)(M)</code></td>
+<td>The identities in group <code>Staff</code> can read, change, create and delete files in the folder and in its subfolders. They cannot change the permissions of the folder.</td>
+</tr>
+<tr>
+<td>Folder <code>C:\Shared\Exams</code></td>
+<td><code>icacls C:\Shared\Exams /deny CORP\Tutors:(OI)(CI)(R)</code></td>
+<td>The identities in group <code>Tutors</code> cannot read this subfolder, even if they are also in <code>Staff</code>: this deny prevails over the right inherited from <code>C:\Shared</code>.</td>
+</tr>
+<tr>
+<td>Registry key <code>HKLM\SOFTWARE\LabApp</code></td>
+<td><code>BUILTIN\Users Allow ReadKey</code></td>
+<td>The identities in group <code>Users</code> of the computer, that is, normally all of them, can read the settings of the application, but cannot change them. This is how PowerShell (<code>Get-Acl</code>) shows the entry.</td>
+</tr>
+<tr>
+<td>Service <code>LabService</code></td>
+<td><code>(A;;LCRPWP;;;&lt;SID of Helpdesk&gt;)</code></td>
+<td>The identities in group <code>Helpdesk</code> can see the status of the service (<code>LC</code>), start it (<code>RP</code>) and stop it (<code>WP</code>). They cannot change its configuration. This is how <code>sc sdshow</code> shows the entry; <code>A</code> means allow.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples-of-least-privilege-violations_1">Examples of least-privilege violations</h4>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Example</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Folder <code>C:\LabApp</code></td>
+<td><code>icacls C:\LabApp /grant CORP\Students:(OI)(CI)(M)</code></td>
+<td><strong>Need:</strong> students run the application in this folder.<br><strong>Excess:</strong> their identities can also replace its programs. One of these is executed as a service, with identity <code>SYSTEM</code>.<br><strong>Risk:</strong> a student replaces the program of the service. At the next start, Windows executes the student's program with identity <code>SYSTEM</code>.<br><strong>Better:</strong> <code>icacls C:\LabApp /grant CORP\Students:(OI)(CI)(RX)</code></td>
+</tr>
+<tr>
+<td>Folder <code>C:\Shared\Exams</code></td>
+<td><code>icacls C:\Shared\Exams /grant "Authenticated Users:(OI)(CI)(R)"</code></td>
+<td><strong>Need:</strong> teachers read the texts of the exams.<br><strong>Excess:</strong> this group includes every identity that has been authenticated, thus also those of the students.<br><strong>Risk:</strong> if the folder is shared on the network, the stolen credentials of one student are enough to read the exams.<br><strong>Better:</strong> <code>icacls C:\Shared\Exams /grant CORP\Teachers:(OI)(CI)(R)</code></td>
+</tr>
+<tr>
+<td>All files of the server</td>
+<td><code>net localgroup "Backup Operators" CORP\Bob /add</code></td>
+<td><strong>Need:</strong> Bob makes a copy of folder <code>C:\Shared</code> every week.<br><strong>Excess:</strong> this group has the <strong>privileges</strong> of backup and restore. <code>CORP\Bob</code> can thus read and replace any file, whatever its ACL says.<br><strong>Risk:</strong> an attacker with the credentials of <code>CORP\Bob</code> can copy the files with the password hashes, or replace operating system files.<br><strong>Better:</strong> <code>icacls C:\Shared /grant CORP\Bob:(OI)(CI)(R)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Sources (Microsoft documentation): <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/icacls">icacls</a>, <a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/order-of-aces-in-a-dacl">order of entries</a>, <a href="https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-key-security-and-access-rights">registry keys</a>, <a href="https://learn.microsoft.com/en-us/windows/win32/services/service-security-and-access-rights">services</a>, <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups">security groups</a>, <a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/how-dacls-control-access-to-an-object">check of the entries</a>, <a href="https://learn.microsoft.com/en-us/windows/win32/fileio/file-security-and-access-rights">file rights</a>, <a href="https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-deletefilew">DeleteFile</a>, <a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/privileges">privileges</a>.</p>
+<h3 id="windows-active-directory">Windows Active Directory</h3>
+<p>Active Directory (AD) is the archive of the identities of an organization. It is stored in some servers, called <strong>domain controllers</strong>, and contains <strong>objects</strong>: persons, groups, computers. Objects are placed in containers called <strong>organizational units</strong> (OU), similar to folders. The organization is a <strong>domain</strong>, here <code>CORP</code>. This section concerns the access to AD itself; the files of the computers follow the rules of the previous section.</p>
+<p><img alt="Active Directory: the domain controller between requests and objects" src="../figures/windows-active-directory.svg" /></p>
+<ul>
+<li><strong>Reference monitor</strong>: a part of the domain controller. It uses the same rules as Windows: it examines the entries of the ACL in order, until all the rights requested are allowed or one is denied. A right that no entry mentions is denied.</li>
+<li><strong>Identity</strong>: a SID, as in Windows, with a name such as <code>CORP\Bob</code>. Its real counterpart is a person (<em>user account</em>), a program (<em>service account</em>) or a computer (<em>computer account</em>). These identities are valid on all the computers of the domain.</li>
+<li><strong>Subject</strong>: a request to a domain controller, sent by a program on any computer of the domain. It is normally associated with an identity.</li>
+<li><strong>Attributes of the subject</strong>: the identity and its groups, including the groups that contain other groups.</li>
+<li><strong>Resource</strong>: an object of AD, or a single property of an object, such as the telephone number of a person or the members of a group.</li>
+<li><strong>Operation</strong>: a request in the language of AD, called LDAP: search, add, modify, delete.</li>
+<li><strong>Access right</strong>: read or write a property, create or delete an object in an OU, change the ACL. Some operations have a right of their own, such as <code>Reset Password</code>.</li>
+<li><strong>ACL</strong>: every object has one. An entry allows or denies rights to an identity or group. It can concern the whole object or a single property. Objects inherit entries from the OU that contains them.</li>
+<li><strong>Identity-based rights</strong>: none.</li>
+<li><strong>Privileges</strong>: as in Windows. For example, a privilege allows adding computers to the domain. By default, every authenticated identity has it, for at most 10 computers.</li>
+<li><strong>How it is specified</strong>: with the window "Active Directory Users and Computers" or with the command <code>dsacls</code>, used below. In <code>dsacls</code>, <code>/G</code> allows and <code>/D</code> denies; <code>RP</code> is read a property, <code>WP</code> write a property, <code>CC</code> create an object, <code>CA</code> use a special right, <code>GR</code> read everything, <code>GA</code> all the rights; <code>/I:S</code> means that the entry applies to the objects inside the OU.</li>
+<li><strong>Complete mediation</strong>: the check occurs at each request. However:<ul>
+<li>a change made on one domain controller takes some time to reach the others;</li>
+<li>the checks are avoided by whoever can copy the file with the archive from the disk of a domain controller.</li>
+</ul>
+</li>
+<li><strong>Differences</strong>: <strong>identities and groups are themselves resources</strong>, with their own ACLs. Whoever can modify a group, or reset the password of an identity, can thus obtain access rights on other resources.</li>
+</ul>
+<h4 id="from-operations-to-access-rights_2">From operations to access rights</h4>
+<p>The commands are PowerShell commands.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Access rights required</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read the telephone number of Carol<br><strong>Command:</strong> <code>Get-ADUser carol -Properties telephoneNumber</code><br><strong>Request:</strong> search <code>carol</code>, property <code>telephoneNumber</code></td>
+<td>Read property <code>telephoneNumber</code> on <code>carol</code></td>
+<td>By default, every authenticated identity can read much information on the others: AD is also the address book of the organization.</td>
+</tr>
+<tr>
+<td>Insert Bob in group <code>Staff</code><br><strong>Command:</strong> <code>Add-ADGroupMember Staff -Members bob</code><br><strong>Request:</strong> modify <code>Staff</code>, property <code>member</code></td>
+<td>Write property <code>member</code> on <strong><code>Staff</code></strong></td>
+<td>No right on <code>bob</code> is required: the list of the members is a property of the group.</td>
+</tr>
+<tr>
+<td>Reset the password of Bob<br><strong>Command:</strong> <code>Set-ADAccountPassword bob -Reset</code><br><strong>Request:</strong> modify <code>bob</code>, password</td>
+<td><code>Reset Password</code> on <code>bob</code></td>
+<td>The old password is not required. When Bob changes his own password, instead, the operation is different: it requires the old password and has another right, <code>Change Password</code>.</td>
+</tr>
+<tr>
+<td>Create the account of a computer<br><strong>Command:</strong> <code>New-ADComputer PC7 -Path "OU=Lab,DC=corp,DC=example,DC=com"</code><br><strong>Request:</strong> add <code>PC7</code> in OU <code>Lab</code></td>
+<td>Create computer objects on OU <code>Lab</code></td>
+<td>The right is on the container, because the object does not exist yet.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples-of-access-rights_2">Examples of access rights</h4>
+<p>Each example adds an entry to an ACL. For brevity, <code>...</code> replaces <code>DC=corp,DC=example,DC=com</code>, that is, the name of the domain.</p>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Example</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Group <code>Tutors</code></td>
+<td><code>dsacls "CN=Tutors,OU=Groups,..." /G "CORP\Alice:WP;member"</code></td>
+<td><code>CORP\Alice</code> can insert and remove the members of the group. It cannot change the other properties.</td>
+</tr>
+<tr>
+<td>Persons in OU <code>Students</code></td>
+<td><code>dsacls "OU=Students,..." /I:S /G "CORP\Helpdesk:CA;Reset Password;user"</code></td>
+<td>The identities in group <code>Helpdesk</code> can reset the passwords of the students, and only of those in this OU.</td>
+</tr>
+<tr>
+<td>Persons in OU <code>Teachers</code></td>
+<td><code>dsacls "OU=Teachers,..." /I:S /G "CORP\Secretaries:WP;telephoneNumber;user"</code></td>
+<td>The identities in group <code>Secretaries</code> can update the telephone number of the teachers, but no other property.</td>
+</tr>
+<tr>
+<td>OU <code>Lab</code></td>
+<td><code>dsacls "OU=Lab,..." /G "CORP\Technicians:CC;computer"</code></td>
+<td>The identities in group <code>Technicians</code> can create computer accounts in this OU, but not persons or groups.</td>
+</tr>
+<tr>
+<td>OU <code>Servers</code> and its objects</td>
+<td><code>dsacls "OU=Servers,..." /G "CORP\Auditors:GR"</code></td>
+<td>The identities in group <code>Auditors</code> can read all the objects in the OU, including their ACLs. They cannot change anything.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples-of-least-privilege-violations_2">Examples of least-privilege violations</h4>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Example</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Persons in OU <code>Students</code></td>
+<td><code>dsacls "OU=Students,..." /I:S /G "CORP\Helpdesk:GA;;user"</code></td>
+<td><strong>Need:</strong> the helpdesk resets forgotten passwords.<br><strong>Excess:</strong> <code>Helpdesk</code> has all the rights: it can also delete the accounts and change their ACLs.<br><strong>Risk:</strong> a mistake, or an attacker with the credentials of a helpdesk operator, deletes the accounts of all the students.<br><strong>Better:</strong> <code>/G "CORP\Helpdesk:CA;Reset Password;user"</code></td>
+</tr>
+<tr>
+<td>Persons in the whole domain</td>
+<td><code>dsacls "DC=corp,DC=example,DC=com" /I:S /G "CORP\Helpdesk:CA;Reset Password;user"</code></td>
+<td><strong>Need:</strong> the helpdesk resets the passwords of the students.<br><strong>Excess:</strong> the entry is on the whole domain: it also concerns teachers and administrative staff. Only the most powerful accounts have a special protection.<br><strong>Risk:</strong> an attacker with the credentials of a helpdesk operator resets the password of a teacher and enters with the identity of the teacher.<br><strong>Better:</strong> the same entry on <code>"OU=Students,..."</code></td>
+</tr>
+<tr>
+<td>The whole domain, <strong>including passwords</strong></td>
+<td><code>dsacls "DC=corp,DC=example,DC=com" /G "CORP\svc-sync:CA;Replicating Directory Changes All"</code></td>
+<td><strong>Need:</strong> a program copies names and addresses from AD to another application.<br><strong>Excess:</strong> this right is meant for domain controllers, which copy the archive from each other. Together with <code>Replicating Directory Changes</code>, it allows obtaining also the secret data, that is, the <strong>password hashes of all the identities</strong>.<br><strong>Risk:</strong> an attacker who controls the program can act with any identity, including the administrators.<br><strong>Better:</strong> only the right to read the properties required, such as names and addresses.</td>
+</tr>
+</tbody>
+</table>
+<p>Sources (Microsoft documentation): <a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc771151%28v=ws.11%29">dsacls</a>, <a href="https://learn.microsoft.com/en-us/windows/win32/api/iads/ne-iads-ads_rights_enum">rights on objects</a>, <a href="https://learn.microsoft.com/en-us/windows/win32/adschema/r-user-force-change-password">Reset Password</a>, <a href="https://learn.microsoft.com/en-us/windows/win32/adschema/a-member">members of a group</a>, <a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/add-workstations-to-domain">adding computers</a>, <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory">protected accounts</a>, <a href="https://learn.microsoft.com/en-us/windows/win32/adschema/r-ds-replication-get-changes-all">replication of secret data</a>.</p>
+<h3 id="android">Android</h3>
+<p><img alt="Android between apps and personal data" src="../figures/android.svg" /></p>
+<ul>
+<li><strong>Reference monitor</strong>: the components of Android that manage each resource (contacts, camera, position), together with the Linux kernel. They verify that the identity of the app has the permission required.</li>
+<li><strong>Identity</strong>: the name of an <strong>app</strong>, such as <code>com.example.chat</code>, to which Android associates a Linux UID. Its real counterpart is an application, <strong>not a person</strong>. The person who uses the phone is not an identity for these checks.</li>
+<li><strong>Subject</strong>: a process of an app. It is always associated with the identity of that app.</li>
+<li><strong>Attributes of the subject</strong>: the identity, the permissions obtained, and whether the app is in use or in the background.</li>
+<li><strong>Resource</strong>: personal data (contacts, photos, position), devices (camera, microphone), the network, and the data that an app offers to the others.</li>
+<li><strong>Operation</strong>: a call from the app to a function of Android, such as asking for the list of contacts.</li>
+<li><strong>Access right</strong>: called <strong>permission</strong>, such as <code>android.permission.READ_CONTACTS</code>. It implicitly indicates the resource (the contacts) and the right (read). The main kinds are:<ul>
+<li><em>normal</em>: low risk, granted automatically at installation;</li>
+<li><em>dangerous</em> (or <em>runtime</em>): on personal data, granted by the person while the app is running;</li>
+<li><em>signature</em>: granted only to apps signed by the same developer who defined the permission.</li>
+</ul>
+</li>
+<li><strong>ACL</strong>: only for the data that an app offers to the others. An entry does not indicate identities, but the permission that they must have.</li>
+<li><strong>Identity-based rights</strong>: the permissions obtained by the app. They are the main mechanism of Android.</li>
+<li><strong>Privileges</strong>: some special rights concern the whole system and not one kind of data. For example, an <em>accessibility service</em> can read the screen of all the apps.</li>
+<li><strong>How it is specified</strong>: in two steps. The developer lists in file <code>AndroidManifest.xml</code> the permissions that the app may request. The person grants or denies the dangerous ones on the screen, and can change the decision in the settings.</li>
+<li><strong>Complete mediation</strong>: the check occurs at each call. However, Android does not control what an app does with the data already obtained: an app that can read the contacts and use the network can send the contacts anywhere.</li>
+<li><strong>Differences</strong>:<ul>
+<li>in the other systems of this document, a program normally has all the access rights of the person who uses it. Here each app has its own;</li>
+<li>declaring a dangerous permission is <strong>not</strong> the same as having it: the declaration only allows the app to ask;</li>
+<li>an app needs no permission for its own private files.</li>
+</ul>
+</li>
+</ul>
+<h4 id="from-operations-to-access-rights_3">From operations to access rights</h4>
+<p>The commands are actions of the person in the app; the requests are the calls that the app makes to Android, in simplified form.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Access rights required</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read the contacts<br><strong>Command:</strong> in a chat app, press "Find friends"<br><strong>Request:</strong> <code>query(ContactsContract.Contacts.CONTENT_URI)</code></td>
+<td><code>READ_CONTACTS</code></td>
+<td>The person must have granted it. Adding or changing a contact requires another permission, <code>WRITE_CONTACTS</code>.</td>
+</tr>
+<tr>
+<td>Know the precise position when the app is not in use<br><strong>Command:</strong> in a sports app, press "Always record my route"<br><strong>Request:</strong> <code>requestLocationUpdates(GPS_PROVIDER)</code>, from the background</td>
+<td><code>ACCESS_FINE_LOCATION</code><br><code>ACCESS_BACKGROUND_LOCATION</code> (from Android 10)</td>
+<td>The first permission concerns the precision, the second the moment. With the first alone, the app knows the position only while it is in use.</td>
+</tr>
+<tr>
+<td>Contact a server<br><strong>Command:</strong> in any app, open a page with data from the network<br><strong>Request:</strong> <code>Socket("www.example.com", 443)</code></td>
+<td><code>INTERNET</code></td>
+<td>The same permission is sufficient for <strong>any</strong> operation with <strong>any</strong> server. It is a normal permission: the person is not asked.</td>
+</tr>
+<tr>
+<td>Take a photo by means of the camera app<br><strong>Command:</strong> in a chat app, press "Take a photo"<br><strong>Request:</strong> <code>startActivity(ACTION_IMAGE_CAPTURE)</code></td>
+<td><strong>None</strong></td>
+<td>The chat app does not use the camera: it asks the camera app to take the photo, and the person presses the button. Using the camera <strong>directly</strong> requires <code>CAMERA</code>.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples-of-access-rights_3">Examples of access rights</h4>
+<p>The examples are lines of <code>AndroidManifest.xml</code>. In the first four, the prefix <code>android.permission.</code> is omitted in the explanation.</p>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Example</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contacts</td>
+<td><code>&lt;uses-permission android:name="android.permission.READ_CONTACTS"/&gt;</code></td>
+<td>An identity-based right. If the person agrees, the app can read all the contacts. It cannot change them.</td>
+</tr>
+<tr>
+<td>Network</td>
+<td><code>&lt;uses-permission android:name="android.permission.INTERNET"/&gt;</code></td>
+<td>The app can communicate with any server. The permission is granted at installation, without asking the person.</td>
+</tr>
+<tr>
+<td>Approximate position</td>
+<td><code>&lt;uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/&gt;</code></td>
+<td>If the person agrees, the app knows the position with an uncertainty of about 3 square kilometers: the area of the town, not the building.</td>
+</tr>
+<tr>
+<td>Camera</td>
+<td><code>&lt;uses-permission android:name="android.permission.CAMERA"/&gt;</code></td>
+<td>If the person agrees, the app can take photos and videos. By choosing "Only this time", the person grants a temporary right: later, the app must ask again.</td>
+</tr>
+<tr>
+<td>Data offered by an app of the university</td>
+<td><code>&lt;provider android:name=".GradesProvider" android:authorities="com.example.grades" android:exported="true" android:readPermission="com.example.permission.READ_GRADES"/&gt;</code></td>
+<td>Here the app <strong>protects</strong> its own data: this is an entry of an ACL. Other apps can read the grades only if they have permission <code>READ_GRADES</code>, defined by the university. If its kind is <em>signature</em>, only the apps of the university can obtain it.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples-of-least-privilege-violations_3">Examples of least-privilege violations</h4>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Example</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Position</td>
+<td><code>&lt;uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/&gt;</code></td>
+<td><strong>Need:</strong> an app shows the weather forecast for the area where the person is.<br><strong>Excess:</strong> it knows the precise position, within some meters.<br><strong>Risk:</strong> the app, or whoever obtains its data, can discover where the person lives and which places the person visits.<br><strong>Better:</strong> <code>&lt;uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/&gt;</code></td>
+</tr>
+<tr>
+<td>All the photos</td>
+<td><code>&lt;uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/&gt;</code></td>
+<td><strong>Need:</strong> the person chooses one photo for the profile.<br><strong>Excess:</strong> if the person allows access to all the photos, the app can read them all, at any time.<br><strong>Risk:</strong> the app can send to its server private photos, including photos of documents.<br><strong>Better:</strong> no permission. The app opens the <em>photo picker</em> of Android, and receives only the photo chosen by the person.</td>
+</tr>
+<tr>
+<td>Content of the screen, in all apps</td>
+<td><code>&lt;service android:name=".ReaderService" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"&gt;</code></td>
+<td><strong>Need:</strong> an app for reading books reads its own pages aloud.<br><strong>Excess:</strong> this line declares an <em>accessibility service</em>, designed for persons with disabilities. If the person enables it in the settings, the app obtains a <strong>privilege</strong>: it can read the screen of <strong>all the apps</strong> and press buttons in place of the person.<br><strong>Risk:</strong> malicious apps use this right to read messages and to authorize bank transfers.<br><strong>Better:</strong> no permission. The app uses the speech synthesis of Android (<code>TextToSpeech</code>) on its own text.</td>
+</tr>
+</tbody>
+</table>
+<p>Sources: <a href="https://developer.android.com/guide/topics/permissions/overview">kinds of permissions</a>, <a href="https://developer.android.com/training/permissions/requesting">requesting permissions</a>, <a href="https://source.android.com/docs/security/app-sandbox">isolation of apps</a>, <a href="https://developer.android.com/develop/sensors-and-location/location/permissions">position</a>, <a href="https://developer.android.com/reference/android/provider/MediaStore">camera</a>, <a href="https://developer.android.com/guide/topics/manifest/provider-element">providers</a>, <a href="https://developer.android.com/training/data-storage/shared/photo-picker">photo picker</a>, <a href="https://developer.android.com/reference/android/accessibilityservice/AccessibilityService">accessibility services</a>.</p>
+<h2 id="application-servers">Application servers</h2>
+<h3 id="postgresql">PostgreSQL</h3>
+<p>PostgreSQL is a database server. All the tables below are in the schema <code>teaching</code>; a schema is a container of tables, similar to a folder.</p>
+<p><img alt="PostgreSQL between sessions and tables" src="../figures/postgresql.svg" /></p>
+<ul>
+<li><strong>Reference monitor</strong>: a part of the PostgreSQL server. For each SQL command, it determines the rights required on all the resources involved. If one is missing, it denies the whole command.</li>
+<li><strong>Identity</strong>: a name called <strong>role</strong>, such as <code>alice</code>. Its real counterpart is a person (<code>alice</code>) or an application (<code>webapp</code>). It is an identity of PostgreSQL, not of the operating system. Groups are roles too: here, <code>staff</code> is a role used as a group.</li>
+<li><strong>Subject</strong>: a session, that is, a connection to the server. It is always associated with an identity.</li>
+<li><strong>Attributes of the subject</strong>: the identity and its groups.</li>
+<li><strong>Resource</strong>: a table, some columns of a table, a schema, a function and others.</li>
+<li><strong>Operation</strong>: an SQL command, such as <code>UPDATE grades SET ...</code>.</li>
+<li><strong>Access right</strong>: its name is often that of an SQL command: <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>. Others have different names, such as <code>USAGE</code> on a schema. <strong>PostgreSQL calls access rights <em>privileges</em></strong>: it is not the meaning of this document.</li>
+<li><strong>ACL</strong>: every resource has one. An entry says which rights an identity or group has. In addition, a table can have rules on single rows (<em>row-level security</em>).</li>
+<li><strong>Identity-based rights</strong>: none.</li>
+<li><strong>Privileges</strong>: some properties of the identity concern the whole server. <code>SUPERUSER</code> avoids all the checks; <code>BYPASSRLS</code> avoids the rules on rows. Some predefined groups have a similar effect, such as <code>pg_execute_server_program</code>, which allows executing programs on the server.</li>
+<li><strong>How it is specified</strong>: with SQL commands: <code>GRANT</code> and <code>REVOKE</code> for the ACLs, <code>CREATE POLICY</code> for the rules on rows, <code>ALTER ROLE</code> for the privileges. <code>GRANT</code> is also used for inserting an identity in a group.</li>
+<li><strong>Complete mediation</strong>: the check occurs at <strong>each</strong> SQL command. The checks are avoided by whoever can read the files of the database from the operating system: there, the reference monitor is the kernel, which knows nothing about tables.</li>
+<li><strong>Differences</strong>:<ul>
+<li>the <strong>owner</strong> of a resource has all the rights on it. Some operations, such as deleting a table, depend on ownership and cannot be granted with <code>GRANT</code>;</li>
+<li>in reading, the rows not allowed by the rules on rows do not cause an error: they are simply not shown.</li>
+</ul>
+</li>
+</ul>
+<h4 id="from-operations-to-access-rights_4">From operations to access rights</h4>
+<p>Here command and request coincide: the server receives the text of the SQL command.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Access rights required</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read the names of the students<br><strong>Command and request:</strong> <code>SELECT name FROM students;</code></td>
+<td><code>SELECT</code> on column <code>name</code> of <code>students</code><br><code>USAGE</code> on schema <code>teaching</code></td>
+<td><code>SELECT</code> on the whole table would also be sufficient. <code>USAGE</code> is required in all the operations of this table that act on rows.</td>
+</tr>
+<tr>
+<td>Change a score<br><strong>Command and request:</strong> <code>UPDATE grades SET score = 30 WHERE student = 'carol';</code></td>
+<td><code>UPDATE</code> on column <code>score</code><br><code>SELECT</code> on column <code>student</code><br><code>USAGE</code> on schema <code>teaching</code></td>
+<td>The command <code>UPDATE</code> requires more than the right <code>UPDATE</code>: to find the row to change, the server must <strong>read</strong> column <code>student</code>.</td>
+</tr>
+<tr>
+<td>Add rows<br><strong>Command and request:</strong> <code>INSERT INTO access_log VALUES (...);</code><br>or <code>COPY access_log FROM STDIN;</code></td>
+<td><code>INSERT</code> on <code>access_log</code><br><code>USAGE</code> on schema <code>teaching</code></td>
+<td>Two different commands, one right: both add rows. There is no right called <code>COPY</code>.</td>
+</tr>
+<tr>
+<td>Delete a table<br><strong>Command and request:</strong> <code>DROP TABLE grades;</code></td>
+<td>Being the owner of <code>grades</code> or of schema <code>teaching</code></td>
+<td><strong>No right in the ACL is sufficient</strong>, not even <code>DELETE</code>, which concerns the rows and not the table.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples-of-access-rights_4">Examples of access rights</h4>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Example</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Table <code>grades</code></td>
+<td><code>GRANT SELECT ON grades TO bob;</code></td>
+<td><code>bob</code> can read all rows and columns of the table. It cannot change anything.</td>
+</tr>
+<tr>
+<td>Column <code>score</code> of table <code>grades</code></td>
+<td><code>GRANT UPDATE (score) ON grades TO alice;</code></td>
+<td><code>alice</code> can change scores, but not the other columns, such as the student or the exam. In practice it also needs <code>SELECT</code>, to indicate which rows to change.</td>
+</tr>
+<tr>
+<td>Table <code>access_log</code></td>
+<td><code>GRANT INSERT ON access_log TO webapp;</code></td>
+<td><code>webapp</code> can add rows to the log. It cannot read, change or delete the rows already there.</td>
+</tr>
+<tr>
+<td>Schema <code>teaching</code></td>
+<td><code>GRANT USAGE ON SCHEMA teaching TO staff;</code></td>
+<td>The identities in group <code>staff</code> can reach the objects in the schema. This is not enough to read a table: they also need a right on that table. It is similar to the <code>x</code> right on a Linux directory.</td>
+</tr>
+<tr>
+<td>Rows of table <code>bookings</code></td>
+<td><code>CREATE POLICY own_rows ON bookings FOR SELECT TO student USING (login = current_user);</code></td>
+<td>The identities in group <code>student</code> see only the rows that contain their own name. They also need <code>SELECT</code> on the table, and the table owner must have enabled row-level security on it.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples-of-least-privilege-violations_4">Examples of least-privilege violations</h4>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Example</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Table <code>access_log</code></td>
+<td><code>GRANT SELECT, INSERT, UPDATE, DELETE ON access_log TO webapp;</code></td>
+<td><strong>Need:</strong> the web application records each access in the log.<br><strong>Excess:</strong> <code>webapp</code> can also read, change and delete the rows already there.<br><strong>Risk:</strong> an attacker who takes control of the application can erase the traces of the attack.<br><strong>Better:</strong> <code>GRANT INSERT ON access_log TO webapp;</code></td>
+</tr>
+<tr>
+<td>All tables in schema <code>teaching</code></td>
+<td><code>GRANT SELECT ON ALL TABLES IN SCHEMA teaching TO mailer;</code></td>
+<td><strong>Need:</strong> the program <code>mailer</code> sends a newsletter, so it reads names and email addresses from table <code>students</code>.<br><strong>Excess:</strong> <code>mailer</code> can also read every other table, including <code>grades</code>, and the other columns of <code>students</code>, such as birth dates.<br><strong>Risk:</strong> a vulnerability in a minor program exposes all the data on teaching.<br><strong>Better:</strong> <code>GRANT SELECT (name, email) ON students TO mailer;</code></td>
+</tr>
+<tr>
+<td>Programs on the database server</td>
+<td><code>GRANT pg_execute_server_program TO importer;</code></td>
+<td><strong>Need:</strong> every night, the program <code>importer</code> loads a compressed file into table <code>students</code>. The administrator inserts it in this predefined group so that the server can decompress the file, with <code>COPY ... FROM PROGRAM</code>.<br><strong>Excess:</strong> the group has a <strong>privilege</strong>: <code>importer</code> can execute any program on the server, with the operating system identity of PostgreSQL.<br><strong>Risk:</strong> an attacker who controls <code>importer</code> can go beyond the database rights, for example by reading the database files directly.<br><strong>Better:</strong> <code>GRANT INSERT ON students TO importer;</code> The program decompresses the file by itself and sends the data with <code>COPY students FROM STDIN</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Sources (PostgreSQL documentation): <a href="https://www.postgresql.org/docs/current/ddl-priv.html">privileges</a>, <a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html">row security policies</a>, <a href="https://www.postgresql.org/docs/current/predefined-roles.html">predefined roles</a>, <a href="https://www.postgresql.org/docs/current/sql-copy.html">COPY</a>, <a href="https://www.postgresql.org/docs/current/sql-droptable.html">DROP TABLE</a>, <a href="https://www.postgresql.org/docs/current/role-attributes.html">properties of roles</a>.</p>
+<h3 id="tomcat-web-server">Tomcat web server</h3>
+<p>Tomcat is a server for web applications written in Java, i.e., for serving dynamic web documents.</p>
+<p><img alt="Tomcat between HTTP requests and URLs" src="../figures/tomcat.svg" /></p>
+<ul>
+<li><strong>Reference monitor</strong>: a part of Tomcat, executed before the code of the application. It looks for the ACL of the URL. If the ACL mentions the method, the subject must have one of the roles accepted. <strong>If there is no ACL, or if it does not mention the method, the request is accepted.</strong></li>
+<li><strong>Identity</strong>: a user name, such as <code>alice</code>. Its real counterpart is a person who uses a web application, or a program that sends requests, such as <code>deployer</code>. It is an identity of Tomcat, not of the operating system.</li>
+<li><strong>Subject</strong>: an HTTP request. It is associated with an identity only if it has been authenticated; otherwise it has <strong>no identity</strong>.</li>
+<li><strong>Attributes of the subject</strong>: the identity, if any; the <strong>roles</strong> of the identity; the network address of the client. A role is a name, such as <code>teacher</code>, that represents a set of identities.</li>
+<li><strong>Resource</strong>: a URL of a web application.</li>
+<li><strong>Operation</strong>: an HTTP method on a URL, such as <code>GET /grades/os</code>.</li>
+<li><strong>Access right</strong>: it does not have a name. It is implicit: "send requests with these methods to these URLs".</li>
+<li><strong>ACL</strong>: a set of URLs can have one. An entry says which <strong>role</strong> can use which methods; there are no entries for single identities. Tomcat does not use the name ACL, but <em>security constraint</em>.</li>
+<li><strong>Identity-based rights</strong>: none. With the identity, Tomcat stores only the password and the roles.</li>
+<li><strong>Privileges</strong>: none. The administration of Tomcat is an application with its own URLs, protected by ACLs like the others.</li>
+<li><strong>How it is specified</strong>: the ACLs, in file <code>web.xml</code> of each application, with elements <code>&lt;security-constraint&gt;</code>; the examples show only their decisive lines. The roles of the identities, for example in file <code>tomcat-users.xml</code> or in a database.</li>
+<li><strong>Complete mediation</strong>: the check occurs at <strong>each</strong> request. However, Tomcat controls only the requests that arrive from the clients:<ul>
+<li>if the code of an application internally forwards a request to another URL, Tomcat does not check it again;</li>
+<li>Tomcat protects URLs, not data. It can verify that the role is <code>teacher</code>, but only the code of the application can verify that a grade belongs to a course of that teacher.</li>
+</ul>
+</li>
+<li><strong>Differences</strong>:<ul>
+<li>as access rights do not have names, the table below shows the <strong>conditions</strong> that the request must satisfy;</li>
+<li>what no ACL mentions is allowed, while in most systems it is denied.</li>
+</ul>
+</li>
+</ul>
+<h4 id="from-operations-to-access-rights_5">From operations to access rights</h4>
+<p>The server is <code>www.example.com</code>. The ACLs are those of the next table. In the commands, <code>-u</code> indicates the identity.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Conditions required</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read the grades of a course<br><strong>Command:</strong> <code>curl -u alice https://www.example.com/grades/os</code><br><strong>Request:</strong> <code>GET /grades/os</code></td>
+<td>Role <code>teacher</code></td>
+<td>The ACL of <code>/grades/*</code> accepts only this role.</td>
+</tr>
+<tr>
+<td>Delete a grade<br><strong>Command:</strong> <code>curl -u alice -X DELETE https://www.example.com/grades/os/17</code><br><strong>Request:</strong> <code>DELETE /grades/os/17</code></td>
+<td>Role <code>teacher</code></td>
+<td>The operation is different, but the condition is the same: the ACL of <code>/grades/*</code> does not mention any method, so it applies to all of them.</td>
+</tr>
+<tr>
+<td>Change the timetable<br><strong>Command:</strong> <code>curl -u carol -X POST https://www.example.com/timetable/os</code><br><strong>Request:</strong> <code>POST /timetable/os</code></td>
+<td>None is sufficient: the request is always denied</td>
+<td>The ACL of <code>/timetable/*</code> mentions only GET, and <code>&lt;deny-uncovered-http-methods/&gt;</code> blocks the rest. <strong>Without that element, the opposite would happen</strong>: Tomcat would accept the request from any subject, even with no identity.</td>
+</tr>
+<tr>
+<td>Install an application<br><strong>Command:</strong> <code>curl -u deployer -T lab.war "http://localhost:8080/manager/text/deploy?path=/lab"</code><br><strong>Request:</strong> <code>PUT /manager/text/deploy?path=/lab</code></td>
+<td>Role <code>manager-script</code><br>Request sent from the server itself</td>
+<td>Two conditions on two different attributes: the role and the network address. The second is in the standard installation of the manager, and the administrator can change it.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples-of-access-rights_5">Examples of access rights</h4>
+<p>The first three examples are entries of ACLs. The last two are stored with the identity: they give it a role, which appears in the ACLs of the manager.</p>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Example</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>URLs <code>/grades/*</code></td>
+<td><code>&lt;url-pattern&gt;/grades/*&lt;/url-pattern&gt;</code><br><code>&lt;role-name&gt;teacher&lt;/role-name&gt;</code></td>
+<td>Only the identities with role <code>teacher</code> can access these URLs, with any HTTP method.</td>
+</tr>
+<tr>
+<td>URLs <code>/library/*</code></td>
+<td><code>&lt;url-pattern&gt;/library/*&lt;/url-pattern&gt;</code><br><code>&lt;role-name&gt;**&lt;/role-name&gt;</code></td>
+<td>Any identity can access these URLs, whatever its roles. Requests with no identity are rejected.</td>
+</tr>
+<tr>
+<td>URLs <code>/timetable/*</code>, method GET</td>
+<td><code>&lt;url-pattern&gt;/timetable/*&lt;/url-pattern&gt;</code><br><code>&lt;http-method&gt;GET&lt;/http-method&gt;</code><br><code>&lt;role-name&gt;student&lt;/role-name&gt;</code></td>
+<td>The identities with role <code>student</code> can read the timetable. As only GET is mentioned, the application must also contain <code>&lt;deny-uncovered-http-methods/&gt;</code>, which blocks the methods not mentioned.</td>
+</tr>
+<tr>
+<td>Status page of the server</td>
+<td><code>&lt;user username="monitor" password="..." roles="manager-status"/&gt;</code></td>
+<td><code>monitor</code> can see only the page with the state of the server, such as memory and active requests.</td>
+</tr>
+<tr>
+<td>Tomcat manager, text interface</td>
+<td><code>&lt;user username="deployer" password="..." roles="manager-script"/&gt;</code></td>
+<td><code>deployer</code> can install, start and stop applications by means of HTTP requests. It is suitable for an automatic installation program.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples-of-least-privilege-violations_5">Examples of least-privilege violations</h4>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Example</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tomcat manager</td>
+<td><code>&lt;user username="monitor" password="..." roles="manager-gui"/&gt;</code></td>
+<td><strong>Need:</strong> a monitoring program reads the state of the server.<br><strong>Excess:</strong> its identity <code>monitor</code> can also install, stop and remove applications.<br><strong>Risk:</strong> an attacker who finds this password installs an application of their own, and thus executes code on the server.<br><strong>Better:</strong> <code>roles="manager-status"</code></td>
+</tr>
+<tr>
+<td>URLs <code>/grades/*</code></td>
+<td><code>&lt;url-pattern&gt;/grades/*&lt;/url-pattern&gt;</code><br><code>&lt;role-name&gt;**&lt;/role-name&gt;</code></td>
+<td><strong>Need:</strong> teachers manage grades.<br><strong>Excess:</strong> every identity can access the URLs, thus also those of the students. The ACL requires only <em>having</em> an identity, no matter which one.<br><strong>Risk:</strong> a student who guesses the URL can see or change grades, even if no page has a link to it.<br><strong>Better:</strong> <code>&lt;role-name&gt;teacher&lt;/role-name&gt;</code></td>
+</tr>
+<tr>
+<td>URLs <code>/grades/*</code>, all methods</td>
+<td><code>&lt;url-pattern&gt;/grades/*&lt;/url-pattern&gt;</code><br><code>&lt;http-method&gt;GET&lt;/http-method&gt;</code><br><code>&lt;http-method&gt;POST&lt;/http-method&gt;</code><br><code>&lt;role-name&gt;teacher&lt;/role-name&gt;</code></td>
+<td><strong>Need:</strong> only teachers access grades.<br><strong>Excess:</strong> the ACL mentions only GET and POST. All the other methods, such as PUT and DELETE, are open to every subject, <strong>even with no identity</strong>.<br><strong>Risk:</strong> if the application handles DELETE, anyone can delete grades.<br><strong>Better:</strong> remove the two <code>&lt;http-method&gt;</code> lines, so that the ACL applies to all methods.</td>
+</tr>
+</tbody>
+</table>
+<p>Sources: <a href="https://tomcat.apache.org/tomcat-10.1-doc/manager-howto.html">Tomcat manager</a>, <a href="https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0">Servlet specification</a> (sections 13.2, forwarded requests, and 13.8, security constraints).</p>
+<h3 id="exchange-server">Exchange Server</h3>
+<p>Exchange is a mail server. The examples are PowerShell commands for Exchange Server; Exchange Online differs in some of them.</p>
+<p><img alt="Exchange between sessions and mailboxes" src="../figures/exchange.svg" /></p>
+<ul>
+<li><strong>Reference monitor</strong>: a part of the Exchange server. For requests on messages, it examines the ACL of the resource; for administrative commands, it examines the identity-based rights.</li>
+<li><strong>Identity</strong>: a Windows identity of the domain, shown here with a short name, such as <code>bob</code>. Its real counterpart is a person, or an application (<code>svc-rooms</code>).</li>
+<li><strong>Subject</strong>: the session of a mail program, of an application or of an administrator. It is associated with an identity.</li>
+<li><strong>Attributes of the subject</strong>: the identity and its groups.</li>
+<li><strong>Resource</strong>: a mailbox, a folder of a mailbox (messages, calendar, contacts), a sender address, or the settings of the server.</li>
+<li><strong>Operation</strong>: a request from a mail program, or a PowerShell command of an administrator.</li>
+<li><strong>Access right</strong>: there are three kinds:<ul>
+<li>on a <strong>folder</strong>: elementary rights, such as <code>ReadItems</code> and <code>CreateItems</code>, often given in groups with a name, such as <code>Reviewer</code> and <code>Author</code>;</li>
+<li>on a <strong>mailbox</strong>: <code>FullAccess</code>, which concerns all its content;</li>
+<li>on a <strong>sender address</strong>: <code>Send As</code> and <code>Send on Behalf</code>.</li>
+</ul>
+</li>
+<li><strong>ACL</strong>: folders, mailboxes and sender addresses have one. An entry says which rights an identity or group has.</li>
+<li><strong>Identity-based rights</strong>: they concern only administrative commands. An identity or group can have some <em>management roles</em>, that is, sets of <strong>commands</strong>. A <em>scope</em> says <strong>on which mailboxes</strong> they can be used.</li>
+<li><strong>Privileges</strong>: a management role without a limited scope concerns the whole organization. Some of these are very powerful, such as <code>ApplicationImpersonation</code>.</li>
+<li><strong>How it is specified</strong>: with PowerShell commands: <code>Add-MailboxFolderPermission</code>, <code>Add-MailboxPermission</code> and <code>Add-ADPermission</code> for the ACLs, <code>New-ManagementRoleAssignment</code> for the identity-based rights.</li>
+<li><strong>Complete mediation</strong>: the check occurs when a mail program asks the server for something. The messages already downloaded by the program remain on that computer, where Exchange does not control them any more.</li>
+<li><strong>Differences</strong>:<ul>
+<li><strong>reading a mailbox and sending from it are independent</strong>: neither right includes the other;</li>
+<li>ACLs and identity-based rights are both used, but for different operations.</li>
+</ul>
+</li>
+</ul>
+<h4 id="from-operations-to-access-rights_6">From operations to access rights</h4>
+<p>The requests of mail programs are shown with the names of Exchange Web Services (EWS), one of the protocols of Exchange. The subject is associated with identity <code>bob</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Access rights required</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>See the appointments of Alice<br><strong>Command:</strong> in Outlook, open Alice's calendar<br><strong>Request:</strong> <code>FindItem</code> on the calendar of <code>alice</code></td>
+<td><code>ReadItems</code> on the calendar of <code>alice</code>, for example with <code>Reviewer</code></td>
+<td>A right on a single folder is enough. <code>FullAccess</code> on the mailbox would also work, but would allow much more.</td>
+</tr>
+<tr>
+<td>Delete a message of mailbox <code>exams</code><br><strong>Command:</strong> in Outlook, select the message and press Delete<br><strong>Request:</strong> <code>DeleteItem</code> on the message</td>
+<td><code>FullAccess</code> on <code>exams</code></td>
+<td>The same right allows many operations: reading, moving and deleting messages, and creating folders.</td>
+</tr>
+<tr>
+<td>Read a message of <code>exams</code> and reply as <code>exams</code><br><strong>Command:</strong> in Outlook, open the message, reply and choose <code>exams</code> as sender<br><strong>Request:</strong> <code>GetItem</code> on the message, then <code>CreateItem</code> with sender <code>exams</code></td>
+<td><code>FullAccess</code> on <code>exams</code><br><code>Send As</code> on <code>exams</code></td>
+<td>For the person it is a single activity, but it consists of two operations with independent rights. With <code>FullAccess</code> alone, sending is denied.</td>
+</tr>
+<tr>
+<td>Hide the mailbox of <code>carol</code> from the address list<br><strong>Command and request:</strong> <code>Set-Mailbox carol -HiddenFromAddressListsEnabled $true</code></td>
+<td>A management role that includes this command, such as <code>Mail Recipients</code><br>A scope that includes <code>carol</code></td>
+<td><code>FullAccess</code> on the mailbox is <strong>neither required nor sufficient</strong>: this is an administrative operation, which requires identity-based rights and not an entry in an ACL.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples-of-access-rights_6">Examples of access rights</h4>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Example</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Calendar of Alice</td>
+<td><code>Add-MailboxFolderPermission -Identity alice:\Calendar -User bob -AccessRights Reviewer</code></td>
+<td><code>bob</code> can read the calendar of <code>alice</code>, but not change it. It cannot see the messages.</td>
+</tr>
+<tr>
+<td>Mailbox <code>exams</code></td>
+<td><code>Add-MailboxPermission -Identity exams -User bob -AccessRights FullAccess</code></td>
+<td><code>bob</code> can open the mailbox, and read and delete all its content. It cannot send messages from it.</td>
+</tr>
+<tr>
+<td>Sender identity of mailbox <code>exams</code></td>
+<td><code>Set-Mailbox exams -GrantSendOnBehalfTo @{Add="bob"}</code></td>
+<td><code>bob</code> can send messages for the mailbox. Recipients see "Bob on behalf of Exams". It cannot read the mailbox.</td>
+</tr>
+<tr>
+<td>Sender identity of mailbox <code>exams</code></td>
+<td><code>Add-ADPermission -Identity exams -User bob -AccessRights ExtendedRight -ExtendedRights "Send As"</code></td>
+<td><code>bob</code> can send messages that appear to come from the mailbox itself. Recipients do not see the name of Bob.</td>
+</tr>
+<tr>
+<td>Mailboxes of the students</td>
+<td><code>New-ManagementRoleAssignment -SecurityGroup "Student Helpdesk" -Role "Mail Recipients" -RecipientOrganizationalUnitScope "example.com/Students"</code></td>
+<td>The identities in group <code>Student Helpdesk</code> can manage the existing mailboxes, but only those in organizational unit <code>Students</code>. This is an identity-based right, limited by a scope.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples-of-least-privilege-violations_6">Examples of least-privilege violations</h4>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Example</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Calendar of mailbox <code>room1</code></td>
+<td><code>Add-MailboxFolderPermission -Identity room1:\Calendar -User bob -AccessRights Owner</code></td>
+<td><strong>Need:</strong> Bob sees the bookings of the room and adds his own.<br><strong>Excess:</strong> <code>bob</code> can also change and delete the bookings of the others.<br><strong>Risk:</strong> a mistake, or an attacker with the credentials of <code>bob</code>, deletes the bookings of everybody.<br><strong>Better:</strong> <code>-AccessRights Author</code>, which allows changing and deleting only one's own items.</td>
+</tr>
+<tr>
+<td>Mailbox of Alice</td>
+<td><code>Add-MailboxPermission -Identity alice -User bob -AccessRights FullAccess</code></td>
+<td><strong>Need:</strong> Bob, Alice's assistant, reads her calendar.<br><strong>Excess:</strong> <code>bob</code> can also read and delete all her messages.<br><strong>Risk:</strong> whoever obtains the credentials of <code>bob</code> also reads Alice's mail, including messages for resetting passwords.<br><strong>Better:</strong> <code>Add-MailboxFolderPermission -Identity alice:\Calendar -User bob -AccessRights Reviewer</code></td>
+</tr>
+<tr>
+<td>All mailboxes</td>
+<td><code>New-ManagementRoleAssignment -Role "ApplicationImpersonation" -User svc-rooms</code></td>
+<td><strong>Need:</strong> an application manages the calendars of the rooms.<br><strong>Excess:</strong> the role allows acting <strong>with any identity</strong>. Without a scope, it is a privilege: it applies to all the mailboxes, including the rector's.<br><strong>Risk:</strong> the password of one application gives access to the mail of the whole university.<br><strong>Better:</strong> add <code>-CustomRecipientWriteScope "Rooms"</code>, a scope that contains only the mailboxes of the rooms.</td>
+</tr>
+</tbody>
+</table>
+<p>Sources (Microsoft documentation): <a href="https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/add-mailboxfolderpermission">folder permissions</a>, <a href="https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/add-mailboxpermission">mailbox permissions</a>, <a href="https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/add-adpermission">Send As</a>, <a href="https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/set-mailbox">Send on Behalf</a>, <a href="https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/new-managementroleassignment">role assignments</a>, <a href="https://learn.microsoft.com/en-us/exchange/client-developer/exchange-web-services/how-to-configure-impersonation">impersonation</a>.</p>
+<h3 id="dovecot-mail-server">Dovecot mail server</h3>
+<p>Dovecot is a server for <strong>reading</strong> mail with IMAP.</p>
+<p><img alt="Dovecot between IMAP sessions and mailboxes" src="../figures/dovecot.svg" /></p>
+<ul>
+<li><strong>Reference monitor</strong>: a part of Dovecot. For each IMAP command, it determines the rights of the subject according to the ACL of the mailbox. An entry for a single identity prevails over an entry for a group.</li>
+<li><strong>Identity</strong>: a name, such as <code>bob</code>. Its real counterpart is a person with a mailbox, or a program (<code>backup</code>).</li>
+<li><strong>Subject</strong>: an IMAP session. After login, it is always associated with an identity.</li>
+<li><strong>Attributes of the subject</strong>: the identity and its groups.</li>
+<li><strong>Resource</strong>: a <strong>mailbox</strong>, which in IMAP means a single folder of messages.</li>
+<li><strong>Operation</strong>: an IMAP command, such as <code>FETCH</code> (read messages) or <code>STORE</code> (change their flags, that is, marks such as "read" and "deleted").</li>
+<li><strong>Access right</strong>: one of 11 letters:<ul>
+<li><code>l</code> see the mailbox in the list, <code>r</code> read messages;</li>
+<li><code>s</code> mark as read, <code>t</code> mark as deleted, <code>w</code> change the other flags;</li>
+<li><code>i</code> add messages, <code>p</code> deliver messages, <code>e</code> expunge, that is, remove permanently the messages marked as deleted;</li>
+<li><code>k</code> create mailboxes inside this one, <code>x</code> delete the mailbox, <code>a</code> administer its ACL.</li>
+</ul>
+</li>
+<li><strong>ACL</strong>: each mailbox can have one, and Dovecot uses exactly this name. An entry indicates an identity (<code>user=</code>), a group (<code>group=</code>), the owner of the mailbox (<code>owner</code>), every identity (<code>authenticated</code>) or everybody (<code>anyone</code>). An initial <code>-</code> removes rights.</li>
+<li><strong>Identity-based rights</strong>: none.</li>
+<li><strong>Privileges</strong>: none.</li>
+<li><strong>How it is specified</strong>: in a file <code>dovecot-acl</code> for each mailbox, with one entry per line, as in the examples below; or with IMAP commands, if the server enables them.</li>
+<li><strong>Complete mediation</strong>: Dovecot controls the operations requested with IMAP. The checks are avoided by whoever can read the files with the messages from the operating system of the server. The messages already downloaded by a mail program are not controlled any more.</li>
+<li><strong>Differences</strong>:<ul>
+<li>rights are very fine: a single action in a mail program may require several of them;</li>
+<li>if a command does several things, a missing right may block only a part of it, without an error. The first operation below is an example.</li>
+</ul>
+</li>
+</ul>
+<h4 id="from-operations-to-access-rights_7">From operations to access rights</h4>
+<p>The commands are actions in a mail program; the requests are the IMAP commands that the program sends. <code>12</code> is the number of a message.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Access rights required</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read a message<br><strong>Command:</strong> open a message of <code>Exams</code><br><strong>Request:</strong> <code>SELECT Exams</code>, <code>FETCH 12 BODY[]</code></td>
+<td><code>r</code> on <code>Exams</code></td>
+<td>Reading normally also marks the message as read, which requires <code>s</code>. Without <code>s</code>, the message can be read, but it remains marked as unread.</td>
+</tr>
+<tr>
+<td>See the list of mailboxes<br><strong>Command:</strong> open the mail program<br><strong>Request:</strong> <code>LIST "" "*"</code></td>
+<td><code>l</code> on each mailbox to be shown</td>
+<td>Without <code>l</code>, there is no error: the mailbox is just not in the list.</td>
+</tr>
+<tr>
+<td>Delete a message permanently<br><strong>Command:</strong> delete the message and empty the trash<br><strong>Request:</strong> <code>STORE 12 +FLAGS (\Deleted)</code>, <code>EXPUNGE</code></td>
+<td><code>r</code>, <code>t</code> and <code>e</code> on the mailbox</td>
+<td>In IMAP, deleting takes two operations: marking the message (<code>t</code>) and removing it (<code>e</code>). With <code>t</code> alone, the message can still be recovered.</td>
+</tr>
+<tr>
+<td>Move a message to another mailbox<br><strong>Command:</strong> drag the message from <code>Exams</code> to <code>Archive</code><br><strong>Request:</strong> <code>MOVE 12 Archive</code></td>
+<td><code>r</code>, <code>t</code> and <code>e</code> on <code>Exams</code><br><code>i</code> on <code>Archive</code></td>
+<td>One operation, rights on <strong>two objects</strong>. Moving means copying and then deleting: whoever cannot delete from <code>Exams</code> cannot move from it either.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples-of-access-rights_7">Examples of access rights</h4>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Example</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mailbox <code>Exams</code></td>
+<td><code>user=bob lr</code></td>
+<td><code>bob</code> can see the mailbox and read its messages. It cannot change anything, not even mark a message as read.</td>
+</tr>
+<tr>
+<td>Mailbox <code>Exams</code></td>
+<td><code>group=assistants lrswti</code></td>
+<td>The identities in group <code>assistants</code> can also change flags, add messages and mark them as deleted. They cannot remove them permanently, as <code>e</code> is missing.</td>
+</tr>
+<tr>
+<td>Mailbox <code>Exams</code></td>
+<td><code>-user=dave wti</code></td>
+<td>The initial <code>-</code> removes rights. <code>dave</code> is in group <code>assistants</code>, but it can only see the mailbox, read messages and mark them as read.</td>
+</tr>
+<tr>
+<td>Mailbox <code>Reports</code></td>
+<td><code>authenticated li</code></td>
+<td>Every identity can see the mailbox and add messages to it, but not read those already there. It works like a letterbox.</td>
+</tr>
+<tr>
+<td>Mailbox <code>Archive</code></td>
+<td><code>owner lrs</code></td>
+<td>Even the owner of the mailbox can only read. This protects the archive from mistakes and from malware that acts with the owner's identity.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples-of-least-privilege-violations_7">Examples of least-privilege violations</h4>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Example</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mailbox <code>Exams</code></td>
+<td><code>user=backup lrswte</code></td>
+<td><strong>Need:</strong> a program copies the messages every night.<br><strong>Excess:</strong> <code>backup</code> can also mark messages as deleted and remove them permanently.<br><strong>Risk:</strong> an error in the program, or an attacker who controls it, destroys the messages that it should preserve.<br><strong>Better:</strong> <code>user=backup lr</code></td>
+</tr>
+<tr>
+<td>Mailbox <code>Complaints</code></td>
+<td><code>authenticated lr</code></td>
+<td><strong>Need:</strong> the members of a committee read the complaints of the students.<br><strong>Excess:</strong> every identity of the server can read them.<br><strong>Risk:</strong> the persons named in a complaint can discover who wrote it.<br><strong>Better:</strong> <code>group=committee lr</code></td>
+</tr>
+<tr>
+<td>Mailbox <code>Exams</code> and its ACL</td>
+<td><code>user=bob lrswta</code></td>
+<td><strong>Need:</strong> Bob is responsible for the mailbox: he reads messages and marks them.<br><strong>Excess:</strong> with <code>a</code>, <code>bob</code> can change the ACL of the mailbox. It can thus give itself, or any other identity, <strong>all the missing rights</strong>.<br><strong>Risk:</strong> an attacker with the credentials of <code>bob</code> gives access to another identity, and keeps it even after Bob changes password.<br><strong>Better:</strong> <code>user=bob lrswt</code></td>
+</tr>
+</tbody>
+</table>
+<p>An identity with right <code>a</code> can change the ACL by means of IMAP only if the server enables the ACL commands of IMAP (plugin <code>imap_acl</code>).</p>
+<p>Sources: <a href="https://doc.dovecot.org/2.4.1/core/plugins/acl.html">Dovecot ACL</a>, <a href="https://www.rfc-editor.org/rfc/rfc4314.html">rights for IMAP commands</a>, <a href="https://www.rfc-editor.org/rfc/rfc6851.html">MOVE command</a>.</p>
+<h3 id="postfix">Postfix</h3>
+<p>Postfix is a server for <strong>sending</strong> and <strong>receiving</strong> mail with SMTP. The domain of the university is <code>example.com</code>.</p>
+<p><img alt="Postfix between SMTP sessions, senders and recipients" src="../figures/postfix.svg" /></p>
+<ul>
+<li><strong>Reference monitor</strong>: the part of Postfix that receives SMTP sessions. It evaluates some lists of rules, each in order. The first rule that accepts or rejects ends <strong>that</strong> list. A message must pass all the lists. <strong>If no rule of a list decides, the request is accepted.</strong></li>
+<li><strong>Identity</strong>: the name used for authentication (<em>login</em>), such as <code>alice</code>. Its real counterpart is a person or a program that sends mail (<code>newsletter</code>).</li>
+<li><strong>Subject</strong>: an SMTP session. Often it has <strong>no identity</strong>: the servers of the rest of the world, which deliver mail to the university, do not authenticate.</li>
+<li><strong>Attributes of the subject</strong>: the identity, if any, and the network address of the client. The sender address is <strong>not</strong> a reliable attribute, because the client can declare any address.</li>
+<li><strong>Resource</strong>: the possibility of <strong>relaying</strong>, that is, of using the server to send mail to other domains; the sender addresses; the recipient addresses.</li>
+<li><strong>Operation</strong>: an SMTP command: <code>MAIL FROM</code> declares the sender, <code>RCPT TO</code> declares a recipient.</li>
+<li><strong>Access right</strong>: it does not have a name. It is implicit: "relay", "use this sender" and "write to this recipient".</li>
+<li><strong>ACL</strong>: Postfix does not use this name, but its rules can be seen as ACLs of the three kinds of resources. The "who" of an entry can be an identity, any identity, or a <strong>network address</strong>.</li>
+<li><strong>Identity-based rights</strong>: none.</li>
+<li><strong>Privileges</strong>: none.</li>
+<li><strong>How it is specified</strong>: the lists of rules are in file <code>main.cf</code>, which can refer to tables in other files.</li>
+<li><strong>Complete mediation</strong>: the check occurs at each recipient, but it concerns only the mail that arrives with SMTP:<ul>
+<li>the programs on the server itself can send mail with the command <code>sendmail</code>, which does not pass through these rules;</li>
+<li>the sender checked is that of <code>MAIL FROM</code>. The one shown to the reader is in the text of the message (<code>From:</code>), and is not checked.</li>
+</ul>
+</li>
+<li><strong>Differences</strong>: as access rights do not have names, the table below shows the <strong>conditions</strong> that the session must satisfy.</li>
+</ul>
+<h4 id="from-operations-to-access-rights_8">From operations to access rights</h4>
+<p>The rules are those of the next table, all applied together. In the commands, <code>swaks</code> is a program for testing mail servers.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Conditions required</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Send a message to an address of the university<br><strong>Command:</strong> <code>swaks --server mail.example.com --from bob@partner.example --to carol@example.com</code><br><strong>Request:</strong> <code>RCPT TO:&lt;carol@example.com&gt;</code></td>
+<td>None, except for an IP address that is not blocked</td>
+<td>This is normal reception of mail, not relaying. If authentication were required, nobody outside could write to the university.</td>
+</tr>
+<tr>
+<td>Send a message to another domain<br><strong>Command:</strong> <code>swaks --server mail.example.com --auth-user bob --from bob@example.com --to info@other.example</code><br><strong>Request:</strong> <code>RCPT TO:&lt;info@other.example&gt;</code></td>
+<td>IP address in <code>mynetworks</code><br><strong>or</strong> any identity</td>
+<td>The SMTP command is the same as before: what changes is the domain of the recipient. This is relaying.</td>
+</tr>
+<tr>
+<td>Send as Alice to another domain<br><strong>Command:</strong> <code>swaks --server mail.example.com --auth-user alice --from alice@example.com --to info@other.example</code><br><strong>Request:</strong> <code>MAIL FROM:&lt;alice@example.com&gt;</code>, <code>RCPT TO:&lt;info@other.example&gt;</code></td>
+<td>For the sender: identity <code>alice</code><br>For relaying: IP address in <code>mynetworks</code> <strong>or</strong> any identity</td>
+<td>Two conditions, in two different lists. <code>bob</code> can relay, but not with the address of Alice.</td>
+</tr>
+<tr>
+<td>Write to all the students<br><strong>Command:</strong> <code>swaks --server mail.example.com --auth-user alice --from alice@example.com --to all-students@example.com</code><br><strong>Request:</strong> <code>RCPT TO:&lt;all-students@example.com&gt;</code></td>
+<td>For the sender: identity <code>alice</code><br>For the recipient: any identity</td>
+<td>It is a recipient of the university, but with a stricter rule. Being in <code>mynetworks</code> is <strong>not</strong> sufficient, although it is sufficient for relaying to the whole world.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples-of-access-rights_8">Examples of access rights</h4>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Example</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Relaying</td>
+<td><code>mynetworks = 127.0.0.0/8 192.0.2.25/32</code></td>
+<td>Defines the trusted clients: the server itself and one other machine, for example the web server. With the usual rule <code>permit_mynetworks</code>, they can relay even with no identity.</td>
+</tr>
+<tr>
+<td>Relaying</td>
+<td><code>smtpd_relay_restrictions = permit_mynetworks, permit_sasl_authenticated, reject_unauth_destination</code></td>
+<td>Trusted clients, and sessions with an identity, can send to any domain. All the others can send only to the domains managed by this server. Rules are evaluated in order.</td>
+</tr>
+<tr>
+<td>Connection to the server</td>
+<td><code>198.51.100.0/24 REJECT</code></td>
+<td>Clients with these addresses cannot send any mail. It is a line of a table used by rule <code>check_client_access</code>.</td>
+</tr>
+<tr>
+<td>Sender address <code>alice@example.com</code></td>
+<td><code>alice@example.com alice</code></td>
+<td>Only sessions with identity <code>alice</code> can use this sender address. It is a line of table <code>smtpd_sender_login_maps</code>, enforced by rule <code>reject_sender_login_mismatch</code>.</td>
+</tr>
+<tr>
+<td>Recipient address <code>all-students@example.com</code></td>
+<td><code>all-students@example.com permit_sasl_authenticated, reject</code></td>
+<td>Only sessions with an identity can write to this mailing list. It is a line of a table used by rule <code>check_recipient_access</code>.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples-of-least-privilege-violations_8">Examples of least-privilege violations</h4>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Example</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sender addresses of <code>example.com</code></td>
+<td><code>@example.com newsletter</code></td>
+<td><strong>Need:</strong> the program with identity <code>newsletter</code> sends mail as <code>newsletter@example.com</code>.<br><strong>Excess:</strong> in table <code>smtpd_sender_login_maps</code>, this line lets <code>newsletter</code> use every address of the domain that does not have a line of its own.<br><strong>Risk:</strong> an attacker who controls the program sends credible phishing as <code>helpdesk@example.com</code>.<br><strong>Better:</strong> <code>newsletter@example.com newsletter</code></td>
+</tr>
+<tr>
+<td>Relaying</td>
+<td><code>mynetworks_style = subnet</code></td>
+<td><strong>Need:</strong> only the programs on the server itself send mail with no identity.<br><strong>Excess:</strong> all the machines in the same subnet can do it. This was the default before Postfix 3.0.<br><strong>Risk:</strong> one infected machine in the subnet sends spam through the server, which ends up on the blocklists.<br><strong>Better:</strong> <code>mynetworks_style = host</code></td>
+</tr>
+<tr>
+<td>Relaying</td>
+<td><code>smtpd_relay_restrictions = permit_mynetworks, check_sender_access hash:/etc/postfix/partners, reject_unauth_destination</code><br>File <code>partners</code>: <code>partner.example OK</code></td>
+<td><strong>Need:</strong> mail from a partner university must not be blocked by the rules on senders.<br><strong>Excess:</strong> in this position, <code>OK</code> also authorizes relaying to <strong>any domain</strong>. The sender address is declared by the client, without any proof.<br><strong>Risk:</strong> anyone who declares a sender in <code>partner.example</code> can use the server to send spam everywhere.<br><strong>Better:</strong> put <code>check_sender_access</code> in <code>smtpd_sender_restrictions</code>, where <code>OK</code> does not authorize relaying.</td>
+</tr>
+</tbody>
+</table>
+<p>Sources (Postfix documentation): <a href="https://www.postfix.org/postconf.5.html">parameters</a>, <a href="https://www.postfix.org/SMTPD_ACCESS_README.html">access control</a>, <a href="https://www.postfix.org/access.5.html">access tables</a>, <a href="https://www.postfix.org/SASL_README.html">authentication and sender addresses</a>, <a href="https://www.postfix.org/RESTRICTION_CLASS_README.html">protecting mailing lists</a>, <a href="https://www.postfix.org/OVERVIEW.html">architecture</a>.</p>
+<h2 id="cloud-services">Cloud services</h2>
+<h3 id="github-personal-access-token-classic">GitHub personal access token (classic)</h3>
+<p>A token is a string that a program sends with its requests in place of a password. It is created by an identity, and an identity can have many tokens.</p>
+<p><img alt="GitHub between requests with a classic token and repositories" src="../figures/github-classic.svg" /></p>
+<ul>
+<li><strong>Reference monitor</strong>: a part of the GitHub servers. It verifies two things: that the ACL of the resource allows the operation to the identity, <strong>and</strong> that the token has the scope required.</li>
+<li><strong>Identity</strong>: the name of a GitHub account, such as <code>alice</code>. Its real counterpart is a person or, sometimes, a program for which an account has been created. <strong>The token is not an identity</strong>: it represents the identity that created it.</li>
+<li><strong>Subject</strong>: a request that carries a token. The identity is that of the token.</li>
+<li><strong>Attributes of the subject</strong>: the identity, its organizations and teams (groups), and the token with its scopes.</li>
+<li><strong>Resource</strong>: repositories, organizations, packages and other data on GitHub.</li>
+<li><strong>Operation</strong>: an HTTP request to the GitHub API, or a Git operation such as <code>git clone</code> or <code>git push</code>.</li>
+<li><strong>Access right</strong>: there are two kinds, one for each check:<ul>
+<li>on a repository: levels such as <em>read</em>, <em>write</em> and <em>admin</em>;</li>
+<li>in a token: <strong>scopes</strong>, such as <code>repo</code> or <code>read:org</code>. Each scope covers a whole category of data.</li>
+</ul>
+</li>
+<li><strong>ACL</strong>: every repository has one. An entry says which level an identity or team has. The examples below do not show it.</li>
+<li><strong>Identity-based rights</strong>: the scopes, stored with <strong>each token</strong> and not with the identity as a whole. They can only reduce what the ACLs allow, never extend it.</li>
+<li><strong>Privileges</strong>: an <em>owner</em> of an organization has complete administrative access to it, whatever the ACLs of its repositories say.</li>
+<li><strong>How it is specified</strong>: on the GitHub website: the scopes when creating the token, the ACL in the settings of each repository.</li>
+<li><strong>Complete mediation</strong>: the check occurs at each request. However, the code already downloaded is not controlled any more. Moreover, the scopes limit only the requests with that token: the same identity can also use other means, such as the website or an SSH key.</li>
+<li><strong>Differences</strong>: a scope <strong>does not indicate a single resource</strong>. It applies to all the repositories or organizations that the identity can access.</li>
+</ul>
+<h4 id="from-operations-to-access-rights_9">From operations to access rights</h4>
+<p>The repository <code>grades-web</code> is private and belongs to organization <code>uni-lab</code>. <code>gh api</code> is a command that sends a request to the GitHub API. <code>6dcb09b</code> identifies a commit.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Access rights required</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>List the teams of an organization<br><strong>Command:</strong> <code>gh api /orgs/uni-lab/teams</code><br><strong>Request:</strong> <code>GET /orgs/uni-lab/teams</code></td>
+<td>Token: scope <code>read:org</code><br>Identity: member of <code>uni-lab</code></td>
+<td>The answer contains only the teams that the identity may see. The scope does not change this.</td>
+</tr>
+<tr>
+<td>Publish the result of a test<br><strong>Command:</strong> <code>gh api /repos/uni-lab/grades-web/statuses/6dcb09b -f state=success</code><br><strong>Request:</strong> <code>POST /repos/uni-lab/grades-web/statuses/6dcb09b</code></td>
+<td>Token: scope <code>repo:status</code><br>Identity: <em>write</em> on <code>grades-web</code></td>
+<td>The scope <code>repo</code> would also work, but would also give access to the code.</td>
+</tr>
+<tr>
+<td>Download private code<br><strong>Command:</strong> <code>git clone https://github.com/uni-lab/grades-web.git</code><br><strong>Request:</strong> <code>GET /uni-lab/grades-web.git/info/refs</code></td>
+<td>Token: scope <code>repo</code><br>Identity: <em>read</em> on <code>grades-web</code></td>
+<td>The operation only reads, but <strong>there is no scope for only reading private code</strong>. The token must have a scope that also allows writing.</td>
+</tr>
+<tr>
+<td>Change a workflow<br><strong>Command:</strong> <code>git push</code>, with a commit that changes <code>.github/workflows/test.yml</code><br><strong>Request:</strong> <code>POST /uni-lab/grades-web.git/git-receive-pack</code></td>
+<td>Token: scopes <code>repo</code> and <code>workflow</code><br>Identity: <em>write</em> on <code>grades-web</code></td>
+<td>The request is that of any <code>git push</code>. The second scope is required because of the <strong>content</strong>: a workflow is a program that GitHub will execute.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples-of-access-rights_9">Examples of access rights</h4>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Example</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Organizations of the identity</td>
+<td><code>read:org</code></td>
+<td>Requests with this token can read the members and the teams of the organizations. They cannot change them.</td>
+</tr>
+<tr>
+<td>Packages</td>
+<td><code>read:packages</code></td>
+<td>Requests with this token can download packages, such as container images. They cannot publish or delete them.</td>
+</tr>
+<tr>
+<td>Results of tests on commits</td>
+<td><code>repo:status</code></td>
+<td>Requests with this token can read and write the status of commits, such as "tests passed", in public and private repositories. They cannot access the code.</td>
+</tr>
+<tr>
+<td>Public repositories</td>
+<td><code>public_repo</code></td>
+<td>Requests with this token can read and write code and other data, but only in public repositories.</td>
+</tr>
+<tr>
+<td>Public and private repositories</td>
+<td><code>repo</code></td>
+<td>Requests with this token can read and write code and other data in all the repositories that the identity can access.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples-of-least-privilege-violations_9">Examples of least-privilege violations</h4>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Example</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Packages</td>
+<td><code>write:packages</code></td>
+<td><strong>Need:</strong> a server downloads the container image of an application, in order to run it.<br><strong>Excess:</strong> it can also publish new versions of the image.<br><strong>Risk:</strong> an attacker who controls this server publishes a malicious image, which is then executed by all the servers that download it.<br><strong>Better:</strong> <code>read:packages</code></td>
+</tr>
+<tr>
+<td>Public and private repositories</td>
+<td><code>repo</code></td>
+<td><strong>Need:</strong> a test program publishes the result "tests passed" next to each commit.<br><strong>Excess:</strong> it can also read and change the code of all the repositories of the identity.<br><strong>Risk:</strong> a token stolen from the test program exposes the private code of projects that have nothing to do with the tests.<br><strong>Better:</strong> <code>repo:status</code></td>
+</tr>
+<tr>
+<td>Workflows, that is, the programs executed automatically by GitHub Actions</td>
+<td><code>public_repo, workflow</code></td>
+<td><strong>Need:</strong> a program updates the documentation pages in a public repository.<br><strong>Excess:</strong> with <code>workflow</code>, it can also change the workflow files. It can thus decide <strong>which commands GitHub executes</strong>, possibly with access to the secrets of the repository.<br><strong>Risk:</strong> an attacker with the token adds a workflow that sends those secrets, such as passwords of other services, to the outside.<br><strong>Better:</strong> <code>public_repo</code>. It still covers all the public repositories: only a fine-grained token can select one.</td>
+</tr>
+</tbody>
+</table>
+<p>Sources: <a href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps">GitHub scopes</a>, <a href="https://docs.github.com/en/rest/commits/statuses">commit statuses</a>, <a href="https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization">levels on repositories</a>, <a href="https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization">owners of organizations</a>.</p>
+<h3 id="github-fine-grained-personal-access-token">GitHub fine-grained personal access token</h3>
+<p>It has the same purpose as a classic token, but its rights are more precise.</p>
+<p><img alt="GitHub between requests with a fine-grained token and repositories" src="../figures/github-fine-grained.svg" /></p>
+<ul>
+<li><strong>Reference monitor</strong>: a part of the GitHub servers. It verifies that the ACL of the repository allows the operation to the identity, that the repository is among those selected in the token, <strong>and</strong> that the token has the permission required.</li>
+<li><strong>Identity</strong>: the name of a GitHub account, as for classic tokens. The token is not an identity.</li>
+<li><strong>Subject</strong>: a request that carries a token. The identity is that of the token.</li>
+<li><strong>Attributes of the subject</strong>: the identity, its organizations and teams (groups), and the token with its repositories and permissions.</li>
+<li><strong>Resource</strong>: a kind of data (code, issues, settings and others) of a repository.</li>
+<li><strong>Operation</strong>: an HTTP request to the GitHub API, or a Git operation.</li>
+<li><strong>Access right</strong>: in the token, it is called <strong>permission</strong>. It consists of a kind of data and a level, as in <code>Contents: Read-only</code> or <code>Issues: Read and write</code>. In the ACL of a repository, it is a level, as for classic tokens.</li>
+<li><strong>ACL</strong>: every repository has one, as for classic tokens. The examples below do not show it.</li>
+<li><strong>Identity-based rights</strong>: the permissions, stored with <strong>each token</strong>, for the repositories selected. They can only reduce what the ACLs allow.</li>
+<li><strong>Privileges</strong>: those of the owners of an organization, as for classic tokens.</li>
+<li><strong>How it is specified</strong>: on the GitHub website, when creating the token, by choosing the owner of the repositories (a person or an organization), the repositories and the permissions.</li>
+<li><strong>Complete mediation</strong>: as for classic tokens.</li>
+<li><strong>Differences</strong>: repositories and permissions are chosen <strong>separately</strong>: each permission applies to all the repositories selected.</li>
+</ul>
+<h4 id="from-operations-to-access-rights_10">From operations to access rights</h4>
+<p>In all the operations, <code>grades-web</code> must be among the repositories selected, and its ACL must give the identity a sufficient level.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Access rights required</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Download the code<br><strong>Command:</strong> <code>git clone https://github.com/uni-lab/grades-web.git</code><br><strong>Request:</strong> <code>GET /uni-lab/grades-web.git/info/refs</code></td>
+<td><code>Contents: Read-only</code></td>
+<td>With a classic token, the same operation requires <code>repo</code>, which also allows writing.</td>
+</tr>
+<tr>
+<td>Close an issue<br><strong>Command:</strong> <code>gh api -X PATCH /repos/uni-lab/grades-web/issues/7 -f state=closed</code><br><strong>Request:</strong> <code>PATCH /repos/uni-lab/grades-web/issues/7</code></td>
+<td><code>Issues: Read and write</code></td>
+<td>The same permission also allows creating, editing and commenting on issues. It is not possible to grant only one of these operations.</td>
+</tr>
+<tr>
+<td>Merge a pull request<br><strong>Command:</strong> <code>gh api -X PUT /repos/uni-lab/grades-web/pulls/12/merge</code><br><strong>Request:</strong> <code>PUT /repos/uni-lab/grades-web/pulls/12/merge</code></td>
+<td><code>Contents: Read and write</code></td>
+<td>One would expect <code>Pull requests</code>. But merging changes the code, and <strong>what counts is the data changed</strong>, not the name of the operation.</td>
+</tr>
+<tr>
+<td>Change a workflow<br><strong>Command:</strong> <code>git push</code>, with a commit that changes <code>.github/workflows/test.yml</code><br><strong>Request:</strong> <code>POST /uni-lab/grades-web.git/git-receive-pack</code></td>
+<td><code>Contents: Read and write</code><br><code>Workflows: Read and write</code></td>
+<td>Two permissions, for the same reason as with classic tokens: a workflow is code that GitHub will execute.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples-of-access-rights_10">Examples of access rights</h4>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Example</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code of <code>grades-web</code></td>
+<td><code>Contents: Read-only</code></td>
+<td>Requests with this token can download the code of this repository. They cannot change it.</td>
+</tr>
+<tr>
+<td>Issues of <code>grades-web</code></td>
+<td><code>Issues: Read and write</code></td>
+<td>Requests with this token can create, edit and close issues, that is, reports of problems. They cannot access the code.</td>
+</tr>
+<tr>
+<td>Test executions of <code>grades-web</code></td>
+<td><code>Actions: Read-only</code></td>
+<td>Requests with this token can see the executions of the workflows and download their logs. They cannot start or cancel them.</td>
+</tr>
+<tr>
+<td>Results of tests on commits of <code>grades-web</code></td>
+<td><code>Commit statuses: Read and write</code></td>
+<td>Requests with this token can write "tests passed" next to a commit. It is the equivalent of <code>repo:status</code>, but for one repository.</td>
+</tr>
+<tr>
+<td>Pull requests of <code>grades-web</code></td>
+<td><code>Pull requests: Read and write</code></td>
+<td>Requests with this token can open and comment on pull requests, that is, proposals of changes. They cannot merge them: merging changes the code, so it also needs <code>Contents: Read and write</code>.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples-of-least-privilege-violations_10">Examples of least-privilege violations</h4>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Example</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code of <code>grades-web</code></td>
+<td><code>Contents: Read and write</code></td>
+<td><strong>Need:</strong> a server downloads the code and runs the tests.<br><strong>Excess:</strong> it can also change the code.<br><strong>Risk:</strong> the tests execute code written by many people. Malicious code in a test can use the token to modify the application.<br><strong>Better:</strong> <code>Contents: Read-only</code></td>
+</tr>
+<tr>
+<td>Code of <code>grades-web</code> and <code>exam-texts</code></td>
+<td>Repositories: <code>grades-web</code>, <code>exam-texts</code><br><code>Contents: Read and write</code></td>
+<td><strong>Need:</strong> one program updates <code>grades-web</code>; another one reads <code>exam-texts</code>. They share the same token.<br><strong>Excess:</strong> permissions apply equally to all the selected repositories, so each program can read and change both.<br><strong>Risk:</strong> a vulnerability in the first program exposes the texts of the exams.<br><strong>Better:</strong> two tokens: <code>grades-web</code> with <code>Contents: Read and write</code>, and <code>exam-texts</code> with <code>Contents: Read-only</code>.</td>
+</tr>
+<tr>
+<td>Settings of <code>grades-web</code></td>
+<td><code>Administration: Read and write</code></td>
+<td><strong>Need:</strong> a program checks every day that the main branch is protected, that is, that nobody can change it without a review.<br><strong>Excess:</strong> it can also remove the protection, delete the repository, and add collaborators and access keys.<br><strong>Risk:</strong> an attacker with the token adds a key of their own, and <strong>keeps the access even after the token is revoked</strong>.<br><strong>Better:</strong> <code>Administration: Read-only</code></td>
+</tr>
+</tbody>
+</table>
+<p>Sources (GitHub documentation): <a href="https://docs.github.com/en/rest/authentication/permissions-required-for-fine-grained-personal-access-tokens">permissions of fine-grained tokens</a>, <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">managing tokens</a>.</p>
+<h3 id="amazon-aws">Amazon AWS</h3>
+<p>AWS consists of many services. The examples use S3, for storage, where a <strong>bucket</strong> contains objects, that is, files; and EC2, for virtual machines.</p>
+<p><img alt="AWS authorization between API requests and resources" src="../figures/aws.svg" /></p>
+<ul>
+<li><strong>Reference monitor</strong>: the authorization mechanism of AWS, which every service uses. It considers together the identity-based rights and the ACL of the resource, if any. If one denies, the request is denied; otherwise, if one allows, it is normally accepted; if none mentions it, it is denied.</li>
+<li><strong>Identity</strong>: a string called <strong>ARN</strong>, such as <code>arn:aws:iam::123456789012:user/bob</code>; the number identifies the customer of AWS. There are two main real counterparts:<ul>
+<li>an <em>IAM user</em>: a person or an application, with permanent credentials;</li>
+<li>an <em>IAM role</em>: an identity that does not belong to anybody. Persons, applications and virtual machines can take it temporarily. <strong>A role in AWS is thus an identity</strong>, while in Tomcat it is an attribute.</li>
+</ul>
+</li>
+<li><strong>Subject</strong>: a request to the AWS API, signed with the credentials of an identity. A request that is not signed has <strong>no identity</strong>: it can succeed only on resources open to everybody.</li>
+<li><strong>Attributes of the subject</strong>: the identity; the network address, the time and other properties of the request.</li>
+<li><strong>Resource</strong>: a bucket, an object, a virtual machine and others. Resources too are identified by an ARN.</li>
+<li><strong>Operation</strong>: a call to the AWS API, such as <code>GetObject</code> or <code>RunInstances</code>.</li>
+<li><strong>Access right</strong>: the permission to perform an <strong>action</strong> on a <strong>resource</strong>, possibly under <strong>conditions</strong> on the attributes. The name of an action consists of service and operation, as in <code>s3:GetObject</code>.</li>
+<li><strong>ACL</strong>: only some kinds of resources can have one, for example buckets and roles. An entry says which identities can perform which actions, and whether it allows or denies. AWS calls it <em>resource-based policy</em>. Resources can also have tags (labels), which conditions can use. S3 also has an older mechanism called ACL, normally disabled, not considered here.</li>
+<li><strong>Identity-based rights</strong>: they are the main mechanism of AWS. They are stored in one or more <em>policies</em>, attached to an IAM user or to an IAM role. A policy can also be attached to a group, and applies to all its members.</li>
+<li><strong>Privileges</strong>: the <em>root user</em>, that is, the identity created together with the AWS account, has complete access to everything, without any policy.</li>
+<li><strong>How it is specified</strong>: both kinds of policies are written in JSON, by means of the AWS website, the command <code>aws</code> or other tools.</li>
+<li><strong>Complete mediation</strong>: the check occurs at <strong>each</strong> request: there is no "opening" as in Linux. However:<ul>
+<li>a change to a policy takes some time to reach all the data centers, during which the previous access rights may still apply;</li>
+<li>AWS controls the requests to its API, not what happens inside a virtual machine: there, the reference monitor is that of the operating system.</li>
+</ul>
+</li>
+<li><strong>Differences</strong>:<ul>
+<li>actions are almost always named after operations, so the two concepts are easily confused. <strong>They do not always coincide</strong>, as the table shows;</li>
+<li>most access rights are identity-based;</li>
+<li>an access right can also be negative (<code>Deny</code>), and always prevails.</li>
+</ul>
+</li>
+</ul>
+<h4 id="from-operations-to-access-rights_11">From operations to access rights</h4>
+<p>The access rights may be identity-based or, for buckets, in the ACL of the bucket.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Access rights required</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Download a report<br><strong>Command:</strong> <code>aws s3 cp s3://course/reports/os.pdf .</code><br><strong>Request:</strong> <code>HeadObject</code>, then <code>GetObject</code></td>
+<td><code>s3:GetObject</code> on <code>reports/os.pdf</code></td>
+<td>Two operations (reading the properties and reading the content), one right. There is no action <code>s3:HeadObject</code>.</td>
+</tr>
+<tr>
+<td>List the reports<br><strong>Command:</strong> <code>aws s3 ls s3://course/reports/</code><br><strong>Request:</strong> <code>ListObjectsV2</code></td>
+<td><code>s3:ListBucket</code> on bucket <code>course</code></td>
+<td>The action has a different name from the operation. The right is on the bucket, not on the objects: an identity that can read all the reports cannot necessarily list them.</td>
+</tr>
+<tr>
+<td>Move a report<br><strong>Command:</strong> <code>aws s3 mv s3://course/reports/os.pdf s3://course/archive/os.pdf</code><br><strong>Request:</strong> <code>CopyObject</code>, then <code>DeleteObject</code></td>
+<td><code>s3:GetObject</code> and <code>s3:DeleteObject</code> on <code>reports/os.pdf</code><br><code>s3:PutObject</code> on <code>archive/os.pdf</code></td>
+<td>Three rights on two resources. S3 has no operation "move": the command copies and then deletes.</td>
+</tr>
+<tr>
+<td>Start a virtual machine with a role<br><strong>Command:</strong> <code>aws ec2 run-instances --image-id ami-0abcd1234 --iam-instance-profile Name=lab-vm</code><br><strong>Request:</strong> <code>RunInstances</code></td>
+<td><code>ec2:RunInstances</code> on the machine and on the resources that it uses, such as image, disk and network<br><code>iam:PassRole</code> on role <code>lab-vm</code></td>
+<td>The programs in the machine will act with identity <code>lab-vm</code>. <code>iam:PassRole</code> <strong>does not correspond to any operation</strong>: it is checked when an identity is given to a service. Without this check, whoever can start a machine could obtain the rights of any role.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples-of-access-rights_11">Examples of access rights</h4>
+<p>Each example is an identity-based right of an identity called here <code>webapp</code>. None of them is an ACL.</p>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Example</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Objects in <code>reports/</code> of bucket <code>course</code></td>
+<td><code>{"Effect": "Allow", "Action": "s3:GetObject", "Resource": "arn:aws:s3:::course/reports/*"}</code></td>
+<td><code>webapp</code> can read the reports. It cannot read the other objects of the bucket.</td>
+</tr>
+<tr>
+<td>Bucket <code>course</code></td>
+<td><code>{"Effect": "Allow", "Action": "s3:ListBucket", "Resource": "arn:aws:s3:::course"}</code></td>
+<td><code>webapp</code> can see the names of the objects, but not read their content. The resource is the bucket, not the objects in it.</td>
+</tr>
+<tr>
+<td>Objects of bucket <code>course</code></td>
+<td><code>{"Effect": "Deny", "Action": "s3:DeleteObject", "Resource": "arn:aws:s3:::course/*"}</code></td>
+<td><code>webapp</code> cannot delete objects, even if another policy allows it: a deny always prevails.</td>
+</tr>
+<tr>
+<td>Virtual machines with tag <code>course=os</code></td>
+<td><code>{"Effect": "Allow", "Action": "ec2:StopInstances", "Resource": "arn:aws:ec2:*:123456789012:instance/*", "Condition": {"StringEquals": {"aws:ResourceTag/course": "os"}}}</code></td>
+<td><code>webapp</code> can stop only the virtual machines with this tag. The condition uses information stored with the resource, without listing the machines one by one.</td>
+</tr>
+<tr>
+<td>Role <code>exam-reader</code></td>
+<td><code>{"Effect": "Allow", "Action": "sts:AssumeRole", "Resource": "arn:aws:iam::123456789012:role/exam-reader"}</code></td>
+<td><code>webapp</code> can take temporarily the identity <code>exam-reader</code>, and then has the access rights of that identity instead of its own. The <strong>ACL of the role</strong> must also accept <code>webapp</code>: here both places are used.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples-of-least-privilege-violations_11">Examples of least-privilege violations</h4>
+<p>The first two examples are identity-based rights of <code>webapp</code>, the third of <code>tutor</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Example</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Objects in <code>reports/</code> of bucket <code>course</code></td>
+<td><code>{"Effect": "Allow", "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"], "Resource": "arn:aws:s3:::course/reports/*"}</code></td>
+<td><strong>Need:</strong> a web application shows the reports.<br><strong>Excess:</strong> <code>webapp</code> can also replace and delete them.<br><strong>Risk:</strong> an attacker who controls the application replaces a report with a false one, or with a malicious file.<br><strong>Better:</strong> <code>"Action": "s3:GetObject"</code></td>
+</tr>
+<tr>
+<td>All objects of bucket <code>course</code></td>
+<td><code>{"Effect": "Allow", "Action": "s3:GetObject", "Resource": "arn:aws:s3:::course/*"}</code></td>
+<td><strong>Need:</strong> the same web application shows the reports.<br><strong>Excess:</strong> <code>webapp</code> can read the whole bucket, including the objects in <code>exams/</code>.<br><strong>Risk:</strong> a vulnerability in the application, which lets the attacker choose the name of the object, exposes the texts of the exams.<br><strong>Better:</strong> <code>"Resource": "arn:aws:s3:::course/reports/*"</code></td>
+</tr>
+<tr>
+<td>Virtual machines and all roles</td>
+<td><code>{"Effect": "Allow", "Action": ["ec2:RunInstances", "iam:PassRole"], "Resource": "*"}</code></td>
+<td><strong>Need:</strong> a tutor starts virtual machines whose programs act with identity <code>lab-vm</code>.<br><strong>Excess:</strong> with <code>iam:PassRole</code> on <code>*</code>, <code>tutor</code> can give a new machine <strong>any role</strong> that virtual machines may take, including one more powerful than <code>tutor</code>.<br><strong>Risk:</strong> an attacker who obtains the credentials of <code>tutor</code> starts a machine with an administrator role, enters it and acts as administrator.<br><strong>Better:</strong> a separate statement for <code>iam:PassRole</code>, with <code>"Resource": "arn:aws:iam::123456789012:role/lab-vm"</code></td>
+</tr>
+</tbody>
+</table>
+<p>Sources (AWS documentation): <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html">S3 policies</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ExamplePolicies_EC2.html">EC2 policies</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html">evaluation of policies</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html">passing a role</a>, <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-policy-actions.html">rights for S3 operations</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id.html">identities</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html">requests with no identity</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot.html">delay of changes</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html">root user</a>.</p>
+<h3 id="google-cloud">Google Cloud</h3>
+<p>Resources form a hierarchy: organization, folders, projects, single resources.</p>
+<p><img alt="Google Cloud authorization between API requests and resources" src="../figures/google-cloud.svg" /></p>
+<ul>
+<li><strong>Reference monitor</strong>: the authorization mechanism of Google Cloud, which its services use. It considers the ACL of the resource <strong>and those of all the levels above it</strong>. The request is accepted if at least one gives the subject a role with the permission required.</li>
+<li><strong>Identity</strong>: a string similar to a mail address. Google Cloud calls it <em>principal</em>. There are two main real counterparts:<ul>
+<li>a <em>user account</em>, for a person: <code>user:bob@example.com</code>;</li>
+<li>a <em>service account</em>, for a program or a virtual machine: <code>serviceAccount:webapp@course-lab.iam.gserviceaccount.com</code>. Below, it is called <code>webapp</code> for short.</li>
+</ul>
+</li>
+<li><strong>Subject</strong>: a request to the Google Cloud API. A request may have <strong>no identity</strong>: it can succeed only on resources open to everybody.</li>
+<li><strong>Attributes of the subject</strong>: the identity, its groups, and properties of the request such as the time.</li>
+<li><strong>Resource</strong>: a bucket (a container of files), a secret, a virtual machine, a whole project and others.</li>
+<li><strong>Operation</strong>: a call to the Google Cloud API, such as <code>objects.get</code> on a bucket.</li>
+<li><strong>Access right</strong>: called <strong>permission</strong>, such as <code>storage.objects.get</code>. Permissions are not granted one by one, but in sets called <strong>roles</strong>. <strong>A role is thus neither an identity</strong>, as in AWS, <strong>nor an attribute</strong>, as in Tomcat: it is a set of access rights.</li>
+<li><strong>ACL</strong>: called <em>allow policy</em>. The resources of many kinds, and all the projects, folders and organizations, have one. An entry says which role an identity or group has.</li>
+<li><strong>Identity-based rights</strong>: none. This is the main difference from AWS: here access rights are stored with the resources.</li>
+<li><strong>Privileges</strong>: none. An entry in the ACL of the organization, however, has a similar effect, because it applies to all the resources.</li>
+<li><strong>How it is specified</strong>: on the website or with the commands <code>gcloud ... add-iam-policy-binding</code>, which add an entry to the ACL of the resource indicated.</li>
+<li><strong>Complete mediation</strong>: the check occurs at <strong>each</strong> request. However, as in AWS, a change to an ACL takes some minutes to have effect everywhere, and what happens inside a virtual machine is not controlled.</li>
+<li><strong>Differences</strong>:<ul>
+<li>rights are granted in groups (roles), but checked one by one (permissions). The table below shows the permission and, in parentheses, a role that includes it;</li>
+<li>a role granted on a project or folder also applies to all that it contains, and the ACL of a lower level cannot remove it.</li>
+</ul>
+</li>
+</ul>
+<h4 id="from-operations-to-access-rights_12">From operations to access rights</h4>
+<p>A <code>gcloud</code> command may send further requests, for example to list objects or to verify that they exist. The table shows the main request.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Access rights required</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Download a report<br><strong>Command:</strong> <code>gcloud storage cp gs://course-reports/os.pdf .</code><br><strong>Request:</strong> <code>objects.get</code> on <code>os.pdf</code></td>
+<td><code>storage.objects.get</code> on bucket <code>course-reports</code> (<code>roles/storage.objectViewer</code>)</td>
+<td>The role also includes <code>storage.objects.list</code>, which allows another operation: listing the objects.</td>
+</tr>
+<tr>
+<td>Submit homework<br><strong>Command:</strong> <code>gcloud storage cp hw1.pdf gs://course-homework/</code><br><strong>Request:</strong> <code>objects.insert</code> of <code>hw1.pdf</code></td>
+<td><code>storage.objects.create</code> on bucket <code>course-homework</code> (<code>roles/storage.objectCreator</code>)<br><code>storage.objects.delete</code>, <strong>only if <code>hw1.pdf</code> already exists</strong></td>
+<td>The same request requires different rights in different situations: replacing an object also means deleting the previous one. The <code>gcloud</code> command, for its own verifications, also needs <code>storage.objects.get</code>.</td>
+</tr>
+<tr>
+<td>Read a password<br><strong>Command:</strong> <code>gcloud secrets versions access latest --secret=db-password</code><br><strong>Request:</strong> <code>versions.access</code> on <code>db-password</code></td>
+<td><code>secretmanager.versions.access</code> on secret <code>db-password</code> (<code>roles/secretmanager.secretAccessor</code>)</td>
+<td>Seeing that the secret exists is another operation, with another permission.</td>
+</tr>
+<tr>
+<td>Start a virtual machine with a service account<br><strong>Command:</strong> <code>gcloud compute instances create vm1 --service-account=lab-vm@course-lab.iam.gserviceaccount.com</code><br><strong>Request:</strong> <code>instances.insert</code> in project <code>course-lab</code></td>
+<td><code>compute.instances.create</code> and others on the project (<code>roles/compute.instanceAdmin.v1</code>)<br><code>iam.serviceAccounts.actAs</code> on service account <code>lab-vm</code> (<code>roles/iam.serviceAccountUser</code>)</td>
+<td>Two rights on two different objects. The second has the same purpose as <code>iam:PassRole</code> in AWS: without it, creating a machine would be a way to obtain the rights of any service account.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples-of-access-rights_12">Examples of access rights</h4>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Example</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bucket <code>course-reports</code></td>
+<td><code>gcloud storage buckets add-iam-policy-binding gs://course-reports --member=user:bob@example.com --role=roles/storage.objectViewer</code></td>
+<td><code>bob</code> can list and read the objects (files) in this bucket.</td>
+</tr>
+<tr>
+<td>Bucket <code>course-homework</code></td>
+<td><code>gcloud storage buckets add-iam-policy-binding gs://course-homework --member=group:students@example.com --role=roles/storage.objectCreator</code></td>
+<td>The identities in group <code>students</code> can add objects to the bucket. They cannot read, replace or delete those already there.</td>
+</tr>
+<tr>
+<td>Secret <code>db-password</code></td>
+<td><code>gcloud secrets add-iam-policy-binding db-password --member=serviceAccount:webapp@course-lab.iam.gserviceaccount.com --role=roles/secretmanager.secretAccessor</code></td>
+<td><code>webapp</code> can read this password, kept in a dedicated service, and no other one.</td>
+</tr>
+<tr>
+<td>Virtual machines of project <code>course-lab</code></td>
+<td><code>gcloud projects add-iam-policy-binding course-lab --member=group:tutors@example.com --role=roles/compute.instanceAdmin.v1</code></td>
+<td>The identities in group <code>tutors</code> can create, start, stop and delete all the virtual machines of the project, including future ones.</td>
+</tr>
+<tr>
+<td>Logs of all projects in a folder</td>
+<td><code>gcloud resource-manager folders add-iam-policy-binding 123456789012 --member=group:auditors@example.com --role=roles/logging.viewer</code></td>
+<td>The identities in group <code>auditors</code> can read the logs of all the projects in the folder, except the most sensitive ones, which need another role. The role is granted once and inherited.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples-of-least-privilege-violations_12">Examples of least-privilege violations</h4>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Example</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bucket <code>course-homework</code></td>
+<td><code>gcloud storage buckets add-iam-policy-binding gs://course-homework --member=group:students@example.com --role=roles/storage.objectAdmin</code></td>
+<td><strong>Need:</strong> students submit their homework.<br><strong>Excess:</strong> their identities can also read, replace and delete the homework of the others.<br><strong>Risk:</strong> a student copies the work of another one, or deletes it.<br><strong>Better:</strong> <code>--role=roles/storage.objectCreator</code></td>
+</tr>
+<tr>
+<td>All secrets of project <code>course-lab</code></td>
+<td><code>gcloud projects add-iam-policy-binding course-lab --member=serviceAccount:webapp@course-lab.iam.gserviceaccount.com --role=roles/secretmanager.secretAccessor</code></td>
+<td><strong>Need:</strong> the web application reads the password of its database.<br><strong>Excess:</strong> the role is in the ACL of the project, so <code>webapp</code> can read all its secrets, including future ones.<br><strong>Risk:</strong> an attacker who controls the application obtains the passwords of all the other services.<br><strong>Better:</strong> grant the same role only on the secret: <code>gcloud secrets add-iam-policy-binding db-password ...</code></td>
+</tr>
+<tr>
+<td>All service accounts of project <code>course-lab</code></td>
+<td><code>gcloud projects add-iam-policy-binding course-lab --member=group:tutors@example.com --role=roles/iam.serviceAccountUser</code></td>
+<td><strong>Need:</strong> tutors, who can already create virtual machines, start machines that use service account <code>lab-vm</code>.<br><strong>Excess:</strong> their identities can give a machine <strong>any service account</strong> of the project, including more powerful ones.<br><strong>Risk:</strong> an attacker with the credentials of a tutor starts a machine with a powerful service account and acts with its rights. It is the same problem as <code>iam:PassRole</code> in AWS.<br><strong>Better:</strong> grant the role only on that account: <code>gcloud iam service-accounts add-iam-policy-binding lab-vm@course-lab.iam.gserviceaccount.com ...</code></td>
+</tr>
+</tbody>
+</table>
+<p>Sources (Google Cloud documentation): <a href="https://cloud.google.com/storage/docs/access-control/iam-roles">storage roles</a>, <a href="https://cloud.google.com/secret-manager/docs/manage-access-to-secrets">access to secrets</a>, <a href="https://cloud.google.com/compute/docs/access/iam">virtual machine roles</a>, <a href="https://cloud.google.com/logging/docs/access-control">logging roles</a>, <a href="https://cloud.google.com/iam/docs/service-account-permissions">service account roles</a>, <a href="https://cloud.google.com/iam/docs/resource-hierarchy-access-control">hierarchy</a>, <a href="https://cloud.google.com/storage/docs/access-control/iam-permissions">storage permissions</a>, <a href="https://cloud.google.com/storage/docs/uploading-objects">uploading objects</a>, <a href="https://cloud.google.com/iam/docs/access-change-propagation">delay of changes</a>.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../Technical%20Quirks/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Technical quirks">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Technical quirks
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../ACL%20Summary%20Tables/" class="md-footer__link md-footer__link--next" aria-label="Next: ACL Summary Tables">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                ACL Summary Tables
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+      <div class="md-consent" data-md-component="consent" id="__consent" hidden>
+        <div class="md-consent__overlay"></div>
+        <aside class="md-consent__inner">
+          <form class="md-consent__form md-grid md-typeset" name="consent">
+            
+
+
+  
+
+
+<h4>Cookie consent</h4>
+<p>Utilizziamo i cookie per misurare l'efficacia della documentazione.</p>
+<input class="md-toggle" type="checkbox" id="__settings" >
+<div class="md-consent__settings">
+  <ul class="task-list">
+    
+    
+    
+      
+    
+    
+      
+        
+  
+  
+    
+    
+  
+  <li class="task-list-item">
+    <label class="task-list-control">
+      <input type="checkbox" name="analytics" >
+      <span class="task-list-indicator"></span>
+      Google Analytics
+    </label>
+  </li>
+
+      
+    
+  </ul>
+</div>
+<div class="md-consent__controls">
+  
+    
+      <button class="md-button md-button--primary">Accept</button>
+    
+    
+    
+  
+    
+    
+    
+      <label class="md-button" for="__settings">Manage settings</label>
+    
+  
+</div>
+          </form>
+        </aside>
+      </div>
+      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["search.suggest", "search.highlight", "navigation.instant", "navigation.tracking", "navigation.top", "navigation.footer", "toc.follow", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../../javascripts/katex.js"></script>
+      
+        <script src="../../../javascripts/mermaid-participant-colors.js"></script>
+      
+        <script src="../../../javascripts/reset-nav.js"></script>
+      
+        <script src="../../../javascripts/goatcounter.js"></script>
+      
+    
+  </body>
+</html>

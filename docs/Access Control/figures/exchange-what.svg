@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 899" width="980" height="899" role="img"><title>Exchange: operations and access rights</title><defs><pattern id="deny" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#C62828" fill-opacity=".10"/><line x1="0" y1="0" x2="0" y2="9" stroke="#C62828" stroke-width="3.5" stroke-opacity=".6"/></pattern></defs><rect width="980" height="899" fill="white"/><text x="490" y="34" font-family="Arial, Helvetica, sans-serif" font-size="26" text-anchor="middle" font-weight="bold" fill="#262626">Exchange: operations and access rights</text>
+<rect x="14" y="52" width="952" height="42" rx="4" fill="#F3F3F3" fill-opacity="1" stroke="#262626" stroke-width="2"/>
+<text x="24" y="79" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Resource</text>
+<text x="130" y="79" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">a folder of a mailbox</text>
+<text x="24" y="166" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">Access rights</text>
+<text x="317" y="166" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#262626">Operations</text>
+<rect x="12" y="178" width="956" height="50" rx="12" fill="#5BAA5B" fill-opacity="0.4" stroke="#5BAA5B" stroke-width="2.5"/>
+<text x="24" y="209" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">FolderVisible</text>
+<rect x="202" y="184" width="230" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="317" y="209" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">See the folder</text>
+<rect x="12" y="232" width="956" height="50" rx="12" fill="#4A90D9" fill-opacity="0.4" stroke="#4A90D9" stroke-width="2.5"/>
+<text x="24" y="263" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">ReadItems</text>
+<rect x="202" y="238" width="230" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="317" y="263" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Read the messages</text>
+<rect x="12" y="286" width="956" height="50" rx="12" fill="#FFE600" fill-opacity="0.4" stroke="#FFE600" stroke-width="2.5"/>
+<text x="24" y="317" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">CreateItems</text>
+<rect x="202" y="292" width="230" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="317" y="317" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Add a message</text>
+<rect x="12" y="340" width="956" height="50" rx="12" fill="#FFC000" fill-opacity="0.4" stroke="#FFC000" stroke-width="2.5"/>
+<text x="24" y="371" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">EditOwnedItems</text>
+<rect x="202" y="346" width="230" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="317" y="371" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Modify own messages</text>
+<rect x="12" y="394" width="956" height="50" rx="12" fill="#E57398" fill-opacity="0.4" stroke="#E57398" stroke-width="2.5"/>
+<text x="24" y="425" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">DeleteOwnedItems</text>
+<rect x="202" y="400" width="230" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="317" y="425" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Delete own messages</text>
+<rect x="12" y="448" width="956" height="50" rx="12" fill="#F07800" fill-opacity="0.4" stroke="#F07800" stroke-width="2.5"/>
+<text x="24" y="479" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">EditAllItems</text>
+<rect x="202" y="454" width="230" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="317" y="479" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Modify any message</text>
+<rect x="12" y="502" width="956" height="50" rx="12" fill="#C2185B" fill-opacity="0.4" stroke="#C2185B" stroke-width="2.5"/>
+<text x="24" y="533" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">DeleteAllItems</text>
+<rect x="202" y="508" width="230" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="317" y="533" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Delete any message</text>
+<rect x="12" y="556" width="956" height="50" rx="12" fill="#9B7FCB" fill-opacity="0.4" stroke="#9B7FCB" stroke-width="2.5"/>
+<text x="24" y="587" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">FolderOwner</text>
+<rect x="202" y="562" width="230" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="317" y="587" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Change the ACL</text>
+<text x="716" y="122" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#262626">Sets of access rights</text>
+<text x="520" y="147" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">Contri-</text>
+<text x="520" y="166" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">butor</text>
+<rect x="492" y="174" width="56" height="436" rx="12" fill="white" fill-opacity="0.35" stroke="#262626" stroke-width="2.5"/>
+<circle cx="520" cy="203.0" r="10" fill="#262626"/>
+<circle cx="520" cy="311.0" r="10" fill="#262626"/>
+<text x="618" y="166" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">Reviewer</text>
+<rect x="590" y="174" width="56" height="436" rx="12" fill="white" fill-opacity="0.35" stroke="#262626" stroke-width="2.5"/>
+<circle cx="618" cy="203.0" r="10" fill="#262626"/>
+<circle cx="618" cy="257.0" r="10" fill="#262626"/>
+<text x="716" y="166" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">Author</text>
+<rect x="688" y="174" width="56" height="436" rx="12" fill="white" fill-opacity="0.35" stroke="#262626" stroke-width="2.5"/>
+<circle cx="716" cy="203.0" r="10" fill="#262626"/>
+<circle cx="716" cy="257.0" r="10" fill="#262626"/>
+<circle cx="716" cy="311.0" r="10" fill="#262626"/>
+<circle cx="716" cy="365.0" r="10" fill="#262626"/>
+<circle cx="716" cy="419.0" r="10" fill="#262626"/>
+<text x="814" y="166" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">Editor</text>
+<rect x="786" y="174" width="56" height="436" rx="12" fill="white" fill-opacity="0.35" stroke="#262626" stroke-width="2.5"/>
+<circle cx="814" cy="203.0" r="10" fill="#262626"/>
+<circle cx="814" cy="257.0" r="10" fill="#262626"/>
+<circle cx="814" cy="311.0" r="10" fill="#262626"/>
+<circle cx="814" cy="365.0" r="10" fill="#262626"/>
+<circle cx="814" cy="419.0" r="10" fill="#262626"/>
+<circle cx="814" cy="473.0" r="10" fill="#262626"/>
+<circle cx="814" cy="527.0" r="10" fill="#262626"/>
+<text x="912" y="166" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">Owner</text>
+<rect x="884" y="174" width="56" height="436" rx="12" fill="white" fill-opacity="0.35" stroke="#262626" stroke-width="2.5"/>
+<circle cx="912" cy="203.0" r="10" fill="#262626"/>
+<circle cx="912" cy="257.0" r="10" fill="#262626"/>
+<circle cx="912" cy="311.0" r="10" fill="#262626"/>
+<circle cx="912" cy="365.0" r="10" fill="#262626"/>
+<circle cx="912" cy="419.0" r="10" fill="#262626"/>
+<circle cx="912" cy="473.0" r="10" fill="#262626"/>
+<circle cx="912" cy="527.0" r="10" fill="#262626"/>
+<circle cx="912" cy="581.0" r="10" fill="#262626"/>
+<rect x="0" y="626" width="980" height="134" rx="0" fill="#F1F5F7" fill-opacity="1" stroke="none" stroke-width="0"/>
+<path d="M0,626 H980" fill="none" stroke="#546E7A" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="24" y="654" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">Containers: a mailbox has its own access rights</text>
+<rect x="24" y="668" width="297.333" height="80" rx="10" fill="#2AA6A6" fill-opacity="0.4" stroke="#2AA6A6" stroke-width="2.5"/>
+<rect x="32" y="676" width="281.333" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="172.667" y="701" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Use all the folders</text>
+<text x="172.667" y="736" font-family="Consolas, Menlo, monospace" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">Full Access</text>
+<rect x="341.333" y="668" width="297.333" height="80" rx="10" fill="#AED581" fill-opacity="0.4" stroke="#AED581" stroke-width="2.5"/>
+<rect x="349.333" y="676" width="281.333" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="490" y="701" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Send as the mailbox</text>
+<text x="490" y="736" font-family="Consolas, Menlo, monospace" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">Send As</text>
+<rect x="658.667" y="668" width="297.333" height="80" rx="10" fill="#8D6E63" fill-opacity="0.4" stroke="#8D6E63" stroke-width="2.5"/>
+<rect x="666.667" y="676" width="281.333" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="807.333" y="701" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Send for the mailbox</text>
+<text x="807.333" y="736" font-family="Consolas, Menlo, monospace" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">Send on Behalf</text>
+<rect x="0" y="776" width="980" height="123" rx="0" fill="#F6ECD2" fill-opacity="1" stroke="none" stroke-width="0"/>
+<path d="M0,776 H980" fill="none" stroke="#C9B27C" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="33.0,786.0 35.7,793.3 43.5,793.6 37.4,798.4 39.5,805.9 33.0,801.6 26.5,805.9 28.6,798.4 22.5,793.6 30.3,793.3" fill="#FFC000" stroke="#262626" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="52" y="804" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">Peculiar to Exchange</text>
+<text x="24" y="836" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Own messages:</text>
+<text x="169.048" y="836" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">the rights distinguish between the messages one has created and all the others.</text>
+<text x="24" y="861" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Administrators:</text>
+<text x="166.01" y="861" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">their rights are sets of commands, called roles, stored with the identity.</text>
+<text x="24" y="886" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">A scope says on which mailboxes they can use them.</text></svg>

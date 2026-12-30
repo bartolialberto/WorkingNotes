@@ -1,0 +1,8 @@
+/* Page "Compare the systems": see javascripts/compare.js */
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+.compare select {
+  width: 100%; margin-bottom: .5rem; padding: .35rem .5rem;
+  font: inherit; font-size: .8rem; color: inherit;
+  background: var(--card-bg); border: 1px solid var(--brand-500); border-radius: 6px;
+}
+@media (max-width: 60em) { .compare { grid-template-columns: 1fr; } }
