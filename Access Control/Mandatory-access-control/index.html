@@ -11,10 +11,10 @@
         <link rel="canonical" href="https://bartolialberto.github.io/WorkingNotes/Access%20Control/Mandatory-access-control/">
       
       
-        <link rel="prev" href="../Compare%20the%20systems/">
+        <link rel="prev" href="../Windows%20AD-ACL-complexity%201/">
       
       
-        <link rel="next" href="../Windows%20AD-ACL-complexity%201/">
+        <link rel="next" href="../../Corso%20Principi%20IA%20per%20Ingegneria/AI%20Intro%20-%20Parte%201/">
       
       
         
@@ -379,6 +379,90 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../Windows-vs-Linux-ACL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security policy requirements that Windows can express and Linux cannot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Windows-ACL-complexity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows and Active Directory: why it is difficult to know who can do what
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Windows%20AD-ACL-complexity%201/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows Active Directory: from complexity to privilege escalation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -460,15 +544,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#requirements-that-cannot-be-met-with-dac" class="md-nav__link">
+  <a href="#requirements-that-are-impossible-or-impractical-with-dac" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Requirements that cannot be met with DAC
+        Requirements that are impossible or impractical with DAC
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Requirements that cannot be met with DAC">
+    <nav class="md-nav" aria-label="Requirements that are impossible or impractical with DAC">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -483,10 +567,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2-confidentiality-follows-the-content-not-the-resource" class="md-nav__link">
+  <a href="#2-a-compromised-service-stays-confined" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Confidentiality follows the content, not the resource
+        2. A compromised service stays confined
       
     </span>
   </a>
@@ -494,10 +578,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#3-a-compromised-service-stays-confined" class="md-nav__link">
+  <a href="#3-subjects-with-the-same-identity-may-have-different-trust-levels" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. A compromised service stays confined
+        3. Subjects with the same identity may have different trust levels
       
     </span>
   </a>
@@ -505,10 +589,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#4-what-comes-from-the-internet-cannot-modify-what-is-trusted" class="md-nav__link">
+  <a href="#4-administrators-have-limits" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. What comes from the Internet cannot modify what is trusted
+        4. Administrators have limits
       
     </span>
   </a>
@@ -516,10 +600,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#5-administrators-have-limits" class="md-nav__link">
+  <a href="#5-confidentiality-follows-the-content-not-the-resource" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Administrators have limits
+        5. Confidentiality follows the content, not the resource
       
     </span>
   </a>
@@ -607,90 +691,6 @@
   
 </nav>
       
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Windows%20AD-ACL-complexity%201/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Windows Active Directory: from complexity to privilege escalation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Windows-ACL-complexity/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Windows and Active Directory: why it is difficult to know who can do what
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../Windows-vs-Linux-ACL/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Security policy requirements that Windows can express and Linux cannot
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -2607,15 +2607,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#requirements-that-cannot-be-met-with-dac" class="md-nav__link">
+  <a href="#requirements-that-are-impossible-or-impractical-with-dac" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Requirements that cannot be met with DAC
+        Requirements that are impossible or impractical with DAC
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Requirements that cannot be met with DAC">
+    <nav class="md-nav" aria-label="Requirements that are impossible or impractical with DAC">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2630,10 +2630,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2-confidentiality-follows-the-content-not-the-resource" class="md-nav__link">
+  <a href="#2-a-compromised-service-stays-confined" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Confidentiality follows the content, not the resource
+        2. A compromised service stays confined
       
     </span>
   </a>
@@ -2641,10 +2641,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#3-a-compromised-service-stays-confined" class="md-nav__link">
+  <a href="#3-subjects-with-the-same-identity-may-have-different-trust-levels" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. A compromised service stays confined
+        3. Subjects with the same identity may have different trust levels
       
     </span>
   </a>
@@ -2652,10 +2652,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#4-what-comes-from-the-internet-cannot-modify-what-is-trusted" class="md-nav__link">
+  <a href="#4-administrators-have-limits" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. What comes from the Internet cannot modify what is trusted
+        4. Administrators have limits
       
     </span>
   </a>
@@ -2663,10 +2663,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#5-administrators-have-limits" class="md-nav__link">
+  <a href="#5-confidentiality-follows-the-content-not-the-resource" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Administrators have limits
+        5. Confidentiality follows the content, not the resource
       
     </span>
   </a>
@@ -2773,7 +2773,7 @@
 <li><strong>The owner decides.</strong> The security of the resource depends on the decisions of its owner, who may make a mistake or not respect the requirement.</li>
 <li><strong>A program has all the rights of the identity that executes it.</strong> If Bob executes a malicious program, that program can do all that Bob can do.</li>
 </ol>
-<p>This document describes 5 realistic security policy requirements that DAC cannot express, or that would be impractical to express with them. All of them can be implemented with a different approach to access control: <strong>rules within the reference monitor, valid for the whole system</strong> (<strong>Mandatory</strong> access control). Neither the owner of a resource nor the subjects that use it can change the rules or avoid them.</p>
+<p>This document describes 5 realistic security policy requirements that DAC cannot express, or that would be impractical to express with it. All of them can be implemented with a different approach to access control: <strong>rules within the reference monitor, valid for the whole system</strong> (<strong>Mandatory</strong> access control, MAC). Neither the owner of a resource nor the subjects that use it can change the rules or avoid them.</p>
 <p>This document illustrates the main concepts, not all the details.</p>
 <h2 id="mandatory-access-control_1">Mandatory access control</h2>
 <p><img alt="With mandatory access control, the reference monitor also contains rules for the whole system, which compare the labels of subject and resource" src="../figures/mandatory-access-control.svg" /></p>
@@ -2781,8 +2781,8 @@
 <li><strong>Labels</strong>: the system assigns a label (an attribute) to each subject and to each resource, such as <code>teacher</code>, <code>confidential</code>, <code>web-server</code>. The owner of a resource cannot change its label.</li>
 <li><strong>Rules</strong> stored within the reference monitor. Each rule says which operations are allowed, depending on the label of the subject and on the label of the resource.</li>
 </ul>
-<p>The reference monitor applies MAC (rules and labels) before DAC (ACL and identity-based rights).  </p>
-<p>For example, Bob has label <code>student</code>, the file has label <code>exam</code>, and a rule says that only subjects with label <code>teacher</code> can read resources with label <code>exam</code>. Even if Alice adds to the ACL of <code>exam.docx</code> an entry that allows Bob to read, the operation is denied. As another example, a rule could apply to every label: "nobody can modify the logs"."</p>
+<p>An operation is allowed only if <strong>both</strong> MAC (rules and labels) and DAC (ACL and identity-based rights) allow it. The order of the two checks depends on the system, but the result is the same.</p>
+<p>For example, Bob has label <code>student</code>, the file <code>exam.docx</code> has label <code>exam</code>, and a rule says that only subjects with label <code>teacher</code> can read resources with label <code>exam</code>. Even if Alice, the owner of the file, adds to its ACL an entry that allows Bob to read, the operation is denied. As another example, a rule could apply to every subject, whatever its label: "nobody can modify the existing lines of a log".</p>
 <p>The rules are <strong>the same for the whole system</strong>:</p>
 <ul>
 <li>they mention neither single identities nor the owner of the resource;</li>
@@ -2805,86 +2805,74 @@
 <td>1. No sharing at the owner's discretion</td>
 <td>Impossible in Linux; only in part in Windows</td>
 <td>Role of the subject, kind of document</td>
-<td>Only teachers read the original document. For its copies, requirement 2 is necessary</td>
+<td>Only teachers read the original document. For its copies, requirement 5 is necessary</td>
 </tr>
 <tr>
-<td>2. Confidentiality follows the content</td>
-<td>Impossible to guarantee</td>
-<td>Level of the subject and of the resource</td>
-<td>The content does not reach a lower level within the system</td>
-</tr>
-<tr>
-<td>3. A compromised service stays confined</td>
+<td>2. A compromised service stays confined</td>
 <td>Impractical</td>
 <td>Program that the process executes, kind of resource</td>
 <td>The service accesses only the resources that it needs, whoever controls it</td>
 </tr>
 <tr>
-<td>4. What comes from the Internet cannot modify what is trusted</td>
+<td>3. Subjects with the same identity may have different trust levels</td>
 <td>Impractical</td>
 <td>Integrity level of the subject and of the resource</td>
 <td>The program cannot modify the documents, if it starts with the correct level</td>
 </tr>
 <tr>
-<td>5. Administrators have limits</td>
+<td>4. Administrators have limits</td>
 <td>Impossible, if administrators can avoid the ACLs</td>
 <td>Role of the subject, kind of resource</td>
 <td>Administrators cannot read the records nor change the logs, if they cannot change the rules</td>
 </tr>
+<tr>
+<td>5. Confidentiality follows the content</td>
+<td>Impossible to guarantee</td>
+<td>Level of the subject and of the resource</td>
+<td>The content does not reach a lower level within the system</td>
+</tr>
 </tbody>
 </table>
-<h2 id="requirements-that-cannot-be-met-with-dac">Requirements that cannot be met with DAC</h2>
+<h2 id="requirements-that-are-impossible-or-impractical-with-dac">Requirements that are impossible or impractical with DAC</h2>
 <h3 id="1-no-sharing-at-the-owners-discretion">1. No sharing at the owner's discretion</h3>
 <blockquote>
-<p>Exam assignments can be read only by teachers. Not even the teacher who wrote a paper can give access to someone that is not a teacher.</p>
+<p>Exam assignments can be read only by teachers. Not even the teacher who wrote an assignment can give access to someone who is not a teacher.</p>
 </blockquote>
 <ul>
 <li><strong>Example</strong>: Alice, a teacher, writes <code>exam.docx</code>. Bob, a student who helps her, asks to see it. Alice adds to the ACL an entry that allows Bob to read.</li>
-<li><strong>Why DAC is not enough</strong>: Alice is the owner, and by default an owner can change the ACL at will. In Windows, an entry for the special group <code>Owner Rights</code> can prevent Alice from changing the ACL, but not from creating a copy with a different ACL in another folder.</li>
+<li><strong>Why DAC is not enough</strong>: Alice is the owner, and by default an owner can change the ACL at will. In Windows, an entry for the special group <code>Owner Rights</code> can prevent Alice from changing the ACL. However, somebody must configure this entry correctly wherever there are exam assignments: no rule guarantees it for the whole system.</li>
 <li><strong>Labels</strong>: the subject has a <em>role</em> (<code>teacher</code>, <code>student</code>); the document has a <em>kind</em> (<code>exam</code>).</li>
 <li><strong>Rule</strong>: a subject can read a resource with label <code>exam</code> only if it has label <code>teacher</code>.</li>
 <li><strong>Effect</strong>: the entry added by Alice has no effect: the ACL allows Bob, but the rule does not.</li>
-<li><strong>What remains outside</strong>: Alice can read the document, and could copy its content to another file, without label <code>exam</code>. Preventing this is the purpose of requirement 2.</li>
+<li><strong>What remains outside</strong>: Alice can read the document, and could copy its content to another file, without label <code>exam</code>. Preventing this is the purpose of requirement 5.</li>
 </ul>
-<h3 id="2-confidentiality-follows-the-content-not-the-resource">2. Confidentiality follows the content, not the resource</h3>
-<blockquote>
-<p>Whoever reads a confidential document must not be able to copy its content to a place readable by identities who are not authorized.</p>
-</blockquote>
-<ul>
-<li><strong>Example</strong>: Alice is authorized to read <code>salaries.xlsx</code>. She executes a program downloaded from the Internet, which secretly copies the content to a public folder.</li>
-<li><strong>Why DAC is not enough</strong>: an ACL protects the <strong>file</strong>, not its <strong>content (the information)</strong>. The program has the identity of Alice, so it can read the file and create a copy with a different ACL.</li>
-<li><strong>Labels</strong>: subject and resource have a <em>level</em>, such as <code>public</code> or <code>confidential</code>.</li>
-<li><strong>Rule</strong>: a subject can read only resources of its own level or lower, and can write only to resources of its own level or higher. A new file takes the level of the subject that creates it.</li>
-<li><strong>Effect</strong>: a program that can read <code>salaries.xlsx</code> has level <code>confidential</code>, and thus cannot write to a public folder, whoever executes it.</li>
-<li><strong>What remains outside</strong>: whatever does not pass through the reference monitor, such as a photograph of the screen. Moreover, a document must sometimes become public: a few trusted programs or persons must be authorized to lower its level. This exception is itself part of the rules: the security administrator decides it, not the owner.</li>
-</ul>
-<p>This is the idea of the <strong>Bell-LaPadula</strong> model, often summarized as <em>no read up, no write down</em>.</p>
-<h3 id="3-a-compromised-service-stays-confined">3. A compromised service stays confined</h3>
+<h3 id="2-a-compromised-service-stays-confined">2. A compromised service stays confined</h3>
 <blockquote>
 <p>The web server can read only the pages of the site and write only its own logs, even if an attacker takes control of it, and even if it runs with identity <code>root</code>.</p>
 </blockquote>
 <ul>
 <li><strong>Example</strong>: an attacker exploits a vulnerability of the web server and executes commands with its identity. The commands read <code>/etc/passwd</code> and other files that everybody can read.</li>
 <li><strong>Why DAC is not enough</strong>: the process can access all that its identity can access, including the many files readable by everybody. If the identity is <code>root</code>, the ACLs do not stop it. One would need a separate identity for each service, and correct ACLs on <strong>all</strong> the resources of the system.</li>
+<li><strong>With a separate identity for each pair (account, program)</strong>: the requirement becomes much easier to satisfy. Android does something similar: each app has its own identity, and its files are private by default. However, owners can still open their resources to everybody, and the ACLs do not stop processes with identity <code>root</code>. For this reason, Android also uses mandatory rules (SELinux).</li>
 <li><strong>Labels</strong>: the process has a label that depends on the <strong>program</strong> that it executes (<code>web-server</code>); the resources have a <em>kind</em> (<code>web-page</code>, <code>web-log</code>).</li>
 <li><strong>Rule</strong>: a subject with label <code>web-server</code> can only read resources with label <code>web-page</code> and write to those with label <code>web-log</code>. All that is not mentioned is denied.</li>
 <li><strong>Effect</strong>: the attacker controls the process, but the process keeps its label, and the identity <code>root</code> does not appear in the rule.</li>
 <li><strong>What remains outside</strong>: the attacker can still do what the rule allows, such as reading the pages and writing false logs.</li>
 </ul>
-<h3 id="4-what-comes-from-the-internet-cannot-modify-what-is-trusted">4. What comes from the Internet cannot modify what is trusted</h3>
+<h3 id="3-subjects-with-the-same-identity-may-have-different-trust-levels">3. Subjects with the same identity may have different trust levels</h3>
 <blockquote>
-<p>A program that opens files downloaded from the Internet cannot modify the documents of the person who executes it, nor the configuration of the system.</p>
+<p>A program that processes data from the Internet must be trusted less than the other programs executed by the same person: it cannot modify the documents of that person, nor the configuration of the system. Similarly, a program invoked by an AI agent must be trusted less than the same program invoked directly by the person.</p>
 </blockquote>
 <ul>
 <li><strong>Example</strong>: Bob opens a downloaded PDF file. The file exploits a vulnerability of the PDF reader and encrypts all the documents of Bob, in order to ask for a ransom.</li>
-<li><strong>Why DAC is not enough</strong>: the PDF reader has the identity of Bob, so it can modify all his documents. The ACL does not distinguish Bob from his programs. One would need a separate identity for each program, with its own rights on the documents.</li>
-<li><strong>Labels</strong>: subject and resource have an <em>integrity level</em>, such as <code>low</code> or <code>medium</code>. Programs that process data from the Internet start with level <code>low</code>; the documents have level <code>medium</code>.</li>
+<li><strong>Example with an AI agent</strong>: Bob asks an AI agent to summarize some web pages. One of them contains hidden instructions, and the agent executes a command that deletes the documents of Bob. The same command must be allowed when Bob executes it directly, and denied when the agent executes it.</li>
+<li><strong>Why DAC is not enough</strong>: the PDF reader has the identity of Bob, so it can modify all his documents. The ACL does not distinguish between subjects with the same identity. A separate identity for each pair (account, program) would not be enough: the same PDF reader opens both downloaded files and the documents written by Bob.</li>
+<li><strong>Labels</strong>: subject and resource have an <em>integrity level</em>, which represents how much they are trusted, such as <code>low</code> or <code>medium</code>. Programs that process data from the Internet, AI agents included, start with level <code>low</code>; the documents have level <code>medium</code>. A program started by another program takes the level of the latter.</li>
 <li><strong>Rule</strong>: a subject cannot write to resources of a level higher than its own.</li>
-<li><strong>Effect</strong>: the PDF reader cannot modify the documents, even if the ACL allows Bob to do it.</li>
+<li><strong>Effect</strong>: the PDF reader cannot modify the documents, even if the ACL allows Bob to do it. The same holds for a program invoked by an AI agent, because it has level <code>low</code> like the agent.</li>
 <li><strong>What remains outside</strong>: this rule does not prevent <strong>reading</strong> the documents. Moreover, it works only if the program starts with level <code>low</code>.</li>
 </ul>
-<p>The rule concerns integrity, while that of requirement 2 concerns confidentiality. For this reason the forbidden direction of writing is the opposite: there, to lower levels; here, to higher levels.</p>
-<h3 id="5-administrators-have-limits">5. Administrators have limits</h3>
+<h3 id="4-administrators-have-limits">4. Administrators have limits</h3>
 <blockquote>
 <p>System administrators can install software and restart servers, but they cannot read the medical records of patients, nor modify or delete the logs of their own actions.</p>
 </blockquote>
@@ -2897,6 +2885,20 @@
 <li><strong>What remains outside</strong>: whoever can take the disk out of the server can read it with another computer. Encryption is necessary, and often also sending the logs to another server.</li>
 </ul>
 <p>The rule on the logs is the only one that <strong>does not look at the subject</strong>: the answer is "no" for everybody.</p>
+<h3 id="5-confidentiality-follows-the-content-not-the-resource">5. Confidentiality follows the content, not the resource</h3>
+<blockquote>
+<p>Whoever reads a confidential document must not be able to copy its content to a place readable by identities that are not authorized.</p>
+</blockquote>
+<ul>
+<li><strong>Example</strong>: Alice is authorized to read <code>salaries.xlsx</code>. She executes a program downloaded from the Internet, which secretly copies the content to a public folder.</li>
+<li><strong>Why DAC is not enough</strong>: an ACL protects the <strong>file</strong>, not its <strong>content (the information)</strong>. The program has the identity of Alice, so it can read the file and create a copy with a different ACL.</li>
+<li><strong>Labels</strong>: subject and resource have a <em>level</em>, such as <code>public</code> or <code>confidential</code>.</li>
+<li><strong>Rule</strong>: a subject can read only resources of its own level or lower, and can write only to resources of its own level or higher. A new file takes the level of the subject that creates it.</li>
+<li><strong>Effect</strong>: a program that can read <code>salaries.xlsx</code> has level <code>confidential</code>, and thus cannot write to a public folder, whoever executes it.</li>
+<li><strong>What remains outside</strong>: whatever does not pass through the reference monitor, such as a photograph of the screen. Moreover, a document must sometimes become public: a few trusted programs or persons must be authorized to lower its level. This exception is itself part of the rules: the security administrator decides it, not the owner.</li>
+</ul>
+<p>This is the idea of the <strong>Bell-LaPadula</strong> model, often summarized as <em>no read up, no write down</em>.</p>
+<p>The rule concerns confidentiality, while that of requirement 3 concerns integrity. For this reason the forbidden direction of writing is the opposite: here, to lower levels; there, to higher levels.</p>
 <h2 id="real-systems">Real systems</h2>
 <table>
 <thead>
@@ -2915,12 +2917,12 @@
 <tr>
 <td><strong>AppArmor</strong> (Linux)</td>
 <td>A list of allowed operations for each program. Resources do not have a label: they are identified by their path.</td>
-<td>3, in part 4</td>
+<td>2, in part 3</td>
 </tr>
 <tr>
 <td><strong>Windows</strong>: Mandatory Integrity Control</td>
 <td>Each process and each resource has an integrity level. By default, writing to a higher level is forbidden, reading is not.</td>
-<td>4</td>
+<td>3</td>
 </tr>
 </tbody>
 </table>
@@ -2953,12 +2955,12 @@
 <li><strong>Amazon AWS</strong>: in part. <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html">Service control policies</a>, <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html">Resource control policies</a></li>
 <li><strong>Google Cloud</strong>: in part. <a href="https://cloud.google.com/resource-manager/docs/organization-policy/overview">Organization Policy</a>, <a href="https://cloud.google.com/iam/docs/deny-overview">Deny policies</a>, <a href="https://cloud.google.com/iam/docs/principal-access-boundary-policies">Principal Access Boundary policies</a>, <a href="https://cloud.google.com/vpc-service-controls/docs/overview">VPC Service Controls</a></li>
 </ul>
-<p>An application server that has no mandatory access control can still be confined <strong>from outside</strong>: on Linux, SELinux or AppArmor can restrict what the process of the server does, as in requirement 3.</p>
+<p>An application server that has no mandatory access control can still be confined <strong>from outside</strong>: on Linux, SELinux or AppArmor can restrict what the process of the server does, as in requirement 2.</p>
 <h2 id="why-not-use-mandatory-access-control-everywhere">Why not use mandatory access control everywhere?</h2>
 <p>Because it has a cost:</p>
 <ul>
 <li><strong>somebody must write the rules</strong> and assign a label to every resource. A mistake can stop an application that worked;</li>
-<li><strong>legitimate operations become more difficult</strong>. With the rule of requirement 2, Alice cannot copy to a public file even a harmless sentence of a confidential document;</li>
+<li><strong>legitimate operations become more difficult</strong>. With the rule of requirement 5, Alice cannot copy to a public file even a harmless sentence of a confidential document;</li>
 <li><strong>exceptions are inevitable</strong>, and each exception is a point that an attacker can look for.</li>
 </ul>
 <p>For this reason, real systems normally use DAC for the everyday sharing of resources, and add a few mandatory rules where a mistake would be most serious.</p>
@@ -3029,7 +3031,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../Compare%20the%20systems/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Compare the systems">
+          <a href="../Windows%20AD-ACL-complexity%201/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Windows Active Directory: from complexity to privilege escalation">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -3039,20 +3041,20 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Compare the systems
+                Windows Active Directory: from complexity to privilege escalation
               </div>
             </div>
           </a>
         
         
           
-          <a href="../Windows%20AD-ACL-complexity%201/" class="md-footer__link md-footer__link--next" aria-label="Next: Windows Active Directory: from complexity to privilege escalation">
+          <a href="../../Corso%20Principi%20IA%20per%20Ingegneria/AI%20Intro%20-%20Parte%201/" class="md-footer__link md-footer__link--next" aria-label="Next: Parte 1 - Machine Learning">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Windows Active Directory: from complexity to privilege escalation
+                Parte 1 - Machine Learning
               </div>
             </div>
             <div class="md-footer__button md-icon">

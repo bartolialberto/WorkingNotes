@@ -2,6 +2,9 @@
  * Page "Compare the systems": two menus and two
  * diagrams side by side in each <div class="compare" data-kind="who|what">.
  *
+ * The text inside each <div> is only for whoever edits the page in Obsidian, which does
+ * not show an empty <div>. On the website, this script replaces it with the menus.
+ *
  * To add a system: put name-who.svg and name-what.svg in the folder "figures" next to the page,
  * then add one line to SYSTEMS. ONLY_WHO lists the diagrams without a "what".
  */
@@ -30,7 +33,9 @@
   const FIGURES = "../figures/";
 
   document$.subscribe(() => {
-    document.querySelectorAll(".compare:empty").forEach(box => {
+    document.querySelectorAll(".compare[data-kind]:not(.ready)").forEach(box => {
+      box.replaceChildren();
+      box.classList.add("ready");
       const kind = box.dataset.kind;
       const names = kind === "who" ? { ...SYSTEMS, ...ONLY_WHO } : SYSTEMS;
       INITIAL.forEach((initial, i) => {
