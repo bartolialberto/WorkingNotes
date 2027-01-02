@@ -1,78 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 707 639" width="707" height="639" font-family="Arial, Helvetica, sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 707 669" width="707" height="669" font-family="Arial, Helvetica, sans-serif" role="img">
 <title>Trusted device: normal login: Normal login</title>
 <desc></desc>
 <rect width="100%" height="100%" fill="#FFFFFF"/>
 <g id="background">
-<path d="M58 284V575" stroke="#8C959F" stroke-width="1.2"/>
-<path d="M188 284V575" stroke="#8C959F" stroke-width="1.2"/>
-<path d="M379 284V575" stroke="#8C959F" stroke-width="1.2"/>
-<path d="M619 284V575" stroke="#8C959F" stroke-width="1.2"/>
-<rect x="422" y="324" width="188" height="191" rx="4" fill="#E24B4A" fill-opacity="0.17" stroke="#E24B4A"/>
-<rect x="188" y="400" width="191" height="79" rx="0" fill="#1D9E75" fill-opacity="0.18" stroke="none"/>
-<text x="517" y="339" font-size="13" font-weight="bold" fill="#A32D2D" text-anchor="middle">Internet (untrusted)</text>
+<path d="M58 314V605" stroke="#8C959F" stroke-width="1.2"/>
+<path d="M188 314V605" stroke="#8C959F" stroke-width="1.2"/>
+<path d="M379 314V605" stroke="#8C959F" stroke-width="1.2"/>
+<path d="M619 314V605" stroke="#8C959F" stroke-width="1.2"/>
+<rect x="6" y="86" width="416" height="525" rx="10" fill="#DDE3EA" fill-opacity="0.55" stroke="#4A5568" stroke-opacity="0.35"/>
+<rect x="422" y="354" width="188" height="191" rx="0" fill="#FFFFFF" stroke="#3B8FDB"/>
+<rect x="422" y="354" width="188" height="191" rx="0" fill="#3B8FDB" fill-opacity="0.16" stroke="#3B8FDB"/>
+<rect x="188" y="430" width="191" height="79" rx="0" fill="#1D9E75" fill-opacity="0.18" stroke="none"/>
+<text x="214" y="104" font-size="12" font-weight="bold" fill="#4A5568" text-anchor="middle">Close together, with the user</text>
+<text x="517" y="369" font-size="13" font-weight="bold" fill="#1F5FA8" text-anchor="middle">Internet (HTTPS)</text>
 </g>
 <g id="heading-and-starting-point">
-<rect x="114" y="86" width="301" height="493" rx="8" fill="none" stroke="#3B434C" stroke-dasharray="7 4" stroke-width="1.5"/><text x="265" y="103" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Trusted device D-K</text>
+<rect x="114" y="112" width="301" height="494" rx="8" fill="none" stroke="#3B434C" stroke-dasharray="7 4" stroke-width="1.5"/><text x="265" y="129" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Trusted device D-K</text>
 <text x="16" y="30" font-size="19" font-weight="bold" fill="#1F2328" text-anchor="start">Trusted device: normal login</text>
 <rect x="16" y="42" width="100" height="24" rx="12" fill="#F3F4F6" stroke="#8C959F"/><text x="66" y="58" font-size="13" font-weight="bold" fill="#1F2328" text-anchor="middle">Normal login</text>
-<circle cx="58" cy="119" r="9" fill="#3B434C"/><path d="M40 147a18 16 0 0 1 36 0z" fill="#3B434C"/><text x="58" y="164" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">User</text>
-<rect x="131" y="118" width="114" height="46" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="188" y="138" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Second factor</text><text x="188" y="155" font-size="12" fill="#1F2328" text-anchor="middle">D-K key store</text>
-<rect x="358" y="110" width="42" height="35" rx="3" fill="#FFFFFF" stroke="#3B434C" stroke-width="2"/><path d="M358 122h42" stroke="#3B434C" stroke-width="2"/><circle cx="364" cy="116" r="1.7" fill="#3B434C"/><circle cx="370" cy="116" r="1.7" fill="#3B434C"/><circle cx="376" cy="116" r="1.7" fill="#3B434C"/><text x="379" y="164" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Browser</text>
-<rect x="570" y="118" width="99" height="46" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="619" y="138" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Web server</text><text x="619" y="155" font-size="12" fill="#1F2328" text-anchor="middle">W-X</text>
-<rect x="6" y="178" width="695" height="106" rx="6" fill="#FFF7D6" stroke="#D9B300"/>
-<text x="16" y="195" font-size="13" font-weight="bold" fill="#6B5600" text-anchor="start">Starting point: shared in advance, before this login</text>
-<path d="M249 225H577" stroke="#14305C" stroke-width="5"/>
-<rect x="379" y="213" width="67" height="24" rx="12" fill="#FFFFFF" stroke="#14305C" stroke-width="1.5"/><text x="413" y="229" font-size="12" font-weight="bold" fill="#14305C" text-anchor="middle">key pair</text>
-<rect x="127" y="202" width="121" height="46" rx="6" fill="#14305C" stroke="#14305C"/><text x="188" y="222" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Kpriv-DK</text><text x="188" y="239" font-size="12" fill="#DCE6F7" text-anchor="middle">only for W-X, U-X</text>
-<rect x="577" y="202" width="84" height="46" rx="6" fill="#14305C" stroke="#14305C"/><text x="619" y="222" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Kpub-DK</text><text x="619" y="239" font-size="12" fill="#DCE6F7" text-anchor="middle">for U-X</text>
-<rect x="17" y="256" width="81" height="20" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="58" y="270" font-size="12" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
-<rect x="578" y="256" width="81" height="20" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="619" y="270" font-size="12" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
+<circle cx="58" cy="149" r="9" fill="#3B434C"/><path d="M40 177a18 16 0 0 1 36 0z" fill="#3B434C"/><text x="58" y="194" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">User</text>
+<rect x="131" y="148" width="114" height="46" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="188" y="168" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Second factor</text><text x="188" y="185" font-size="12" fill="#1F2328" text-anchor="middle">D-K key store</text>
+<rect x="358" y="140" width="42" height="35" rx="3" fill="#FFFFFF" stroke="#3B434C" stroke-width="2"/><path d="M358 152h42" stroke="#3B434C" stroke-width="2"/><circle cx="364" cy="146" r="1.7" fill="#3B434C"/><circle cx="370" cy="146" r="1.7" fill="#3B434C"/><circle cx="376" cy="146" r="1.7" fill="#3B434C"/><text x="379" y="194" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Browser</text>
+<rect x="570" y="148" width="99" height="46" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="619" y="168" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Web server</text><text x="619" y="185" font-size="12" fill="#1F2328" text-anchor="middle">W-X</text>
+<rect x="6" y="208" width="695" height="106" rx="6" fill="#FFF7D6" stroke="#D9B300"/>
+<text x="16" y="225" font-size="13" font-weight="bold" fill="#6B5600" text-anchor="start">Starting point: shared in advance, before this login</text>
+<path d="M249 255H577" stroke="#14305C" stroke-width="5"/>
+<rect x="379" y="243" width="67" height="24" rx="12" fill="#FFFFFF" stroke="#14305C" stroke-width="1.5"/><text x="413" y="259" font-size="12" font-weight="bold" fill="#14305C" text-anchor="middle">key pair</text>
+<rect x="127" y="232" width="121" height="46" rx="6" fill="#14305C" stroke="#14305C"/><text x="188" y="252" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Kpriv-DK</text><text x="188" y="269" font-size="12" fill="#DCE6F7" text-anchor="middle">only for W-X, U-X</text>
+<rect x="577" y="232" width="84" height="46" rx="6" fill="#14305C" stroke="#14305C"/><text x="619" y="252" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Kpub-DK</text><text x="619" y="269" font-size="12" fill="#DCE6F7" text-anchor="middle">for U-X</text>
+<rect x="17" y="286" width="81" height="20" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="58" y="300" font-size="12" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
+<rect x="578" y="286" width="81" height="20" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="619" y="300" font-size="12" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
 </g>
 <!-- msg user user br: U-X, PWD-X -->
 <g id="step-01">
-  <text x="284" y="310" font-size="13" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
-  <path d="M60 317H370" stroke="#57606A" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M377 317l-10 -5v10z" fill="#57606A"/>
+  <text x="284" y="340" font-size="13" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
+  <path d="M60 347H370" stroke="#57606A" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M377 347l-10 -5v10z" fill="#57606A"/>
 </g>
 <!-- msg net br srv: U-X, PWD-X -->
 <g id="step-02">
-  <text x="517" y="358" font-size="13" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
-  <path d="M381 365H610" stroke="#1F6FC4" stroke-width="1.8"/><path d="M617 365l-10 -5v10z" fill="#1F6FC4"/>
+  <text x="517" y="388" font-size="13" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
+  <path d="M381 395H610" stroke="#1F6FC4" stroke-width="1.8"/><path d="M617 395l-10 -5v10z" fill="#1F6FC4"/>
 </g>
 <!-- msg net srv br: U-X, Kpub-DK, CHALLENGE -->
 <g id="step-03">
-  <text x="517" y="386" font-size="13" fill="#1F2328" text-anchor="middle">U-X, Kpub-DK, CHALLENGE</text>
-  <path d="M617 393H388" stroke="#1F6FC4" stroke-width="1.8"/><path d="M381 393l10 -5v10z" fill="#1F6FC4"/>
+  <text x="517" y="416" font-size="13" fill="#1F2328" text-anchor="middle">U-X, Kpub-DK, CHALLENGE</text>
+  <path d="M617 423H388" stroke="#1F6FC4" stroke-width="1.8"/><path d="M381 423l10 -5v10z" fill="#1F6FC4"/>
 </g>
 <!-- msg local br sf: W-X, CHALLENGE / Inside D-K -->
 <g id="step-04">
-  <text x="284" y="415" font-size="13" font-weight="bold" fill="#15795A" text-anchor="middle">Inside D-K</text>
-  <text x="284" y="432" font-size="13" fill="#1F2328" text-anchor="middle">W-X, CHALLENGE</text>
-  <path d="M377 439H197" stroke="#15795A" stroke-width="1.8"/><path d="M190 439l10 -5v10z" fill="#15795A"/>
+  <text x="284" y="445" font-size="13" font-weight="bold" fill="#15795A" text-anchor="middle">Inside D-K</text>
+  <text x="284" y="462" font-size="13" fill="#1F2328" text-anchor="middle">W-X, CHALLENGE</text>
+  <path d="M377 469H197" stroke="#15795A" stroke-width="1.8"/><path d="M190 469l10 -5v10z" fill="#15795A"/>
 </g>
 <!-- msg local sf br: Sign[Kpriv-DK](CHALLENGE) -->
 <g id="step-05">
-  <text x="284" y="460" font-size="13" fill="#1F2328" text-anchor="middle">Sign<tspan dy="3" font-size="10.4">Kpriv-DK</tspan><tspan dy="-3">(CHALLENGE)</tspan></text>
-  <path d="M190 467H370" stroke="#15795A" stroke-width="1.8"/><path d="M377 467l-10 -5v10z" fill="#15795A"/>
+  <text x="284" y="490" font-size="13" fill="#1F2328" text-anchor="middle">Sign<tspan dy="3" font-size="10.4">Kpriv-DK</tspan><tspan dy="-3">(CHALLENGE)</tspan></text>
+  <path d="M190 497H370" stroke="#15795A" stroke-width="1.8"/><path d="M377 497l-10 -5v10z" fill="#15795A"/>
 </g>
 <!-- msg net br srv: Sign[Kpriv-DK](CHALLENGE) -->
 <g id="step-06">
-  <text x="517" y="501" font-size="13" fill="#1F2328" text-anchor="middle">Sign<tspan dy="3" font-size="10.4">Kpriv-DK</tspan><tspan dy="-3">(CHALLENGE)</tspan></text>
-  <path d="M381 508H610" stroke="#1F6FC4" stroke-width="1.8"/><path d="M617 508l-10 -5v10z" fill="#1F6FC4"/>
+  <text x="517" y="531" font-size="13" fill="#1F2328" text-anchor="middle">Sign<tspan dy="3" font-size="10.4">Kpriv-DK</tspan><tspan dy="-3">(CHALLENGE)</tspan></text>
+  <path d="M381 538H610" stroke="#1F6FC4" stroke-width="1.8"/><path d="M617 538l-10 -5v10z" fill="#1F6FC4"/>
 </g>
 <!-- box srv good: Verify with Kpub-DK / Login successful -->
 <g id="step-07">
-  <rect x="547" y="521" width="144" height="42" rx="4" fill="#E3F4E1" stroke="#2F7D32"/><text x="619" y="538" font-size="13" font-weight="bold" fill="#1B5E20" text-anchor="middle">Verify with Kpub-DK</text><text x="619" y="554" font-size="12" fill="#1B5E20" text-anchor="middle">Login successful</text>
+  <rect x="547" y="551" width="144" height="42" rx="4" fill="#E3F4E1" stroke="#2F7D32"/><text x="619" y="568" font-size="13" font-weight="bold" fill="#1B5E20" text-anchor="middle">Verify with Kpub-DK</text><text x="619" y="584" font-size="12" fill="#1B5E20" text-anchor="middle">Login successful</text>
 </g>
 <g id="legend">
-<rect x="16" y="592" width="14" height="13" rx="2" fill="#14305C" stroke="none"/>
-<text x="36" y="603" font-size="12" fill="#57606A" text-anchor="start">Shared in advance</text>
-<rect x="160" y="592" width="14" height="13" rx="2" fill="#E24B4A" fill-opacity="0.3" stroke="none"/>
-<text x="180" y="603" font-size="12" fill="#57606A" text-anchor="start">Untrusted Internet</text>
-<path d="M300.1039999999999 599h28" stroke="#57606A" stroke-width="1.8" stroke-dasharray="5 4"/>
-<text x="334" y="603" font-size="12" fill="#57606A" text-anchor="start">User action</text>
-<path d="M418.7879999999999 599h28" stroke="#1F6FC4" stroke-width="1.8"/>
-<text x="453" y="603" font-size="12" fill="#57606A" text-anchor="start">HTTPS message</text>
-<rect x="16" y="612" width="14" height="13" rx="2" fill="#1D9E75" fill-opacity="0.55" stroke="none"/>
-<text x="36" y="623" font-size="12" fill="#57606A" text-anchor="start">Local, not over the Internet</text>
+<rect x="16" y="622" width="14" height="13" rx="2" fill="#14305C" stroke="none"/>
+<text x="36" y="633" font-size="12" fill="#57606A" text-anchor="start">Shared in advance</text>
+<rect x="160" y="622" width="14" height="13" rx="2" fill="#3B8FDB" fill-opacity="0.3" stroke="none"/>
+<text x="180" y="633" font-size="12" fill="#57606A" text-anchor="start">Internet, protected by HTTPS</text>
+<path d="M360.12799999999993 629h28" stroke="#57606A" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="394" y="633" font-size="12" fill="#57606A" text-anchor="start">User action</text>
+<path d="M478.8119999999999 629h28" stroke="#1F6FC4" stroke-width="1.8"/>
+<text x="513" y="633" font-size="12" fill="#57606A" text-anchor="start">HTTPS message</text>
+<rect x="16" y="642" width="14" height="13" rx="2" fill="#1D9E75" fill-opacity="0.55" stroke="none"/>
+<text x="36" y="653" font-size="12" fill="#57606A" text-anchor="start">Local, not over the Internet</text>
 </g>
 </svg>
