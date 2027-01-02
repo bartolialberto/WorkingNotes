@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 661" width="980" height="661" role="img"><title>Tomcat: operations and access rights</title><defs><pattern id="deny" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#C62828" fill-opacity=".10"/><line x1="0" y1="0" x2="0" y2="9" stroke="#C62828" stroke-width="3.5" stroke-opacity=".6"/></pattern></defs><rect width="980" height="661" fill="white"/><text x="490" y="34" font-family="Arial, Helvetica, sans-serif" font-size="26" text-anchor="middle" font-weight="bold" fill="#262626">Tomcat: operations and access rights</text>
+<rect x="14" y="52" width="952" height="42" rx="4" fill="#F3F3F3" fill-opacity="1" stroke="#262626" stroke-width="2"/>
+<text x="24" y="79" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Resource</text>
+<text x="130" y="79" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">some URLs of an application</text>
+<text x="24" y="138" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">Access rights</text>
+<text x="337" y="138" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#262626">Operations</text>
+<rect x="12" y="150" width="956" height="50" rx="12" fill="#4A90D9" fill-opacity="0.4" stroke="#4A90D9" stroke-width="2.5"/>
+<text x="24" y="181" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">GET on /grades/*</text>
+<rect x="222" y="156" width="230" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="337" y="181" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">See the grades</text>
+<rect x="12" y="204" width="956" height="50" rx="12" fill="#F07800" fill-opacity="0.4" stroke="#F07800" stroke-width="2.5"/>
+<text x="24" y="235" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">POST on /grades/*</text>
+<rect x="222" y="210" width="230" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="337" y="235" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Add a grade</text>
+<rect x="12" y="258" width="956" height="50" rx="12" fill="#5BAA5B" fill-opacity="0.4" stroke="#5BAA5B" stroke-width="2.5"/>
+<text x="24" y="289" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">GET on /admin/*</text>
+<rect x="222" y="264" width="230" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="337" y="289" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">See the users</text>
+<rect x="12" y="312" width="956" height="50" rx="12" fill="#9B7FCB" fill-opacity="0.4" stroke="#9B7FCB" stroke-width="2.5"/>
+<text x="24" y="343" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">POST on /admin/*</text>
+<rect x="222" y="318" width="230" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="337" y="343" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Add a user</text>
+<text x="480" y="138" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">Who is accepted, in this example</text>
+<text x="480" y="181" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Staff, Editors</text>
+<text x="480" y="235" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Editors</text>
+<text x="480" y="289" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Admins</text>
+<text x="480" y="343" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Admins</text>
+<text x="24" y="390" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">Operations that no entry of the ACL mentions</text>
+<rect x="24" y="404" width="151.047" height="38" rx="4" fill="#E6E6E6" fill-opacity="1" stroke="#8C8C8C" stroke-width="2.5"/>
+<text x="99.5234" y="429" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Delete a grade</text>
+<rect x="189.047" y="404" width="140.053" height="38" rx="4" fill="#E6E6E6" fill-opacity="1" stroke="#8C8C8C" stroke-width="2.5"/>
+<text x="259.073" y="429" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Delete a user</text>
+<text x="347.1" y="429" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">DELETE is not mentioned: everybody</text>
+<text x="24" y="468" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">Operations that no access right allows</text>
+<rect x="24" y="482" width="167.326" height="38" rx="4" fill="#E6E6E6" fill-opacity="1" stroke="#8C8C8C" stroke-width="2.5"/>
+<text x="107.663" y="507" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Change the ACL</text>
+<text x="209.326" y="507" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">only who can modify the file web.xml on the server</text>
+<rect x="0" y="538" width="980" height="123" rx="0" fill="#F6ECD2" fill-opacity="1" stroke="none" stroke-width="0"/>
+<path d="M0,538 H980" fill="none" stroke="#C9B27C" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="33.0,548.0 35.7,555.3 43.5,555.6 37.4,560.4 39.5,567.9 33.0,563.6 26.5,567.9 28.6,560.4 22.5,555.6 30.3,555.3" fill="#FFC000" stroke="#262626" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="52" y="566" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">Peculiar to Tomcat</text>
+<text x="24" y="598" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">The access rights have no names:</text>
+<text x="325.091" y="598" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">an entry says which methods are allowed on which URLs.</text>
+<text x="24" y="623" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">What no entry mentions is accepted.</text>
+<text x="345.034" y="623" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">In most systems it is denied.</text>
+<text x="24" y="648" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Only requests are checked, not data:</text>
+<text x="347.079" y="648" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">Tomcat does not know whose grades a page shows.</text></svg>

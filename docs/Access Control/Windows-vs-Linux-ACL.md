@@ -4,6 +4,10 @@ This document describes 5 realistic security policy requirements on files that c
 
 The terms are those of [ACL Framework](ACL%20Framework.md), sections "Linux" and "Windows". The examples are simplified: they illustrate the idea, not all the details.
 
+The main reason is that Windows has **more granular access rights**: operations that in Linux depend on the same access right, or on being the owner, correspond to separate access rights in Windows. A second reason is that Windows can **limit the power of the owner**, while Linux cannot.
+
+The possibility of specifying *who* has the access rights is instead more or less equivalent, if the additional entries of Linux are used: both systems can mention any identity and any group.
+
 Key examples are summarized in the table below. In Linux, certain abilities belong to the owner or to `root` and **cannot be assigned**. In Windows, those abilities can be given or denied to **any identity**.
 
 
@@ -23,7 +27,7 @@ Linux has nothing similar.
 
 ## The two systems side by side
 
-The first diagram compares [**who** can do what on the same file](figures/compare-who.svg), with the same identities and groups: a yellow ring marks the identities that obtain a different result. The second compares [**what** each operation requires](figures/compare-what.svg). The other symbols are explained in [How to read the diagrams](ACL%20Summary%20Tables.md).
+The first diagram compares [**who** can do what on the same file](figures/compare-who.svg), with the same identities and groups, except for the administrator (the identity `root` in Linux, a member of the group `Administrators` in Windows): a yellow ring marks the identities that obtain a different result. The second compares [**what** each operation requires](figures/compare-what.svg). The other symbols are explained in [How to read the diagrams](ACL%20Summary%20Tables.md).
 
 ## Overview
 

@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 1122" width="980" height="1122" role="img"><title>Windows: who can do what, with two groups and a deny</title><defs><pattern id="deny" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#C62828" fill-opacity=".10"/><line x1="0" y1="0" x2="0" y2="9" stroke="#C62828" stroke-width="3.5" stroke-opacity=".6"/></pattern></defs><rect width="980" height="1122" fill="white"/><text x="490" y="34" font-family="Arial, Helvetica, sans-serif" font-size="26" text-anchor="middle" font-weight="bold" fill="#262626">Windows: who can do what, with two groups and a deny</text>
+<rect x="14" y="52" width="952" height="74" rx="4" fill="#F3F3F3" fill-opacity="1" stroke="#262626" stroke-width="2"/>
+<text x="24" y="79" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Resource</text>
+<text x="130" y="79" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">the file report.txt</text>
+<text x="24" y="111" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Operations</text>
+<circle cx="141" cy="105" r="12" fill="#262626"/>
+<text x="141" y="111" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">R</text>
+<text x="160" y="111" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">read</text>
+<circle cx="233.0225" cy="105" r="12" fill="#262626"/>
+<text x="233.023" y="111" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">W</text>
+<text x="252.023" y="111" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">modify</text>
+<circle cx="342.03531250000003" cy="105" r="12" fill="#262626"/>
+<text x="342.035" y="111" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">A</text>
+<text x="361.035" y="111" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">change the ACL</text>
+<rect x="28" y="155" width="534" height="198" rx="12" fill="#4A90D9" fill-opacity="0.3" stroke="#4A90D9" stroke-width="2.5"/>
+<rect x="422" y="225" width="370" height="124" rx="12" fill="#5BAA5B" fill-opacity="0.3" stroke="#5BAA5B" stroke-width="2.5"/>
+<rect x="348" y="295" width="284" height="116" rx="12" fill="url(#deny)" fill-opacity="1" stroke="#C62828" stroke-width="2.5"/>
+<rect x="807" y="154" width="146" height="68" rx="12" fill="none" fill-opacity="1" stroke="#8C8C8C" stroke-width="2"/>
+<circle cx="61" cy="188" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="61" y="194" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">RA</text>
+<circle cx="139" cy="188" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="139" y="194" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">R</text>
+<circle cx="217" cy="188" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="217" y="194" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">R</text>
+<circle cx="295" cy="188" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="295" y="194" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">R</text>
+<circle cx="373" cy="188" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="373" y="194" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">R</text>
+<circle cx="451" cy="188" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="451" y="194" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">R</text>
+<circle cx="529" cy="188" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="529" y="194" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">R</text>
+<circle cx="607" cy="188" r="23" fill="white" stroke="#8C8C8C" stroke-width="2.5"/>
+<circle cx="685" cy="188" r="23" fill="white" stroke="#8C8C8C" stroke-width="2.5"/>
+<circle cx="763" cy="188" r="23" fill="white" stroke="#8C8C8C" stroke-width="2.5"/>
+<circle cx="841" cy="188" r="29" fill="none" stroke="#262626" stroke-width="2.5"/>
+<circle cx="841" cy="188" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="841" y="194" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">RWA</text>
+<circle cx="919" cy="188" r="29" fill="none" stroke="#262626" stroke-width="2.5"/>
+<circle cx="919" cy="188" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="919" y="194" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">RWA</text>
+<circle cx="61" cy="254" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="61" y="260" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">R</text>
+<circle cx="139" cy="254" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="139" y="260" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">R</text>
+<circle cx="217" cy="254" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="217" y="260" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">R</text>
+<circle cx="295" cy="254" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="295" y="260" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">R</text>
+<circle cx="373" cy="254" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="373" y="260" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">R</text>
+<circle cx="451" cy="254" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="451" y="260" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">RW</text>
+<circle cx="529" cy="254" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="529" y="260" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">RW</text>
+<circle cx="607" cy="254" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="607" y="260" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">RW</text>
+<circle cx="685" cy="254" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="685" y="260" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">RW</text>
+<circle cx="763" cy="254" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="763" y="260" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">RW</text>
+<circle cx="841" cy="254" r="23" fill="white" stroke="#8C8C8C" stroke-width="2.5"/>
+<circle cx="919" cy="254" r="23" fill="white" stroke="#8C8C8C" stroke-width="2.5"/>
+<circle cx="61" cy="320" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="61" y="326" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">R</text>
+<circle cx="139" cy="320" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="139" y="326" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">R</text>
+<circle cx="217" cy="320" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="217" y="326" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">R</text>
+<circle cx="295" cy="320" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="295" y="326" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">R</text>
+<circle cx="373" cy="320" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="373" y="326" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">R</text>
+<circle cx="451" cy="320" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="451" y="326" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">R</text>
+<circle cx="529" cy="320" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="529" y="326" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">R</text>
+<circle cx="607" cy="320" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="607" y="326" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">R</text>
+<circle cx="685" cy="320" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="685" y="326" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">RW</text>
+<circle cx="763" cy="320" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="763" y="326" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">RW</text>
+<circle cx="841" cy="320" r="23" fill="white" stroke="#8C8C8C" stroke-width="2.5"/>
+<circle cx="919" cy="320" r="23" fill="white" stroke="#8C8C8C" stroke-width="2.5"/>
+<circle cx="61" cy="386" r="23" fill="white" stroke="#8C8C8C" stroke-width="2.5"/>
+<circle cx="139" cy="386" r="23" fill="white" stroke="#8C8C8C" stroke-width="2.5"/>
+<circle cx="217" cy="386" r="23" fill="white" stroke="#8C8C8C" stroke-width="2.5"/>
+<circle cx="295" cy="386" r="23" fill="white" stroke="#8C8C8C" stroke-width="2.5"/>
+<circle cx="373" cy="386" r="23" fill="white" stroke="#262626" stroke-width="2.5"/>
+<circle cx="451" cy="386" r="23" fill="white" stroke="#262626" stroke-width="2.5"/>
+<circle cx="529" cy="386" r="23" fill="white" stroke="#262626" stroke-width="2.5"/>
+<circle cx="607" cy="386" r="23" fill="white" stroke="#262626" stroke-width="2.5"/>
+<circle cx="685" cy="386" r="23" fill="white" stroke="#8C8C8C" stroke-width="2.5"/>
+<circle cx="763" cy="386" r="23" fill="white" stroke="#8C8C8C" stroke-width="2.5"/>
+<circle cx="841" cy="386" r="23" fill="white" stroke="#8C8C8C" stroke-width="2.5"/>
+<circle cx="919" cy="386" r="23" fill="white" stroke="#8C8C8C" stroke-width="2.5"/>
+<rect x="269.224" y="140" width="51.5525" height="22" rx="11" fill="white" fill-opacity="1" stroke="#4A90D9" stroke-width="2.5"/>
+<text x="295" y="157" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#262626">Staff</text>
+<rect x="618.242" y="210" width="71.115" height="22" rx="11" fill="white" fill-opacity="1" stroke="#5BAA5B" stroke-width="2.5"/>
+<text x="653.8" y="227" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#262626">Editors</text>
+<rect x="455.33" y="404" width="69.34" height="22" rx="11" fill="white" fill-opacity="1" stroke="#C62828" stroke-width="2.5"/>
+<text x="490" y="421" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#262626">Interns</text>
+<rect x="35.2087" y="138" width="51.5825" height="22" rx="11" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="61" y="155" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#262626">alice</text>
+<rect x="815.104" y="142" width="129.793" height="22" rx="11" fill="#262626" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="880" y="159" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">Administrators</text>
+<rect x="896.329" y="208" width="45.3425" height="22" rx="11" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="919" y="225" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#262626">erin</text>
+<text x="24" y="464" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">In most systems</text>
+<rect x="24" y="477" width="34" height="22" rx="6" fill="#4A90D9" fill-opacity="0.4" stroke="#4A90D9" stroke-width="2.5"/>
+<text x="70" y="494" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Staff</text>
+<text x="212.017" y="494" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">allow Read</text>
+<rect x="24" y="506" width="34" height="22" rx="6" fill="#5BAA5B" fill-opacity="0.4" stroke="#5BAA5B" stroke-width="2.5"/>
+<text x="70" y="523" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Editors</text>
+<text x="212.017" y="523" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">allow Modify</text>
+<text x="24" y="560" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">Only in some systems</text>
+<rect x="24" y="573" width="34" height="22" rx="6" fill="url(#deny)" fill-opacity="1" stroke="#C62828" stroke-width="2.5"/>
+<text x="70" y="590" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Interns</text>
+<text x="212.017" y="590" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#C62828">deny Write</text>
+<rect x="24" y="602" width="34" height="22" rx="11" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2"/>
+<text x="70" y="619" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">alice</text>
+<text x="212.017" y="619" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">the owner: can change the ACL</text>
+<rect x="24" y="629" width="34" height="26" rx="6" fill="none" fill-opacity="1" stroke="#8C8C8C" stroke-width="2"/>
+<circle cx="41" cy="642" r="9.5" fill="none" stroke="#262626" stroke-width="1.8"/><circle cx="41" cy="642" r="6" fill="#262626"/>
+<rect x="66" y="631" width="129.793" height="22" rx="11" fill="#262626" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="130.896" y="648" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">Administrators</text>
+<text x="212.017" y="648" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">privileges, no entry here</text>
+<text x="506" y="464" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">What some subjects obtain</text>
+<circle cx="533" cy="502" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="533" y="508" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">RW</text>
+<text x="570" y="498" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">in Staff and in Editors</text>
+<text x="570" y="519" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">the rights are added</text>
+<circle cx="533" cy="558" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="533" y="564" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">R</text>
+<text x="570" y="554" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">also in Interns</text>
+<text x="570" y="575" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">deny wins, only reading remains</text>
+<circle cx="533" cy="614" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="533" y="620" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">RA</text>
+<text x="570" y="610" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">alice, the owner, in Staff</text>
+<text x="570" y="631" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">she can give herself other rights</text>
+<circle cx="533" cy="670" r="29" fill="none" stroke="#262626" stroke-width="2.5"/>
+<circle cx="533" cy="670" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="533" y="676" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">RWA</text>
+<text x="570" y="666" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">erin, in Administrators</text>
+<text x="570" y="687" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">can avoid the ACL, or become the owner</text>
+<circle cx="533" cy="726" r="23" fill="white" stroke="#262626" stroke-width="2.5"/>
+<text x="570" y="722" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">no entry applies</text>
+<text x="570" y="743" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">nothing</text>
+<text x="24" y="792" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">How the entries are combined</text>
+<rect x="24" y="806" width="219.667" height="38" rx="6" fill="white" fill-opacity="1" stroke="#C62828" stroke-width="2.5"/>
+<text x="133.834" y="831" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#C62828">a deny</text>
+<path d="M247.667,825 H263.668" fill="none" stroke="#262626" stroke-width="3" stroke-linejoin="round"/>
+<path d="M273.668,825 l-12,-7 v14 Z" fill="#262626"/>
+<rect x="277.668" y="806" width="341.685" height="38" rx="6" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="448.51" y="831" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">all the entries, added</text>
+<path d="M623.352,825 H639.352" fill="none" stroke="#262626" stroke-width="3" stroke-linejoin="round"/>
+<path d="M649.352,825 l-12,-7 v14 Z" fill="#262626"/>
+<rect x="653.352" y="806" width="302.648" height="38" rx="6" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="804.676" y="831" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">no entry: denied</text>
+<rect x="0" y="860" width="980" height="123" rx="0" fill="#F1F5F7" fill-opacity="1" stroke="none" stroke-width="0"/>
+<path d="M0,860 H980" fill="none" stroke="#546E7A" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="24" y="888" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">Containers: here the folder gives nothing to the file</text>
+<path d="M24.0,971 V908 q0,-6 6,-6 H163.0221875 l14,22 H432.0 q6,0 6,6 V965 q0,6 -6,6 H30.0 q-6,0 -6,-6 Z" fill="#DDE5EA" stroke="#546E7A" stroke-width="3" stroke-linejoin="round"/>
+<text x="36" y="923" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Folder course</text>
+<text x="36" y="952" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">no inheritable entries</text>
+<path d="M472,934.5 l20,20 m0,-20 l-20,20" fill="none" stroke="#8C8C8C" stroke-width="3" stroke-linejoin="round"/>
+<text x="490" y="924.5" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="normal" fill="#262626">no</text>
+<text x="490" y="974.5" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="normal" fill="#262626">inheritance</text>
+<rect x="542" y="902" width="414" height="69" rx="6" fill="white" fill-opacity="1" stroke="#262626" stroke-width="3.5"/>
+<text x="554" y="923" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">File report.txt</text>
+<text x="554" y="952" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">the entries listed above</text>
+<rect x="0" y="999" width="980" height="123" rx="0" fill="#F6ECD2" fill-opacity="1" stroke="none" stroke-width="0"/>
+<path d="M0,999 H980" fill="none" stroke="#C9B27C" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="33.0,1009.0 35.7,1016.3 43.5,1016.6 37.4,1021.4 39.5,1028.9 33.0,1024.6 26.5,1028.9 28.6,1021.4 22.5,1016.6 30.3,1016.3" fill="#FFC000" stroke="#262626" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="52" y="1027" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">Peculiar to Windows</text>
+<text x="24" y="1059" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Owner Rights:</text>
+<text x="154.996" y="1059" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">an entry for this special group replaces what the owner can do by default.</text>
+<text x="24" y="1084" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Administrators:</text>
+<text x="166.01" y="1084" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">predefined group. Many real files also have an entry for it, omitted here.</text>
+<text x="24" y="1109" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Privileges of erin:</text>
+<text x="183.04" y="1109" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">only the programs that she starts &quot;as administrator&quot; have them (UAC).</text></svg>

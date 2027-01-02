@@ -110,32 +110,33 @@
 <text x="490" y="421" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#262626">Interns</text>
 <rect x="736.768" y="213" width="52.465" height="22" rx="11" fill="white" fill-opacity="1" stroke="#C62828" stroke-width="2.5"/>
 <text x="763" y="230" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#262626">dave</text>
-<rect x="896.329" y="142" width="45.3425" height="22" rx="11" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
-<text x="919" y="159" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#262626">erin</text>
+<rect x="876.33" y="142" width="85.34" height="22" rx="11" fill="#262626" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="919" y="159" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">root user</text>
 <text x="24" y="464" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">In most systems</text>
 <rect x="24" y="477" width="34" height="22" rx="6" fill="#FFC000" fill-opacity="0.4" stroke="#FFC000" stroke-width="2.5"/>
 <text x="70" y="494" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">carol</text>
-<text x="151.002" y="494" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">allow GetObject, in the ACL</text>
+<text x="162.007" y="494" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">allow GetObject, in the ACL</text>
 <text x="24" y="531" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">Only in some systems</text>
 <rect x="24" y="544" width="34" height="22" rx="6" fill="#4A90D9" fill-opacity="0.4" stroke="#4A90D9" stroke-width="2.5" stroke-dasharray="7 5"/>
 <text x="70" y="561" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Staff</text>
-<text x="151.002" y="561" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">allow GetObject</text>
+<text x="162.007" y="561" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">allow GetObject</text>
 <rect x="24" y="573" width="34" height="22" rx="6" fill="#5BAA5B" fill-opacity="0.4" stroke="#5BAA5B" stroke-width="2.5" stroke-dasharray="7 5"/>
 <text x="70" y="590" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Editors</text>
-<text x="151.002" y="590" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">allow Get, Put, DeleteObject</text>
+<text x="162.007" y="590" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">allow Get, Put, DeleteObject</text>
 <rect x="24" y="602" width="34" height="22" rx="6" fill="#9B7FCB" fill-opacity="0.4" stroke="#9B7FCB" stroke-width="2.5" stroke-dasharray="7 5"/>
 <text x="70" y="619" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">webapp</text>
-<text x="151.002" y="619" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">allow Get, PutObject</text>
-<polygon points="331.1,604.0 333.3,609.9 339.6,610.2 334.7,614.2 336.4,620.3 331.1,616.8 325.8,620.3 327.5,614.2 322.5,610.2 328.8,609.9" fill="#FFC000" stroke="#262626" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="162.007" y="619" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">allow Get, PutObject</text>
+<polygon points="342.1,604.0 344.3,609.9 350.6,610.2 345.7,614.2 347.4,620.3 342.1,616.8 336.8,620.3 338.5,614.2 333.5,610.2 339.9,609.9" fill="#FFC000" stroke="#262626" stroke-width="1.5" stroke-linejoin="round"/>
 <rect x="24" y="631" width="34" height="22" rx="6" fill="url(#deny)" fill-opacity="1" stroke="#C62828" stroke-width="2.5" stroke-dasharray="7 5"/>
 <text x="70" y="648" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Interns</text>
-<text x="151.002" y="648" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#C62828">deny Put, DeleteObject</text>
+<text x="162.007" y="648" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#C62828">deny Put, DeleteObject</text>
 <rect x="24" y="660" width="34" height="22" rx="6" fill="url(#deny)" fill-opacity="1" stroke="#C62828" stroke-width="2.5"/>
 <text x="70" y="677" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">dave</text>
-<text x="151.002" y="677" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#C62828">deny Put, Delete, in the ACL</text>
+<text x="162.007" y="677" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#C62828">deny Put, Delete, in the ACL</text>
 <circle cx="41" cy="700" r="12" fill="none" stroke="#262626" stroke-width="2"/><circle cx="41" cy="700" r="7.5" fill="#262626"/>
-<text x="70" y="706" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">erin</text>
-<text x="151.002" y="706" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">privilege: the root user</text>
+<rect x="66" y="689" width="85.34" height="22" rx="11" fill="#262626" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="108.67" y="706" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">root user</text>
+<text x="162.007" y="706" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">all the privileges, without entries</text>
 <text x="24" y="735" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">Dashed border: stored with the identity</text>
 <text x="24" y="760" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">or with its groups, not in the ACL.</text>
 <text x="506" y="464" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">What some subjects obtain</text>
@@ -158,7 +159,7 @@
 <circle cx="533" cy="726" r="29" fill="none" stroke="#262626" stroke-width="2.5"/>
 <circle cx="533" cy="726" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
 <text x="533" y="732" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">RWA</text>
-<text x="570" y="722" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">erin, who uses the root user</text>
+<text x="570" y="722" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">root user, a predefined identity</text>
 <text x="570" y="743" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">no entry is necessary</text>
 <circle cx="533" cy="782" r="23" fill="white" stroke="#262626" stroke-width="2.5"/>
 <text x="570" y="778" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">no entry applies</text>

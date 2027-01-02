@@ -41,6 +41,12 @@ Each section specifies what an identity corresponds to in that system. Many syst
 
 A **group** is a set of identities.
 
+> **Beware of the word *subject*.**
+>
+> - When a request (a subject) carries a JWT token, the part of the token containing the identity string is called "subject" (field `sub`).
+> - X.509 certificates are often used, by both clients and servers, for *authentication*, which is a different problem from access control (*authorization*). The part of a certificate containing the string that will typically be used as identity in subsequent interactions is called "subject" (field *Subject* or *Subject Alternative Name*).
+> - In access control (*authorization*), a subject is an active entity, not a string or another form of identifier.
+
 ### Subject, operation, resource
 
 - **Subject**: the active entity that issues the operation, such as a process or a request. A subject is associated with an identity or, in some systems, with **no identity**. A subject has one or more **attributes**: what the reference monitor knows about the subject and can use for deciding. The most important is the identity; others may be groups, roles or the network address.
@@ -176,7 +182,7 @@ The correspondence between operations and access rights is one-to-one. In most o
 
 ![Linux: the kernel between processes and files](figures/linux.svg)
 
-- **Reference monitor**: the kernel. It uses only one entry of the ACL of the resource, the first that matches the subject in this order: the owner, another single identity, a group, all the others. If the subject belongs to several groups in the ACL, one that gives the right is enough.
+- **Reference monitor**: the kernel. It uses only one kind of entry of the ACL of the resource, the first that matches the subject in this order: the owner, another single identity, the groups, all the others. If the subject belongs to several groups in the ACL, one that gives all the rights requested is enough (see [below](#how-several-entries-are-combined-in-linux)).
 - **Identity**: a number, called **UID**. Its real counterpart is the *user account* of a person (`alice`), of a service (`www-data` for the web server) or of the administrator (`root`, UID 0). Commands show the name instead of the number.
 - **Subject**: a process. It is always associated with an identity, normally inherited from the process that created it.
 - **Attributes of the subject**: the UID, the identifiers of its groups (GIDs) and the capabilities, if any.
@@ -191,6 +197,31 @@ The correspondence between operations and access rights is one-to-one. In most o
 - **How it is specified**: with commands: `chown` for the owner, `chmod` for the three basic entries of the ACL, `setfacl` for the additional ones, `usermod` for the groups of an identity. `ls -l` shows the basic entries in the form `-rw-r----- alice staff`, where the first character is the type.
 - **Complete mediation**: the check occurs when a file is **opened**, not at each later read or write. If a right is removed, the processes that have already opened the file can continue to use it. The checks are avoided by whoever can read the disk without passing through its files, for example by connecting it to another computer.
 - **Differences**: some operations depend on who **owns** the resource, not on `rwx`. For example, only the owner (or `root`) can change the ACL of a file.
+
+#### How several entries are combined in Linux
+
+Several entries of an ACL may concern the same process: for example, one for its identity and others for its groups. The **order in which the entries are written does not matter**. What matters is the **kind** of entry. When a process asks for some rights, for example `r` and `w` together, the kernel follows these steps:
+
+1. If the process has the identity of the **owner**, only the entry of the owner counts.
+2. Otherwise, if there is an entry for that **single identity**, only that entry counts.
+3. Otherwise, if the process belongs to one or more **groups** in the ACL, only the entries of those groups count. The access is allowed if at least one of them contains **all** the rights requested.
+4. Otherwise, the entry for **all the others** counts.
+
+The first step that applies is final: if its answer is "denied", the kernel does not go on to the next ones. Two remarks:
+
+- **Mask**: when there are additional entries, the ACL also contains a *mask*, that is, the maximum set of rights that steps 2 and 3 can give. It does not limit the owner, nor all the others.
+- **`root`**: these steps do not limit its reading and writing.
+
+Some examples of entries in conflict:
+
+| ACL                                                       | Result                                                                          | Explanation                                                                                        |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Two entries for `dave`                                    | Impossible                                                                      | There is at most one entry for each identity or group. `setfacl -m` replaces the existing one.     |
+| `dave: r--`<br>`Editors: rw-`<br>Dave is in `Editors`     | Dave can only read                                                              | Step 2 comes before step 3: the entry for the single identity prevails, **even if it gives less**. |
+| `Editors: rw-`<br>`Interns: r--`<br>Bob is in both groups | Bob can read and write                                                          | One group that gives the rights is enough. The entry of `Interns` takes nothing away.              |
+| `GroupA: r--`<br>`GroupB: -w-`<br>Bob is in both groups   | Bob can open the file for reading or for writing, but **not for both together** | The rights of different groups are not added: no single entry contains both.                       |
+| Owner `alice: ---`<br>`Staff: r--`<br>Alice is in `Staff` | Alice cannot read                                                               | Step 1 is final. As the owner, however, she can change the ACL.                                    |
+| `Staff: ---`<br>all the others: `r--`                     | The members of `Staff` cannot read, everybody else can                          | Step 3 is final: the members of `Staff` do not reach step 4.                                       |
 
 #### Diagrams: who and what
 
@@ -227,13 +258,13 @@ Each example shows the basic entries of an ACL, except the second, which adds an
 | File `/srv/backup/students.sql`                    | `-rw-r--r-- root root students.sql`   | **Need:** only the backup program, whose identity is `root`, uses this copy of the database.<br>**Excess:** all the identities of the system can read it. This is what often happens with default rights.<br>**Risk:** the data are protected in the database, but not in its copy.<br>**Better:** `-rw------- root root students.sql`                                                                                       |
 | Docker, and thus all the resources of the computer | `usermod -aG docker bob`              | **Need:** Bob runs containers for his exercises.<br>**Excess:** the identities in group `docker` can ask Docker, whose identity is `root`, to start a container that sees the whole disk. In practice, `bob` becomes equivalent to `root`.<br>**Risk:** malware executed by Bob controls the whole computer, without any password.<br>**Better:** Bob uses Docker in *rootless mode*, where Docker runs with identity `bob`. |
 
-Sources: [file mode](https://man7.org/linux/man-pages/man7/inode.7.html), [setfacl](https://man7.org/linux/man-pages/man1/setfacl.1.html), [Docker group](https://docs.docker.com/engine/install/linux-postinstall/), [Docker security](https://docs.docker.com/engine/security/), [path and permission checks](https://man7.org/linux/man-pages/man7/path_resolution.7.html), [open](https://man7.org/linux/man-pages/man2/open.2.html), [unlink](https://man7.org/linux/man-pages/man2/unlink.2.html).
+Sources: [file mode](https://man7.org/linux/man-pages/man7/inode.7.html), [setfacl](https://man7.org/linux/man-pages/man1/setfacl.1.html), [check of the entries](https://man7.org/linux/man-pages/man5/acl.5.html), [Docker group](https://docs.docker.com/engine/install/linux-postinstall/), [Docker security](https://docs.docker.com/engine/security/), [path and permission checks](https://man7.org/linux/man-pages/man7/path_resolution.7.html), [open](https://man7.org/linux/man-pages/man2/open.2.html), [unlink](https://man7.org/linux/man-pages/man2/unlink.2.html).
 
 ### Windows
 
 ![Windows: the kernel between processes and securable objects](figures/windows.svg)
 
-- **Reference monitor**: a component of the kernel, which Microsoft calls *Security Reference Monitor*. For services, the program that manages them performs the same check. It examines the entries of the ACL in order, until all the rights requested are allowed or one is denied. A right that no entry mentions is denied.
+- **Reference monitor**: a component of the kernel, which Microsoft calls *Security Reference Monitor*. For services, the program that manages them performs the same check. It examines the entries of the ACL in order, until all the rights requested are allowed or one is denied. A right that no entry mentions is denied (see [below](#how-several-entries-are-combined-in-windows)).
 - **Identity**: a string called **SID**. Commands show a name instead, such as `CORP\Bob`, where `CORP` is the domain, that is, the organization. Its real counterpart is one of the following:
     - a *user account*, for a person;
     - a *service account*, for a program that works without a person; `SYSTEM` is the most powerful one;
@@ -251,6 +282,38 @@ Sources: [file mode](https://man7.org/linux/man-pages/man7/inode.7.html), [setfa
 - **Differences**: the **owner** of a resource can, by default, change its ACL, even if no entry says so. An entry for the special group `Owner Rights` can remove this right.
 
 These rules are precise, but understanding who can do what on a given resource is difficult: see [Why it is difficult to know who can do what in Windows](Windows-ACL-complexity.md).
+
+#### How several entries are combined in Windows
+
+In Windows, the **order of the entries in the ACL matters**, while the kind of entry does not: an entry for a single identity has no precedence over one for a group. When a process asks for some rights, for example read and write together, the kernel examines the entries one at a time, in the order of the list. It considers only those that concern the identity of the process or one of its groups:
+
+1. If the entry **denies** one of the rights requested, and no previous entry has allowed it, the access is denied.
+2. If the entry **allows** some of the rights requested, they are added to those already allowed. When all the rights requested are allowed, the access is allowed.
+3. If the list ends and some of the rights requested have not been allowed, the access is denied.
+
+The result thus depends on who writes the list. The tools of Windows, such as `icacls`, use this order:
+
+1. explicit entries that deny;
+2. explicit entries that allow;
+3. inherited entries that deny, then those that allow. The entries of the nearest folder come before those of the folders above it.
+
+Three remarks:
+
+- **Other programs** could write the entries in a different order. The kernel does not correct it: an allow written before a deny prevails.
+- **No ACL**: a resource with no ACL at all can be accessed by everybody. If the ACL exists but is empty, no entry allows anything.
+- **Privileges and owner**: some privileges avoid these steps. The owner can, by default, read and change the ACL, whatever the entries say.
+
+Some examples of entries in conflict, similar to those of Linux. The entries are in the usual order:
+
+| ACL                                                                                             | Result                                    | Explanation                                                                                             |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Explicit: `dave` allow Read<br>Explicit: `dave` allow Write                                     | Dave can read and write                   | There can be several entries for the same identity. Their rights are added.                             |
+| Explicit: `dave` allow Read<br>Explicit: `Editors` allow Modify<br>Dave is in `Editors`         | Dave can also modify                      | The rights are added. In Linux, the entry of `dave` would prevail. Here, limiting Dave requires a deny. |
+| Explicit: `Interns` **deny** Write<br>Explicit: `Editors` allow Modify<br>Bob is in both groups | Bob can read, but not write               | The deny comes first. If Bob asks for read and write together, the whole request is denied.             |
+| Explicit: `frank` allow Modify<br>Inherited: `Interns` **deny** Write<br>Frank is in `Interns`  | Frank can read and write                  | The explicit allow comes before the inherited deny.                                                     |
+| Explicit: `GroupA` allow Read<br>Explicit: `GroupB` allow Write<br>Bob is in both groups        | Bob can read and write, **also together** | The rights of different groups are added. In Linux they are not.                                        |
+| Explicit: `Staff` allow Read<br>Alice is the owner, not in `Staff`                              | Alice cannot read                         | No entry concerns her. As the owner, however, she can change the ACL.                                   |
+| Explicit: `Everyone` allow Read                                                                 | The members of `Staff` can read too       | Excluding them requires a deny. In Linux, an entry for `Staff` without rights is enough.                |
 
 #### Diagrams: who and what
 
@@ -407,7 +470,7 @@ Sources: [kinds of permissions](https://developer.android.com/guide/topics/permi
 
 ### Key remarks
 
-- **Windows vs Linux**: some realistic security requirements can be satisfied with the ACLs of Windows, but not with those of Linux. See [Security policy requirements that Windows can express and Linux cannot](Windows-vs-Linux-ACL.md).
+- **Windows vs Linux**: some realistic security requirements can be satisfied with the ACLs of Windows, but not with those of Linux. See [Security policy requirements that Windows can express and Linux cannot](Windows-vs-Linux-ACL.md). Two drawings show the essential differences directly: [who can do what](figures/compare-who.svg) and [operations and access rights](figures/compare-what.svg).
 - **Windows ACL complexity**: the rules of Windows are precise, but finding out who can access a given file is very difficult. See [Why it is difficult to know who can do what](Windows-ACL-complexity.md).
 - **Windows AD complexity**: in Active Directory, an attacker can combine access rights that seem harmless, and obtain powerful ones step by step. See [From complexity to privilege escalation](Windows%20AD-ACL-complexity%201.md).
 

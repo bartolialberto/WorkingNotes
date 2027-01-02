@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 920" width="980" height="920" role="img"><title>Windows: operations and access rights</title><defs><pattern id="deny" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#C62828" fill-opacity=".10"/><line x1="0" y1="0" x2="0" y2="9" stroke="#C62828" stroke-width="3.5" stroke-opacity=".6"/></pattern></defs><rect width="980" height="920" fill="white"/><text x="490" y="34" font-family="Arial, Helvetica, sans-serif" font-size="26" text-anchor="middle" font-weight="bold" fill="#262626">Windows: operations and access rights</text>
+<rect x="14" y="52" width="952" height="42" rx="4" fill="#F3F3F3" fill-opacity="1" stroke="#262626" stroke-width="2"/>
+<text x="24" y="79" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Resource</text>
+<text x="130" y="79" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">a file</text>
+<text x="24" y="166" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">Access rights</text>
+<text x="207" y="166" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#262626">Operations</text>
+<rect x="12" y="178" width="956" height="50" rx="12" fill="#4A90D9" fill-opacity="0.4" stroke="#4A90D9" stroke-width="2.5"/>
+<text x="24" y="209" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">RD</text>
+<rect x="92" y="184" width="230" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="207" y="209" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Read the content</text>
+<rect x="12" y="232" width="956" height="50" rx="12" fill="#5BAA5B" fill-opacity="0.4" stroke="#5BAA5B" stroke-width="2.5"/>
+<text x="24" y="263" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">X</text>
+<rect x="92" y="238" width="230" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="207" y="263" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Execute a program</text>
+<rect x="12" y="286" width="956" height="50" rx="12" fill="#FFE600" fill-opacity="0.4" stroke="#FFE600" stroke-width="2.5"/>
+<text x="24" y="317" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">AD</text>
+<rect x="92" y="292" width="230" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="207" y="317" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Add at the end</text>
+<rect x="12" y="340" width="956" height="50" rx="12" fill="#F07800" fill-opacity="0.4" stroke="#F07800" stroke-width="2.5"/>
+<text x="24" y="371" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">WD</text>
+<rect x="92" y="346" width="230" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="207" y="371" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Overwrite the content</text>
+<rect x="12" y="394" width="956" height="50" rx="12" fill="#C2185B" fill-opacity="0.4" stroke="#C2185B" stroke-width="2.5"/>
+<text x="24" y="425" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">DE</text>
+<rect x="92" y="400" width="230" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="207" y="425" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Delete the file</text>
+<rect x="12" y="448" width="956" height="50" rx="12" fill="#9B7FCB" fill-opacity="0.4" stroke="#9B7FCB" stroke-width="2.5"/>
+<text x="24" y="479" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">WDAC</text>
+<rect x="92" y="454" width="230" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="207" y="479" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Change the ACL</text>
+<rect x="12" y="502" width="956" height="50" rx="12" fill="#90A4AE" fill-opacity="0.4" stroke="#90A4AE" stroke-width="2.5"/>
+<text x="24" y="533" font-family="Consolas, Menlo, monospace" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">WO</text>
+<rect x="92" y="508" width="230" height="38" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="207" y="533" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Become the owner</text>
+<rect x="336" y="292" width="190" height="92" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="431" y="333" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Modify with</text>
+<text x="431" y="355" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">an editor</text>
+<text x="766" y="142" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#262626">Sets of access rights</text>
+<text x="610" y="166" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">R</text>
+<rect x="582" y="174" width="56" height="382" rx="12" fill="white" fill-opacity="0.35" stroke="#262626" stroke-width="2.5"/>
+<circle cx="610" cy="203.0" r="10" fill="#262626"/>
+<text x="688" y="166" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">RX</text>
+<rect x="660" y="174" width="56" height="382" rx="12" fill="white" fill-opacity="0.35" stroke="#262626" stroke-width="2.5"/>
+<circle cx="688" cy="203.0" r="10" fill="#262626"/>
+<circle cx="688" cy="257.0" r="10" fill="#262626"/>
+<text x="766" y="166" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">W</text>
+<rect x="738" y="174" width="56" height="382" rx="12" fill="white" fill-opacity="0.35" stroke="#262626" stroke-width="2.5"/>
+<circle cx="766" cy="311.0" r="10" fill="#262626"/>
+<circle cx="766" cy="365.0" r="10" fill="#262626"/>
+<text x="844" y="166" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">M</text>
+<rect x="816" y="174" width="56" height="382" rx="12" fill="white" fill-opacity="0.35" stroke="#262626" stroke-width="2.5"/>
+<circle cx="844" cy="203.0" r="10" fill="#262626"/>
+<circle cx="844" cy="257.0" r="10" fill="#262626"/>
+<circle cx="844" cy="311.0" r="10" fill="#262626"/>
+<circle cx="844" cy="365.0" r="10" fill="#262626"/>
+<circle cx="844" cy="419.0" r="10" fill="#262626"/>
+<text x="922" y="166" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">F</text>
+<rect x="894" y="174" width="56" height="382" rx="12" fill="white" fill-opacity="0.35" stroke="#262626" stroke-width="2.5"/>
+<circle cx="922" cy="203.0" r="10" fill="#262626"/>
+<circle cx="922" cy="257.0" r="10" fill="#262626"/>
+<circle cx="922" cy="311.0" r="10" fill="#262626"/>
+<circle cx="922" cy="365.0" r="10" fill="#262626"/>
+<circle cx="922" cy="419.0" r="10" fill="#262626"/>
+<circle cx="922" cy="473.0" r="10" fill="#262626"/>
+<circle cx="922" cy="527.0" r="10" fill="#262626"/>
+<text x="24" y="580" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">Operations that no access right allows</text>
+<rect x="24" y="594" width="256.049" height="38" rx="4" fill="#E6E6E6" fill-opacity="1" stroke="#8C8C8C" stroke-width="2.5"/>
+<text x="152.024" y="619" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Read any file, for a backup</text>
+<rect x="294.049" y="594" width="238.977" height="38" rx="4" fill="#E6E6E6" fill-opacity="1" stroke="#8C8C8C" stroke-width="2.5"/>
+<text x="413.537" y="619" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Shut down the computer</text>
+<text x="551.026" y="619" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">with a privilege</text>
+<rect x="0" y="650" width="980" height="156" rx="0" fill="#F1F5F7" fill-opacity="1" stroke="none" stroke-width="0"/>
+<path d="M0,650 H980" fill="none" stroke="#546E7A" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="24" y="678" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">Containers: on a folder, the same names are different access rights</text>
+<rect x="24" y="692" width="170.4" height="102" rx="10" fill="#2AA6A6" fill-opacity="0.4" stroke="#2AA6A6" stroke-width="2.5"/>
+<rect x="32" y="700" width="154.4" height="60" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="109.2" y="725" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">List</text>
+<text x="109.2" y="747" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">the names</text>
+<text x="109.2" y="782" font-family="Consolas, Menlo, monospace" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">RD</text>
+<rect x="214.4" y="692" width="170.4" height="102" rx="10" fill="#AED581" fill-opacity="0.4" stroke="#AED581" stroke-width="2.5"/>
+<rect x="222.4" y="700" width="154.4" height="60" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="299.6" y="725" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Reach</text>
+<text x="299.6" y="747" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">the content</text>
+<text x="299.6" y="782" font-family="Consolas, Menlo, monospace" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">X</text>
+<rect x="404.8" y="692" width="170.4" height="102" rx="10" fill="#E57398" fill-opacity="0.4" stroke="#E57398" stroke-width="2.5"/>
+<rect x="412.8" y="700" width="154.4" height="60" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="490" y="725" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Create</text>
+<text x="490" y="747" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">a folder</text>
+<text x="490" y="782" font-family="Consolas, Menlo, monospace" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">AD</text>
+<rect x="595.2" y="692" width="170.4" height="102" rx="10" fill="#FFC000" fill-opacity="0.4" stroke="#FFC000" stroke-width="2.5"/>
+<rect x="603.2" y="700" width="154.4" height="60" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="680.4" y="725" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Create</text>
+<text x="680.4" y="747" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">a file</text>
+<text x="680.4" y="782" font-family="Consolas, Menlo, monospace" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">WD</text>
+<rect x="785.6" y="692" width="170.4" height="102" rx="10" fill="#8D6E63" fill-opacity="0.4" stroke="#8D6E63" stroke-width="2.5"/>
+<rect x="793.6" y="700" width="154.4" height="60" rx="4" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="870.8" y="725" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">Delete</text>
+<text x="870.8" y="747" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#262626">any content</text>
+<text x="870.8" y="782" font-family="Consolas, Menlo, monospace" font-size="17" text-anchor="middle" font-weight="bold" fill="#262626">DC</text>
+<rect x="0" y="822" width="980" height="98" rx="0" fill="#F6ECD2" fill-opacity="1" stroke="none" stroke-width="0"/>
+<path d="M0,822 H980" fill="none" stroke="#C9B27C" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="33.0,832.0 35.7,839.3 43.5,839.6 37.4,844.4 39.5,851.9 33.0,847.6 26.5,851.9 28.6,844.4 22.5,839.6 30.3,839.3" fill="#FFC000" stroke="#262626" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="52" y="850" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">Peculiar to Windows</text>
+<text x="24" y="882" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Reaching the content:</text>
+<text x="220.992" y="882" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">by default, everybody has the privilege to avoid the check on X.</text>
+<text x="24" y="907" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Deleting a file:</text>
+<text x="155.01" y="907" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">either DE on the file or DC on the folder is enough.</text></svg>

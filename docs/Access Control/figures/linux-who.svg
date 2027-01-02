@@ -111,8 +111,8 @@
 <text x="763" y="230" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#262626">dave</text>
 <rect x="35.2087" y="138" width="51.5825" height="22" rx="11" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
 <text x="61" y="155" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#262626">alice</text>
-<rect x="896.329" y="142" width="45.3425" height="22" rx="11" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
-<text x="919" y="159" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#262626">erin</text>
+<rect x="895.45" y="142" width="47.1" height="22" rx="11" fill="#262626" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="919" y="159" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">root</text>
 <text x="24" y="464" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">In most systems</text>
 <rect x="24" y="477" width="34" height="22" rx="6" fill="#4A90D9" fill-opacity="0.4" stroke="#4A90D9" stroke-width="2.5"/>
 <text x="70" y="494" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Staff</text>
@@ -141,8 +141,9 @@
 <text x="70" y="706" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">others</text>
 <text x="146.004" y="706" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">---   all the others</text>
 <circle cx="41" cy="729" r="12" fill="none" stroke="#262626" stroke-width="2"/><circle cx="41" cy="729" r="7.5" fill="#262626"/>
-<text x="70" y="735" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">erin</text>
-<text x="146.004" y="735" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">privileges of root: no check</text>
+<rect x="66" y="718" width="47.1" height="22" rx="11" fill="#262626" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="89.55" y="735" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">root</text>
+<text x="146.004" y="735" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">all the privileges: no check</text>
 <text x="24" y="764" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">There is no deny.</text>
 <text x="506" y="464" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">What some subjects obtain</text>
 <circle cx="533" cy="502" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>

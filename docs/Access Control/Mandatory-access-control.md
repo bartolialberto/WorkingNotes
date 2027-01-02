@@ -1,114 +1,81 @@
-# Security requirements that need mandatory access control
+# Mandatory access control
 
-ACLs and identity-based rights are enough for many security requirements, but not for all of them. This document describes 5 realistic requirements that they cannot express, or that would be impractical to express with them. All of them can be implemented with **rules within the reference monitor, valid for the whole system**: for each requirement, the document describes the rule and its effect.
-
-The terms are those of [ACL Framework](ACL%20Framework.md). The rules are simplified: they illustrate the idea, not all the details.
-
-## What we need to know
-
-### Discretionary and mandatory
-
-- **Discretionary access control** (DAC): the access rights on a resource are decided by its **owner**, or by whoever has received this right from the owner. The ACLs of Linux and Windows files are an example.
-- **Mandatory access control** (MAC): the access is decided by **rules for the whole system**. Neither the owner of a resource nor the subjects that use it can change the rules or avoid them.
-
-DAC has two basic limits:
+**Discretionary** access control (DAC): the access rights on a resource are decided by its **owner** (or by whoever has received this right from the owner). The ACLs of Linux and Windows files are an example. DAC has two basic limits:
 
 1. **The owner decides.** The security of the resource depends on the decisions of its owner, who may make a mistake or not respect the requirement.
 2. **A program has all the rights of the identity that executes it.** If Bob executes a malicious program, that program can do all that Bob can do.
 
-Each of the 5 requirements conflicts with at least one of these limits.
+This document describes 5 realistic security policy requirements that DAC cannot express, or that would be impractical to express with it. All of them can be implemented with a different approach to access control: **rules within the reference monitor, valid for the whole system** (**Mandatory** access control, MAC). Neither the owner of a resource nor the subjects that use it can change the rules or avoid them.
 
-## How mandatory access control is implemented
+This document illustrates the main concepts, not all the details.
 
-In MAC, there is information in a third place: not only with the resource and with the identity, but also **within the reference monitor**.
+## Mandatory access control
 
 ![With mandatory access control, the reference monitor also contains rules for the whole system, which compare the labels of subject and resource](figures/mandatory-access-control.svg)
 
-Mandatory access control is implemented with labels and rules:
+- **Labels**: the system assigns a label (an attribute) to each subject and to each resource, such as `teacher`, `confidential`, `web-server`. The owner of a resource cannot change its label.
+- **Rules** stored within the reference monitor. Each rule says which operations are allowed, depending on the label of the subject and on the label of the resource.
 
-- **Labels**: the system assigns a label to each subject and to each resource, such as `teacher`, `confidential`, `web-server`. A label is an attribute. The owner of a resource cannot change its label.
-- **Rules**: they are stored within the reference monitor. Each rule says which operations are allowed, depending on the label of the subject and on the label of the resource.
-- **Decision**: for each operation, the reference monitor compares the two labels according to the rules. Normally the ACL must allow the operation too: an ACL can restrict further what the rules allow, but cannot extend it.
+An operation is allowed only if **both** MAC (rules and labels) and DAC (ACL and identity-based rights) allow it. The order of the two checks depends on the system, but the result is the same.
 
-For example, Alice adds to the ACL of `exam.docx` an entry that allows Bob to read. Bob has label `student`, the file has label `exam`, and a rule says that only subjects with label `teacher` can read resources with label `exam`. The ACL allows, the rule does not: the operation is denied.
+For example, Bob has label `student`, the file `exam.docx` has label `exam`, and a rule says that only subjects with label `teacher` can read resources with label `exam`. Even if Alice, the owner of the file, adds to its ACL an entry that allows Bob to read, the operation is denied. As another example, a rule could apply to every subject, whatever its label: "nobody can modify the existing lines of a log".
 
 The rules are **the same for the whole system**:
 
-- they mention neither single identities nor the owner of the resource. The result depends only on the labels;
+- they mention neither single identities nor the owner of the resource;
 - no subject can exempt itself, administrators included;
 - exceptions are possible, but they are part of the rules: the *security administrator* decides them, not the owner.
 
-Some rules do not depend on the label of the subject either: for example, "nobody can modify the logs".
-
-The implementation must guarantee three properties:
-
-1. **Complete mediation**: no operation avoids the reference monitor, including those of the administrators.
-2. **Reliable labels**: the system assigns them, and subjects and owners cannot change them.
-3. **Protected rules**: only the security administrator can change them, and not the person who administers the system every day.
-
-They correspond to the requirements of every reference monitor: the first means that it is *always invoked*, the other two that it is *protected from tampering*.
+The implementation must guarantee that labels and rules are protected from tampering: they can be updated only by the security administrator.
 
 ## Overview
 
 | Requirement | With DAC | Labels required | What the rule guarantees |
 | --- | --- | --- | --- |
-| 1. No sharing at the owner's discretion | Impossible in Linux; only in part in Windows | Role of the subject, kind of document | Only teachers read the original document. For its copies, requirement 2 is necessary |
-| 2. Confidentiality follows the content | Impossible to guarantee | Level of the subject and of the resource | The content does not reach a lower level within the system |
-| 3. A compromised service stays confined | Impractical | Program that the process executes, kind of resource | The service accesses only the resources that it needs, whoever controls it |
-| 4. What comes from the Internet cannot modify what is trusted | Impractical | Integrity level of the subject and of the resource | The program cannot modify the documents, if it starts with the correct level |
-| 5. Administrators have limits | Impossible, if administrators can avoid the ACLs | Role of the subject, kind of resource | Administrators cannot read the records nor change the logs, if they cannot change the rules |
+| 1. No sharing at the owner's discretion | Impossible in Linux; only in part in Windows | Role of the subject, kind of document | Only teachers read the original document. For its copies, requirement 5 is necessary |
+| 2. A compromised service stays confined | Impractical | Program that the process executes, kind of resource | The service accesses only the resources that it needs, whoever controls it |
+| 3. Subjects with the same identity may have different trust levels | Impractical | Integrity level of the subject and of the resource | The program cannot modify the documents, if it starts with the correct level |
+| 4. Administrators have limits | Impossible, if administrators can avoid the ACLs | Role of the subject, kind of resource | Administrators cannot read the records nor change the logs, if they cannot change the rules |
+| 5. Confidentiality follows the content | Impossible to guarantee | Level of the subject and of the resource | The content does not reach a lower level within the system |
 
-## The five requirements
+## Requirements that are impossible or impractical with DAC
 
 ### 1. No sharing at the owner's discretion
 
-> Exam papers can be read only by teachers. Not even the teacher who wrote a paper can give access to anyone else.
+> Exam assignments can be read only by teachers. Not even the teacher who wrote an assignment can give access to someone who is not a teacher.
 
 - **Example**: Alice, a teacher, writes `exam.docx`. Bob, a student who helps her, asks to see it. Alice adds to the ACL an entry that allows Bob to read.
-- **Why DAC is not enough**: Alice is the owner, and by default an owner can change the ACL. The requirement is satisfied only as long as all the teachers respect it. One could give the ownership of all the papers to an administrator, but then an administrator must act for each new document. In Windows, an entry for the special group `Owner Rights` can prevent Alice from changing the ACL, but not from creating a copy with a different ACL in another folder.
+- **Why DAC is not enough**: Alice is the owner, and by default an owner can change the ACL at will. In Windows, an entry for the special group `Owner Rights` can prevent Alice from changing the ACL. However, somebody must configure this entry correctly wherever there are exam assignments: no rule guarantees it for the whole system.
 - **Labels**: the subject has a *role* (`teacher`, `student`); the document has a *kind* (`exam`).
 - **Rule**: a subject can read a resource with label `exam` only if it has label `teacher`.
 - **Effect**: the entry added by Alice has no effect: the ACL allows Bob, but the rule does not.
-- **What remains outside**: Alice can read the document, and could copy its content to another file, without label `exam`. Preventing this is the purpose of requirement 2.
+- **What remains outside**: Alice can read the document, and could copy its content to another file, without label `exam`. Preventing this is the purpose of requirement 5.
 
-### 2. Confidentiality follows the content
-
-> Whoever reads a confidential document must not be able to copy its content to a place readable by persons who are not authorized, either by mistake or because of a malicious program.
-
-- **Example**: Alice is authorized to read `salaries.xlsx`. She executes a program downloaded from the Internet, which secretly copies the content to a public folder.
-- **Why DAC is not enough**: an ACL protects the **file**, not the **information**. The program has the identity of Alice, so it can read the file and create a copy with a different ACL.
-- **Labels**: subject and resource have a *level*, such as `public` or `confidential`.
-- **Rule**: a subject can read only resources of its own level or lower, and can write only to resources of its own level or higher. A new file takes the level of the subject that creates it.
-- **Effect**: a program that can read `salaries.xlsx` has level `confidential`, and thus cannot write to a public folder, whoever executes it.
-- **What remains outside**: whatever does not pass through the reference monitor, such as a photograph of the screen. Moreover, a document must sometimes become public: a few trusted programs or persons must be authorized to lower its level. This exception is itself part of the rules: the security administrator decides it, not the owner.
-
-This is the idea of the **Bell-LaPadula** model, often summarized as *no read up, no write down*.
-
-### 3. A compromised service stays confined
+### 2. A compromised service stays confined
 
 > The web server can read only the pages of the site and write only its own logs, even if an attacker takes control of it, and even if it runs with identity `root`.
 
 - **Example**: an attacker exploits a vulnerability of the web server and executes commands with its identity. The commands read `/etc/passwd` and other files that everybody can read.
 - **Why DAC is not enough**: the process can access all that its identity can access, including the many files readable by everybody. If the identity is `root`, the ACLs do not stop it. One would need a separate identity for each service, and correct ACLs on **all** the resources of the system.
+- **With a separate identity for each pair (account, program)**: the requirement becomes much easier to satisfy. Android does something similar: each app has its own identity, and its files are private by default. However, owners can still open their resources to everybody, and the ACLs do not stop processes with identity `root`. For this reason, Android also uses mandatory rules (SELinux).
 - **Labels**: the process has a label that depends on the **program** that it executes (`web-server`); the resources have a *kind* (`web-page`, `web-log`).
 - **Rule**: a subject with label `web-server` can only read resources with label `web-page` and write to those with label `web-log`. All that is not mentioned is denied.
 - **Effect**: the attacker controls the process, but the process keeps its label, and the identity `root` does not appear in the rule.
 - **What remains outside**: the attacker can still do what the rule allows, such as reading the pages and writing false logs.
 
-### 4. What comes from the Internet cannot modify what is trusted
+### 3. Subjects with the same identity may have different trust levels
 
-> A program that opens files downloaded from the Internet cannot modify the documents of the person who executes it, nor the configuration of the system.
+> A program that processes data from the Internet must be trusted less than the other programs executed by the same person: it cannot modify the documents of that person, nor the configuration of the system. Similarly, a program invoked by an AI agent must be trusted less than the same program invoked directly by the person.
 
 - **Example**: Bob opens a downloaded PDF file. The file exploits a vulnerability of the PDF reader and encrypts all the documents of Bob, in order to ask for a ransom.
-- **Why DAC is not enough**: the PDF reader has the identity of Bob, so it can modify all his documents. The ACL does not distinguish Bob from his programs. One would need a separate identity for each program, with its own rights on the documents.
-- **Labels**: subject and resource have an *integrity level*, such as `low` or `medium`. Programs that process data from the Internet start with level `low`; the documents have level `medium`.
+- **Example with an AI agent**: Bob asks an AI agent to summarize some web pages. One of them contains hidden instructions, and the agent executes a command that deletes the documents of Bob. The same command must be allowed when Bob executes it directly, and denied when the agent executes it.
+- **Why DAC is not enough**: the PDF reader has the identity of Bob, so it can modify all his documents. The ACL does not distinguish between subjects with the same identity. A separate identity for each pair (account, program) would not be enough: the same PDF reader opens both downloaded files and the documents written by Bob.
+- **Labels**: subject and resource have an *integrity level*, which represents how much they are trusted, such as `low` or `medium`. Programs that process data from the Internet, AI agents included, start with level `low`; the documents have level `medium`. A program started by another program takes the level of the latter.
 - **Rule**: a subject cannot write to resources of a level higher than its own.
-- **Effect**: the PDF reader cannot modify the documents, even if the ACL allows Bob to do it.
+- **Effect**: the PDF reader cannot modify the documents, even if the ACL allows Bob to do it. The same holds for a program invoked by an AI agent, because it has level `low` like the agent.
 - **What remains outside**: this rule does not prevent **reading** the documents. Moreover, it works only if the program starts with level `low`.
 
-The rule concerns integrity, while that of requirement 2 concerns confidentiality. For this reason the forbidden direction of writing is the opposite: there, to lower levels; here, to higher levels.
-
-### 5. Administrators have limits
+### 4. Administrators have limits
 
 > System administrators can install software and restart servers, but they cannot read the medical records of patients, nor modify or delete the logs of their own actions.
 
@@ -121,13 +88,28 @@ The rule concerns integrity, while that of requirement 2 concerns confidentialit
 
 The rule on the logs is the only one that **does not look at the subject**: the answer is "no" for everybody.
 
+### 5. Confidentiality follows the content, not the resource
+
+> Whoever reads a confidential document must not be able to copy its content to a place readable by identities that are not authorized.
+
+- **Example**: Alice is authorized to read `salaries.xlsx`. She executes a program downloaded from the Internet, which secretly copies the content to a public folder.
+- **Why DAC is not enough**: an ACL protects the **file**, not its **content (the information)**. The program has the identity of Alice, so it can read the file and create a copy with a different ACL.
+- **Labels**: subject and resource have a *level*, such as `public` or `confidential`.
+- **Rule**: a subject can read only resources of its own level or lower, and can write only to resources of its own level or higher. A new file takes the level of the subject that creates it.
+- **Effect**: a program that can read `salaries.xlsx` has level `confidential`, and thus cannot write to a public folder, whoever executes it.
+- **What remains outside**: whatever does not pass through the reference monitor, such as a photograph of the screen. Moreover, a document must sometimes become public: a few trusted programs or persons must be authorized to lower its level. This exception is itself part of the rules: the security administrator decides it, not the owner.
+
+This is the idea of the **Bell-LaPadula** model, often summarized as *no read up, no write down*.
+
+The rule concerns confidentiality, while that of requirement 3 concerns integrity. For this reason the forbidden direction of writing is the opposite: here, to lower levels; there, to higher levels.
+
 ## Real systems
 
 | System | What it offers | Useful for requirements |
 | --- | --- | --- |
 | **SELinux** (Linux, Android) | Each process and each resource has a label; rules written by whoever configures the system. Rules based on the program are the most used; rules based on levels are optional. Separate roles for the administration of the system, of security and of logs can be configured. | 1, 2, 3, 4, 5 |
-| **AppArmor** (Linux) | A list of allowed operations for each program. Resources do not have a label: they are identified by their path. | 3, in part 4 |
-| **Windows**: Mandatory Integrity Control | Each process and each resource has an integrity level. By default, writing to a higher level is forbidden, reading is not. | 4 |
+| **AppArmor** (Linux) | A list of allowed operations for each program. Resources do not have a label: they are identified by their path. | 2, in part 3 |
+| **Windows**: Mandatory Integrity Control | Each process and each resource has an integrity level. By default, writing to a higher level is forbidden, reading is not. | 3 |
 
 In Linux, the ACL is examined first and the rules later; in Windows, the integrity level is examined first and the ACL later. The result is the same: both must allow the operation.
 
@@ -160,14 +142,14 @@ The systems are those of [ACL Summary Tables](ACL%20Summary%20Tables.md) and [AC
 - **Amazon AWS**: in part. [Service control policies](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html), [Resource control policies](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html)
 - **Google Cloud**: in part. [Organization Policy](https://cloud.google.com/resource-manager/docs/organization-policy/overview), [Deny policies](https://cloud.google.com/iam/docs/deny-overview), [Principal Access Boundary policies](https://cloud.google.com/iam/docs/principal-access-boundary-policies), [VPC Service Controls](https://cloud.google.com/vpc-service-controls/docs/overview)
 
-An application server that has no mandatory access control can still be confined **from outside**: on Linux, SELinux or AppArmor can restrict what the process of the server does, as in requirement 3.
+An application server that has no mandatory access control can still be confined **from outside**: on Linux, SELinux or AppArmor can restrict what the process of the server does, as in requirement 2.
 
 ## Why not use mandatory access control everywhere?
 
 Because it has a cost:
 
 - **somebody must write the rules** and assign a label to every resource. A mistake can stop an application that worked;
-- **legitimate operations become more difficult**. With the rule of requirement 2, Alice cannot copy to a public file even a harmless sentence of a confidential document;
+- **legitimate operations become more difficult**. With the rule of requirement 5, Alice cannot copy to a public file even a harmless sentence of a confidential document;
 - **exceptions are inevitable**, and each exception is a point that an attacker can look for.
 
 For this reason, real systems normally use DAC for the everyday sharing of resources, and add a few mandatory rules where a mistake would be most serious.

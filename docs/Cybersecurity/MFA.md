@@ -1,23 +1,22 @@
 ---
 hide:
   - navigation
-  - toc
 ---
 # Multifactor authentication
 
-Message diagrams of five authentication mechanisms: first in a normal login, then under attack. Choose a diagram from the menus; a click on the diagram opens it at full size.
+Message diagrams of five authentication mechanisms: first in a normal login, then under attack with several threat model. Choose a diagram from the menus; a click on the diagram opens it at full size.
 
-The menus work only on the website. In Obsidian, use these links for the normal logins: [SMS](figures-MFA/1-normal/sms.svg), [authenticator app](figures-MFA/1-normal/authenticator-app.svg), [security key](figures-MFA/1-normal/security-key.svg), [smartphone app](figures-MFA/1-normal/smartphone-app.svg), [trusted device](figures-MFA/1-normal/trusted-device.svg). For the attacks, use the links in the [summary](#summary).
+
 
 ## Mechanisms
 
-<div class="mfa" data-kind="mechanisms"></div>
+<div class="mfa" data-kind="mechanisms"><b>[MENU, do not delete]</b> Choose a mechanism: its normal login is shown. The menu appears only on the website.</div>
 
 ## Attacks
 
 The second menu lists only the mechanisms for which there is a diagram with the chosen threat model.
 
-<div class="mfa" data-kind="attacks"></div>
+<div class="mfa" data-kind="attacks"><b>[MENU, do not delete]</b> Choose a threat model and a mechanism: the attack is shown. The menu appears only on the website.</div>
 
 ## Summary
 

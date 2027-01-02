@@ -8,10 +8,10 @@
       
       
       
-        <link rel="canonical" href="https://bartolialberto.github.io/WorkingNotes/Cybersecurity/Access%20Control/ACL%20Framework/">
+        <link rel="canonical" href="https://bartolialberto.github.io/WorkingNotes/Access%20Control/ACL%20Framework/">
       
       
-        <link rel="prev" href="../../Technical%20Quirks/">
+        <link rel="prev" href="../..">
       
       
         <link rel="next" href="../ACL%20Summary%20Tables/">
@@ -20,19 +20,19 @@
         
       
       
-      <link rel="icon" href="../../../bernabeusmall.png">
+      <link rel="icon" href="../../bernabeusmall.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
-        <title>Access Control - Working Notes</title>
+        <title>ACL Framework - Working Notes</title>
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -53,9 +53,11 @@
     
       <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
     
-      <link rel="stylesheet" href="../../../css/custom.css">
+      <link rel="stylesheet" href="../../css/custom.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+      <link rel="stylesheet" href="../../css/compare.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -88,7 +90,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#principle-of-complete-mediation" class="md-skip">
+        <a href="#access-control" class="md-skip">
           Skip to content
         </a>
       
@@ -106,7 +108,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="https://bartoli.inginf.units.it" title="Working Notes" class="md-header__button md-logo" aria-label="Working Notes" data-md-component="logo">
       
-  <img src="../../../bernabeusmall.png" alt="logo">
+  <img src="../../bernabeusmall.png" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -123,7 +125,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Access Control
+              ACL Framework
             
           </span>
         </div>
@@ -205,7 +207,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="https://bartoli.inginf.units.it" title="Working Notes" class="md-nav__button md-logo" aria-label="Working Notes" data-md-component="logo">
       
-  <img src="../../../bernabeusmall.png" alt="logo">
+  <img src="../../bernabeusmall.png" alt="logo">
 
     </a>
     Working Notes
@@ -220,7 +222,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../.." class="md-nav__link">
+      <a href="../.." class="md-nav__link">
         
   
   
@@ -244,490 +246,23 @@
       
   
   
+    
   
   
+  
     
     
     
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
         
           
           <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Corso Principi IA per Ingegneria
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Corso Principi IA per Ingegneria
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../Corso%20Principi%20IA%20per%20Ingegneria/AI%20Intro%20-%20Parte%201/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Parte 1 - Machine Learning
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../Corso%20Principi%20IA%20per%20Ingegneria/AI%20Intro%20-%20Parte%202/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Parte 2 - LLM
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../Corso%20Principi%20IA%20per%20Ingegneria/Array%20e%20Matrici/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Array (Vettori) e Matrici
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-    
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
-        
-          
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Cybersecurity
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Cybersecurity
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../AI%20in%20cybersec/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    AI in Cybersec
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../Crime/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Crime
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../Driver%20abuse/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Driver abuse
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../Economics/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Attack Economics
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../IoC/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    IoC
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../Persistence/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Persistence in Windows
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../Phishing/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Phishing
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../Secure%20Development/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Secure Software Development
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../Secure%20email/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Secure Email
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../Technical%20Quirks/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Technical quirks
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-    
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_11" checked>
-        
-          
-          <label class="md-nav__link" for="__nav_3_11" id="__nav_3_11_label" tabindex="0">
             
   
   
@@ -745,8 +280,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_11_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_3_11">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -777,7 +312,7 @@
   <span class="md-ellipsis">
     
   
-    Access Control
+    ACL Framework
   
 
     
@@ -795,7 +330,7 @@
   <span class="md-ellipsis">
     
   
-    Access Control
+    ACL Framework
   
 
     
@@ -817,6 +352,17 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#access-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Access Control
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#principle-of-complete-mediation" class="md-nav__link">
@@ -896,6 +442,56 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#containers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Containers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expressiveness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expressiveness
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hardware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hardware
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hardware">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-hypothetical-cpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A hypothetical CPU
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -951,6 +547,17 @@
     <span class="md-ellipsis">
       
         Android
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-remarks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key remarks
       
     </span>
   </a>
@@ -1139,6 +746,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../Compare%20the%20systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compare the systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../Mandatory-access-control/" class="md-nav__link">
         
   
@@ -1146,7 +781,7 @@
   <span class="md-ellipsis">
     
   
-    Security requirements that need mandatory access control
+    Mandatory access control
   
 
     
@@ -1216,9 +851,167 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Windows-vs-Linux-ACL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security policy requirements that Windows can express and Linux cannot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corso Principi IA per Ingegneria
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Corso Principi IA per Ingegneria
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Corso%20Principi%20IA%20per%20Ingegneria/AI%20Intro%20-%20Parte%201/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parte 1 - Machine Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Corso%20Principi%20IA%20per%20Ingegneria/AI%20Intro%20-%20Parte%202/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parte 2 - LLM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Corso%20Principi%20IA%20per%20Ingegneria/Array%20e%20Matrici/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Array (Vettori) e Matrici
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1256,7 +1049,7 @@
   <span class="md-ellipsis">
     
   
-    LLM Analyses
+    Cybersecurity
   
 
     
@@ -1272,7 +1065,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    LLM Analyses
+    Cybersecurity
   
 
           </label>
@@ -1285,14 +1078,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../LLM%20Analyses/Accuracy/" class="md-nav__link">
+      <a href="../../Cybersecurity/AI%20in%20cybersec/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Accuracy
+    AI in Cybersec
   
 
     
@@ -1313,14 +1106,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../LLM%20Analyses/Economics%20and%20Technology/" class="md-nav__link">
+      <a href="../../Cybersecurity/Crime/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Economics and Technology
+    Crime
   
 
     
@@ -1341,14 +1134,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../LLM%20Analyses/Hallucinations/" class="md-nav__link">
+      <a href="../../Cybersecurity/Driver%20abuse/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Hallucinations
+    Driver abuse
   
 
     
@@ -1369,14 +1162,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../LLM%20Analyses/Reliability/" class="md-nav__link">
+      <a href="../../Cybersecurity/Economics/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Reliability
+    Attack Economics
   
 
     
@@ -1397,14 +1190,182 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../LLM%20Analyses/Summarization/" class="md-nav__link">
+      <a href="../../Cybersecurity/IoC/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Summarization
+    IoC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Cybersecurity/MFA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multifactor authentication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Cybersecurity/Persistence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Persistence in Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Cybersecurity/Phishing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phishing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Cybersecurity/Secure%20Development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Secure Software Development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Cybersecurity/Secure%20email/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Secure Email
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Cybersecurity/Technical%20Quirks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical quirks
   
 
     
@@ -1450,7 +1411,7 @@
   <span class="md-ellipsis">
     
   
-    LLM Internals
+    LLM Analyses
   
 
     
@@ -1466,7 +1427,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    LLM Internals
+    LLM Analyses
   
 
           </label>
@@ -1479,14 +1440,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../LLM%20Internals/Coding/" class="md-nav__link">
+      <a href="../../LLM%20Analyses/Accuracy/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    LLM and Coding
+    Accuracy
   
 
     
@@ -1507,14 +1468,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../LLM%20Internals/LLM%20Internals/" class="md-nav__link">
+      <a href="../../LLM%20Analyses/Economics%20and%20Technology/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    LLM Internals
+    Economics and Technology
   
 
     
@@ -1535,14 +1496,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../LLM%20Internals/LLM%20and%20Cybersecurity/" class="md-nav__link">
+      <a href="../../LLM%20Analyses/Hallucinations/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    LLM and Cybersecurity
+    Hallucinations
   
 
     
@@ -1563,14 +1524,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../LLM%20Internals/LLM%20vs%20AI%20Agents/" class="md-nav__link">
+      <a href="../../LLM%20Analyses/Reliability/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    LLM vs AI Agents
+    Reliability
   
 
     
@@ -1591,42 +1552,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../LLM%20Internals/Training/" class="md-nav__link">
+      <a href="../../LLM%20Analyses/Summarization/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Training an LLM
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../LLM%20Internals/Vulnerability/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Vulnerability search
+    Summarization
   
 
     
@@ -1672,7 +1605,7 @@
   <span class="md-ellipsis">
     
   
-    TLS
+    LLM Internals
   
 
     
@@ -1688,7 +1621,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    TLS
+    LLM Internals
   
 
           </label>
@@ -1701,14 +1634,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../TLS/AitM%20-%20HTTPS/" class="md-nav__link">
+      <a href="../../LLM%20Internals/Coding/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    TLS and HTTPS
+    LLM and Coding
   
 
     
@@ -1729,14 +1662,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../TLS/QUIC/" class="md-nav__link">
+      <a href="../../LLM%20Internals/LLM%20Internals/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    QUIC and HTTP/3
+    LLM Internals
   
 
     
@@ -1757,14 +1690,98 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../TLS/Understanding_MITM_proxies_with_HTTPS/" class="md-nav__link">
+      <a href="../../LLM%20Internals/LLM%20and%20Cybersecurity/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Understanding MITM proxies with HTTPS
+    LLM and Cybersecurity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LLM%20Internals/LLM%20vs%20AI%20Agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM vs AI Agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LLM%20Internals/Training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Training an LLM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LLM%20Internals/Vulnerability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vulnerability search
   
 
     
@@ -1810,7 +1827,7 @@
   <span class="md-ellipsis">
     
   
-    Threat Modeling
+    TLS
   
 
     
@@ -1823,6 +1840,144 @@
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    TLS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../TLS/AitM%20-%20HTTPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TLS and HTTPS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../TLS/QUIC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    QUIC and HTTP/3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../TLS/Understanding_MITM_proxies_with_HTTPS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Understanding MITM proxies with HTTPS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat Modeling
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1839,7 +1994,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../Threat%20Modeling/Methodology%201/" class="md-nav__link">
+      <a href="../../Threat%20Modeling/Methodology%201/" class="md-nav__link">
         
   
   
@@ -1867,7 +2022,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../Threat%20Modeling/Methodology%202/" class="md-nav__link">
+      <a href="../../Threat%20Modeling/Methodology%202/" class="md-nav__link">
         
   
   
@@ -1895,7 +2050,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../Threat%20Modeling/STRIDE%20-%20Definitions/" class="md-nav__link">
+      <a href="../../Threat%20Modeling/STRIDE%20-%20Definitions/" class="md-nav__link">
         
   
   
@@ -1923,7 +2078,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../Threat%20Modeling/Threat%20Dragon%20vs%20pytm/" class="md-nav__link">
+      <a href="../../Threat%20Modeling/Threat%20Dragon%20vs%20pytm/" class="md-nav__link">
         
   
   
@@ -1959,10 +2114,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_5" >
         
           
-          <label class="md-nav__link" for="__nav_7_5" id="__nav_7_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_8_5" id="__nav_8_5_label" tabindex="0">
             
   
   
@@ -1980,8 +2135,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1998,7 +2153,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../Threat%20Modeling/Example%20-%20Chrome/Vivaldi%20DFD/" class="md-nav__link">
+      <a href="../../Threat%20Modeling/Example%20-%20Chrome/Vivaldi%20DFD/" class="md-nav__link">
         
   
   
@@ -2026,7 +2181,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../Threat%20Modeling/Example%20-%20Chrome/Vivaldi%20DLL%20Summary/" class="md-nav__link">
+      <a href="../../Threat%20Modeling/Example%20-%20Chrome/Vivaldi%20DLL%20Summary/" class="md-nav__link">
         
   
   
@@ -2054,7 +2209,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../Threat%20Modeling/Example%20-%20Chrome/threat-analysis-chrome-stages/" class="md-nav__link">
+      <a href="../../Threat%20Modeling/Example%20-%20Chrome/threat-analysis-chrome-stages/" class="md-nav__link">
         
   
   
@@ -2098,10 +2253,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_6" >
         
           
-          <label class="md-nav__link" for="__nav_7_6" id="__nav_7_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_8_6" id="__nav_8_6_label" tabindex="0">
             
   
   
@@ -2119,8 +2274,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2137,7 +2292,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../Threat%20Modeling/Example%20-%20Same%20Zone/Threat%20Analysis%20-%20Same%20Zone/" class="md-nav__link">
+      <a href="../../Threat%20Modeling/Example%20-%20Same%20Zone/Threat%20Analysis%20-%20Same%20Zone/" class="md-nav__link">
         
   
   
@@ -2173,10 +2328,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_6_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_6_2" >
         
           
-          <label class="md-nav__link" for="__nav_7_6_2" id="__nav_7_6_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_8_6_2" id="__nav_8_6_2_label" tabindex="0">
             
   
   
@@ -2194,8 +2349,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_7_6_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7_6_2">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_8_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_6_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2212,7 +2367,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../Threat%20Modeling/Example%20-%20Same%20Zone/Input/" class="md-nav__link">
+      <a href="../../Threat%20Modeling/Example%20-%20Same%20Zone/Input/" class="md-nav__link">
         
   
   
@@ -2256,10 +2411,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_6_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_6_3" >
         
           
-          <label class="md-nav__link" for="__nav_7_6_3" id="__nav_7_6_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_8_6_3" id="__nav_8_6_3_label" tabindex="0">
             
   
   
@@ -2277,8 +2432,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_7_6_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7_6_3">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_8_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_6_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2295,7 +2450,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../Threat%20Modeling/Example%20-%20Same%20Zone/Output%20-%20Threat%20Dragon/" class="md-nav__link">
+      <a href="../../Threat%20Modeling/Example%20-%20Same%20Zone/Output%20-%20Threat%20Dragon/" class="md-nav__link">
         
   
   
@@ -2339,10 +2494,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_6_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_6_4" >
         
           
-          <label class="md-nav__link" for="__nav_7_6_4" id="__nav_7_6_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_8_6_4" id="__nav_8_6_4_label" tabindex="0">
             
   
   
@@ -2360,8 +2515,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_7_6_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7_6_4">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_8_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_6_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2378,7 +2533,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../Threat%20Modeling/Example%20-%20Same%20Zone/Output%20-%20pytm/" class="md-nav__link">
+      <a href="../../Threat%20Modeling/Example%20-%20Same%20Zone/Output%20-%20pytm/" class="md-nav__link">
         
   
   
@@ -2437,10 +2592,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
         
           
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
             
   
   
@@ -2458,8 +2613,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2476,7 +2631,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../Windows/Application%20Control/" class="md-nav__link">
+      <a href="../../Windows/Application%20Control/" class="md-nav__link">
         
   
   
@@ -2504,7 +2659,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../Windows/Credential%20Storage/" class="md-nav__link">
+      <a href="../../Windows/Credential%20Storage/" class="md-nav__link">
         
   
   
@@ -2532,7 +2687,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../Windows/Integrity%201/" class="md-nav__link">
+      <a href="../../Windows/Integrity%201/" class="md-nav__link">
         
   
   
@@ -2560,7 +2715,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../Windows/WinRM%20and%20PsExec/" class="md-nav__link">
+      <a href="../../Windows/WinRM%20and%20PsExec/" class="md-nav__link">
         
   
   
@@ -2611,6 +2766,17 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#access-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Access Control
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#principle-of-complete-mediation" class="md-nav__link">
@@ -2690,6 +2856,56 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#containers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Containers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expressiveness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expressiveness
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hardware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hardware
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hardware">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-hypothetical-cpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A hypothetical CPU
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2745,6 +2961,17 @@
     <span class="md-ellipsis">
       
         Android
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-remarks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key remarks
       
     </span>
   </a>
@@ -2906,8 +3133,11 @@
 
 
 
-<h1 id="access-control">Access Control</h1>
+  <h1>ACL Framework</h1>
+
+<h2 id="access-control">Access Control</h2>
 <p>The following sections describe a general framework and then examples of several systems. Examples are meant to be illustrative, not exhaustive.</p>
+<p>The page <a href="../Compare%20the%20systems/">Compare the systems</a> shows the diagrams of any two systems side by side.</p>
 <p>While the general framework has a clean structuring, real systems are much more complex. They use different names for similar concepts, identical names for different concepts, apply a mix of the various components and mechanisms of the general framework.</p>
 <p>Violations of the <strong>least-privilege principle</strong> are described in terms of <strong>needs</strong> of persons and applications:</p>
 <ul>
@@ -2933,6 +3163,14 @@
 <p>An identity is meaningful only within its system: <code>alice</code> in Linux and <code>alice</code> in PostgreSQL are two different identities, even if they correspond to the same person.</p>
 <p>Each section specifies what an identity corresponds to in that system. Many systems keep a record for each identity, called <em>account</em>.</p>
 <p>A <strong>group</strong> is a set of identities.</p>
+<blockquote>
+<p><strong>Beware of the word <em>subject</em>.</strong></p>
+<ul>
+<li>When a request (a subject) carries a JWT token, the part of the token containing the identity string is called "subject" (field <code>sub</code>).</li>
+<li>X.509 certificates are often used, by both clients and servers, for <em>authentication</em>, which is a different problem from access control (<em>authorization</em>). The part of a certificate containing the string that will typically be used as identity in subsequent interactions is called "subject" (field <em>Subject</em> or <em>Subject Alternative Name</em>).</li>
+<li>In access control (<em>authorization</em>), a subject is an active entity, not a string or another form of identifier.</li>
+</ul>
+</blockquote>
 <h3 id="subject-operation-resource">Subject, operation, resource</h3>
 <ul>
 <li><strong>Subject</strong>: the active entity that issues the operation, such as a process or a request. A subject is associated with an identity or, in some systems, with <strong>no identity</strong>. A subject has one or more <strong>attributes</strong>: what the reference monitor knows about the subject and can use for deciding. The most important is the identity; others may be groups, roles or the network address.</li>
@@ -2983,11 +3221,14 @@
 <li>in some systems, whether the entry <strong>allows</strong> or <strong>denies</strong> them.</li>
 </ul>
 <p>The reference monitor compares the attributes of the subject with the "who" of the entries. This is why attributes such as groups and roles are important: with an entry for group <code>staff</code>, there is no need for one entry for each member.</p>
+<p>When several entries apply to the same subject, each system has its own rule for combining them: for example, adding all the rights allowed, or considering only the first entry that applies.</p>
+<p>In some systems a resource has an <strong>owner</strong>, an identity that can change its ACL.</p>
 <p>An ACL answers easily the question "who can access this resource?". The question "which resources can be accessed by this identity?" requires examining the ACLs of all the resources.</p>
 <h3 id="identity-based-rights-stored-with-the-identity">Identity-based rights: stored with the identity</h3>
 <p>The alternative is to store with each identity a <strong>row</strong> of the matrix. The row of <code>bob</code> is: <code>report.txt</code> → read; <code>plan.txt</code> → read, write. We call these access rights <strong>identity-based rights</strong>; textbooks call the row <em>capability list</em>. They are <strong>not an ACL</strong>. The easy and difficult questions are exchanged.</p>
 <p>Some systems use ACLs, others identity-based rights, others both.</p>
 <p>Do not confuse identity-based rights with <strong>attributes</strong>, such as groups and roles, which are also stored with the identity. An attribute says <em>who</em> the subject is, and has no effect until an ACL mentions it. An identity-based right says <em>what</em> the subject can do.</p>
+<p>The word <em>role</em> has different meanings in different systems: a set of identities, as in Tomcat; a single identity, as in AWS; a <strong>set of access rights</strong>, as in Google Cloud. In PostgreSQL, both identities and groups are called roles.</p>
 <h3 id="privileges-rights-on-the-whole-system">Privileges: rights on the whole system</h3>
 <p>A <strong>privilege</strong> is a right that does not refer to a specific resource, but to the <strong>whole system</strong>. It is not a cell of the access matrix. A privilege can:</p>
 <ul>
@@ -2995,11 +3236,121 @@
 <li>allow an operation that <strong>does not concern a single resource</strong>: for example, shutting down the computer.</li>
 </ul>
 <p>Privileges are stored with the identity or with its groups. </p>
+<h3 id="containers">Containers</h3>
+<p>A <strong>container</strong> is a resource that contains other resources, such as a folder or a project. In some systems, the entries of a container also apply to its content (<strong>inheritance</strong>). In others, each resource has only its own ACL.</p>
+<p>With inheritance, a single entry can give access to many resources, including future ones.</p>
+<h3 id="expressiveness">Expressiveness</h3>
+<p>In principle, each cell of the access matrix could contain any set of access rights, independently of all the other cells. In practice, this is not the case: some policies cannot be specified at all, others can be specified only with difficulty.</p>
+<p><strong>Constraints</strong>: no configuration satisfies the policy.</p>
+<ul>
+<li><strong>Operations that cannot be distinguished.</strong> Operations that depend on the same access right can only be allowed or denied together. In Linux, the right <code>w</code> on a file allows both adding data at the end and modifying the existing data: an ACL cannot allow only the former.</li>
+<li><strong>Decisions that cannot be assigned.</strong> In Linux, only the owner of a resource and <code>root</code> can change its ACL. This ability cannot be given to other identities, nor taken away from the owner.</li>
+</ul>
+<p><strong>Difficulties</strong>: a configuration exists, but it is inconvenient and easy to get wrong.</p>
+<ul>
+<li><strong>Exceptions.</strong> Consider the policy "all the members of the group, except <code>bob</code>". If the system can <strong>deny</strong> an access right explicitly, as in Windows, one more entry is enough. If it can only allow, as in PostgreSQL, one must create another group without <code>bob</code>, and keep the two groups aligned whenever a member changes.</li>
+</ul>
+<p>The <strong>expressiveness</strong> of a system is the set of security policies that can be specified in it. It depends only on the constraints, not on the difficulties. In practice, however, difficulties matter too: a configuration that is difficult to write often ends up giving more access rights than necessary.</p>
+<p>Different systems have different expressiveness. <a href="../Windows-vs-Linux-ACL/">Windows vs Linux</a> describes 5 realistic requirements that can be satisfied with the ACLs of Windows, but not with those of Linux. More expressiveness is not necessarily an advantage: it also makes it more difficult to understand who can do what (see <a href="../Windows-ACL-complexity/">Windows ACL complexity</a>). </p>
+<h2 id="hardware">Hardware</h2>
+<h3 id="a-hypothetical-cpu">A hypothetical CPU</h3>
+<p>This system does not exist, but it is similar to real ones. It is the simplest example of the general framework: two subjects, one kind of resource, three operations.</p>
+<p><img alt="A hypothetical CPU: a circuit between the privilege level and the memory pages" src="../figures/hypothetical-cpu.svg" /></p>
+<ul>
+<li><strong>Reference monitor</strong>: a hardware device, conceptually placed between the CPU and the memory, through which every access to memory passes. It allows an operation only if the ACL of the page gives the corresponding right to the current level.</li>
+<li><strong>Subject</strong>: the <strong>privilege level</strong> at which the CPU is executing, <code>high</code> or <code>low</code>. The operating system is executed at level <code>high</code>, all the other programs at level <code>low</code>.</li>
+<li><strong>Identity</strong>: the level itself. </li>
+<li><strong>Attributes of the subject</strong>: only the level.</li>
+<li><strong>Resource</strong>: a <strong>memory page</strong>, that is, a block of memory of fixed size, such as 4096 bytes.</li>
+<li><strong>Operation</strong>: read (<code>R</code>), write (<code>W</code>) or execute (<code>X</code>), that is, fetch an instruction from the page in order to execute it.</li>
+<li><strong>Access right</strong>: <code>R</code>, <code>W</code> or <code>X</code>. Each operation requires exactly the right with the same name.</li>
+<li><strong>ACL</strong>: every page has one, with two entries: the rights of <code>high</code> and those of <code>low</code>.</li>
+<li><strong>How it is specified</strong>: the ACLs are stored in memory, in some pages that only <code>high</code> can write. The operating system can thus change them, the other programs cannot. This protects the reference monitor from tampering.</li>
+<li><strong>Complete mediation</strong>: the check occurs at <strong>every</strong> access, including the fetch of each instruction. </li>
+</ul>
+<p><strong>IMPORTANT</strong> The privilege level of the CPU has <strong>nothing</strong> to do with the concept of privilege at the operating system level. <strong>Hardware</strong> and <strong>operating system</strong> are <strong>different</strong> abstraction levels. A process that runs with high privilege (e.g., because it is associated with the <code>root</code> account) has the CPU that runs with either <code>low</code> privilege or <code>high</code> privilege depending on the code being executed (user program or system call); whenever that process will issue a system call, the corresponding request will be granted by the operating system.</p>
+<p>The access matrix is so small that it can be written in full. Each column is the ACL of a page:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Code of the operating system</th>
+<th>Data of the operating system</th>
+<th>Pages with the ACLs</th>
+<th>Code of a program</th>
+<th>Data of a program</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>high</code></strong></td>
+<td><code>R</code>, <code>X</code></td>
+<td><code>R</code>, <code>W</code></td>
+<td><code>R</code>, <code>W</code></td>
+<td><code>R</code></td>
+<td><code>R</code>, <code>W</code></td>
+</tr>
+<tr>
+<td><strong><code>low</code></strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td><code>R</code>, <code>X</code></td>
+<td><code>R</code>, <code>W</code></td>
+</tr>
+</tbody>
+</table>
+<p>Level <code>high</code> cannot execute the code of a program: the operating system thus cannot be deceived into executing, at level <code>high</code>, instructions written by others.</p>
+<h4 id="from-operations-to-access-rights">From operations to access rights</h4>
+<p>The correspondence between operations and access rights is one-to-one. In most of the systems described below it is not. However, a single instruction of a program may consist of several operations. The program is executed at level <code>low</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Instruction</th>
+<th>Operations and access rights required</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Copy a value from memory to the CPU</td>
+<td><code>X</code> on the page of the instruction<br><code>R</code> on the page of the value</td>
+<td>Every instruction requires at least <code>X</code>, because the CPU must fetch it.</td>
+</tr>
+<tr>
+<td>Add 1 to a value in memory</td>
+<td><code>X</code> on the page of the instruction<br><code>R</code> and <code>W</code> on the page of the value</td>
+<td>The CPU reads the value, adds 1 and writes the result: two operations on the same page.</td>
+</tr>
+<tr>
+<td>Jump to an instruction in a page with data</td>
+<td><code>X</code> on the page with data</td>
+<td>Denied: the page has only <code>R</code> and <code>W</code>. It does not matter whether the content looks like an instruction.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="example-of-least-privilege-violation">Example of least-privilege violation</h4>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Example</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Page with data received from the network</td>
+<td><code>low</code>: <code>R</code>, <code>W</code>, <code>X</code></td>
+<td><strong>Need:</strong> a program writes the data in the page and reads them.<br><strong>Excess:</strong> the program can also execute the content of the page.<br><strong>Risk:</strong> an attacker sends data that are in fact instructions and, by exploiting a vulnerability of the program, makes the CPU execute them.<br><strong>Better:</strong> <code>low</code>: <code>R</code>, <code>W</code></td>
+</tr>
+</tbody>
+</table>
 <h2 id="operating-systems">Operating systems</h2>
 <h3 id="linux">Linux</h3>
 <p><img alt="Linux: the kernel between processes and files" src="../figures/linux.svg" /></p>
 <ul>
-<li><strong>Reference monitor</strong>: the kernel. It uses only one entry of the ACL of the resource, the first that matches the subject in this order: the owner, another single identity, a group, all the others. If the subject belongs to several groups in the ACL, one that gives the right is enough.</li>
+<li><strong>Reference monitor</strong>: the kernel. It uses only one kind of entry of the ACL of the resource, the first that matches the subject in this order: the owner, another single identity, the groups, all the others. If the subject belongs to several groups in the ACL, one that gives all the rights requested is enough (see <a href="#how-several-entries-are-combined-in-linux">below</a>).</li>
 <li><strong>Identity</strong>: a number, called <strong>UID</strong>. Its real counterpart is the <em>user account</em> of a person (<code>alice</code>), of a service (<code>www-data</code> for the web server) or of the administrator (<code>root</code>, UID 0). Commands show the name instead of the number.</li>
 <li><strong>Subject</strong>: a process. It is always associated with an identity, normally inherited from the process that created it.</li>
 <li><strong>Attributes of the subject</strong>: the UID, the identifiers of its groups (GIDs) and the capabilities, if any.</li>
@@ -3017,7 +3368,64 @@
 <li><strong>Complete mediation</strong>: the check occurs when a file is <strong>opened</strong>, not at each later read or write. If a right is removed, the processes that have already opened the file can continue to use it. The checks are avoided by whoever can read the disk without passing through its files, for example by connecting it to another computer.</li>
 <li><strong>Differences</strong>: some operations depend on who <strong>owns</strong> the resource, not on <code>rwx</code>. For example, only the owner (or <code>root</code>) can change the ACL of a file.</li>
 </ul>
-<h4 id="from-operations-to-access-rights">From operations to access rights</h4>
+<h4 id="how-several-entries-are-combined-in-linux">How several entries are combined in Linux</h4>
+<p>Several entries of an ACL may concern the same process: for example, one for its identity and others for its groups. The <strong>order in which the entries are written does not matter</strong>. What matters is the <strong>kind</strong> of entry. When a process asks for some rights, for example <code>r</code> and <code>w</code> together, the kernel follows these steps:</p>
+<ol>
+<li>If the process has the identity of the <strong>owner</strong>, only the entry of the owner counts.</li>
+<li>Otherwise, if there is an entry for that <strong>single identity</strong>, only that entry counts.</li>
+<li>Otherwise, if the process belongs to one or more <strong>groups</strong> in the ACL, only the entries of those groups count. The access is allowed if at least one of them contains <strong>all</strong> the rights requested.</li>
+<li>Otherwise, the entry for <strong>all the others</strong> counts.</li>
+</ol>
+<p>The first step that applies is final: if its answer is "denied", the kernel does not go on to the next ones. Two remarks:</p>
+<ul>
+<li><strong>Mask</strong>: when there are additional entries, the ACL also contains a <em>mask</em>, that is, the maximum set of rights that steps 2 and 3 can give. It does not limit the owner, nor all the others.</li>
+<li><strong><code>root</code></strong>: these steps do not limit its reading and writing.</li>
+</ul>
+<p>Some examples of entries in conflict:</p>
+<table>
+<thead>
+<tr>
+<th>ACL</th>
+<th>Result</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two entries for <code>dave</code></td>
+<td>Impossible</td>
+<td>There is at most one entry for each identity or group. <code>setfacl -m</code> replaces the existing one.</td>
+</tr>
+<tr>
+<td><code>dave: r--</code><br><code>Editors: rw-</code><br>Dave is in <code>Editors</code></td>
+<td>Dave can only read</td>
+<td>Step 2 comes before step 3: the entry for the single identity prevails, <strong>even if it gives less</strong>.</td>
+</tr>
+<tr>
+<td><code>Editors: rw-</code><br><code>Interns: r--</code><br>Bob is in both groups</td>
+<td>Bob can read and write</td>
+<td>One group that gives the rights is enough. The entry of <code>Interns</code> takes nothing away.</td>
+</tr>
+<tr>
+<td><code>GroupA: r--</code><br><code>GroupB: -w-</code><br>Bob is in both groups</td>
+<td>Bob can open the file for reading or for writing, but <strong>not for both together</strong></td>
+<td>The rights of different groups are not added: no single entry contains both.</td>
+</tr>
+<tr>
+<td>Owner <code>alice: ---</code><br><code>Staff: r--</code><br>Alice is in <code>Staff</code></td>
+<td>Alice cannot read</td>
+<td>Step 1 is final. As the owner, however, she can change the ACL.</td>
+</tr>
+<tr>
+<td><code>Staff: ---</code><br>all the others: <code>r--</code></td>
+<td>The members of <code>Staff</code> cannot read, everybody else can</td>
+<td>Step 3 is final: the members of <code>Staff</code> do not reach step 4.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="diagrams-who-and-what">Diagrams: who and what</h4>
+<p>Two diagrams show <strong>who</strong> can do what on a file: <a href="../figures/linux-simple-who.svg">with only the three basic entries</a> and <a href="../figures/linux-who.svg">with additional entries</a>. A third one shows <a href="../figures/linux-what.svg"><strong>what</strong> each operation requires</a>. The symbols are explained in <a href="../ACL%20Summary%20Tables/">How to read the diagrams</a>.</p>
+<h4 id="from-operations-to-access-rights_1">From operations to access rights</h4>
 <p>The file is <code>/home/alice/report.txt</code>. "Path" means all the directories to pass through in order to reach the resource.</p>
 <table>
 <thead>
@@ -3115,11 +3523,11 @@
 </tr>
 </tbody>
 </table>
-<p>Sources: <a href="https://man7.org/linux/man-pages/man7/inode.7.html">file mode</a>, <a href="https://man7.org/linux/man-pages/man1/setfacl.1.html">setfacl</a>, <a href="https://docs.docker.com/engine/install/linux-postinstall/">Docker group</a>, <a href="https://docs.docker.com/engine/security/">Docker security</a>, <a href="https://man7.org/linux/man-pages/man7/path_resolution.7.html">path and permission checks</a>, <a href="https://man7.org/linux/man-pages/man2/open.2.html">open</a>, <a href="https://man7.org/linux/man-pages/man2/unlink.2.html">unlink</a>.</p>
+<p>Sources: <a href="https://man7.org/linux/man-pages/man7/inode.7.html">file mode</a>, <a href="https://man7.org/linux/man-pages/man1/setfacl.1.html">setfacl</a>, <a href="https://man7.org/linux/man-pages/man5/acl.5.html">check of the entries</a>, <a href="https://docs.docker.com/engine/install/linux-postinstall/">Docker group</a>, <a href="https://docs.docker.com/engine/security/">Docker security</a>, <a href="https://man7.org/linux/man-pages/man7/path_resolution.7.html">path and permission checks</a>, <a href="https://man7.org/linux/man-pages/man2/open.2.html">open</a>, <a href="https://man7.org/linux/man-pages/man2/unlink.2.html">unlink</a>.</p>
 <h3 id="windows">Windows</h3>
 <p><img alt="Windows: the kernel between processes and securable objects" src="../figures/windows.svg" /></p>
 <ul>
-<li><strong>Reference monitor</strong>: a component of the kernel, which Microsoft calls <em>Security Reference Monitor</em>. For services, the program that manages them performs the same check. It examines the entries of the ACL in order, until all the rights requested are allowed or one is denied. A right that no entry mentions is denied.</li>
+<li><strong>Reference monitor</strong>: a component of the kernel, which Microsoft calls <em>Security Reference Monitor</em>. For services, the program that manages them performs the same check. It examines the entries of the ACL in order, until all the rights requested are allowed or one is denied. A right that no entry mentions is denied (see <a href="#how-several-entries-are-combined-in-windows">below</a>).</li>
 <li><strong>Identity</strong>: a string called <strong>SID</strong>. Commands show a name instead, such as <code>CORP\Bob</code>, where <code>CORP</code> is the domain, that is, the organization. Its real counterpart is one of the following:<ul>
 <li>a <em>user account</em>, for a person;</li>
 <li>a <em>service account</em>, for a program that works without a person; <code>SYSTEM</code> is the most powerful one;</li>
@@ -3131,7 +3539,7 @@
 <li><strong>Resource</strong>: a <em>securable object</em>: a file, a folder, a registry key, a service and others.</li>
 <li><strong>Operation</strong>: a call to a Windows function, such as <code>CreateFile</code> (which also opens existing files) or <code>DeleteFile</code>. When opening a resource, the process declares which access rights it wants.</li>
 <li><strong>Access right</strong>: it depends on the kind of resource. For files and folders, <code>icacls</code> uses <code>R</code> read, <code>W</code> write, <code>RX</code> read and execute, <code>M</code> modify (read, write, execute and delete), <code>D</code> delete. A service has other rights, such as start and stop.</li>
-<li><strong>ACL</strong>: every resource can have one. Each entry <strong>allows</strong> or <strong>denies</strong> some rights to an identity or group; denies normally come first. Files and folders can inherit entries from the folder that contains them.</li>
+<li><strong>ACL</strong>: every resource can have one. Each entry <strong>allows</strong> or <strong>denies</strong> some rights to an identity or group. Files and folders can inherit entries from the folder that contains them. The entries written directly on the resource (<em>explicit</em>) come before the inherited ones; within each of the two parts, denies normally come first. A deny thus prevails over the allows of the same part, but an explicit allow prevails over an inherited deny.</li>
 <li><strong>Identity-based rights</strong>: none.</li>
 <li><strong>Privileges</strong>: Windows uses exactly this name. They are stored on each computer, for identities and groups. Some avoid the ACLs, such as the privilege of backup, which allows reading any file. Others allow operations on the whole system, such as shutting down the computer.</li>
 <li><strong>How it is specified</strong>: the ACL of files, with the command <code>icacls</code> or with the window "Properties"; <code>(OI)(CI)</code> means that files and subfolders inherit the entry. Privileges, with the security policies of the computer or by inserting an identity in a group that has them. The <code>icacls</code> commands below are written for the Command Prompt.</li>
@@ -3139,7 +3547,75 @@
 <li><strong>Differences</strong>: the <strong>owner</strong> of a resource can, by default, change its ACL, even if no entry says so. An entry for the special group <code>Owner Rights</code> can remove this right.</li>
 </ul>
 <p>These rules are precise, but understanding who can do what on a given resource is difficult: see <a href="../Windows-ACL-complexity/">Why it is difficult to know who can do what in Windows</a>.</p>
-<h4 id="from-operations-to-access-rights_1">From operations to access rights</h4>
+<h4 id="how-several-entries-are-combined-in-windows">How several entries are combined in Windows</h4>
+<p>In Windows, the <strong>order of the entries in the ACL matters</strong>, while the kind of entry does not: an entry for a single identity has no precedence over one for a group. When a process asks for some rights, for example read and write together, the kernel examines the entries one at a time, in the order of the list. It considers only those that concern the identity of the process or one of its groups:</p>
+<ol>
+<li>If the entry <strong>denies</strong> one of the rights requested, and no previous entry has allowed it, the access is denied.</li>
+<li>If the entry <strong>allows</strong> some of the rights requested, they are added to those already allowed. When all the rights requested are allowed, the access is allowed.</li>
+<li>If the list ends and some of the rights requested have not been allowed, the access is denied.</li>
+</ol>
+<p>The result thus depends on who writes the list. The tools of Windows, such as <code>icacls</code>, use this order:</p>
+<ol>
+<li>explicit entries that deny;</li>
+<li>explicit entries that allow;</li>
+<li>inherited entries that deny, then those that allow. The entries of the nearest folder come before those of the folders above it.</li>
+</ol>
+<p>Three remarks:</p>
+<ul>
+<li><strong>Other programs</strong> could write the entries in a different order. The kernel does not correct it: an allow written before a deny prevails.</li>
+<li><strong>No ACL</strong>: a resource with no ACL at all can be accessed by everybody. If the ACL exists but is empty, no entry allows anything.</li>
+<li><strong>Privileges and owner</strong>: some privileges avoid these steps. The owner can, by default, read and change the ACL, whatever the entries say.</li>
+</ul>
+<p>Some examples of entries in conflict, similar to those of Linux. The entries are in the usual order:</p>
+<table>
+<thead>
+<tr>
+<th>ACL</th>
+<th>Result</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Explicit: <code>dave</code> allow Read<br>Explicit: <code>dave</code> allow Write</td>
+<td>Dave can read and write</td>
+<td>There can be several entries for the same identity. Their rights are added.</td>
+</tr>
+<tr>
+<td>Explicit: <code>dave</code> allow Read<br>Explicit: <code>Editors</code> allow Modify<br>Dave is in <code>Editors</code></td>
+<td>Dave can also modify</td>
+<td>The rights are added. In Linux, the entry of <code>dave</code> would prevail. Here, limiting Dave requires a deny.</td>
+</tr>
+<tr>
+<td>Explicit: <code>Interns</code> <strong>deny</strong> Write<br>Explicit: <code>Editors</code> allow Modify<br>Bob is in both groups</td>
+<td>Bob can read, but not write</td>
+<td>The deny comes first. If Bob asks for read and write together, the whole request is denied.</td>
+</tr>
+<tr>
+<td>Explicit: <code>frank</code> allow Modify<br>Inherited: <code>Interns</code> <strong>deny</strong> Write<br>Frank is in <code>Interns</code></td>
+<td>Frank can read and write</td>
+<td>The explicit allow comes before the inherited deny.</td>
+</tr>
+<tr>
+<td>Explicit: <code>GroupA</code> allow Read<br>Explicit: <code>GroupB</code> allow Write<br>Bob is in both groups</td>
+<td>Bob can read and write, <strong>also together</strong></td>
+<td>The rights of different groups are added. In Linux they are not.</td>
+</tr>
+<tr>
+<td>Explicit: <code>Staff</code> allow Read<br>Alice is the owner, not in <code>Staff</code></td>
+<td>Alice cannot read</td>
+<td>No entry concerns her. As the owner, however, she can change the ACL.</td>
+</tr>
+<tr>
+<td>Explicit: <code>Everyone</code> allow Read</td>
+<td>The members of <code>Staff</code> can read too</td>
+<td>Excluding them requires a deny. In Linux, an entry for <code>Staff</code> without rights is enough.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="diagrams-who-and-what_1">Diagrams: who and what</h4>
+<p>Two diagrams show <strong>who</strong> can do what on a file: <a href="../figures/windows-simple-who.svg">with a simple ACL</a> and <a href="../figures/windows-who.svg">with explicit and inherited entries</a>. A third one shows <a href="../figures/windows-what.svg"><strong>what</strong> each operation requires</a>. The symbols are explained in <a href="../ACL%20Summary%20Tables/">How to read the diagrams</a>.</p>
+<h4 id="from-operations-to-access-rights_2">From operations to access rights</h4>
 <table>
 <thead>
 <tr>
@@ -3258,7 +3734,9 @@
 </li>
 <li><strong>Differences</strong>: <strong>identities and groups are themselves resources</strong>, with their own ACLs. Whoever can modify a group, or reset the password of an identity, can thus obtain access rights on other resources.</li>
 </ul>
-<h4 id="from-operations-to-access-rights_2">From operations to access rights</h4>
+<h4 id="diagrams-who-and-what_2">Diagrams: who and what</h4>
+<p>The first diagram shows <a href="../figures/active-directory-who.svg"><strong>who</strong> can do what on one resource</a>, the second <a href="../figures/active-directory-what.svg"><strong>what</strong> each operation requires</a>. The symbols are explained in <a href="../ACL%20Summary%20Tables/">How to read the diagrams</a>.</p>
+<h4 id="from-operations-to-access-rights_3">From operations to access rights</h4>
 <p>The commands are PowerShell commands.</p>
 <table>
 <thead>
@@ -3384,7 +3862,9 @@
 </ul>
 </li>
 </ul>
-<h4 id="from-operations-to-access-rights_3">From operations to access rights</h4>
+<h4 id="diagrams-who-and-what_3">Diagrams: who and what</h4>
+<p>The first diagram shows <a href="../figures/android-who.svg"><strong>who</strong> can do what on one resource</a>, the second <a href="../figures/android-what.svg"><strong>what</strong> each operation requires</a>. The symbols are explained in <a href="../ACL%20Summary%20Tables/">How to read the diagrams</a>.</p>
+<h4 id="from-operations-to-access-rights_4">From operations to access rights</h4>
 <p>The commands are actions of the person in the app; the requests are the calls that the app makes to Android, in simplified form.</p>
 <table>
 <thead>
@@ -3483,6 +3963,12 @@
 </tbody>
 </table>
 <p>Sources: <a href="https://developer.android.com/guide/topics/permissions/overview">kinds of permissions</a>, <a href="https://developer.android.com/training/permissions/requesting">requesting permissions</a>, <a href="https://source.android.com/docs/security/app-sandbox">isolation of apps</a>, <a href="https://developer.android.com/develop/sensors-and-location/location/permissions">position</a>, <a href="https://developer.android.com/reference/android/provider/MediaStore">camera</a>, <a href="https://developer.android.com/guide/topics/manifest/provider-element">providers</a>, <a href="https://developer.android.com/training/data-storage/shared/photo-picker">photo picker</a>, <a href="https://developer.android.com/reference/android/accessibilityservice/AccessibilityService">accessibility services</a>.</p>
+<h3 id="key-remarks">Key remarks</h3>
+<ul>
+<li><strong>Windows vs Linux</strong>: some realistic security requirements can be satisfied with the ACLs of Windows, but not with those of Linux. See <a href="../Windows-vs-Linux-ACL/">Security policy requirements that Windows can express and Linux cannot</a>. Two drawings show the essential differences directly: <a href="../figures/compare-who.svg">who can do what</a> and <a href="../figures/compare-what.svg">operations and access rights</a>.</li>
+<li><strong>Windows ACL complexity</strong>: the rules of Windows are precise, but finding out who can access a given file is very difficult. See <a href="../Windows-ACL-complexity/">Why it is difficult to know who can do what</a>.</li>
+<li><strong>Windows AD complexity</strong>: in Active Directory, an attacker can combine access rights that seem harmless, and obtain powerful ones step by step. See <a href="../Windows%20AD-ACL-complexity%201/">From complexity to privilege escalation</a>.</li>
+</ul>
 <h2 id="application-servers">Application servers</h2>
 <h3 id="postgresql">PostgreSQL</h3>
 <p>PostgreSQL is a database server. All the tables below are in the schema <code>teaching</code>; a schema is a container of tables, similar to a folder.</p>
@@ -3506,7 +3992,9 @@
 </ul>
 </li>
 </ul>
-<h4 id="from-operations-to-access-rights_4">From operations to access rights</h4>
+<h4 id="diagrams-who-and-what_4">Diagrams: who and what</h4>
+<p>The first diagram shows <a href="../figures/postgresql-who.svg"><strong>who</strong> can do what on one resource</a>, the second <a href="../figures/postgresql-what.svg"><strong>what</strong> each operation requires</a>. The symbols are explained in <a href="../ACL%20Summary%20Tables/">How to read the diagrams</a>.</p>
+<h4 id="from-operations-to-access-rights_5">From operations to access rights</h4>
 <p>Here command and request coincide: the server receives the text of the SQL command.</p>
 <table>
 <thead>
@@ -3630,7 +4118,9 @@
 </ul>
 </li>
 </ul>
-<h4 id="from-operations-to-access-rights_5">From operations to access rights</h4>
+<h4 id="diagrams-who-and-what_5">Diagrams: who and what</h4>
+<p>The first diagram shows <a href="../figures/tomcat-who.svg"><strong>who</strong> can do what on one resource</a>, the second <a href="../figures/tomcat-what.svg"><strong>what</strong> each operation requires</a>. The symbols are explained in <a href="../ACL%20Summary%20Tables/">How to read the diagrams</a>.</p>
+<h4 id="from-operations-to-access-rights_6">From operations to access rights</h4>
 <p>The server is <code>www.example.com</code>. The ACLs are those of the next table. In the commands, <code>-u</code> indicates the identity.</p>
 <table>
 <thead>
@@ -3745,7 +4235,7 @@
 <li>on a <strong>sender address</strong>: <code>Send As</code> and <code>Send on Behalf</code>.</li>
 </ul>
 </li>
-<li><strong>ACL</strong>: folders, mailboxes and sender addresses have one. An entry says which rights an identity or group has.</li>
+<li><strong>ACL</strong>: folders, mailboxes and sender addresses have one. An entry says which rights an identity or group has. On mailboxes and sender addresses, an entry can also deny them.</li>
 <li><strong>Identity-based rights</strong>: they concern only administrative commands. An identity or group can have some <em>management roles</em>, that is, sets of <strong>commands</strong>. A <em>scope</em> says <strong>on which mailboxes</strong> they can be used.</li>
 <li><strong>Privileges</strong>: a management role without a limited scope concerns the whole organization. Some of these are very powerful, such as <code>ApplicationImpersonation</code>.</li>
 <li><strong>How it is specified</strong>: with PowerShell commands: <code>Add-MailboxFolderPermission</code>, <code>Add-MailboxPermission</code> and <code>Add-ADPermission</code> for the ACLs, <code>New-ManagementRoleAssignment</code> for the identity-based rights.</li>
@@ -3756,7 +4246,9 @@
 </ul>
 </li>
 </ul>
-<h4 id="from-operations-to-access-rights_6">From operations to access rights</h4>
+<h4 id="diagrams-who-and-what_6">Diagrams: who and what</h4>
+<p>The first diagram shows <a href="../figures/exchange-who.svg"><strong>who</strong> can do what on one resource</a>, the second <a href="../figures/exchange-what.svg"><strong>what</strong> each operation requires</a>. The symbols are explained in <a href="../ACL%20Summary%20Tables/">How to read the diagrams</a>.</p>
+<h4 id="from-operations-to-access-rights_7">From operations to access rights</h4>
 <p>The requests of mail programs are shown with the names of Exchange Web Services (EWS), one of the protocols of Exchange. The subject is associated with identity <code>bob</code>.</p>
 <table>
 <thead>
@@ -3882,7 +4374,9 @@
 </ul>
 </li>
 </ul>
-<h4 id="from-operations-to-access-rights_7">From operations to access rights</h4>
+<h4 id="diagrams-who-and-what_7">Diagrams: who and what</h4>
+<p>The first diagram shows <a href="../figures/dovecot-who.svg"><strong>who</strong> can do what on one resource</a>, the second <a href="../figures/dovecot-what.svg"><strong>what</strong> each operation requires</a>. The symbols are explained in <a href="../ACL%20Summary%20Tables/">How to read the diagrams</a>.</p>
+<h4 id="from-operations-to-access-rights_8">From operations to access rights</h4>
 <p>The commands are actions in a mail program; the requests are the IMAP commands that the program sends. <code>12</code> is the number of a message.</p>
 <table>
 <thead>
@@ -4003,7 +4497,9 @@
 </li>
 <li><strong>Differences</strong>: as access rights do not have names, the table below shows the <strong>conditions</strong> that the session must satisfy.</li>
 </ul>
-<h4 id="from-operations-to-access-rights_8">From operations to access rights</h4>
+<h4 id="diagrams-who-and-what_8">Diagrams: who and what</h4>
+<p>The first diagram shows <a href="../figures/postfix-who.svg"><strong>who</strong> can do what on one resource</a>, the second <a href="../figures/postfix-what.svg"><strong>what</strong> each operation requires</a>. The symbols are explained in <a href="../ACL%20Summary%20Tables/">How to read the diagrams</a>.</p>
+<h4 id="from-operations-to-access-rights_9">From operations to access rights</h4>
 <p>The rules are those of the next table, all applied together. In the commands, <code>swaks</code> is a program for testing mail servers.</p>
 <table>
 <thead>
@@ -4117,14 +4613,16 @@
 <li>in a token: <strong>scopes</strong>, such as <code>repo</code> or <code>read:org</code>. Each scope covers a whole category of data.</li>
 </ul>
 </li>
-<li><strong>ACL</strong>: every repository has one. An entry says which level an identity or team has. The examples below do not show it.</li>
+<li><strong>ACL</strong>: every repository has one. An entry says which level an identity or team has. An organization can also give a base level to all its members, on all its repositories; the highest level counts. The examples below do not show the ACL.</li>
 <li><strong>Identity-based rights</strong>: the scopes, stored with <strong>each token</strong> and not with the identity as a whole. They can only reduce what the ACLs allow, never extend it.</li>
 <li><strong>Privileges</strong>: an <em>owner</em> of an organization has complete administrative access to it, whatever the ACLs of its repositories say.</li>
 <li><strong>How it is specified</strong>: on the GitHub website: the scopes when creating the token, the ACL in the settings of each repository.</li>
 <li><strong>Complete mediation</strong>: the check occurs at each request. However, the code already downloaded is not controlled any more. Moreover, the scopes limit only the requests with that token: the same identity can also use other means, such as the website or an SSH key.</li>
 <li><strong>Differences</strong>: a scope <strong>does not indicate a single resource</strong>. It applies to all the repositories or organizations that the identity can access.</li>
 </ul>
-<h4 id="from-operations-to-access-rights_9">From operations to access rights</h4>
+<h4 id="diagrams-who-and-what_9">Diagrams: who and what</h4>
+<p>The diagrams are in the next section, on fine-grained tokens, because they compare the two kinds of token.</p>
+<h4 id="from-operations-to-access-rights_10">From operations to access rights</h4>
 <p>The repository <code>grades-web</code> is private and belongs to organization <code>uni-lab</code>. <code>gh api</code> is a command that sends a request to the GitHub API. <code>6dcb09b</code> identifies a commit.</p>
 <table>
 <thead>
@@ -4221,7 +4719,7 @@
 </tr>
 </tbody>
 </table>
-<p>Sources: <a href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps">GitHub scopes</a>, <a href="https://docs.github.com/en/rest/commits/statuses">commit statuses</a>, <a href="https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization">levels on repositories</a>, <a href="https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization">owners of organizations</a>.</p>
+<p>Sources: <a href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps">GitHub scopes</a>, <a href="https://docs.github.com/en/rest/commits/statuses">commit statuses</a>, <a href="https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization">levels on repositories</a>, <a href="https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization">owners of organizations</a>, <a href="https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/setting-base-permissions-for-an-organization">base level of an organization</a>.</p>
 <h3 id="github-fine-grained-personal-access-token">GitHub fine-grained personal access token</h3>
 <p>It has the same purpose as a classic token, but its rights are more precise.</p>
 <p><img alt="GitHub between requests with a fine-grained token and repositories" src="../figures/github-fine-grained.svg" /></p>
@@ -4240,7 +4738,9 @@
 <li><strong>Complete mediation</strong>: as for classic tokens.</li>
 <li><strong>Differences</strong>: repositories and permissions are chosen <strong>separately</strong>: each permission applies to all the repositories selected.</li>
 </ul>
-<h4 id="from-operations-to-access-rights_10">From operations to access rights</h4>
+<h4 id="diagrams-who-and-what_10">Diagrams: who and what</h4>
+<p>The diagrams compare the two kinds of token, classic and fine-grained. The first shows <a href="../figures/github-who.svg"><strong>who</strong> can do what on one repository</a>, the second <a href="../figures/github-what.svg"><strong>what</strong> each operation requires</a>. The symbols are explained in <a href="../ACL%20Summary%20Tables/">How to read the diagrams</a>.</p>
+<h4 id="from-operations-to-access-rights_11">From operations to access rights</h4>
 <p>In all the operations, <code>grades-web</code> must be among the repositories selected, and its ACL must give the identity a sufficient level.</p>
 <table>
 <thead>
@@ -4342,7 +4842,7 @@
 <p>AWS consists of many services. The examples use S3, for storage, where a <strong>bucket</strong> contains objects, that is, files; and EC2, for virtual machines.</p>
 <p><img alt="AWS authorization between API requests and resources" src="../figures/aws.svg" /></p>
 <ul>
-<li><strong>Reference monitor</strong>: the authorization mechanism of AWS, which every service uses. It considers together the identity-based rights and the ACL of the resource, if any. If one denies, the request is denied; otherwise, if one allows, it is normally accepted; if none mentions it, it is denied.</li>
+<li><strong>Reference monitor</strong>: the authorization mechanism of AWS, which every service uses. It considers together the identity-based rights and the ACL of the resource, if any. If one denies, the request is denied; otherwise, if one allows, it is normally accepted; if none mentions it, it is denied. If the AWS account belongs to an organization, the organization can also set limits (<em>service control policies</em>): they can only reduce the rights, never give them.</li>
 <li><strong>Identity</strong>: a string called <strong>ARN</strong>, such as <code>arn:aws:iam::123456789012:user/bob</code>; the number identifies the customer of AWS. There are two main real counterparts:<ul>
 <li>an <em>IAM user</em>: a person or an application, with permanent credentials;</li>
 <li>an <em>IAM role</em>: an identity that does not belong to anybody. Persons, applications and virtual machines can take it temporarily. <strong>A role in AWS is thus an identity</strong>, while in Tomcat it is an attribute.</li>
@@ -4369,7 +4869,9 @@
 </ul>
 </li>
 </ul>
-<h4 id="from-operations-to-access-rights_11">From operations to access rights</h4>
+<h4 id="diagrams-who-and-what_11">Diagrams: who and what</h4>
+<p>The first diagram shows <a href="../figures/aws-who.svg"><strong>who</strong> can do what on one resource</a>, the second <a href="../figures/aws-what.svg"><strong>what</strong> each operation requires</a>. The symbols are explained in <a href="../ACL%20Summary%20Tables/">How to read the diagrams</a>.</p>
+<h4 id="from-operations-to-access-rights_12">From operations to access rights</h4>
 <p>The access rights may be identity-based or, for buckets, in the ACL of the bucket.</p>
 <table>
 <thead>
@@ -4468,12 +4970,12 @@
 </tr>
 </tbody>
 </table>
-<p>Sources (AWS documentation): <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html">S3 policies</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ExamplePolicies_EC2.html">EC2 policies</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html">evaluation of policies</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html">passing a role</a>, <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-policy-actions.html">rights for S3 operations</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id.html">identities</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html">requests with no identity</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot.html">delay of changes</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html">root user</a>.</p>
+<p>Sources (AWS documentation): <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html">S3 policies</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ExamplePolicies_EC2.html">EC2 policies</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html">evaluation of policies</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html">passing a role</a>, <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-policy-actions.html">rights for S3 operations</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id.html">identities</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html">requests with no identity</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot.html">delay of changes</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html">root user</a>, <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html">limits of an organization</a>.</p>
 <h3 id="google-cloud">Google Cloud</h3>
 <p>Resources form a hierarchy: organization, folders, projects, single resources.</p>
 <p><img alt="Google Cloud authorization between API requests and resources" src="../figures/google-cloud.svg" /></p>
 <ul>
-<li><strong>Reference monitor</strong>: the authorization mechanism of Google Cloud, which its services use. It considers the ACL of the resource <strong>and those of all the levels above it</strong>. The request is accepted if at least one gives the subject a role with the permission required.</li>
+<li><strong>Reference monitor</strong>: the authorization mechanism of Google Cloud, which its services use. It considers the ACL of the resource <strong>and those of all the levels above it</strong>. The request is accepted if at least one gives the subject a role with the permission required, unless a <em>deny policy</em> forbids it.</li>
 <li><strong>Identity</strong>: a string similar to a mail address. Google Cloud calls it <em>principal</em>. There are two main real counterparts:<ul>
 <li>a <em>user account</em>, for a person: <code>user:bob@example.com</code>;</li>
 <li>a <em>service account</em>, for a program or a virtual machine: <code>serviceAccount:webapp@course-lab.iam.gserviceaccount.com</code>. Below, it is called <code>webapp</code> for short.</li>
@@ -4484,7 +4986,7 @@
 <li><strong>Resource</strong>: a bucket (a container of files), a secret, a virtual machine, a whole project and others.</li>
 <li><strong>Operation</strong>: a call to the Google Cloud API, such as <code>objects.get</code> on a bucket.</li>
 <li><strong>Access right</strong>: called <strong>permission</strong>, such as <code>storage.objects.get</code>. Permissions are not granted one by one, but in sets called <strong>roles</strong>. <strong>A role is thus neither an identity</strong>, as in AWS, <strong>nor an attribute</strong>, as in Tomcat: it is a set of access rights.</li>
-<li><strong>ACL</strong>: called <em>allow policy</em>. The resources of many kinds, and all the projects, folders and organizations, have one. An entry says which role an identity or group has.</li>
+<li><strong>ACL</strong>: called <em>allow policy</em>. The resources of many kinds, and all the projects, folders and organizations, have one. An entry says which role an identity or group has. An entry cannot deny: for this purpose there are separate lists, called <em>deny policies</em>, which can be attached only to projects, folders and organizations. A deny always prevails.</li>
 <li><strong>Identity-based rights</strong>: none. This is the main difference from AWS: here access rights are stored with the resources.</li>
 <li><strong>Privileges</strong>: none. An entry in the ACL of the organization, however, has a similar effect, because it applies to all the resources.</li>
 <li><strong>How it is specified</strong>: on the website or with the commands <code>gcloud ... add-iam-policy-binding</code>, which add an entry to the ACL of the resource indicated.</li>
@@ -4495,7 +4997,9 @@
 </ul>
 </li>
 </ul>
-<h4 id="from-operations-to-access-rights_12">From operations to access rights</h4>
+<h4 id="diagrams-who-and-what_12">Diagrams: who and what</h4>
+<p>The first diagram shows <a href="../figures/google-cloud-who.svg"><strong>who</strong> can do what on one resource</a>, the second <a href="../figures/google-cloud-what.svg"><strong>what</strong> each operation requires</a>. The symbols are explained in <a href="../ACL%20Summary%20Tables/">How to read the diagrams</a>.</p>
+<h4 id="from-operations-to-access-rights_13">From operations to access rights</h4>
 <p>A <code>gcloud</code> command may send further requests, for example to list objects or to verify that they exist. The table shows the main request.</p>
 <table>
 <thead>
@@ -4592,7 +5096,7 @@
 </tr>
 </tbody>
 </table>
-<p>Sources (Google Cloud documentation): <a href="https://cloud.google.com/storage/docs/access-control/iam-roles">storage roles</a>, <a href="https://cloud.google.com/secret-manager/docs/manage-access-to-secrets">access to secrets</a>, <a href="https://cloud.google.com/compute/docs/access/iam">virtual machine roles</a>, <a href="https://cloud.google.com/logging/docs/access-control">logging roles</a>, <a href="https://cloud.google.com/iam/docs/service-account-permissions">service account roles</a>, <a href="https://cloud.google.com/iam/docs/resource-hierarchy-access-control">hierarchy</a>, <a href="https://cloud.google.com/storage/docs/access-control/iam-permissions">storage permissions</a>, <a href="https://cloud.google.com/storage/docs/uploading-objects">uploading objects</a>, <a href="https://cloud.google.com/iam/docs/access-change-propagation">delay of changes</a>.</p>
+<p>Sources (Google Cloud documentation): <a href="https://cloud.google.com/storage/docs/access-control/iam-roles">storage roles</a>, <a href="https://cloud.google.com/secret-manager/docs/manage-access-to-secrets">access to secrets</a>, <a href="https://cloud.google.com/compute/docs/access/iam">virtual machine roles</a>, <a href="https://cloud.google.com/logging/docs/access-control">logging roles</a>, <a href="https://cloud.google.com/iam/docs/service-account-permissions">service account roles</a>, <a href="https://cloud.google.com/iam/docs/resource-hierarchy-access-control">hierarchy</a>, <a href="https://cloud.google.com/storage/docs/access-control/iam-permissions">storage permissions</a>, <a href="https://cloud.google.com/storage/docs/uploading-objects">uploading objects</a>, <a href="https://cloud.google.com/iam/docs/access-change-propagation">delay of changes</a>, <a href="https://cloud.google.com/iam/docs/deny-overview">deny policies</a>.</p>
 
 
 
@@ -4630,7 +5134,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../../Technical%20Quirks/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Technical quirks">
+          <a href="../.." class="md-footer__link md-footer__link--prev" aria-label="Previous: Working Notes">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -4640,7 +5144,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Technical quirks
+                Working Notes
               </div>
             </div>
           </a>
@@ -4750,22 +5254,26 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["search.suggest", "search.highlight", "navigation.instant", "navigation.tracking", "navigation.top", "navigation.footer", "toc.follow", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["search.suggest", "search.highlight", "navigation.instant", "navigation.tracking", "navigation.top", "navigation.footer", "toc.follow", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
       
         <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
       
-        <script src="../../../javascripts/katex.js"></script>
+        <script src="../../javascripts/katex.js"></script>
       
-        <script src="../../../javascripts/mermaid-participant-colors.js"></script>
+        <script src="../../javascripts/mermaid-participant-colors.js"></script>
       
-        <script src="../../../javascripts/reset-nav.js"></script>
+        <script src="../../javascripts/reset-nav.js"></script>
       
-        <script src="../../../javascripts/goatcounter.js"></script>
+        <script src="../../javascripts/compare.js"></script>
+      
+        <script src="../../javascripts/mfa.js"></script>
+      
+        <script src="../../javascripts/goatcounter.js"></script>
       
     
   </body>

@@ -3,6 +3,9 @@
  *   <div class="mfa" data-kind="mechanisms">  one menu: the mechanism
  *   <div class="mfa" data-kind="attacks">     two menus: threat model, then mechanism
  *
+ * The text inside each <div> is only for whoever edits the page in Obsidian, which does
+ * not show an empty <div>. On the website, this script replaces it with the menus.
+ *
  * To add a diagram: put it in figures-MFA/<folder>/<mechanism>.svg, next to the page,
  * then add the mechanism to the list of its threat model in THREATS.
  * The summary table is in the page itself (MFA.md).
@@ -41,7 +44,9 @@
   };
 
   document$.subscribe(() => {
-    document.querySelectorAll(".mfa:empty").forEach(box => {
+    document.querySelectorAll(".mfa[data-kind]:not(.ready)").forEach(box => {
+      box.replaceChildren();
+      box.classList.add("ready");
       const attacks = box.dataset.kind === "attacks";
       const sets = attacks ? THREATS : NORMAL;
       const row = document.createElement("div");
