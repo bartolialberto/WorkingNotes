@@ -1,93 +1,100 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 766 727" width="766" height="727" font-family="Arial, Helvetica, sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 927 757" width="927" height="757" font-family="Arial, Helvetica, sans-serif" role="img">
 <title>SMS: smartphone screen grabbing: Attack can succeed</title>
 <desc>The malware sees the OTP on the screen and forwards it. The user does nothing.</desc>
 <rect width="100%" height="100%" fill="#FFFFFF"/>
 <g id="background">
-<path d="M58 301V683" stroke="#8C959F" stroke-width="1.2"/>
-<path d="M181 301V683" stroke="#8C959F" stroke-width="1.2"/>
-<path d="M306 301V683" stroke="#8C959F" stroke-width="1.2"/>
-<path d="M508 301V683" stroke="#8C959F" stroke-width="1.2"/>
-<path d="M701 301V683" stroke="#8C959F" stroke-width="1.2"/>
-<rect x="516" y="313" width="177" height="48" rx="4" fill="#E24B4A" fill-opacity="0.17" stroke="#E24B4A"/>
-<rect x="361" y="432" width="138" height="191" rx="4" fill="#E24B4A" fill-opacity="0.17" stroke="#E24B4A"/>
-<rect x="516" y="432" width="177" height="191" rx="4" fill="#E24B4A" fill-opacity="0.17" stroke="#E24B4A"/>
-<rect x="181" y="373" width="520" height="51" rx="0" fill="#EF9F27" fill-opacity="0.26" stroke="none"/>
-<rect x="181" y="480" width="126" height="51" rx="0" fill="#1D9E75" fill-opacity="0.18" stroke="none"/>
-<text x="604" y="328" font-size="13" font-weight="bold" fill="#A32D2D" text-anchor="middle">Internet (untrusted)</text>
-<text x="431" y="447" font-size="13" font-weight="bold" fill="#A32D2D" text-anchor="middle">Internet (untrusted)</text>
-<text x="604" y="447" font-size="13" font-weight="bold" fill="#A32D2D" text-anchor="middle">Internet (untrusted)</text>
+<path d="M58 331V713" stroke="#8C959F" stroke-width="1.2"/>
+<path d="M181 331V713" stroke="#8C959F" stroke-width="1.2"/>
+<path d="M306 331V713" stroke="#8C959F" stroke-width="1.2"/>
+<path d="M582 331V713" stroke="#8C959F" stroke-width="1.2"/>
+<path d="M862 331V713" stroke="#8C959F" stroke-width="1.2"/>
+<rect x="6" y="103" width="355" height="616" rx="10" fill="#DDE3EA" fill-opacity="0.55" stroke="#4A5568" stroke-opacity="0.35"/>
+<rect x="487" y="103" width="189" height="616" rx="10" fill="#F7D9D7" fill-opacity="0.55" stroke="#8C1D18" stroke-opacity="0.35"/>
+<rect x="677" y="343" width="177" height="48" rx="0" fill="#FFFFFF" stroke="#3B8FDB"/>
+<rect x="677" y="343" width="177" height="48" rx="0" fill="#3B8FDB" fill-opacity="0.16" stroke="#3B8FDB"/>
+<rect x="361" y="462" width="126" height="191" rx="0" fill="#FFFFFF" stroke="#3B8FDB"/>
+<rect x="361" y="462" width="126" height="191" rx="0" fill="#3B8FDB" fill-opacity="0.16" stroke="#3B8FDB"/>
+<rect x="677" y="462" width="177" height="191" rx="0" fill="#FFFFFF" stroke="#3B8FDB"/>
+<rect x="677" y="462" width="177" height="191" rx="0" fill="#3B8FDB" fill-opacity="0.16" stroke="#3B8FDB"/>
+<rect x="181" y="403" width="681" height="51" rx="0" fill="#EF9F27" fill-opacity="0.26" stroke="none"/>
+<rect x="181" y="510" width="126" height="51" rx="0" fill="#1D9E75" fill-opacity="0.18" stroke="none"/>
+<text x="184" y="121" font-size="12" font-weight="bold" fill="#4A5568" text-anchor="middle">Close together, with the user</text>
+<text x="582" y="121" font-size="12" font-weight="bold" fill="#8C1D18" text-anchor="middle">Far away, on another machine</text>
+<text x="765" y="358" font-size="13" font-weight="bold" fill="#1F5FA8" text-anchor="middle">Internet (HTTPS)</text>
+<text x="424" y="477" font-size="13" font-weight="bold" fill="#1F5FA8" text-anchor="middle">Internet (HTTPS)</text>
+<text x="765" y="477" font-size="13" font-weight="bold" fill="#1F5FA8" text-anchor="middle">Internet (HTTPS)</text>
 </g>
 <g id="heading-and-starting-point">
-<rect x="114" y="103" width="240" height="584" rx="8" fill="none" stroke="#3B434C" stroke-dasharray="7 4" stroke-width="1.5"/><text x="234" y="120" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">User&#x27;s smartphone</text>
+<rect x="114" y="129" width="240" height="585" rx="8" fill="none" stroke="#3B434C" stroke-dasharray="7 4" stroke-width="1.5"/><text x="234" y="146" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">User&#x27;s smartphone</text>
 <text x="16" y="30" font-size="19" font-weight="bold" fill="#1F2328" text-anchor="start">SMS: smartphone screen grabbing</text>
 <rect x="16" y="42" width="143" height="24" rx="12" fill="#FBE3E3" stroke="#B3261E"/><text x="87" y="58" font-size="13" font-weight="bold" fill="#8C1D18" text-anchor="middle">Attack can succeed</text>
 <text x="16" y="86" font-size="13" fill="#57606A" text-anchor="start">The malware sees the OTP on the screen and forwards it. The user does nothing.</text>
-<circle cx="58" cy="136" r="9" fill="#3B434C"/><path d="M40 164a18 16 0 0 1 36 0z" fill="#3B434C"/><text x="58" y="181" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">User</text>
-<rect x="123" y="135" width="114" height="46" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="181" y="155" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Second factor</text><text x="181" y="172" font-size="12" fill="#1F2328" text-anchor="middle">SMS app</text>
-<rect x="267" y="135" width="79" height="46" rx="4" fill="#FBE3E3" stroke="#B3261E"/><text x="306" y="163" font-size="14" font-weight="bold" fill="#8C1D18" text-anchor="middle">Malware</text>
-<circle cx="508" cy="136" r="9" fill="#B3261E"/><path d="M490 164a18 16 0 0 1 36 0z" fill="#B3261E"/><text x="508" y="181" font-size="14" font-weight="bold" fill="#B3261E" text-anchor="middle">Attacker</text>
-<rect x="651" y="135" width="99" height="46" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="701" y="155" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Web server</text><text x="701" y="172" font-size="12" fill="#1F2328" text-anchor="middle">W-X</text>
-<rect x="6" y="195" width="754" height="106" rx="6" fill="#FFF7D6" stroke="#D9B300"/>
-<text x="16" y="212" font-size="13" font-weight="bold" fill="#6B5600" text-anchor="start">Starting point: shared in advance, before this login</text>
-<path d="M222 242H664" stroke="#14305C" stroke-width="5"/>
-<rect x="373" y="230" width="140" height="24" rx="12" fill="#FFFFFF" stroke="#14305C" stroke-width="1.5"/><text x="443" y="246" font-size="12" font-weight="bold" fill="#14305C" text-anchor="middle">same phone number</text>
-<rect x="140" y="219" width="82" height="46" rx="6" fill="#14305C" stroke="#14305C"/><text x="181" y="239" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">NUM-X</text><text x="181" y="256" font-size="12" fill="#DCE6F7" text-anchor="middle">in the SIM</text>
-<rect x="664" y="219" width="74" height="46" rx="6" fill="#14305C" stroke="#14305C"/><text x="701" y="239" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">NUM-X</text><text x="701" y="256" font-size="12" fill="#DCE6F7" text-anchor="middle">for U-X</text>
-<rect x="17" y="273" width="81" height="20" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="58" y="287" font-size="12" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
-<rect x="660" y="273" width="81" height="20" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="701" y="287" font-size="12" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
-<rect x="467" y="273" width="81" height="20" rx="4" fill="#FBE3E3" stroke="#B3261E"/><text x="508" y="287" font-size="12" fill="#8C1D18" text-anchor="middle">U-X, PWD-X</text>
+<circle cx="58" cy="166" r="9" fill="#3B434C"/><path d="M40 194a18 16 0 0 1 36 0z" fill="#3B434C"/><text x="58" y="211" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">User</text>
+<rect x="123" y="165" width="114" height="46" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="181" y="185" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Second factor</text><text x="181" y="202" font-size="12" fill="#1F2328" text-anchor="middle">SMS app</text>
+<rect x="267" y="165" width="79" height="46" rx="4" fill="#FBE3E3" stroke="#B3261E"/><text x="306" y="193" font-size="14" font-weight="bold" fill="#8C1D18" text-anchor="middle">Malware</text>
+<rect x="555" y="155" width="54" height="34" rx="3" fill="#FFFFFF" stroke="#B3261E" stroke-width="2"/><circle cx="582" cy="167" r="6" fill="#B3261E"/><path d="M570 186a12 11 0 0 1 24 0z" fill="#B3261E"/><path d="M582 189v5M568 195h28" stroke="#B3261E" stroke-width="2.5"/><text x="582" y="211" font-size="14" font-weight="bold" fill="#B3261E" text-anchor="middle">Attacker</text>
+<rect x="812" y="165" width="99" height="46" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="862" y="185" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Web server</text><text x="862" y="202" font-size="12" fill="#1F2328" text-anchor="middle">W-X</text>
+<rect x="6" y="225" width="915" height="106" rx="6" fill="#FFF7D6" stroke="#D9B300"/>
+<text x="16" y="242" font-size="13" font-weight="bold" fill="#6B5600" text-anchor="start">Starting point: shared in advance, before this login</text>
+<path d="M222 272H825" stroke="#14305C" stroke-width="5"/>
+<rect x="453" y="260" width="140" height="24" rx="12" fill="#FFFFFF" stroke="#14305C" stroke-width="1.5"/><text x="523" y="276" font-size="12" font-weight="bold" fill="#14305C" text-anchor="middle">same phone number</text>
+<rect x="140" y="249" width="82" height="46" rx="6" fill="#14305C" stroke="#14305C"/><text x="181" y="269" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">NUM-X</text><text x="181" y="286" font-size="12" fill="#DCE6F7" text-anchor="middle">in the SIM</text>
+<rect x="825" y="249" width="74" height="46" rx="6" fill="#14305C" stroke="#14305C"/><text x="862" y="269" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">NUM-X</text><text x="862" y="286" font-size="12" fill="#DCE6F7" text-anchor="middle">for U-X</text>
+<rect x="17" y="303" width="81" height="20" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="58" y="317" font-size="12" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
+<rect x="821" y="303" width="81" height="20" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="862" y="317" font-size="12" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
+<rect x="541" y="303" width="81" height="20" rx="4" fill="#FBE3E3" stroke="#B3261E"/><text x="582" y="317" font-size="12" fill="#8C1D18" text-anchor="middle">U-X, PWD-X</text>
 </g>
 <!-- msg net att srv: U-X, PWD-X -->
 <g id="step-01">
-  <text x="604" y="347" font-size="13" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
-  <path d="M510 354H692" stroke="#1F6FC4" stroke-width="1.8"/><path d="M699 354l-10 -5v10z" fill="#1F6FC4"/>
+  <text x="765" y="377" font-size="13" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
+  <path d="M584 384H853" stroke="#1F6FC4" stroke-width="1.8"/><path d="M860 384l-10 -5v10z" fill="#1F6FC4"/>
 </g>
 <!-- msg sms srv sf: OTP = 762334 / SMS channel (to NUM-X) -->
 <g id="step-02">
-  <text x="604" y="388" font-size="13" font-weight="bold" fill="#9A5B00" text-anchor="middle">SMS channel (to NUM-X)</text>
-  <text x="604" y="405" font-size="13" fill="#1F2328" text-anchor="middle">OTP = 762334</text>
-  <path d="M699 412H190" stroke="#9A5B00" stroke-width="1.8"/><path d="M183 412l10 -5v10z" fill="#9A5B00"/>
+  <text x="765" y="418" font-size="13" font-weight="bold" fill="#9A5B00" text-anchor="middle">SMS channel (to NUM-X)</text>
+  <text x="765" y="435" font-size="13" fill="#1F2328" text-anchor="middle">OTP = 762334</text>
+  <path d="M860 442H190" stroke="#9A5B00" stroke-width="1.8"/><path d="M183 442l10 -5v10z" fill="#9A5B00"/>
 </g>
 <!-- msg net srv att: OTP? -->
 <g id="step-03">
-  <text x="604" y="466" font-size="13" fill="#1F2328" text-anchor="middle">OTP?</text>
-  <path d="M699 473H517" stroke="#1F6FC4" stroke-width="1.8"/><path d="M510 473l10 -5v10z" fill="#1F6FC4"/>
+  <text x="765" y="496" font-size="13" fill="#1F2328" text-anchor="middle">OTP?</text>
+  <path d="M860 503H591" stroke="#1F6FC4" stroke-width="1.8"/><path d="M584 503l10 -5v10z" fill="#1F6FC4"/>
 </g>
 <!-- msg local sf mal: screen: 762334 / On the phone -->
 <g id="step-04">
-  <text x="243" y="495" font-size="13" font-weight="bold" fill="#15795A" text-anchor="middle">On the phone</text>
-  <text x="243" y="512" font-size="13" fill="#1F2328" text-anchor="middle">screen: 762334</text>
-  <path d="M183 519H297" stroke="#15795A" stroke-width="1.8"/><path d="M304 519l-10 -5v10z" fill="#15795A"/>
+  <text x="243" y="525" font-size="13" font-weight="bold" fill="#15795A" text-anchor="middle">On the phone</text>
+  <text x="243" y="542" font-size="13" fill="#1F2328" text-anchor="middle">screen: 762334</text>
+  <path d="M183 549H297" stroke="#15795A" stroke-width="1.8"/><path d="M304 549l-10 -5v10z" fill="#15795A"/>
 </g>
 <!-- msg net mal att: 762334 -->
 <g id="step-05">
-  <text x="431" y="553" font-size="13" fill="#1F2328" text-anchor="middle">762334</text>
-  <path d="M308 560H499" stroke="#1F6FC4" stroke-width="1.8"/><path d="M506 560l-10 -5v10z" fill="#1F6FC4"/>
+  <text x="424" y="583" font-size="13" fill="#1F2328" text-anchor="middle">762334</text>
+  <path d="M308 590H573" stroke="#1F6FC4" stroke-width="1.8"/><path d="M580 590l-10 -5v10z" fill="#1F6FC4"/>
 </g>
 <!-- msg net att srv: 762334 -->
 <g id="step-06">
-  <text x="604" y="581" font-size="13" fill="#1F2328" text-anchor="middle">762334</text>
-  <path d="M510 588H692" stroke="#1F6FC4" stroke-width="1.8"/><path d="M699 588l-10 -5v10z" fill="#1F6FC4"/>
+  <text x="765" y="611" font-size="13" fill="#1F2328" text-anchor="middle">762334</text>
+  <path d="M584 618H853" stroke="#1F6FC4" stroke-width="1.8"/><path d="M860 618l-10 -5v10z" fill="#1F6FC4"/>
 </g>
 <!-- msg net srv att: Session cookie -->
 <g id="step-07">
-  <text x="604" y="609" font-size="13" fill="#1F2328" text-anchor="middle">Session cookie</text>
-  <path d="M699 616H517" stroke="#1F6FC4" stroke-width="1.8"/><path d="M510 616l10 -5v10z" fill="#1F6FC4"/>
+  <text x="765" y="639" font-size="13" fill="#1F2328" text-anchor="middle">Session cookie</text>
+  <path d="M860 646H591" stroke="#1F6FC4" stroke-width="1.8"/><path d="M584 646l10 -5v10z" fill="#1F6FC4"/>
 </g>
 <!-- box att bad: Attacker logged in / as U-X on W-X -->
 <g id="step-08">
-  <rect x="442" y="629" width="131" height="42" rx="4" fill="#FBE3E3" stroke="#B3261E"/><text x="508" y="646" font-size="13" font-weight="bold" fill="#8C1D18" text-anchor="middle">Attacker logged in</text><text x="508" y="662" font-size="12" fill="#8C1D18" text-anchor="middle">as U-X on W-X</text>
+  <rect x="516" y="659" width="131" height="42" rx="4" fill="#FBE3E3" stroke="#B3261E"/><text x="582" y="676" font-size="13" font-weight="bold" fill="#8C1D18" text-anchor="middle">Attacker logged in</text><text x="582" y="692" font-size="12" fill="#8C1D18" text-anchor="middle">as U-X on W-X</text>
 </g>
 <g id="legend">
-<rect x="16" y="700" width="14" height="13" rx="2" fill="#14305C" stroke="none"/>
-<text x="36" y="711" font-size="12" fill="#57606A" text-anchor="start">Shared in advance</text>
-<rect x="160" y="700" width="14" height="13" rx="2" fill="#E24B4A" fill-opacity="0.3" stroke="none"/>
-<text x="180" y="711" font-size="12" fill="#57606A" text-anchor="start">Untrusted Internet</text>
-<path d="M300.1039999999999 707h28" stroke="#1F6FC4" stroke-width="1.8"/>
-<text x="334" y="711" font-size="12" fill="#57606A" text-anchor="start">HTTPS message</text>
-<rect x="449" y="700" width="14" height="13" rx="2" fill="#EF9F27" fill-opacity="0.55" stroke="none"/>
-<text x="469" y="711" font-size="12" fill="#57606A" text-anchor="start">Phone network</text>
-<rect x="573" y="700" width="14" height="13" rx="2" fill="#1D9E75" fill-opacity="0.55" stroke="none"/>
-<text x="593" y="711" font-size="12" fill="#57606A" text-anchor="start">Local, not over the Internet</text>
+<rect x="16" y="730" width="14" height="13" rx="2" fill="#14305C" stroke="none"/>
+<text x="36" y="741" font-size="12" fill="#57606A" text-anchor="start">Shared in advance</text>
+<rect x="160" y="730" width="14" height="13" rx="2" fill="#3B8FDB" fill-opacity="0.3" stroke="none"/>
+<text x="180" y="741" font-size="12" fill="#57606A" text-anchor="start">Internet, protected by HTTPS</text>
+<path d="M360.12799999999993 737h28" stroke="#1F6FC4" stroke-width="1.8"/>
+<text x="394" y="741" font-size="12" fill="#57606A" text-anchor="start">HTTPS message</text>
+<rect x="509" y="730" width="14" height="13" rx="2" fill="#EF9F27" fill-opacity="0.55" stroke="none"/>
+<text x="529" y="741" font-size="12" fill="#57606A" text-anchor="start">Phone network</text>
+<rect x="634" y="730" width="14" height="13" rx="2" fill="#1D9E75" fill-opacity="0.55" stroke="none"/>
+<text x="654" y="741" font-size="12" fill="#57606A" text-anchor="start">Local, not over the Internet</text>
 </g>
 </svg>

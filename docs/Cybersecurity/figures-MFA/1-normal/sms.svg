@@ -1,84 +1,88 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 659" width="620" height="659" font-family="Arial, Helvetica, sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 689" width="620" height="689" font-family="Arial, Helvetica, sans-serif" role="img">
 <title>SMS: normal login: Normal login</title>
 <desc></desc>
 <rect width="100%" height="100%" fill="#FFFFFF"/>
 <g id="background">
-<path d="M78 260V595" stroke="#8C959F" stroke-width="1.2"/>
-<path d="M200 260V595" stroke="#8C959F" stroke-width="1.2"/>
-<path d="M314 260V595" stroke="#8C959F" stroke-width="1.2"/>
-<path d="M507 260V595" stroke="#8C959F" stroke-width="1.2"/>
-<rect x="322" y="300" width="177" height="48" rx="4" fill="#E24B4A" fill-opacity="0.17" stroke="#E24B4A"/>
-<rect x="322" y="419" width="177" height="132" rx="4" fill="#E24B4A" fill-opacity="0.17" stroke="#E24B4A"/>
-<rect x="78" y="360" width="429" height="51" rx="0" fill="#EF9F27" fill-opacity="0.26" stroke="none"/>
-<text x="411" y="315" font-size="13" font-weight="bold" fill="#A32D2D" text-anchor="middle">Internet (untrusted)</text>
-<text x="411" y="434" font-size="13" font-weight="bold" fill="#A32D2D" text-anchor="middle">Internet (untrusted)</text>
+<path d="M78 290V625" stroke="#8C959F" stroke-width="1.2"/>
+<path d="M200 290V625" stroke="#8C959F" stroke-width="1.2"/>
+<path d="M314 290V625" stroke="#8C959F" stroke-width="1.2"/>
+<path d="M537 290V625" stroke="#8C959F" stroke-width="1.2"/>
+<rect x="6" y="86" width="346" height="545" rx="10" fill="#DDE3EA" fill-opacity="0.55" stroke="#4A5568" stroke-opacity="0.35"/>
+<rect x="352" y="330" width="177" height="48" rx="0" fill="#FFFFFF" stroke="#3B8FDB"/>
+<rect x="352" y="330" width="177" height="48" rx="0" fill="#3B8FDB" fill-opacity="0.16" stroke="#3B8FDB"/>
+<rect x="352" y="449" width="177" height="132" rx="0" fill="#FFFFFF" stroke="#3B8FDB"/>
+<rect x="352" y="449" width="177" height="132" rx="0" fill="#3B8FDB" fill-opacity="0.16" stroke="#3B8FDB"/>
+<rect x="78" y="390" width="458" height="51" rx="0" fill="#EF9F27" fill-opacity="0.26" stroke="none"/>
+<text x="179" y="104" font-size="12" font-weight="bold" fill="#4A5568" text-anchor="middle">Close together, with the user</text>
+<text x="440" y="345" font-size="13" font-weight="bold" fill="#1F5FA8" text-anchor="middle">Internet (HTTPS)</text>
+<text x="440" y="464" font-size="13" font-weight="bold" fill="#1F5FA8" text-anchor="middle">Internet (HTTPS)</text>
 </g>
 <g id="heading-and-starting-point">
 <text x="16" y="30" font-size="19" font-weight="bold" fill="#1F2328" text-anchor="start">SMS: normal login</text>
 <rect x="16" y="42" width="100" height="24" rx="12" fill="#F3F4F6" stroke="#8C959F"/><text x="66" y="58" font-size="13" font-weight="bold" fill="#1F2328" text-anchor="middle">Normal login</text>
-<rect x="16" y="94" width="125" height="46" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="78" y="114" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Second factor</text><text x="78" y="131" font-size="12" fill="#1F2328" text-anchor="middle">Smartphone (SMS)</text>
-<circle cx="200" cy="95" r="9" fill="#3B434C"/><path d="M182 123a18 16 0 0 1 36 0z" fill="#3B434C"/><text x="200" y="140" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">User</text>
-<rect x="293" y="86" width="42" height="35" rx="3" fill="#FFFFFF" stroke="#3B434C" stroke-width="2"/><path d="M293 98h42" stroke="#3B434C" stroke-width="2"/><circle cx="299" cy="92" r="1.7" fill="#3B434C"/><circle cx="305" cy="92" r="1.7" fill="#3B434C"/><circle cx="311" cy="92" r="1.7" fill="#3B434C"/><text x="314" y="140" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Browser</text>
-<rect x="458" y="94" width="99" height="46" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="507" y="114" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Web server</text><text x="507" y="131" font-size="12" fill="#1F2328" text-anchor="middle">W-X</text>
-<rect x="6" y="154" width="608" height="106" rx="6" fill="#FFF7D6" stroke="#D9B300"/>
-<text x="16" y="171" font-size="13" font-weight="bold" fill="#6B5600" text-anchor="start">Starting point: shared in advance, before this login</text>
-<path d="M119 201H471" stroke="#14305C" stroke-width="5"/>
-<rect x="225" y="189" width="140" height="24" rx="12" fill="#FFFFFF" stroke="#14305C" stroke-width="1.5"/><text x="295" y="205" font-size="12" font-weight="bold" fill="#14305C" text-anchor="middle">same phone number</text>
-<rect x="37" y="178" width="82" height="46" rx="6" fill="#14305C" stroke="#14305C"/><text x="78" y="198" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">NUM-X</text><text x="78" y="215" font-size="12" fill="#DCE6F7" text-anchor="middle">in the SIM</text>
-<rect x="471" y="178" width="74" height="46" rx="6" fill="#14305C" stroke="#14305C"/><text x="507" y="198" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">NUM-X</text><text x="507" y="215" font-size="12" fill="#DCE6F7" text-anchor="middle">for U-X</text>
-<rect x="160" y="232" width="81" height="20" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="200" y="246" font-size="12" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
-<rect x="467" y="232" width="81" height="20" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="507" y="246" font-size="12" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
+<rect x="16" y="124" width="125" height="46" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="78" y="144" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Second factor</text><text x="78" y="161" font-size="12" fill="#1F2328" text-anchor="middle">Smartphone (SMS)</text>
+<circle cx="200" cy="125" r="9" fill="#3B434C"/><path d="M182 153a18 16 0 0 1 36 0z" fill="#3B434C"/><text x="200" y="170" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">User</text>
+<rect x="293" y="116" width="42" height="35" rx="3" fill="#FFFFFF" stroke="#3B434C" stroke-width="2"/><path d="M293 128h42" stroke="#3B434C" stroke-width="2"/><circle cx="299" cy="122" r="1.7" fill="#3B434C"/><circle cx="305" cy="122" r="1.7" fill="#3B434C"/><circle cx="311" cy="122" r="1.7" fill="#3B434C"/><text x="314" y="170" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Browser</text>
+<rect x="487" y="124" width="99" height="46" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="537" y="144" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Web server</text><text x="537" y="161" font-size="12" fill="#1F2328" text-anchor="middle">W-X</text>
+<rect x="6" y="184" width="608" height="106" rx="6" fill="#FFF7D6" stroke="#D9B300"/>
+<text x="16" y="201" font-size="13" font-weight="bold" fill="#6B5600" text-anchor="start">Starting point: shared in advance, before this login</text>
+<path d="M119 231H500" stroke="#14305C" stroke-width="5"/>
+<rect x="240" y="219" width="140" height="24" rx="12" fill="#FFFFFF" stroke="#14305C" stroke-width="1.5"/><text x="310" y="235" font-size="12" font-weight="bold" fill="#14305C" text-anchor="middle">same phone number</text>
+<rect x="37" y="208" width="82" height="46" rx="6" fill="#14305C" stroke="#14305C"/><text x="78" y="228" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">NUM-X</text><text x="78" y="245" font-size="12" fill="#DCE6F7" text-anchor="middle">in the SIM</text>
+<rect x="500" y="208" width="74" height="46" rx="6" fill="#14305C" stroke="#14305C"/><text x="537" y="228" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">NUM-X</text><text x="537" y="245" font-size="12" fill="#DCE6F7" text-anchor="middle">for U-X</text>
+<rect x="160" y="262" width="81" height="20" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="200" y="276" font-size="12" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
+<rect x="496" y="262" width="81" height="20" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="537" y="276" font-size="12" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
 </g>
 <!-- msg user user br: U-X, PWD-X -->
 <g id="step-01">
-  <text x="257" y="286" font-size="13" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
-  <path d="M202 293H305" stroke="#57606A" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M312 293l-10 -5v10z" fill="#57606A"/>
+  <text x="257" y="316" font-size="13" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
+  <path d="M202 323H305" stroke="#57606A" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M312 323l-10 -5v10z" fill="#57606A"/>
 </g>
 <!-- msg net br srv: U-X, PWD-X -->
 <g id="step-02">
-  <text x="411" y="334" font-size="13" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
-  <path d="M316 341H498" stroke="#1F6FC4" stroke-width="1.8"/><path d="M505 341l-10 -5v10z" fill="#1F6FC4"/>
+  <text x="440" y="364" font-size="13" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
+  <path d="M316 371H528" stroke="#1F6FC4" stroke-width="1.8"/><path d="M535 371l-10 -5v10z" fill="#1F6FC4"/>
 </g>
 <!-- msg sms srv sf: OTP = 762334 / SMS channel (to NUM-X) -->
 <g id="step-03">
-  <text x="411" y="375" font-size="13" font-weight="bold" fill="#9A5B00" text-anchor="middle">SMS channel (to NUM-X)</text>
-  <text x="411" y="392" font-size="13" fill="#1F2328" text-anchor="middle">OTP = 762334</text>
-  <path d="M505 399H87" stroke="#9A5B00" stroke-width="1.8"/><path d="M80 399l10 -5v10z" fill="#9A5B00"/>
+  <text x="440" y="405" font-size="13" font-weight="bold" fill="#9A5B00" text-anchor="middle">SMS channel (to NUM-X)</text>
+  <text x="440" y="422" font-size="13" fill="#1F2328" text-anchor="middle">OTP = 762334</text>
+  <path d="M535 429H87" stroke="#9A5B00" stroke-width="1.8"/><path d="M80 429l10 -5v10z" fill="#9A5B00"/>
 </g>
 <!-- msg net srv br: OTP? -->
 <g id="step-04">
-  <text x="411" y="453" font-size="13" fill="#1F2328" text-anchor="middle">OTP?</text>
-  <path d="M505 460H323" stroke="#1F6FC4" stroke-width="1.8"/><path d="M316 460l10 -5v10z" fill="#1F6FC4"/>
+  <text x="440" y="483" font-size="13" fill="#1F2328" text-anchor="middle">OTP?</text>
+  <path d="M535 490H323" stroke="#1F6FC4" stroke-width="1.8"/><path d="M316 490l10 -5v10z" fill="#1F6FC4"/>
 </g>
 <!-- msg user sf user: reads 762334 -->
 <g id="step-05">
-  <text x="139" y="481" font-size="13" fill="#1F2328" text-anchor="middle">reads 762334</text>
-  <path d="M80 488H191" stroke="#57606A" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M198 488l-10 -5v10z" fill="#57606A"/>
+  <text x="139" y="511" font-size="13" fill="#1F2328" text-anchor="middle">reads 762334</text>
+  <path d="M80 518H191" stroke="#57606A" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M198 518l-10 -5v10z" fill="#57606A"/>
 </g>
 <!-- msg user user br: types 762334 -->
 <g id="step-06">
-  <text x="257" y="509" font-size="13" fill="#1F2328" text-anchor="middle">types 762334</text>
-  <path d="M202 516H305" stroke="#57606A" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M312 516l-10 -5v10z" fill="#57606A"/>
+  <text x="257" y="539" font-size="13" fill="#1F2328" text-anchor="middle">types 762334</text>
+  <path d="M202 546H305" stroke="#57606A" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M312 546l-10 -5v10z" fill="#57606A"/>
 </g>
 <!-- msg net br srv: 762334 -->
 <g id="step-07">
-  <text x="411" y="537" font-size="13" fill="#1F2328" text-anchor="middle">762334</text>
-  <path d="M316 544H498" stroke="#1F6FC4" stroke-width="1.8"/><path d="M505 544l-10 -5v10z" fill="#1F6FC4"/>
+  <text x="440" y="567" font-size="13" fill="#1F2328" text-anchor="middle">762334</text>
+  <path d="M316 574H528" stroke="#1F6FC4" stroke-width="1.8"/><path d="M535 574l-10 -5v10z" fill="#1F6FC4"/>
 </g>
 <!-- box srv good: Login successful -->
 <g id="step-08">
-  <rect x="446" y="557" width="123" height="26" rx="4" fill="#E3F4E1" stroke="#2F7D32"/><text x="507" y="574" font-size="13" font-weight="bold" fill="#1B5E20" text-anchor="middle">Login successful</text>
+  <rect x="475" y="587" width="123" height="26" rx="4" fill="#E3F4E1" stroke="#2F7D32"/><text x="537" y="604" font-size="13" font-weight="bold" fill="#1B5E20" text-anchor="middle">Login successful</text>
 </g>
 <g id="legend">
-<rect x="16" y="612" width="14" height="13" rx="2" fill="#14305C" stroke="none"/>
-<text x="36" y="623" font-size="12" fill="#57606A" text-anchor="start">Shared in advance</text>
-<rect x="160" y="612" width="14" height="13" rx="2" fill="#E24B4A" fill-opacity="0.3" stroke="none"/>
-<text x="180" y="623" font-size="12" fill="#57606A" text-anchor="start">Untrusted Internet</text>
-<path d="M300.1039999999999 619h28" stroke="#57606A" stroke-width="1.8" stroke-dasharray="5 4"/>
-<text x="334" y="623" font-size="12" fill="#57606A" text-anchor="start">User action</text>
-<path d="M418.7879999999999 619h28" stroke="#1F6FC4" stroke-width="1.8"/>
-<text x="453" y="623" font-size="12" fill="#57606A" text-anchor="start">HTTPS message</text>
-<rect x="16" y="632" width="14" height="13" rx="2" fill="#EF9F27" fill-opacity="0.55" stroke="none"/>
-<text x="36" y="643" font-size="12" fill="#57606A" text-anchor="start">Phone network</text>
+<rect x="16" y="642" width="14" height="13" rx="2" fill="#14305C" stroke="none"/>
+<text x="36" y="653" font-size="12" fill="#57606A" text-anchor="start">Shared in advance</text>
+<rect x="160" y="642" width="14" height="13" rx="2" fill="#3B8FDB" fill-opacity="0.3" stroke="none"/>
+<text x="180" y="653" font-size="12" fill="#57606A" text-anchor="start">Internet, protected by HTTPS</text>
+<path d="M360.12799999999993 649h28" stroke="#57606A" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="394" y="653" font-size="12" fill="#57606A" text-anchor="start">User action</text>
+<path d="M16 669h28" stroke="#1F6FC4" stroke-width="1.8"/>
+<text x="50" y="673" font-size="12" fill="#57606A" text-anchor="start">HTTPS message</text>
+<rect x="165" y="662" width="14" height="13" rx="2" fill="#EF9F27" fill-opacity="0.55" stroke="none"/>
+<text x="185" y="673" font-size="12" fill="#57606A" text-anchor="start">Phone network</text>
 </g>
 </svg>

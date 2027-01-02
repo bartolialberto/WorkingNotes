@@ -1,87 +1,91 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 686" width="620" height="686" font-family="Arial, Helvetica, sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 736" width="620" height="736" font-family="Arial, Helvetica, sans-serif" role="img">
 <title>Authenticator app: normal login: Normal login</title>
 <desc></desc>
 <rect width="100%" height="100%" fill="#FFFFFF"/>
 <g id="background">
-<path d="M77 260V642" stroke="#8C959F" stroke-width="1.2"/>
-<path d="M194 260V642" stroke="#8C959F" stroke-width="1.2"/>
-<path d="M308 260V642" stroke="#8C959F" stroke-width="1.2"/>
-<path d="M463 260V642" stroke="#8C959F" stroke-width="1.2"/>
-<rect x="316" y="300" width="138" height="76" rx="4" fill="#E24B4A" fill-opacity="0.17" stroke="#E24B4A"/>
-<rect x="316" y="534" width="138" height="48" rx="4" fill="#E24B4A" fill-opacity="0.17" stroke="#E24B4A"/>
-<text x="386" y="315" font-size="13" font-weight="bold" fill="#A32D2D" text-anchor="middle">Internet (untrusted)</text>
-<text x="386" y="549" font-size="13" font-weight="bold" fill="#A32D2D" text-anchor="middle">Internet (untrusted)</text>
+<path d="M77 290V672" stroke="#8C959F" stroke-width="1.2"/>
+<path d="M194 290V672" stroke="#8C959F" stroke-width="1.2"/>
+<path d="M308 290V672" stroke="#8C959F" stroke-width="1.2"/>
+<path d="M480 290V672" stroke="#8C959F" stroke-width="1.2"/>
+<rect x="6" y="86" width="340" height="592" rx="10" fill="#DDE3EA" fill-opacity="0.55" stroke="#4A5568" stroke-opacity="0.35"/>
+<rect x="346" y="330" width="126" height="76" rx="0" fill="#FFFFFF" stroke="#3B8FDB"/>
+<rect x="346" y="330" width="126" height="76" rx="0" fill="#3B8FDB" fill-opacity="0.16" stroke="#3B8FDB"/>
+<rect x="346" y="564" width="126" height="48" rx="0" fill="#FFFFFF" stroke="#3B8FDB"/>
+<rect x="346" y="564" width="126" height="48" rx="0" fill="#3B8FDB" fill-opacity="0.16" stroke="#3B8FDB"/>
+<text x="176" y="104" font-size="12" font-weight="bold" fill="#4A5568" text-anchor="middle">Close together, with the user</text>
+<text x="409" y="345" font-size="13" font-weight="bold" fill="#1F5FA8" text-anchor="middle">Internet (HTTPS)</text>
+<text x="409" y="579" font-size="13" font-weight="bold" fill="#1F5FA8" text-anchor="middle">Internet (HTTPS)</text>
 </g>
 <g id="heading-and-starting-point">
 <text x="16" y="30" font-size="19" font-weight="bold" fill="#1F2328" text-anchor="start">Authenticator app: normal login</text>
 <rect x="16" y="42" width="100" height="24" rx="12" fill="#F3F4F6" stroke="#8C959F"/><text x="66" y="58" font-size="13" font-weight="bold" fill="#1F2328" text-anchor="middle">Normal login</text>
-<rect x="19" y="94" width="116" height="46" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="77" y="114" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Second factor</text><text x="77" y="131" font-size="12" fill="#1F2328" text-anchor="middle">Authenticator app</text>
-<circle cx="194" cy="95" r="9" fill="#3B434C"/><path d="M176 123a18 16 0 0 1 36 0z" fill="#3B434C"/><text x="194" y="140" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">User</text>
-<rect x="287" y="86" width="42" height="35" rx="3" fill="#FFFFFF" stroke="#3B434C" stroke-width="2"/><path d="M287 98h42" stroke="#3B434C" stroke-width="2"/><circle cx="293" cy="92" r="1.7" fill="#3B434C"/><circle cx="299" cy="92" r="1.7" fill="#3B434C"/><circle cx="305" cy="92" r="1.7" fill="#3B434C"/><text x="308" y="140" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Browser</text>
-<rect x="413" y="94" width="99" height="46" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="463" y="114" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Web server</text><text x="463" y="131" font-size="12" fill="#1F2328" text-anchor="middle">W-X</text>
-<rect x="6" y="154" width="608" height="106" rx="6" fill="#FFF7D6" stroke="#D9B300"/>
-<text x="16" y="171" font-size="13" font-weight="bold" fill="#6B5600" text-anchor="start">Starting point: shared in advance, before this login</text>
-<path d="M125 201H430" stroke="#14305C" stroke-width="5"/>
-<rect x="219" y="189" width="115" height="24" rx="12" fill="#FFFFFF" stroke="#14305C" stroke-width="1.5"/><text x="277" y="205" font-size="12" font-weight="bold" fill="#14305C" text-anchor="middle">same secret key</text>
-<rect x="29" y="178" width="96" height="46" rx="6" fill="#14305C" stroke="#14305C"/><text x="77" y="198" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">K-X</text><text x="77" y="215" font-size="12" fill="#DCE6F7" text-anchor="middle">for W-X, U-X</text>
-<rect x="430" y="178" width="66" height="46" rx="6" fill="#14305C" stroke="#14305C"/><text x="463" y="198" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">K-X</text><text x="463" y="215" font-size="12" fill="#DCE6F7" text-anchor="middle">for U-X</text>
-<rect x="154" y="232" width="81" height="20" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="194" y="246" font-size="12" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
-<rect x="422" y="232" width="81" height="20" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="463" y="246" font-size="12" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
+<rect x="19" y="124" width="116" height="46" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="77" y="144" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Second factor</text><text x="77" y="161" font-size="12" fill="#1F2328" text-anchor="middle">Authenticator app</text>
+<circle cx="194" cy="125" r="9" fill="#3B434C"/><path d="M176 153a18 16 0 0 1 36 0z" fill="#3B434C"/><text x="194" y="170" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">User</text>
+<rect x="287" y="116" width="42" height="35" rx="3" fill="#FFFFFF" stroke="#3B434C" stroke-width="2"/><path d="M287 128h42" stroke="#3B434C" stroke-width="2"/><circle cx="293" cy="122" r="1.7" fill="#3B434C"/><circle cx="299" cy="122" r="1.7" fill="#3B434C"/><circle cx="305" cy="122" r="1.7" fill="#3B434C"/><text x="308" y="170" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Browser</text>
+<rect x="431" y="124" width="99" height="46" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="480" y="144" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Web server</text><text x="480" y="161" font-size="12" fill="#1F2328" text-anchor="middle">W-X</text>
+<rect x="6" y="184" width="608" height="106" rx="6" fill="#FFF7D6" stroke="#D9B300"/>
+<text x="16" y="201" font-size="13" font-weight="bold" fill="#6B5600" text-anchor="start">Starting point: shared in advance, before this login</text>
+<path d="M125 231H447" stroke="#14305C" stroke-width="5"/>
+<rect x="228" y="219" width="115" height="24" rx="12" fill="#FFFFFF" stroke="#14305C" stroke-width="1.5"/><text x="286" y="235" font-size="12" font-weight="bold" fill="#14305C" text-anchor="middle">same secret key</text>
+<rect x="29" y="208" width="96" height="46" rx="6" fill="#14305C" stroke="#14305C"/><text x="77" y="228" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">K-X</text><text x="77" y="245" font-size="12" fill="#DCE6F7" text-anchor="middle">for W-X, U-X</text>
+<rect x="447" y="208" width="66" height="46" rx="6" fill="#14305C" stroke="#14305C"/><text x="480" y="228" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">K-X</text><text x="480" y="245" font-size="12" fill="#DCE6F7" text-anchor="middle">for U-X</text>
+<rect x="154" y="262" width="81" height="20" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="194" y="276" font-size="12" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
+<rect x="439" y="262" width="81" height="20" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="480" y="276" font-size="12" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
 </g>
 <!-- msg user user br: U-X, PWD-X -->
 <g id="step-01">
-  <text x="251" y="286" font-size="13" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
-  <path d="M196 293H299" stroke="#57606A" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M306 293l-10 -5v10z" fill="#57606A"/>
+  <text x="251" y="316" font-size="13" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
+  <path d="M196 323H299" stroke="#57606A" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M306 323l-10 -5v10z" fill="#57606A"/>
 </g>
 <!-- msg net br srv: U-X, PWD-X -->
 <g id="step-02">
-  <text x="386" y="334" font-size="13" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
-  <path d="M310 341H454" stroke="#1F6FC4" stroke-width="1.8"/><path d="M461 341l-10 -5v10z" fill="#1F6FC4"/>
+  <text x="409" y="364" font-size="13" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
+  <path d="M310 371H471" stroke="#1F6FC4" stroke-width="1.8"/><path d="M478 371l-10 -5v10z" fill="#1F6FC4"/>
 </g>
 <!-- msg net srv br: OTP? -->
 <g id="step-03">
-  <text x="386" y="362" font-size="13" fill="#1F2328" text-anchor="middle">OTP?</text>
-  <path d="M461 369H317" stroke="#1F6FC4" stroke-width="1.8"/><path d="M310 369l10 -5v10z" fill="#1F6FC4"/>
+  <text x="409" y="392" font-size="13" fill="#1F2328" text-anchor="middle">OTP?</text>
+  <path d="M478 399H317" stroke="#1F6FC4" stroke-width="1.8"/><path d="M310 399l10 -5v10z" fill="#1F6FC4"/>
 </g>
 <!-- absent sf srv No channel -->
 <g id="step-04">
-  <rect x="77" y="388" width="386" height="28" rx="0" fill="none" stroke="#9A5B00" stroke-dasharray="6 4" stroke-width="1.5"/><text x="386" y="407" font-size="13" font-weight="bold" fill="#9A5B00" text-anchor="middle">No channel</text>
+  <rect x="77" y="418" width="403" height="28" rx="0" fill="none" stroke="#9A5B00" stroke-dasharray="6 4" stroke-width="1.5"/><text x="409" y="437" font-size="13" font-weight="bold" fill="#9A5B00" text-anchor="middle">No channel</text>
 </g>
 <!-- box sf key: OTP = 374440 / from K-X and clock -->
 <g id="step-05">
-  <rect x="16" y="430" width="121" height="42" rx="4" fill="#E6ECF6" stroke="#14305C"/><text x="77" y="447" font-size="13" font-weight="bold" fill="#14305C" text-anchor="middle">OTP = 374440</text><text x="77" y="463" font-size="12" fill="#14305C" text-anchor="middle">from K-X and clock</text>
+  <rect x="16" y="460" width="121" height="42" rx="4" fill="#E6ECF6" stroke="#14305C"/><text x="77" y="477" font-size="13" font-weight="bold" fill="#14305C" text-anchor="middle">OTP = 374440</text><text x="77" y="493" font-size="12" fill="#14305C" text-anchor="middle">from K-X and clock</text>
 </g>
 <!-- +box srv key: OTP = 374440 / from K-X and clock -->
 <g id="step-06">
-  <rect x="402" y="430" width="121" height="42" rx="4" fill="#E6ECF6" stroke="#14305C"/><text x="463" y="447" font-size="13" font-weight="bold" fill="#14305C" text-anchor="middle">OTP = 374440</text><text x="463" y="463" font-size="12" fill="#14305C" text-anchor="middle">from K-X and clock</text>
+  <rect x="419" y="460" width="121" height="42" rx="4" fill="#E6ECF6" stroke="#14305C"/><text x="480" y="477" font-size="13" font-weight="bold" fill="#14305C" text-anchor="middle">OTP = 374440</text><text x="480" y="493" font-size="12" fill="#14305C" text-anchor="middle">from K-X and clock</text>
 </g>
 <!-- msg user sf user: reads 374440 -->
 <g id="step-07">
-  <text x="136" y="492" font-size="13" fill="#1F2328" text-anchor="middle">reads 374440</text>
-  <path d="M79 499H185" stroke="#57606A" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M192 499l-10 -5v10z" fill="#57606A"/>
+  <text x="136" y="522" font-size="13" fill="#1F2328" text-anchor="middle">reads 374440</text>
+  <path d="M79 529H185" stroke="#57606A" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M192 529l-10 -5v10z" fill="#57606A"/>
 </g>
 <!-- msg user user br: types 374440 -->
 <g id="step-08">
-  <text x="251" y="520" font-size="13" fill="#1F2328" text-anchor="middle">types 374440</text>
-  <path d="M196 527H299" stroke="#57606A" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M306 527l-10 -5v10z" fill="#57606A"/>
+  <text x="251" y="550" font-size="13" fill="#1F2328" text-anchor="middle">types 374440</text>
+  <path d="M196 557H299" stroke="#57606A" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M306 557l-10 -5v10z" fill="#57606A"/>
 </g>
 <!-- msg net br srv: 374440 -->
 <g id="step-09">
-  <text x="386" y="568" font-size="13" fill="#1F2328" text-anchor="middle">374440</text>
-  <path d="M310 575H454" stroke="#1F6FC4" stroke-width="1.8"/><path d="M461 575l-10 -5v10z" fill="#1F6FC4"/>
+  <text x="409" y="598" font-size="13" fill="#1F2328" text-anchor="middle">374440</text>
+  <path d="M310 605H471" stroke="#1F6FC4" stroke-width="1.8"/><path d="M478 605l-10 -5v10z" fill="#1F6FC4"/>
 </g>
 <!-- box srv good: OTPs match / Login successful -->
 <g id="step-10">
-  <rect x="408" y="588" width="109" height="42" rx="4" fill="#E3F4E1" stroke="#2F7D32"/><text x="463" y="605" font-size="13" font-weight="bold" fill="#1B5E20" text-anchor="middle">OTPs match</text><text x="463" y="621" font-size="12" fill="#1B5E20" text-anchor="middle">Login successful</text>
+  <rect x="425" y="618" width="109" height="42" rx="4" fill="#E3F4E1" stroke="#2F7D32"/><text x="480" y="635" font-size="13" font-weight="bold" fill="#1B5E20" text-anchor="middle">OTPs match</text><text x="480" y="651" font-size="12" fill="#1B5E20" text-anchor="middle">Login successful</text>
 </g>
 <g id="legend">
-<rect x="16" y="659" width="14" height="13" rx="2" fill="#14305C" stroke="none"/>
-<text x="36" y="670" font-size="12" fill="#57606A" text-anchor="start">Shared in advance</text>
-<rect x="160" y="659" width="14" height="13" rx="2" fill="#E24B4A" fill-opacity="0.3" stroke="none"/>
-<text x="180" y="670" font-size="12" fill="#57606A" text-anchor="start">Untrusted Internet</text>
-<path d="M300.1039999999999 666h28" stroke="#57606A" stroke-width="1.8" stroke-dasharray="5 4"/>
-<text x="334" y="670" font-size="12" fill="#57606A" text-anchor="start">User action</text>
-<path d="M418.7879999999999 666h28" stroke="#1F6FC4" stroke-width="1.8"/>
-<text x="453" y="670" font-size="12" fill="#57606A" text-anchor="start">HTTPS message</text>
+<rect x="16" y="689" width="14" height="13" rx="2" fill="#14305C" stroke="none"/>
+<text x="36" y="700" font-size="12" fill="#57606A" text-anchor="start">Shared in advance</text>
+<rect x="160" y="689" width="14" height="13" rx="2" fill="#3B8FDB" fill-opacity="0.3" stroke="none"/>
+<text x="180" y="700" font-size="12" fill="#57606A" text-anchor="start">Internet, protected by HTTPS</text>
+<path d="M360.12799999999993 696h28" stroke="#57606A" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="394" y="700" font-size="12" fill="#57606A" text-anchor="start">User action</text>
+<path d="M16 716h28" stroke="#1F6FC4" stroke-width="1.8"/>
+<text x="50" y="720" font-size="12" fill="#57606A" text-anchor="start">HTTPS message</text>
 </g>
 </svg>
