@@ -73,6 +73,7 @@ extra_javascript:
   - javascripts/mermaid-participant-colors.js
   - javascripts/reset-nav.js
   - javascripts/compare.js     # menus of the page "Compare the systems" (Access Control)
+  - javascripts/mfa.js         # menus of the page "MFA" (Cybersecurity)
   - javascripts/goatcounter.js   # GoatCounter analytics, besides Google Analytics
   
 extra_css:
