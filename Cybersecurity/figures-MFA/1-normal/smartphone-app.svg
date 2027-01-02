@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 806" width="620" height="806" font-family="Arial, Helvetica, sans-serif" role="img">
+<title>Smartphone app: normal login: Normal login</title>
+<desc></desc>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<g id="background">
+<path d="M73 260V742" stroke="#8C959F" stroke-width="1.2"/>
+<path d="M190 260V742" stroke="#8C959F" stroke-width="1.2"/>
+<path d="M308 260V742" stroke="#8C959F" stroke-width="1.2"/>
+<path d="M530 260V742" stroke="#8C959F" stroke-width="1.2"/>
+<rect x="316" y="300" width="206" height="48" rx="4" fill="#E24B4A" fill-opacity="0.17" stroke="#E24B4A"/>
+<rect x="316" y="475" width="206" height="48" rx="4" fill="#E24B4A" fill-opacity="0.17" stroke="#E24B4A"/>
+<rect x="316" y="650" width="206" height="48" rx="4" fill="#E24B4A" fill-opacity="0.17" stroke="#E24B4A"/>
+<rect x="73" y="388" width="457" height="79" rx="0" fill="#EF9F27" fill-opacity="0.26" stroke="none"/>
+<rect x="73" y="591" width="457" height="51" rx="0" fill="#EF9F27" fill-opacity="0.26" stroke="none"/>
+<text x="419" y="315" font-size="13" font-weight="bold" fill="#A32D2D" text-anchor="middle">Internet (untrusted)</text>
+<text x="419" y="490" font-size="13" font-weight="bold" fill="#A32D2D" text-anchor="middle">Internet (untrusted)</text>
+<text x="419" y="665" font-size="13" font-weight="bold" fill="#A32D2D" text-anchor="middle">Internet (untrusted)</text>
+</g>
+<g id="heading-and-starting-point">
+<text x="16" y="30" font-size="19" font-weight="bold" fill="#1F2328" text-anchor="start">Smartphone app: normal login</text>
+<rect x="16" y="42" width="100" height="24" rx="12" fill="#F3F4F6" stroke="#8C959F"/><text x="66" y="58" font-size="13" font-weight="bold" fill="#1F2328" text-anchor="middle">Normal login</text>
+<rect x="16" y="94" width="114" height="46" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="73" y="114" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Second factor</text><text x="73" y="131" font-size="12" fill="#1F2328" text-anchor="middle">Smartphone app</text>
+<circle cx="190" cy="95" r="9" fill="#3B434C"/><path d="M172 123a18 16 0 0 1 36 0z" fill="#3B434C"/><text x="190" y="140" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">User</text>
+<rect x="287" y="86" width="42" height="35" rx="3" fill="#FFFFFF" stroke="#3B434C" stroke-width="2"/><path d="M287 98h42" stroke="#3B434C" stroke-width="2"/><circle cx="293" cy="92" r="1.7" fill="#3B434C"/><circle cx="299" cy="92" r="1.7" fill="#3B434C"/><circle cx="305" cy="92" r="1.7" fill="#3B434C"/><text x="308" y="140" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Browser</text>
+<rect x="481" y="94" width="99" height="46" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="530" y="114" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Web server</text><text x="530" y="131" font-size="12" fill="#1F2328" text-anchor="middle">W-X</text>
+<rect x="6" y="154" width="608" height="106" rx="6" fill="#FFF7D6" stroke="#D9B300"/>
+<text x="16" y="171" font-size="13" font-weight="bold" fill="#6B5600" text-anchor="start">Starting point: shared in advance, before this login</text>
+<path d="M121 201H493" stroke="#14305C" stroke-width="5"/>
+<rect x="273" y="189" width="67" height="24" rx="12" fill="#FFFFFF" stroke="#14305C" stroke-width="1.5"/><text x="307" y="205" font-size="12" font-weight="bold" fill="#14305C" text-anchor="middle">key pair</text>
+<rect x="25" y="178" width="96" height="46" rx="6" fill="#14305C" stroke="#14305C"/><text x="73" y="198" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Kpriv-X</text><text x="73" y="215" font-size="12" fill="#DCE6F7" text-anchor="middle">for W-X, U-X</text>
+<rect x="493" y="178" width="74" height="46" rx="6" fill="#14305C" stroke="#14305C"/><text x="530" y="198" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Kpub-X</text><text x="530" y="215" font-size="12" fill="#DCE6F7" text-anchor="middle">for U-X</text>
+<rect x="149" y="232" width="81" height="20" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="190" y="246" font-size="12" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
+<rect x="489" y="232" width="81" height="20" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="530" y="246" font-size="12" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
+</g>
+<!-- msg user user br: U-X, PWD-X -->
+<g id="step-01">
+  <text x="249" y="286" font-size="13" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
+  <path d="M192 293H299" stroke="#57606A" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M306 293l-10 -5v10z" fill="#57606A"/>
+</g>
+<!-- msg net br srv: U-X, PWD-X -->
+<g id="step-02">
+  <text x="419" y="334" font-size="13" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
+  <path d="M310 341H521" stroke="#1F6FC4" stroke-width="1.8"/><path d="M528 341l-10 -5v10z" fill="#1F6FC4"/>
+</g>
+<!-- msg user user sf: opens app -->
+<g id="step-03">
+  <text x="132" y="362" font-size="13" fill="#1F2328" text-anchor="middle">opens app</text>
+  <path d="M188 369H82" stroke="#57606A" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M75 369l10 -5v10z" fill="#57606A"/>
+</g>
+<!-- msg app srv sf: CHALLENGE / App&#x27;s own HTTPS connection -->
+<g id="step-04">
+  <text x="419" y="403" font-size="13" font-weight="bold" fill="#9A5B00" text-anchor="middle">App&#x27;s own HTTPS connection</text>
+  <text x="419" y="420" font-size="13" fill="#1F2328" text-anchor="middle">CHALLENGE</text>
+  <path d="M528 427H82" stroke="#9A5B00" stroke-width="1.8"/><path d="M75 427l10 -5v10z" fill="#9A5B00"/>
+</g>
+<!-- msg app sf srv: Sign[Kpriv-X](CHALLENGE) -->
+<g id="step-05">
+  <text x="419" y="448" font-size="13" fill="#1F2328" text-anchor="middle">Sign<tspan dy="3" font-size="10.4">Kpriv-X</tspan><tspan dy="-3">(CHALLENGE)</tspan></text>
+  <path d="M75 455H521" stroke="#9A5B00" stroke-width="1.8"/><path d="M528 455l-10 -5v10z" fill="#9A5B00"/>
+</g>
+<!-- msg net srv br: &quot;Press button&quot; -->
+<g id="step-06">
+  <text x="419" y="509" font-size="13" fill="#1F2328" text-anchor="middle">&quot;Press button&quot;</text>
+  <path d="M528 516H317" stroke="#1F6FC4" stroke-width="1.8"/><path d="M310 516l10 -5v10z" fill="#1F6FC4"/>
+</g>
+<!-- msg user br user: &quot;Press button&quot; -->
+<g id="step-07">
+  <text x="249" y="537" font-size="13" fill="#1F2328" text-anchor="middle">&quot;Press button&quot;</text>
+  <path d="M306 544H199" stroke="#57606A" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M192 544l10 -5v10z" fill="#57606A"/>
+</g>
+<!-- msg user user sf: clicks -->
+<g id="step-08">
+  <text x="132" y="565" font-size="13" fill="#1F2328" text-anchor="middle">clicks</text>
+  <path d="M188 572H82" stroke="#57606A" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M75 572l10 -5v10z" fill="#57606A"/>
+</g>
+<!-- msg app sf srv: CLICK / App&#x27;s own HTTPS connection -->
+<g id="step-09">
+  <text x="419" y="606" font-size="13" font-weight="bold" fill="#9A5B00" text-anchor="middle">App&#x27;s own HTTPS connection</text>
+  <text x="419" y="623" font-size="13" fill="#1F2328" text-anchor="middle">CLICK</text>
+  <path d="M75 630H521" stroke="#9A5B00" stroke-width="1.8"/><path d="M528 630l-10 -5v10z" fill="#9A5B00"/>
+</g>
+<!-- msg net br srv: poll / reload -->
+<g id="step-10">
+  <text x="419" y="684" font-size="13" fill="#1F2328" text-anchor="middle">poll / reload</text>
+  <path d="M310 691H521" stroke="#1F6FC4" stroke-width="1.8"/><path d="M528 691l-10 -5v10z" fill="#1F6FC4"/>
+</g>
+<!-- box srv good: Login successful -->
+<g id="step-11">
+  <rect x="468" y="704" width="123" height="26" rx="4" fill="#E3F4E1" stroke="#2F7D32"/><text x="530" y="721" font-size="13" font-weight="bold" fill="#1B5E20" text-anchor="middle">Login successful</text>
+</g>
+<g id="legend">
+<rect x="16" y="759" width="14" height="13" rx="2" fill="#14305C" stroke="none"/>
+<text x="36" y="770" font-size="12" fill="#57606A" text-anchor="start">Shared in advance</text>
+<rect x="160" y="759" width="14" height="13" rx="2" fill="#E24B4A" fill-opacity="0.3" stroke="none"/>
+<text x="180" y="770" font-size="12" fill="#57606A" text-anchor="start">Untrusted Internet</text>
+<path d="M300.1039999999999 766h28" stroke="#57606A" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="334" y="770" font-size="12" fill="#57606A" text-anchor="start">User action</text>
+<path d="M418.7879999999999 766h28" stroke="#1F6FC4" stroke-width="1.8"/>
+<text x="453" y="770" font-size="12" fill="#57606A" text-anchor="start">HTTPS message</text>
+<rect x="16" y="779" width="14" height="13" rx="2" fill="#EF9F27" fill-opacity="0.55" stroke="none"/>
+<text x="36" y="790" font-size="12" fill="#57606A" text-anchor="start">App&#x27;s own HTTPS connection</text>
+</g>
+</svg>

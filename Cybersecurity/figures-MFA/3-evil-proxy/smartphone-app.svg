@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 749 999" width="749" height="999" font-family="Arial, Helvetica, sans-serif" role="img">
+<title>Smartphone app: evil proxy: Attack can succeed</title>
+<desc>The app works correctly, but the click approves the attacker&#x27;s login.</desc>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<g id="background">
+<path d="M73 277V935" stroke="#8C959F" stroke-width="1.2"/>
+<path d="M190 277V935" stroke="#8C959F" stroke-width="1.2"/>
+<path d="M308 277V935" stroke="#8C959F" stroke-width="1.2"/>
+<path d="M463 277V935" stroke="#8C959F" stroke-width="1.2"/>
+<path d="M684 277V935" stroke="#8C959F" stroke-width="1.2"/>
+<rect x="316" y="355" width="138" height="76" rx="4" fill="#E24B4A" fill-opacity="0.17" stroke="#E24B4A"/>
+<rect x="471" y="355" width="206" height="76" rx="4" fill="#E24B4A" fill-opacity="0.17" stroke="#E24B4A"/>
+<rect x="316" y="558" width="138" height="76" rx="4" fill="#E24B4A" fill-opacity="0.17" stroke="#E24B4A"/>
+<rect x="471" y="558" width="206" height="76" rx="4" fill="#E24B4A" fill-opacity="0.17" stroke="#E24B4A"/>
+<rect x="471" y="799" width="206" height="76" rx="4" fill="#E24B4A" fill-opacity="0.17" stroke="#E24B4A"/>
+<rect x="73" y="471" width="611" height="79" rx="0" fill="#EF9F27" fill-opacity="0.26" stroke="none"/>
+<rect x="73" y="740" width="611" height="51" rx="0" fill="#EF9F27" fill-opacity="0.26" stroke="none"/>
+<text x="385" y="370" font-size="13" font-weight="bold" fill="#A32D2D" text-anchor="middle">Internet (untrusted)</text>
+<text x="573" y="370" font-size="13" font-weight="bold" fill="#A32D2D" text-anchor="middle">Internet (untrusted)</text>
+<text x="385" y="573" font-size="13" font-weight="bold" fill="#A32D2D" text-anchor="middle">Internet (untrusted)</text>
+<text x="573" y="573" font-size="13" font-weight="bold" fill="#A32D2D" text-anchor="middle">Internet (untrusted)</text>
+<text x="573" y="814" font-size="13" font-weight="bold" fill="#A32D2D" text-anchor="middle">Internet (untrusted)</text>
+</g>
+<g id="heading-and-starting-point">
+<text x="16" y="30" font-size="19" font-weight="bold" fill="#1F2328" text-anchor="start">Smartphone app: evil proxy</text>
+<rect x="16" y="42" width="143" height="24" rx="12" fill="#FBE3E3" stroke="#B3261E"/><text x="87" y="58" font-size="13" font-weight="bold" fill="#8C1D18" text-anchor="middle">Attack can succeed</text>
+<text x="16" y="86" font-size="13" fill="#57606A" text-anchor="start">The app works correctly, but the click approves the attacker&#x27;s login.</text>
+<rect x="16" y="111" width="114" height="46" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="73" y="131" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Second factor</text><text x="73" y="148" font-size="12" fill="#1F2328" text-anchor="middle">Smartphone app</text>
+<circle cx="190" cy="112" r="9" fill="#3B434C"/><path d="M172 140a18 16 0 0 1 36 0z" fill="#3B434C"/><text x="190" y="157" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">User</text>
+<rect x="287" y="103" width="42" height="35" rx="3" fill="#FFFFFF" stroke="#3B434C" stroke-width="2"/><path d="M287 115h42" stroke="#3B434C" stroke-width="2"/><circle cx="293" cy="109" r="1.7" fill="#3B434C"/><circle cx="299" cy="109" r="1.7" fill="#3B434C"/><circle cx="305" cy="109" r="1.7" fill="#3B434C"/><text x="308" y="157" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Browser</text>
+<rect x="419" y="111" width="87" height="46" rx="4" fill="#FBE3E3" stroke="#B3261E"/><text x="463" y="131" font-size="14" font-weight="bold" fill="#8C1D18" text-anchor="middle">Evil proxy</text><text x="463" y="148" font-size="12" fill="#8C1D18" text-anchor="middle">W-A</text>
+<rect x="635" y="111" width="99" height="46" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="684" y="131" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Web server</text><text x="684" y="148" font-size="12" fill="#1F2328" text-anchor="middle">W-X</text>
+<rect x="6" y="171" width="737" height="106" rx="6" fill="#FFF7D6" stroke="#D9B300"/>
+<text x="16" y="188" font-size="13" font-weight="bold" fill="#6B5600" text-anchor="start">Starting point: shared in advance, before this login</text>
+<path d="M121 218H647" stroke="#14305C" stroke-width="5"/>
+<rect x="351" y="206" width="67" height="24" rx="12" fill="#FFFFFF" stroke="#14305C" stroke-width="1.5"/><text x="384" y="222" font-size="12" font-weight="bold" fill="#14305C" text-anchor="middle">key pair</text>
+<rect x="25" y="195" width="96" height="46" rx="6" fill="#14305C" stroke="#14305C"/><text x="73" y="215" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Kpriv-X</text><text x="73" y="232" font-size="12" fill="#DCE6F7" text-anchor="middle">for W-X, U-X</text>
+<rect x="647" y="195" width="74" height="46" rx="6" fill="#14305C" stroke="#14305C"/><text x="684" y="215" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Kpub-X</text><text x="684" y="232" font-size="12" fill="#DCE6F7" text-anchor="middle">for U-X</text>
+<rect x="149" y="249" width="81" height="20" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="190" y="263" font-size="12" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
+<rect x="643" y="249" width="81" height="20" rx="4" fill="#F3F4F6" stroke="#8C959F"/><text x="684" y="263" font-size="12" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
+</g>
+<!-- box user moment: Notices W-A? -->
+<g id="step-01">
+  <rect x="138" y="295" width="105" height="26" rx="4" fill="#EEEBFD" stroke="#5B4BC4"/><text x="190" y="312" font-size="13" font-weight="bold" fill="#3C3489" text-anchor="middle">Notices W-A?</text>
+</g>
+<!-- msg user user br: U-X, PWD-X -->
+<g id="step-02">
+  <text x="249" y="341" font-size="13" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
+  <path d="M192 348H299" stroke="#57606A" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M306 348l-10 -5v10z" fill="#57606A"/>
+</g>
+<!-- msg net br px: U-X, PWD-X -->
+<g id="step-03">
+  <text x="385" y="389" font-size="13" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
+  <path d="M310 396H454" stroke="#1F6FC4" stroke-width="1.8"/><path d="M461 396l-10 -5v10z" fill="#1F6FC4"/>
+</g>
+<!-- msg net px srv: U-X, PWD-X -->
+<g id="step-04">
+  <text x="573" y="417" font-size="13" fill="#1F2328" text-anchor="middle">U-X, PWD-X</text>
+  <path d="M465 424H675" stroke="#1F6FC4" stroke-width="1.8"/><path d="M682 424l-10 -5v10z" fill="#1F6FC4"/>
+</g>
+<!-- msg user user sf: opens app -->
+<g id="step-05">
+  <text x="132" y="445" font-size="13" fill="#1F2328" text-anchor="middle">opens app</text>
+  <path d="M188 452H82" stroke="#57606A" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M75 452l10 -5v10z" fill="#57606A"/>
+</g>
+<!-- msg app srv sf: CHALLENGE / App&#x27;s own HTTPS connection -->
+<g id="step-06">
+  <text x="573" y="486" font-size="13" font-weight="bold" fill="#9A5B00" text-anchor="middle">App&#x27;s own HTTPS connection</text>
+  <text x="573" y="503" font-size="13" fill="#1F2328" text-anchor="middle">CHALLENGE</text>
+  <path d="M682 510H82" stroke="#9A5B00" stroke-width="1.8"/><path d="M75 510l10 -5v10z" fill="#9A5B00"/>
+</g>
+<!-- msg app sf srv: Sign[Kpriv-X](CHALLENGE) -->
+<g id="step-07">
+  <text x="573" y="531" font-size="13" fill="#1F2328" text-anchor="middle">Sign<tspan dy="3" font-size="10.4">Kpriv-X</tspan><tspan dy="-3">(CHALLENGE)</tspan></text>
+  <path d="M75 538H675" stroke="#9A5B00" stroke-width="1.8"/><path d="M682 538l-10 -5v10z" fill="#9A5B00"/>
+</g>
+<!-- msg net srv px: &quot;Press button&quot; -->
+<g id="step-08">
+  <text x="573" y="592" font-size="13" fill="#1F2328" text-anchor="middle">&quot;Press button&quot;</text>
+  <path d="M682 599H472" stroke="#1F6FC4" stroke-width="1.8"/><path d="M465 599l10 -5v10z" fill="#1F6FC4"/>
+</g>
+<!-- msg net px br: &quot;Press button&quot; -->
+<g id="step-09">
+  <text x="385" y="620" font-size="13" fill="#1F2328" text-anchor="middle">&quot;Press button&quot;</text>
+  <path d="M461 627H317" stroke="#1F6FC4" stroke-width="1.8"/><path d="M310 627l10 -5v10z" fill="#1F6FC4"/>
+</g>
+<!-- msg user br user: &quot;Press button&quot; -->
+<g id="step-10">
+  <text x="249" y="648" font-size="13" fill="#1F2328" text-anchor="middle">&quot;Press button&quot;</text>
+  <path d="M306 655H199" stroke="#57606A" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M192 655l10 -5v10z" fill="#57606A"/>
+</g>
+<!-- box user moment: Whose login is this? -->
+<g id="step-11">
+  <rect x="118" y="668" width="144" height="26" rx="4" fill="#EEEBFD" stroke="#5B4BC4"/><text x="190" y="685" font-size="13" font-weight="bold" fill="#3C3489" text-anchor="middle">Whose login is this?</text>
+</g>
+<!-- msg user user sf: clicks -->
+<g id="step-12">
+  <text x="132" y="714" font-size="13" fill="#1F2328" text-anchor="middle">clicks</text>
+  <path d="M188 721H82" stroke="#57606A" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M75 721l10 -5v10z" fill="#57606A"/>
+</g>
+<!-- msg app sf srv: CLICK / App&#x27;s own HTTPS connection -->
+<g id="step-13">
+  <text x="573" y="755" font-size="13" font-weight="bold" fill="#9A5B00" text-anchor="middle">App&#x27;s own HTTPS connection</text>
+  <text x="573" y="772" font-size="13" fill="#1F2328" text-anchor="middle">CLICK</text>
+  <path d="M75 779H675" stroke="#9A5B00" stroke-width="1.8"/><path d="M682 779l-10 -5v10z" fill="#9A5B00"/>
+</g>
+<!-- msg net px srv: poll / reload -->
+<g id="step-14">
+  <text x="573" y="833" font-size="13" fill="#1F2328" text-anchor="middle">poll / reload</text>
+  <path d="M465 840H675" stroke="#1F6FC4" stroke-width="1.8"/><path d="M682 840l-10 -5v10z" fill="#1F6FC4"/>
+</g>
+<!-- msg net srv px: Session cookie -->
+<g id="step-15">
+  <text x="573" y="861" font-size="13" fill="#1F2328" text-anchor="middle">Session cookie</text>
+  <path d="M682 868H472" stroke="#1F6FC4" stroke-width="1.8"/><path d="M465 868l10 -5v10z" fill="#1F6FC4"/>
+</g>
+<!-- box px bad: Attacker logged in / as U-X on W-X -->
+<g id="step-16">
+  <rect x="397" y="881" width="131" height="42" rx="4" fill="#FBE3E3" stroke="#B3261E"/><text x="463" y="898" font-size="13" font-weight="bold" fill="#8C1D18" text-anchor="middle">Attacker logged in</text><text x="463" y="914" font-size="12" fill="#8C1D18" text-anchor="middle">as U-X on W-X</text>
+</g>
+<g id="legend">
+<rect x="16" y="952" width="14" height="13" rx="2" fill="#14305C" stroke="none"/>
+<text x="36" y="963" font-size="12" fill="#57606A" text-anchor="start">Shared in advance</text>
+<rect x="160" y="952" width="14" height="13" rx="2" fill="#E24B4A" fill-opacity="0.3" stroke="none"/>
+<text x="180" y="963" font-size="12" fill="#57606A" text-anchor="start">Untrusted Internet</text>
+<path d="M300.1039999999999 959h28" stroke="#57606A" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="334" y="963" font-size="12" fill="#57606A" text-anchor="start">User action</text>
+<path d="M418.7879999999999 959h28" stroke="#1F6FC4" stroke-width="1.8"/>
+<text x="453" y="963" font-size="12" fill="#57606A" text-anchor="start">HTTPS message</text>
+<rect x="16" y="972" width="14" height="13" rx="2" fill="#EF9F27" fill-opacity="0.55" stroke="none"/>
+<text x="36" y="983" font-size="12" fill="#57606A" text-anchor="start">App&#x27;s own HTTPS connection</text>
+<rect x="220" y="972" width="14" height="13" rx="2" fill="#5B4BC4" fill-opacity="0.55" stroke="none"/>
+<text x="240" y="983" font-size="12" fill="#57606A" text-anchor="start">Attentive user could stop it</text>
+</g>
+</svg>
