@@ -389,7 +389,7 @@
   <span class="md-ellipsis">
     
   
-    Security requirements that need mandatory access control
+    Mandatory access control
   
 
     
@@ -2748,6 +2748,8 @@
 <h1 id="security-policy-requirements-that-windows-can-express-and-linux-cannot">Security policy requirements that Windows can express and Linux cannot</h1>
 <p>This document describes 5 realistic security policy requirements on files that can be satisfied with the ACLs of Windows, but not with those of Linux.</p>
 <p>The terms are those of <a href="../ACL%20Framework/">ACL Framework</a>, sections "Linux" and "Windows". The examples are simplified: they illustrate the idea, not all the details.</p>
+<p>The main reason is that Windows has <strong>more granular access rights</strong>: operations that in Linux depend on the same access right, or on being the owner, correspond to separate access rights in Windows. A second reason is that Windows can <strong>limit the power of the owner</strong>, while Linux cannot.</p>
+<p>The possibility of specifying <em>who</em> has the access rights is instead more or less equivalent, if the additional entries of Linux are used: both systems can mention any identity and any group.</p>
 <p>Key examples are summarized in the table below. In Linux, certain abilities belong to the owner or to <code>root</code> and <strong>cannot be assigned</strong>. In Windows, those abilities can be given or denied to <strong>any identity</strong>.</p>
 <table>
 <thead>
@@ -2787,7 +2789,7 @@
 </ul>
 <p>Linux has nothing similar.</p>
 <h2 id="the-two-systems-side-by-side">The two systems side by side</h2>
-<p>The first diagram compares <a href="../figures/compare-who.svg"><strong>who</strong> can do what on the same file</a>, with the same identities and groups: a yellow ring marks the identities that obtain a different result. The second compares <a href="../figures/compare-what.svg"><strong>what</strong> each operation requires</a>. The other symbols are explained in <a href="../ACL%20Summary%20Tables/">How to read the diagrams</a>.</p>
+<p>The first diagram compares <a href="../figures/compare-who.svg"><strong>who</strong> can do what on the same file</a>, with the same identities and groups, except for the administrator (the identity <code>root</code> in Linux, a member of the group <code>Administrators</code> in Windows): a yellow ring marks the identities that obtain a different result. The second compares <a href="../figures/compare-what.svg"><strong>what</strong> each operation requires</a>. The other symbols are explained in <a href="../ACL%20Summary%20Tables/">How to read the diagrams</a>.</p>
 <h2 id="overview">Overview</h2>
 <table>
 <thead>

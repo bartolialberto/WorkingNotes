@@ -465,7 +465,7 @@
   <span class="md-ellipsis">
     
   
-    Security requirements that need mandatory access control
+    Mandatory access control
   
 
     
@@ -2528,8 +2528,8 @@
 </tr>
 <tr>
 <td>Hypothetical CPU</td>
-<td>Privilege level of the CPU</td>
-<td>The level: <code>high</code> or <code>low</code></td>
+<td>Privilege level of the CPU<br>(<code>high</code> or <code>low</code>)</td>
+<td></td>
 <td>Memory pages</td>
 <td>ACL</td>
 <td>Pages both writable and executable</td>
@@ -2905,6 +2905,47 @@
 <p>The examples are abbreviated, so they are not all complete commands or policy files.</p>
 <h2 id="how-to-read-the-diagrams">How to read the diagrams</h2>
 <p>The diagrams are in <a href="../ACL%20Framework/">ACL Framework</a>, in the section of each system, and in <a href="../Windows-vs-Linux-ACL/">Windows vs Linux</a>. Each system has two kinds of diagrams: "who" shows which subjects have access rights on <strong>one</strong> resource (a column of the access matrix); "what" shows which access rights are required for each operation. In all the diagrams, the same concept has the same graphic style.</p>
+<p>In the "who" diagrams:</p>
+<ul>
+<li><strong>A circle is a subject</strong>, and its label is the <strong>identity</strong> associated with the subject, written as the system writes it. Most circles have no label, because their name is not important. Android is an exception: the identities are the apps, and the labels are the names of their access rights.</li>
+<li><strong>Persons are never shown</strong>, because the system does not see them. For example, when Erin works as <code>root</code> in Linux with <code>sudo</code>, her process has identity <code>root</code>: the circle is called <code>root</code>, and <code>erin</code> does not appear.</li>
+<li><strong>The account is not shown</strong> either: it is only the record that the system keeps for an identity.</li>
+</ul>
+<p>The power of the administrators has a different origin in each system:</p>
+<table>
+<thead>
+<tr>
+<th>Origin of the power</th>
+<th>Systems</th>
+<th>In the diagrams</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A predefined identity, with all the privileges</td>
+<td>Linux (<code>root</code>), AWS (root user)</td>
+<td>Double border, black label</td>
+</tr>
+<tr>
+<td>An ordinary identity, with a privilege</td>
+<td>PostgreSQL (<code>SUPERUSER</code>), GitHub (owner of the organization)</td>
+<td>Double border, white label</td>
+</tr>
+<tr>
+<td>A predefined group</td>
+<td>Windows (<code>Administrators</code>), Active Directory (<code>Domain Admins</code>), Exchange (<code>Organization Management</code>)</td>
+<td>Region with a black label; <code>erin</code> is one of the members</td>
+</tr>
+<tr>
+<td>An ordinary entry, on a container</td>
+<td>Google Cloud</td>
+<td>Coloured region, grey-blue label</td>
+</tr>
+</tbody>
+</table>
+<p>The members of a predefined group are powerful for different reasons: in Windows the group has <strong>privileges</strong> (double border), in Active Directory it has an <strong>entry</strong> in the ACL, in Exchange it has <strong>identity-based rights</strong> (dashed border).</p>
+<p>The effect of privileges is not the same either. In Linux, the ACL is not considered for <code>root</code>. In Windows, the ACL is always checked, but a program can use a privilege to avoid it or to become the owner of the resource. With UAC, only the programs started "as administrator" have these privileges.</p>
+<p>The graphic styles are the following:</p>
 <table>
 <thead>
 <tr>
@@ -2920,6 +2961,14 @@
 <tr>
 <td>Subject without identity</td>
 <td>Square</td>
+</tr>
+<tr>
+<td>Name of an identity or group</td>
+<td>Rounded label. If the name is that of a group, the label is on the border of its region</td>
+</tr>
+<tr>
+<td>Predefined identity or group: it exists in every installation of the system</td>
+<td>Black label with white text, such as <code>root</code> or <code>Administrators</code></td>
 </tr>
 <tr>
 <td>Subject that obtains some access rights</td>
@@ -2946,7 +2995,7 @@
 <td>Red hatching</td>
 </tr>
 <tr>
-<td>Privilege</td>
+<td>Subject with privileges</td>
 <td>Double border around the subject</td>
 </tr>
 <tr>
@@ -2974,11 +3023,11 @@
 <td>Star, and explanation in the sand-coloured band at the bottom</td>
 </tr>
 <tr>
-<td>Group that no entry mentions (only in the comparison between Linux and Windows)</td>
-<td>Region with a thin grey border, without colour</td>
+<td>Group that no entry mentions</td>
+<td>Region with a thin grey border, without colour. If its members have privileges, each one has a double border</td>
 </tr>
 <tr>
-<td>Different result in the two systems (only in the same comparison)</td>
+<td>Different result in the two systems (only when comparing Linux and Windows)</td>
 <td>Yellow ring around the subject</td>
 </tr>
 </tbody>

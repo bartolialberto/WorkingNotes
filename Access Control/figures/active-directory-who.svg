@@ -16,7 +16,7 @@
 <rect x="422" y="225" width="370" height="124" rx="12" fill="#5BAA5B" fill-opacity="0.3" stroke="#5BAA5B" stroke-width="2.5"/>
 <rect x="188" y="357" width="58" height="58" rx="12" fill="#FFC000" fill-opacity="0.3" stroke="#FFC000" stroke-width="2.5"/>
 <rect x="581" y="294" width="52" height="52" rx="12" fill="#9B7FCB" fill-opacity="0.3" stroke="#9B7FCB" stroke-width="2.5"/>
-<rect x="890" y="159" width="58" height="58" rx="12" fill="#F07800" fill-opacity="0.3" stroke="#F07800" stroke-width="2.5"/>
+<rect x="812" y="159" width="136" height="58" rx="12" fill="#F07800" fill-opacity="0.3" stroke="#F07800" stroke-width="2.5"/>
 <rect x="348" y="295" width="284" height="116" rx="12" fill="url(#deny)" fill-opacity="1" stroke="#C62828" stroke-width="2.5"/>
 <rect x="737" y="228" width="52" height="52" rx="12" fill="url(#deny)" fill-opacity="1" stroke="#C62828" stroke-width="2.5"/>
 <circle cx="61" cy="188" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
@@ -36,7 +36,8 @@
 <circle cx="607" cy="188" r="23" fill="white" stroke="#8C8C8C" stroke-width="2.5"/>
 <circle cx="685" cy="188" r="23" fill="white" stroke="#8C8C8C" stroke-width="2.5"/>
 <circle cx="763" cy="188" r="23" fill="white" stroke="#8C8C8C" stroke-width="2.5"/>
-<circle cx="841" cy="188" r="23" fill="white" stroke="#8C8C8C" stroke-width="2.5"/>
+<circle cx="841" cy="188" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="841" y="194" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">WPA</text>
 <circle cx="919" cy="188" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
 <text x="919" y="194" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">WPA</text>
 <circle cx="61" cy="254" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
@@ -102,8 +103,10 @@
 <text x="217" y="425" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#262626">carol</text>
 <rect x="579.439" y="279" width="55.1225" height="22" rx="11" fill="white" fill-opacity="1" stroke="#9B7FCB" stroke-width="2.5"/>
 <text x="607" y="296" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#262626">frank</text>
-<rect x="896.329" y="144" width="45.3425" height="22" rx="11" fill="white" fill-opacity="1" stroke="#F07800" stroke-width="2.5"/>
-<text x="919" y="161" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#262626">erin</text>
+<rect x="811.404" y="144" width="137.192" height="22" rx="11" fill="#262626" fill-opacity="1" stroke="#F07800" stroke-width="2.5"/>
+<text x="880" y="161" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">Domain Admins</text>
+<rect x="896.329" y="208" width="45.3425" height="22" rx="11" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="919" y="225" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#262626">erin</text>
 <rect x="416.33" y="404" width="69.34" height="22" rx="11" fill="#546E7A" fill-opacity="1" stroke="#C62828" stroke-width="2.5"/>
 <text x="451" y="421" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">Interns</text>
 <rect x="736.768" y="213" width="52.465" height="22" rx="11" fill="white" fill-opacity="1" stroke="#C62828" stroke-width="2.5"/>
@@ -113,29 +116,30 @@
 <text x="24" y="464" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">In most systems</text>
 <rect x="24" y="477" width="34" height="22" rx="6" fill="#4A90D9" fill-opacity="0.4" stroke="#4A90D9" stroke-width="2.5"/>
 <text x="70" y="494" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Staff</text>
-<text x="146.004" y="494" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">allow Reset Password, on the OU</text>
+<text x="220.342" y="494" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">allow Reset Password, on the OU</text>
 <rect x="24" y="506" width="34" height="22" rx="6" fill="#5BAA5B" fill-opacity="0.4" stroke="#5BAA5B" stroke-width="2.5"/>
 <text x="70" y="523" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Editors</text>
-<text x="146.004" y="523" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">allow Write properties, on the OU</text>
+<text x="220.342" y="523" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">allow Write properties, on the OU</text>
 <rect x="24" y="535" width="34" height="22" rx="6" fill="#FFC000" fill-opacity="0.4" stroke="#FFC000" stroke-width="2.5"/>
 <text x="70" y="552" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">carol</text>
-<text x="146.004" y="552" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">allow Change permissions</text>
+<text x="220.342" y="552" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">allow Change permissions</text>
 <rect x="24" y="564" width="34" height="22" rx="6" fill="#9B7FCB" fill-opacity="0.4" stroke="#9B7FCB" stroke-width="2.5"/>
 <text x="70" y="581" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">frank</text>
-<text x="146.004" y="581" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">allow Reset Password</text>
+<text x="220.342" y="581" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">allow Reset Password</text>
 <rect x="24" y="593" width="34" height="22" rx="6" fill="#F07800" fill-opacity="0.4" stroke="#F07800" stroke-width="2.5"/>
-<text x="70" y="610" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">erin</text>
-<text x="146.004" y="610" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">allow all, as a Domain Admin</text>
+<rect x="66" y="593" width="137.192" height="22" rx="11" fill="#262626" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="134.596" y="610" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">Domain Admins</text>
+<text x="220.342" y="610" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">allow all, by default</text>
 <text x="24" y="647" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">Only in some systems</text>
 <rect x="24" y="660" width="34" height="22" rx="6" fill="url(#deny)" fill-opacity="1" stroke="#C62828" stroke-width="2.5"/>
 <text x="70" y="677" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Interns</text>
-<text x="146.004" y="677" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#C62828">deny Reset Password, on the OU</text>
+<text x="220.342" y="677" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#C62828">deny Reset Password, on the OU</text>
 <rect x="24" y="689" width="34" height="22" rx="6" fill="url(#deny)" fill-opacity="1" stroke="#C62828" stroke-width="2.5"/>
 <text x="70" y="706" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">dave</text>
-<text x="146.004" y="706" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#C62828">deny Write properties</text>
+<text x="220.342" y="706" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#C62828">deny Write properties</text>
 <rect x="24" y="718" width="34" height="22" rx="11" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2"/>
 <text x="70" y="735" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">alice</text>
-<text x="146.004" y="735" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">the owner: can change the ACL</text>
+<text x="220.342" y="735" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">the owner: can change the ACL</text>
 <text x="506" y="464" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">What some subjects obtain</text>
 <circle cx="533" cy="502" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
 <text x="533" y="508" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">WP</text>
@@ -155,8 +159,8 @@
 <text x="570" y="687" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">she can give herself all the rights</text>
 <circle cx="533" cy="726" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
 <text x="533" y="732" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">WPA</text>
-<text x="570" y="722" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">erin, a Domain Admin</text>
-<text x="570" y="743" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">an entry present by default</text>
+<text x="570" y="722" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">erin, in Domain Admins</text>
+<text x="570" y="743" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">an entry for a predefined group</text>
 <circle cx="533" cy="782" r="23" fill="white" stroke="#262626" stroke-width="2.5"/>
 <text x="570" y="778" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">no entry applies</text>
 <text x="570" y="799" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">only reads, as everybody by default</text>
@@ -194,7 +198,7 @@
 <rect x="542" y="988" width="414" height="115" rx="6" fill="white" fill-opacity="1" stroke="#262626" stroke-width="3.5"/>
 <text x="554" y="1009" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Account bob</text>
 <text x="554" y="1038" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">explicit entries: carol, frank, dave</text>
-<text x="554" y="1061" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">and the administrators</text>
+<text x="554" y="1061" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">and Domain Admins</text>
 <rect x="0" y="1131" width="980" height="98" rx="0" fill="#F6ECD2" fill-opacity="1" stroke="none" stroke-width="0"/>
 <path d="M0,1131 H980" fill="none" stroke="#C9B27C" stroke-width="2.5" stroke-linejoin="round"/>
 <polygon points="33.0,1141.0 35.7,1148.3 43.5,1148.6 37.4,1153.4 39.5,1160.9 33.0,1156.6 26.5,1160.9 28.6,1153.4 22.5,1148.6 30.3,1148.3" fill="#FFC000" stroke="#262626" stroke-width="1.5" stroke-linejoin="round"/>

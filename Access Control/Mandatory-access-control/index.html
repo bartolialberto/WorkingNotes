@@ -25,7 +25,7 @@
     
     
       
-        <title>Security requirements that need mandatory access control - Working Notes</title>
+        <title>Mandatory access control - Working Notes</title>
       
     
     
@@ -90,7 +90,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#what-we-need-to-know" class="md-skip">
+        <a href="#mandatory-access-control_1" class="md-skip">
           Skip to content
         </a>
       
@@ -125,7 +125,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Security requirements that need mandatory access control
+              Mandatory access control
             
           </span>
         </div>
@@ -396,7 +396,7 @@
   <span class="md-ellipsis">
     
   
-    Security requirements that need mandatory access control
+    Mandatory access control
   
 
     
@@ -414,7 +414,7 @@
   <span class="md-ellipsis">
     
   
-    Security requirements that need mandatory access control
+    Mandatory access control
   
 
     
@@ -438,38 +438,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#what-we-need-to-know" class="md-nav__link">
+  <a href="#mandatory-access-control_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What we need to know
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="What we need to know">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#discretionary-and-mandatory" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Discretionary and mandatory
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#how-mandatory-access-control-is-implemented" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        How mandatory access control is implemented
+        Mandatory access control
       
     </span>
   </a>
@@ -488,15 +460,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-five-requirements" class="md-nav__link">
+  <a href="#requirements-that-cannot-be-met-with-dac" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The five requirements
+        Requirements that cannot be met with DAC
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="The five requirements">
+    <nav class="md-nav" aria-label="Requirements that cannot be met with DAC">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -511,10 +483,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2-confidentiality-follows-the-content" class="md-nav__link">
+  <a href="#2-confidentiality-follows-the-content-not-the-resource" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Confidentiality follows the content
+        2. Confidentiality follows the content, not the resource
       
     </span>
   </a>
@@ -2613,38 +2585,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#what-we-need-to-know" class="md-nav__link">
+  <a href="#mandatory-access-control_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What we need to know
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="What we need to know">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#discretionary-and-mandatory" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Discretionary and mandatory
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#how-mandatory-access-control-is-implemented" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        How mandatory access control is implemented
+        Mandatory access control
       
     </span>
   </a>
@@ -2663,15 +2607,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-five-requirements" class="md-nav__link">
+  <a href="#requirements-that-cannot-be-met-with-dac" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The five requirements
+        Requirements that cannot be met with DAC
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="The five requirements">
+    <nav class="md-nav" aria-label="Requirements that cannot be met with DAC">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2686,10 +2630,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2-confidentiality-follows-the-content" class="md-nav__link">
+  <a href="#2-confidentiality-follows-the-content-not-the-resource" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Confidentiality follows the content
+        2. Confidentiality follows the content, not the resource
       
     </span>
   </a>
@@ -2823,45 +2767,29 @@
 
 
 
-<h1 id="security-requirements-that-need-mandatory-access-control">Security requirements that need mandatory access control</h1>
-<p>ACLs and identity-based rights are enough for many security requirements, but not for all of them. This document describes 5 realistic requirements that they cannot express, or that would be impractical to express with them. All of them can be implemented with <strong>rules within the reference monitor, valid for the whole system</strong>: for each requirement, the document describes the rule and its effect.</p>
-<p>The terms are those of <a href="../ACL%20Framework/">ACL Framework</a>. The rules are simplified: they illustrate the idea, not all the details.</p>
-<h2 id="what-we-need-to-know">What we need to know</h2>
-<h3 id="discretionary-and-mandatory">Discretionary and mandatory</h3>
-<ul>
-<li><strong>Discretionary access control</strong> (DAC): the access rights on a resource are decided by its <strong>owner</strong>, or by whoever has received this right from the owner. The ACLs of Linux and Windows files are an example.</li>
-<li><strong>Mandatory access control</strong> (MAC): the access is decided by <strong>rules for the whole system</strong>. Neither the owner of a resource nor the subjects that use it can change the rules or avoid them.</li>
-</ul>
-<p>DAC has two basic limits:</p>
+<h1 id="mandatory-access-control">Mandatory access control</h1>
+<p><strong>Discretionary</strong> access control (DAC): the access rights on a resource are decided by its <strong>owner</strong> (or by whoever has received this right from the owner). The ACLs of Linux and Windows files are an example. DAC has two basic limits:</p>
 <ol>
 <li><strong>The owner decides.</strong> The security of the resource depends on the decisions of its owner, who may make a mistake or not respect the requirement.</li>
 <li><strong>A program has all the rights of the identity that executes it.</strong> If Bob executes a malicious program, that program can do all that Bob can do.</li>
 </ol>
-<p>Each of the 5 requirements conflicts with at least one of these limits.</p>
-<h2 id="how-mandatory-access-control-is-implemented">How mandatory access control is implemented</h2>
-<p>In MAC, there is information in a third place: not only with the resource and with the identity, but also <strong>within the reference monitor</strong>.</p>
+<p>This document describes 5 realistic security policy requirements that DAC cannot express, or that would be impractical to express with them. All of them can be implemented with a different approach to access control: <strong>rules within the reference monitor, valid for the whole system</strong> (<strong>Mandatory</strong> access control). Neither the owner of a resource nor the subjects that use it can change the rules or avoid them.</p>
+<p>This document illustrates the main concepts, not all the details.</p>
+<h2 id="mandatory-access-control_1">Mandatory access control</h2>
 <p><img alt="With mandatory access control, the reference monitor also contains rules for the whole system, which compare the labels of subject and resource" src="../figures/mandatory-access-control.svg" /></p>
-<p>Mandatory access control is implemented with labels and rules:</p>
 <ul>
-<li><strong>Labels</strong>: the system assigns a label to each subject and to each resource, such as <code>teacher</code>, <code>confidential</code>, <code>web-server</code>. A label is an attribute. The owner of a resource cannot change its label.</li>
-<li><strong>Rules</strong>: they are stored within the reference monitor. Each rule says which operations are allowed, depending on the label of the subject and on the label of the resource.</li>
-<li><strong>Decision</strong>: for each operation, the reference monitor compares the two labels according to the rules. Normally the ACL must allow the operation too: an ACL can restrict further what the rules allow, but cannot extend it.</li>
+<li><strong>Labels</strong>: the system assigns a label (an attribute) to each subject and to each resource, such as <code>teacher</code>, <code>confidential</code>, <code>web-server</code>. The owner of a resource cannot change its label.</li>
+<li><strong>Rules</strong> stored within the reference monitor. Each rule says which operations are allowed, depending on the label of the subject and on the label of the resource.</li>
 </ul>
-<p>For example, Alice adds to the ACL of <code>exam.docx</code> an entry that allows Bob to read. Bob has label <code>student</code>, the file has label <code>exam</code>, and a rule says that only subjects with label <code>teacher</code> can read resources with label <code>exam</code>. The ACL allows, the rule does not: the operation is denied.</p>
+<p>The reference monitor applies MAC (rules and labels) before DAC (ACL and identity-based rights).  </p>
+<p>For example, Bob has label <code>student</code>, the file has label <code>exam</code>, and a rule says that only subjects with label <code>teacher</code> can read resources with label <code>exam</code>. Even if Alice adds to the ACL of <code>exam.docx</code> an entry that allows Bob to read, the operation is denied. As another example, a rule could apply to every label: "nobody can modify the logs"."</p>
 <p>The rules are <strong>the same for the whole system</strong>:</p>
 <ul>
-<li>they mention neither single identities nor the owner of the resource. The result depends only on the labels;</li>
+<li>they mention neither single identities nor the owner of the resource;</li>
 <li>no subject can exempt itself, administrators included;</li>
 <li>exceptions are possible, but they are part of the rules: the <em>security administrator</em> decides them, not the owner.</li>
 </ul>
-<p>Some rules do not depend on the label of the subject either: for example, "nobody can modify the logs".</p>
-<p>The implementation must guarantee three properties:</p>
-<ol>
-<li><strong>Complete mediation</strong>: no operation avoids the reference monitor, including those of the administrators.</li>
-<li><strong>Reliable labels</strong>: the system assigns them, and subjects and owners cannot change them.</li>
-<li><strong>Protected rules</strong>: only the security administrator can change them, and not the person who administers the system every day.</li>
-</ol>
-<p>They correspond to the requirements of every reference monitor: the first means that it is <em>always invoked</em>, the other two that it is <em>protected from tampering</em>.</p>
+<p>The implementation must guarantee that labels and rules are protected from tampering: they can be updated only by the security administrator.</p>
 <h2 id="overview">Overview</h2>
 <table>
 <thead>
@@ -2905,26 +2833,26 @@
 </tr>
 </tbody>
 </table>
-<h2 id="the-five-requirements">The five requirements</h2>
+<h2 id="requirements-that-cannot-be-met-with-dac">Requirements that cannot be met with DAC</h2>
 <h3 id="1-no-sharing-at-the-owners-discretion">1. No sharing at the owner's discretion</h3>
 <blockquote>
-<p>Exam papers can be read only by teachers. Not even the teacher who wrote a paper can give access to anyone else.</p>
+<p>Exam assignments can be read only by teachers. Not even the teacher who wrote a paper can give access to someone that is not a teacher.</p>
 </blockquote>
 <ul>
 <li><strong>Example</strong>: Alice, a teacher, writes <code>exam.docx</code>. Bob, a student who helps her, asks to see it. Alice adds to the ACL an entry that allows Bob to read.</li>
-<li><strong>Why DAC is not enough</strong>: Alice is the owner, and by default an owner can change the ACL. The requirement is satisfied only as long as all the teachers respect it. One could give the ownership of all the papers to an administrator, but then an administrator must act for each new document. In Windows, an entry for the special group <code>Owner Rights</code> can prevent Alice from changing the ACL, but not from creating a copy with a different ACL in another folder.</li>
+<li><strong>Why DAC is not enough</strong>: Alice is the owner, and by default an owner can change the ACL at will. In Windows, an entry for the special group <code>Owner Rights</code> can prevent Alice from changing the ACL, but not from creating a copy with a different ACL in another folder.</li>
 <li><strong>Labels</strong>: the subject has a <em>role</em> (<code>teacher</code>, <code>student</code>); the document has a <em>kind</em> (<code>exam</code>).</li>
 <li><strong>Rule</strong>: a subject can read a resource with label <code>exam</code> only if it has label <code>teacher</code>.</li>
 <li><strong>Effect</strong>: the entry added by Alice has no effect: the ACL allows Bob, but the rule does not.</li>
 <li><strong>What remains outside</strong>: Alice can read the document, and could copy its content to another file, without label <code>exam</code>. Preventing this is the purpose of requirement 2.</li>
 </ul>
-<h3 id="2-confidentiality-follows-the-content">2. Confidentiality follows the content</h3>
+<h3 id="2-confidentiality-follows-the-content-not-the-resource">2. Confidentiality follows the content, not the resource</h3>
 <blockquote>
-<p>Whoever reads a confidential document must not be able to copy its content to a place readable by persons who are not authorized, either by mistake or because of a malicious program.</p>
+<p>Whoever reads a confidential document must not be able to copy its content to a place readable by identities who are not authorized.</p>
 </blockquote>
 <ul>
 <li><strong>Example</strong>: Alice is authorized to read <code>salaries.xlsx</code>. She executes a program downloaded from the Internet, which secretly copies the content to a public folder.</li>
-<li><strong>Why DAC is not enough</strong>: an ACL protects the <strong>file</strong>, not the <strong>information</strong>. The program has the identity of Alice, so it can read the file and create a copy with a different ACL.</li>
+<li><strong>Why DAC is not enough</strong>: an ACL protects the <strong>file</strong>, not its <strong>content (the information)</strong>. The program has the identity of Alice, so it can read the file and create a copy with a different ACL.</li>
 <li><strong>Labels</strong>: subject and resource have a <em>level</em>, such as <code>public</code> or <code>confidential</code>.</li>
 <li><strong>Rule</strong>: a subject can read only resources of its own level or lower, and can write only to resources of its own level or higher. A new file takes the level of the subject that creates it.</li>
 <li><strong>Effect</strong>: a program that can read <code>salaries.xlsx</code> has level <code>confidential</code>, and thus cannot write to a public folder, whoever executes it.</li>

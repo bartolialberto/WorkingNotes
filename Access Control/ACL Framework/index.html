@@ -781,7 +781,7 @@
   <span class="md-ellipsis">
     
   
-    Security requirements that need mandatory access control
+    Mandatory access control
   
 
     
@@ -3163,6 +3163,14 @@
 <p>An identity is meaningful only within its system: <code>alice</code> in Linux and <code>alice</code> in PostgreSQL are two different identities, even if they correspond to the same person.</p>
 <p>Each section specifies what an identity corresponds to in that system. Many systems keep a record for each identity, called <em>account</em>.</p>
 <p>A <strong>group</strong> is a set of identities.</p>
+<blockquote>
+<p><strong>Beware of the word <em>subject</em>.</strong></p>
+<ul>
+<li>When a request (a subject) carries a JWT token, the part of the token containing the identity string is called "subject" (field <code>sub</code>).</li>
+<li>X.509 certificates are often used, by both clients and servers, for <em>authentication</em>, which is a different problem from access control (<em>authorization</em>). The part of a certificate containing the string that will typically be used as identity in subsequent interactions is called "subject" (field <em>Subject</em> or <em>Subject Alternative Name</em>).</li>
+<li>In access control (<em>authorization</em>), a subject is an active entity, not a string or another form of identifier.</li>
+</ul>
+</blockquote>
 <h3 id="subject-operation-resource">Subject, operation, resource</h3>
 <ul>
 <li><strong>Subject</strong>: the active entity that issues the operation, such as a process or a request. A subject is associated with an identity or, in some systems, with <strong>no identity</strong>. A subject has one or more <strong>attributes</strong>: what the reference monitor knows about the subject and can use for deciding. The most important is the identity; others may be groups, roles or the network address.</li>
@@ -3342,7 +3350,7 @@
 <h3 id="linux">Linux</h3>
 <p><img alt="Linux: the kernel between processes and files" src="../figures/linux.svg" /></p>
 <ul>
-<li><strong>Reference monitor</strong>: the kernel. It uses only one entry of the ACL of the resource, the first that matches the subject in this order: the owner, another single identity, a group, all the others. If the subject belongs to several groups in the ACL, one that gives the right is enough.</li>
+<li><strong>Reference monitor</strong>: the kernel. It uses only one kind of entry of the ACL of the resource, the first that matches the subject in this order: the owner, another single identity, the groups, all the others. If the subject belongs to several groups in the ACL, one that gives all the rights requested is enough (see <a href="#how-several-entries-are-combined-in-linux">below</a>).</li>
 <li><strong>Identity</strong>: a number, called <strong>UID</strong>. Its real counterpart is the <em>user account</em> of a person (<code>alice</code>), of a service (<code>www-data</code> for the web server) or of the administrator (<code>root</code>, UID 0). Commands show the name instead of the number.</li>
 <li><strong>Subject</strong>: a process. It is always associated with an identity, normally inherited from the process that created it.</li>
 <li><strong>Attributes of the subject</strong>: the UID, the identifiers of its groups (GIDs) and the capabilities, if any.</li>
@@ -3360,6 +3368,61 @@
 <li><strong>Complete mediation</strong>: the check occurs when a file is <strong>opened</strong>, not at each later read or write. If a right is removed, the processes that have already opened the file can continue to use it. The checks are avoided by whoever can read the disk without passing through its files, for example by connecting it to another computer.</li>
 <li><strong>Differences</strong>: some operations depend on who <strong>owns</strong> the resource, not on <code>rwx</code>. For example, only the owner (or <code>root</code>) can change the ACL of a file.</li>
 </ul>
+<h4 id="how-several-entries-are-combined-in-linux">How several entries are combined in Linux</h4>
+<p>Several entries of an ACL may concern the same process: for example, one for its identity and others for its groups. The <strong>order in which the entries are written does not matter</strong>. What matters is the <strong>kind</strong> of entry. When a process asks for some rights, for example <code>r</code> and <code>w</code> together, the kernel follows these steps:</p>
+<ol>
+<li>If the process has the identity of the <strong>owner</strong>, only the entry of the owner counts.</li>
+<li>Otherwise, if there is an entry for that <strong>single identity</strong>, only that entry counts.</li>
+<li>Otherwise, if the process belongs to one or more <strong>groups</strong> in the ACL, only the entries of those groups count. The access is allowed if at least one of them contains <strong>all</strong> the rights requested.</li>
+<li>Otherwise, the entry for <strong>all the others</strong> counts.</li>
+</ol>
+<p>The first step that applies is final: if its answer is "denied", the kernel does not go on to the next ones. Two remarks:</p>
+<ul>
+<li><strong>Mask</strong>: when there are additional entries, the ACL also contains a <em>mask</em>, that is, the maximum set of rights that steps 2 and 3 can give. It does not limit the owner, nor all the others.</li>
+<li><strong><code>root</code></strong>: these steps do not limit its reading and writing.</li>
+</ul>
+<p>Some examples of entries in conflict:</p>
+<table>
+<thead>
+<tr>
+<th>ACL</th>
+<th>Result</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two entries for <code>dave</code></td>
+<td>Impossible</td>
+<td>There is at most one entry for each identity or group. <code>setfacl -m</code> replaces the existing one.</td>
+</tr>
+<tr>
+<td><code>dave: r--</code><br><code>Editors: rw-</code><br>Dave is in <code>Editors</code></td>
+<td>Dave can only read</td>
+<td>Step 2 comes before step 3: the entry for the single identity prevails, <strong>even if it gives less</strong>.</td>
+</tr>
+<tr>
+<td><code>Editors: rw-</code><br><code>Interns: r--</code><br>Bob is in both groups</td>
+<td>Bob can read and write</td>
+<td>One group that gives the rights is enough. The entry of <code>Interns</code> takes nothing away.</td>
+</tr>
+<tr>
+<td><code>GroupA: r--</code><br><code>GroupB: -w-</code><br>Bob is in both groups</td>
+<td>Bob can open the file for reading or for writing, but <strong>not for both together</strong></td>
+<td>The rights of different groups are not added: no single entry contains both.</td>
+</tr>
+<tr>
+<td>Owner <code>alice: ---</code><br><code>Staff: r--</code><br>Alice is in <code>Staff</code></td>
+<td>Alice cannot read</td>
+<td>Step 1 is final. As the owner, however, she can change the ACL.</td>
+</tr>
+<tr>
+<td><code>Staff: ---</code><br>all the others: <code>r--</code></td>
+<td>The members of <code>Staff</code> cannot read, everybody else can</td>
+<td>Step 3 is final: the members of <code>Staff</code> do not reach step 4.</td>
+</tr>
+</tbody>
+</table>
 <h4 id="diagrams-who-and-what">Diagrams: who and what</h4>
 <p>Two diagrams show <strong>who</strong> can do what on a file: <a href="../figures/linux-simple-who.svg">with only the three basic entries</a> and <a href="../figures/linux-who.svg">with additional entries</a>. A third one shows <a href="../figures/linux-what.svg"><strong>what</strong> each operation requires</a>. The symbols are explained in <a href="../ACL%20Summary%20Tables/">How to read the diagrams</a>.</p>
 <h4 id="from-operations-to-access-rights_1">From operations to access rights</h4>
@@ -3460,11 +3523,11 @@
 </tr>
 </tbody>
 </table>
-<p>Sources: <a href="https://man7.org/linux/man-pages/man7/inode.7.html">file mode</a>, <a href="https://man7.org/linux/man-pages/man1/setfacl.1.html">setfacl</a>, <a href="https://docs.docker.com/engine/install/linux-postinstall/">Docker group</a>, <a href="https://docs.docker.com/engine/security/">Docker security</a>, <a href="https://man7.org/linux/man-pages/man7/path_resolution.7.html">path and permission checks</a>, <a href="https://man7.org/linux/man-pages/man2/open.2.html">open</a>, <a href="https://man7.org/linux/man-pages/man2/unlink.2.html">unlink</a>.</p>
+<p>Sources: <a href="https://man7.org/linux/man-pages/man7/inode.7.html">file mode</a>, <a href="https://man7.org/linux/man-pages/man1/setfacl.1.html">setfacl</a>, <a href="https://man7.org/linux/man-pages/man5/acl.5.html">check of the entries</a>, <a href="https://docs.docker.com/engine/install/linux-postinstall/">Docker group</a>, <a href="https://docs.docker.com/engine/security/">Docker security</a>, <a href="https://man7.org/linux/man-pages/man7/path_resolution.7.html">path and permission checks</a>, <a href="https://man7.org/linux/man-pages/man2/open.2.html">open</a>, <a href="https://man7.org/linux/man-pages/man2/unlink.2.html">unlink</a>.</p>
 <h3 id="windows">Windows</h3>
 <p><img alt="Windows: the kernel between processes and securable objects" src="../figures/windows.svg" /></p>
 <ul>
-<li><strong>Reference monitor</strong>: a component of the kernel, which Microsoft calls <em>Security Reference Monitor</em>. For services, the program that manages them performs the same check. It examines the entries of the ACL in order, until all the rights requested are allowed or one is denied. A right that no entry mentions is denied.</li>
+<li><strong>Reference monitor</strong>: a component of the kernel, which Microsoft calls <em>Security Reference Monitor</em>. For services, the program that manages them performs the same check. It examines the entries of the ACL in order, until all the rights requested are allowed or one is denied. A right that no entry mentions is denied (see <a href="#how-several-entries-are-combined-in-windows">below</a>).</li>
 <li><strong>Identity</strong>: a string called <strong>SID</strong>. Commands show a name instead, such as <code>CORP\Bob</code>, where <code>CORP</code> is the domain, that is, the organization. Its real counterpart is one of the following:<ul>
 <li>a <em>user account</em>, for a person;</li>
 <li>a <em>service account</em>, for a program that works without a person; <code>SYSTEM</code> is the most powerful one;</li>
@@ -3484,6 +3547,72 @@
 <li><strong>Differences</strong>: the <strong>owner</strong> of a resource can, by default, change its ACL, even if no entry says so. An entry for the special group <code>Owner Rights</code> can remove this right.</li>
 </ul>
 <p>These rules are precise, but understanding who can do what on a given resource is difficult: see <a href="../Windows-ACL-complexity/">Why it is difficult to know who can do what in Windows</a>.</p>
+<h4 id="how-several-entries-are-combined-in-windows">How several entries are combined in Windows</h4>
+<p>In Windows, the <strong>order of the entries in the ACL matters</strong>, while the kind of entry does not: an entry for a single identity has no precedence over one for a group. When a process asks for some rights, for example read and write together, the kernel examines the entries one at a time, in the order of the list. It considers only those that concern the identity of the process or one of its groups:</p>
+<ol>
+<li>If the entry <strong>denies</strong> one of the rights requested, and no previous entry has allowed it, the access is denied.</li>
+<li>If the entry <strong>allows</strong> some of the rights requested, they are added to those already allowed. When all the rights requested are allowed, the access is allowed.</li>
+<li>If the list ends and some of the rights requested have not been allowed, the access is denied.</li>
+</ol>
+<p>The result thus depends on who writes the list. The tools of Windows, such as <code>icacls</code>, use this order:</p>
+<ol>
+<li>explicit entries that deny;</li>
+<li>explicit entries that allow;</li>
+<li>inherited entries that deny, then those that allow. The entries of the nearest folder come before those of the folders above it.</li>
+</ol>
+<p>Three remarks:</p>
+<ul>
+<li><strong>Other programs</strong> could write the entries in a different order. The kernel does not correct it: an allow written before a deny prevails.</li>
+<li><strong>No ACL</strong>: a resource with no ACL at all can be accessed by everybody. If the ACL exists but is empty, no entry allows anything.</li>
+<li><strong>Privileges and owner</strong>: some privileges avoid these steps. The owner can, by default, read and change the ACL, whatever the entries say.</li>
+</ul>
+<p>Some examples of entries in conflict, similar to those of Linux. The entries are in the usual order:</p>
+<table>
+<thead>
+<tr>
+<th>ACL</th>
+<th>Result</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Explicit: <code>dave</code> allow Read<br>Explicit: <code>dave</code> allow Write</td>
+<td>Dave can read and write</td>
+<td>There can be several entries for the same identity. Their rights are added.</td>
+</tr>
+<tr>
+<td>Explicit: <code>dave</code> allow Read<br>Explicit: <code>Editors</code> allow Modify<br>Dave is in <code>Editors</code></td>
+<td>Dave can also modify</td>
+<td>The rights are added. In Linux, the entry of <code>dave</code> would prevail. Here, limiting Dave requires a deny.</td>
+</tr>
+<tr>
+<td>Explicit: <code>Interns</code> <strong>deny</strong> Write<br>Explicit: <code>Editors</code> allow Modify<br>Bob is in both groups</td>
+<td>Bob can read, but not write</td>
+<td>The deny comes first. If Bob asks for read and write together, the whole request is denied.</td>
+</tr>
+<tr>
+<td>Explicit: <code>frank</code> allow Modify<br>Inherited: <code>Interns</code> <strong>deny</strong> Write<br>Frank is in <code>Interns</code></td>
+<td>Frank can read and write</td>
+<td>The explicit allow comes before the inherited deny.</td>
+</tr>
+<tr>
+<td>Explicit: <code>GroupA</code> allow Read<br>Explicit: <code>GroupB</code> allow Write<br>Bob is in both groups</td>
+<td>Bob can read and write, <strong>also together</strong></td>
+<td>The rights of different groups are added. In Linux they are not.</td>
+</tr>
+<tr>
+<td>Explicit: <code>Staff</code> allow Read<br>Alice is the owner, not in <code>Staff</code></td>
+<td>Alice cannot read</td>
+<td>No entry concerns her. As the owner, however, she can change the ACL.</td>
+</tr>
+<tr>
+<td>Explicit: <code>Everyone</code> allow Read</td>
+<td>The members of <code>Staff</code> can read too</td>
+<td>Excluding them requires a deny. In Linux, an entry for <code>Staff</code> without rights is enough.</td>
+</tr>
+</tbody>
+</table>
 <h4 id="diagrams-who-and-what_1">Diagrams: who and what</h4>
 <p>Two diagrams show <strong>who</strong> can do what on a file: <a href="../figures/windows-simple-who.svg">with a simple ACL</a> and <a href="../figures/windows-who.svg">with explicit and inherited entries</a>. A third one shows <a href="../figures/windows-what.svg"><strong>what</strong> each operation requires</a>. The symbols are explained in <a href="../ACL%20Summary%20Tables/">How to read the diagrams</a>.</p>
 <h4 id="from-operations-to-access-rights_2">From operations to access rights</h4>
@@ -3836,7 +3965,7 @@
 <p>Sources: <a href="https://developer.android.com/guide/topics/permissions/overview">kinds of permissions</a>, <a href="https://developer.android.com/training/permissions/requesting">requesting permissions</a>, <a href="https://source.android.com/docs/security/app-sandbox">isolation of apps</a>, <a href="https://developer.android.com/develop/sensors-and-location/location/permissions">position</a>, <a href="https://developer.android.com/reference/android/provider/MediaStore">camera</a>, <a href="https://developer.android.com/guide/topics/manifest/provider-element">providers</a>, <a href="https://developer.android.com/training/data-storage/shared/photo-picker">photo picker</a>, <a href="https://developer.android.com/reference/android/accessibilityservice/AccessibilityService">accessibility services</a>.</p>
 <h3 id="key-remarks">Key remarks</h3>
 <ul>
-<li><strong>Windows vs Linux</strong>: some realistic security requirements can be satisfied with the ACLs of Windows, but not with those of Linux. See <a href="../Windows-vs-Linux-ACL/">Security policy requirements that Windows can express and Linux cannot</a>.</li>
+<li><strong>Windows vs Linux</strong>: some realistic security requirements can be satisfied with the ACLs of Windows, but not with those of Linux. See <a href="../Windows-vs-Linux-ACL/">Security policy requirements that Windows can express and Linux cannot</a>. Two drawings show the essential differences directly: <a href="../figures/compare-who.svg">who can do what</a> and <a href="../figures/compare-what.svg">operations and access rights</a>.</li>
 <li><strong>Windows ACL complexity</strong>: the rules of Windows are precise, but finding out who can access a given file is very difficult. See <a href="../Windows-ACL-complexity/">Why it is difficult to know who can do what</a>.</li>
 <li><strong>Windows AD complexity</strong>: in Active Directory, an attacker can combine access rights that seem harmless, and obtain powerful ones step by step. See <a href="../Windows%20AD-ACL-complexity%201/">From complexity to privilege escalation</a>.</li>
 </ul>

@@ -18,7 +18,7 @@
 <rect x="28" y="155" width="534" height="198" rx="12" fill="#4A90D9" fill-opacity="0.3" stroke="#4A90D9" stroke-width="2.5"/>
 <rect x="422" y="225" width="370" height="124" rx="12" fill="#5BAA5B" fill-opacity="0.3" stroke="#5BAA5B" stroke-width="2.5"/>
 <rect x="188" y="357" width="58" height="58" rx="12" fill="#FFC000" fill-opacity="0.3" stroke="#FFC000" stroke-width="2.5"/>
-<rect x="890" y="159" width="58" height="58" rx="12" fill="#9B7FCB" fill-opacity="0.3" stroke="#9B7FCB" stroke-width="2.5" stroke-dasharray="7 5"/>
+<rect x="812" y="159" width="136" height="58" rx="12" fill="#9B7FCB" fill-opacity="0.3" stroke="#9B7FCB" stroke-width="2.5" stroke-dasharray="7 5"/>
 <rect x="348" y="295" width="284" height="116" rx="12" fill="url(#deny)" fill-opacity="1" stroke="#C62828" stroke-width="2.5"/>
 <rect x="737" y="228" width="52" height="52" rx="12" fill="url(#deny)" fill-opacity="1" stroke="#C62828" stroke-width="2.5"/>
 <circle cx="61" cy="188" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
@@ -38,7 +38,8 @@
 <circle cx="607" cy="188" r="23" fill="white" stroke="#8C8C8C" stroke-width="2.5"/>
 <circle cx="685" cy="188" r="23" fill="white" stroke="#8C8C8C" stroke-width="2.5"/>
 <circle cx="763" cy="188" r="23" fill="white" stroke="#8C8C8C" stroke-width="2.5"/>
-<circle cx="841" cy="188" r="23" fill="white" stroke="#8C8C8C" stroke-width="2.5"/>
+<circle cx="841" cy="188" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
+<text x="841" y="194" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">A</text>
 <circle cx="919" cy="188" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
 <text x="919" y="194" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">A</text>
 <circle cx="61" cy="254" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
@@ -106,29 +107,33 @@
 <text x="490" y="421" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#262626">Interns</text>
 <rect x="736.768" y="213" width="52.465" height="22" rx="11" fill="white" fill-opacity="1" stroke="#C62828" stroke-width="2.5"/>
 <text x="763" y="230" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#262626">dave</text>
-<rect x="896.329" y="144" width="45.3425" height="22" rx="11" fill="white" fill-opacity="1" stroke="#9B7FCB" stroke-width="2.5"/>
-<text x="919" y="161" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#262626">erin</text>
+<rect x="759.99" y="144" width="216.01" height="22" rx="11" fill="#262626" fill-opacity="1" stroke="#9B7FCB" stroke-width="2.5"/>
+<text x="867.995" y="161" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">Organization Management</text>
+<rect x="896.329" y="208" width="45.3425" height="22" rx="11" fill="white" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="919" y="225" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#262626">erin</text>
 <text x="24" y="464" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">In most systems</text>
 <rect x="24" y="477" width="34" height="22" rx="6" fill="#4A90D9" fill-opacity="0.4" stroke="#4A90D9" stroke-width="2.5"/>
 <text x="70" y="494" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Staff</text>
-<text x="146.004" y="494" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">Full Access</text>
+<text x="309.011" y="494" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">Full Access</text>
 <rect x="24" y="506" width="34" height="22" rx="6" fill="#5BAA5B" fill-opacity="0.4" stroke="#5BAA5B" stroke-width="2.5"/>
 <text x="70" y="523" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Editors</text>
-<text x="146.004" y="523" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">Send As</text>
+<text x="309.011" y="523" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">Send As</text>
 <rect x="24" y="535" width="34" height="22" rx="6" fill="#FFC000" fill-opacity="0.4" stroke="#FFC000" stroke-width="2.5"/>
 <text x="70" y="552" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">carol</text>
-<text x="146.004" y="552" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">Reviewer, on the folder Inbox</text>
+<text x="309.011" y="552" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">Reviewer, on Inbox</text>
 <text x="24" y="589" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">Only in some systems</text>
 <rect x="24" y="602" width="34" height="22" rx="6" fill="url(#deny)" fill-opacity="1" stroke="#C62828" stroke-width="2.5"/>
 <text x="70" y="619" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Interns</text>
-<text x="146.004" y="619" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#C62828">deny Full Access</text>
+<text x="309.011" y="619" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#C62828">deny Full Access</text>
 <rect x="24" y="631" width="34" height="22" rx="6" fill="url(#deny)" fill-opacity="1" stroke="#C62828" stroke-width="2.5"/>
 <text x="70" y="648" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">dave</text>
-<text x="146.004" y="648" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#C62828">deny Send As</text>
+<text x="309.011" y="648" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#C62828">deny Send As</text>
 <rect x="24" y="660" width="34" height="22" rx="6" fill="#9B7FCB" fill-opacity="0.4" stroke="#9B7FCB" stroke-width="2.5" stroke-dasharray="7 5"/>
-<text x="70" y="677" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">erin</text>
-<text x="146.004" y="677" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">role Mail Recipients</text>
-<text x="24" y="706" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">Dashed border: stored with the identity.</text>
+<rect x="66" y="660" width="216.01" height="22" rx="11" fill="#262626" fill-opacity="1" stroke="#262626" stroke-width="2.5"/>
+<text x="174.005" y="677" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">Organization Management</text>
+<text x="309.011" y="677" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">role Mail Recipients</text>
+<text x="24" y="706" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">Dashed border: stored with the identity</text>
+<text x="24" y="731" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">or with its groups.</text>
 <text x="506" y="464" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">What some subjects obtain</text>
 <circle cx="533" cy="502" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
 <text x="533" y="508" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">RWS</text>
@@ -147,7 +152,7 @@
 <text x="570" y="687" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">reads one folder only</text>
 <circle cx="533" cy="726" r="23" fill="#262626" stroke="#262626" stroke-width="2.5"/>
 <text x="533" y="732" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="white">A</text>
-<text x="570" y="722" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">erin, an administrator</text>
+<text x="570" y="722" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">erin, in Organization Management</text>
 <text x="570" y="743" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">cannot read, but can change the ACL</text>
 <text x="24" y="792" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">How the entries are combined</text>
 <rect x="24" y="806" width="307.669" height="38" rx="6" fill="white" fill-opacity="1" stroke="#C62828" stroke-width="2.5"/>
@@ -165,7 +170,7 @@
 <text x="24" y="888" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#262626">Containers: an entry on the mailbox holds for all its folders</text>
 <path d="M24.0,994 V908 q0,-6 6,-6 H153.996875 l14,22 H259.33333333333337 q6,0 6,6 V988 q0,6 -6,6 H30.0 q-6,0 -6,-6 Z" fill="#DDE5EA" stroke="#546E7A" stroke-width="3" stroke-linejoin="round"/>
 <text x="36" y="923" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#262626">Organization</text>
-<text x="36" y="952" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">erin: role on the</text>
+<text x="36" y="952" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">Organization Management:</text>
 <text x="36" y="975" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#262626">mailboxes in its scope</text>
 <path d="M271.333,956 H353.333" fill="none" stroke="#262626" stroke-width="3" stroke-linejoin="round"/>
 <path d="M363.333,956 l-12,-7 v14 Z" fill="#262626"/>
